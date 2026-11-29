@@ -64,7 +64,7 @@ describe('未启用语言占位骨架', () => {
     })
 
     it('占位语言在 Registry 中保持未启用', async () => {
-        const registry = await loadLocaleRegistry() as {
+        const registry = await loadLocaleRegistry() as unknown as {
             LOCALE_REGISTRY: { code: string, enabled?: boolean, readiness?: string }[]
         }
         for (const locale of PLACEHOLDER_LOCALES) {
