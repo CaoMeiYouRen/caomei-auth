@@ -129,7 +129,7 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 
 **失败判据**：破坏性提交无记录、记录被并入 `BREAKING CHANGE:` 文本、`approved-with-migration` 未给迁移路径、头部含 `!`、含破坏性提交的 PR 使用 squash 导致记录被前一条 note 吸收，任一出现即未达标。
 
-**机检**：本期只落人工纪律；`commit-msg` 机检登记在 [backlog 3.2](../plan/backlog.md#32-质量与测试) 待实施。
+**机检**：`.husky/commit-msg` 在 commitlint 之后运行 `scripts/quality/check-breaking-review.mjs`，对「缺记录 / 格式错 / 位置错 / `!` 头部 / 多条记录（squash 风险）」输出可操作 warning。当前为 **warning 模式**（不阻断），先运行一个发布周期；需要阻断时加 `--strict`，也可在 CI 复用同一脚本。amend / rebase / squash 改写后提示重新确认。
 
 ## 4. AI 行为准则
 
