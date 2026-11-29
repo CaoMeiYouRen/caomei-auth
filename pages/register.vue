@@ -220,7 +220,7 @@
                 </CaomeiButton>
                 <div class="toggle-login">
                     {{ t('auth.register.haveAccount') }} <NuxtLink
-                        :to="`/login?mode=${activeTab}`"
+                        :to="localePath({path: '/login', query: {mode: activeTab}})"
                         class="toggle-link"
                     >
                         {{ t('auth.register.loginNow') }}
