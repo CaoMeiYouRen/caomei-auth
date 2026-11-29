@@ -73,7 +73,8 @@ const PATTERNS = [
     { name: 'router-push', regex: /router\.push\(\s*['`](\/[^'`]*)['`]/gu },
     /* 项目内的跳转别名：navigateHandler('/login') */
     { name: 'jump-alias', regex: /\b(?:navigateHandler)\(\s*['`"](\/[^'`"]*)['`"]/gu },
-    /* 延迟跳转封装器：navigateToWithDelay('/profile', 600) */
+    /* 延迟跳转封装器：navigateToWithDelay('/profile', 600)。
+     * 注释 / 文档字符串里的示例调用也会命中；需要保留示例时请写成变量或 localePath 形式。 */
     { name: 'wrapper-literal', regex: WRAPPER_PATTERN },
     /* 第三方回调字段：callbackURL: '/login'（只认已知跳转语义的键，避免图片等误报） */
     { name: 'jump-field', regex: /\b(?:callbackURL|errorCallbackURL|redirectTo|returnTo)\s*:\s*['`"](\/[^'`"]*)['`"]/gu },

@@ -20,8 +20,9 @@ jobs:
       - name: "TODO to Issue"
         uses: "alstr/todo-to-issue-action@v5"
         with:
-          # 只忽略「文档性 TODO」，源码中的真实待办仍会开单（阶段 21 M4.3 / issue #750）：
-          # - i18n/locales/**：未启用语言的占位值统一以 `TODO: ` 开头，不是待办；
-          # - tests/i18n/**：占位与审计测试的注释在描述 `TODO:` 标记本身；
-          # - scripts/i18n/scaffold-placeholder-locales.mjs：生成器注释同样在描述占位前缀。
-          IGNORE: "i18n/locales/,tests/i18n/,scripts/i18n/scaffold-placeholder-locales[.]mjs"
+          # action 用 re.match（从路径开头锚定），只忽略「文档性 TODO」，源码真实待办仍会开单
+          # （阶段 21 M4.3 / issue #750）：
+          # - i18n/locales/：未启用语言的占位值统一以 `TODO: ` 开头，不是待办；
+          # - 两个 i18n 测试：注释在描述 `TODO:` 标记本身；
+          # - 占位生成器：注释同样在描述占位前缀。
+          IGNORE: "i18n/locales/,tests/i18n/locale-parity-disabled[.]spec[.]ts,tests/i18n/placeholder-locales[.]spec[.]ts,scripts/i18n/scaffold-placeholder-locales[.]mjs"

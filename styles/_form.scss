@@ -156,6 +156,14 @@
     font-size: 1rem;
 }
 
+/*
+ * 浅色 hover：库内 secondary hover 边框为「双类 + 两个伪类」（0,4,0）并会向文字色混合，
+ * 项目需要保持既有浅灰边框；与暗色 hover 同理保留一条 `!important`。
+ */
+.caomei-button.social-btn:hover {
+    border-color: $secondary-bg !important;
+}
+
 // 深色主题下的其他元素优化
 @include dark-mode {
     .form-group .form-label,

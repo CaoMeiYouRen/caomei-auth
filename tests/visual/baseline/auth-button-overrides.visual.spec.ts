@@ -55,6 +55,11 @@ for (const theme of ['light', 'dark'] as const) {
         if (theme === 'light') {
             expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
             expect(style.borderColor).toBe('rgb(226, 232, 240)')
+
+            /* 浅色 hover 仍需保持既有浅灰边框，不能被库内 0,4,0 的 hover 混色规则接管 */
+            await page.addStyleTag({ content: '.social-btn { transition: none !important; }' })
+            await socialButton.hover()
+            await expect.poll(() => socialButton.evaluate((element) => getComputedStyle(element).borderTopColor)).toBe('rgb(226, 232, 240)')
         } else {
             expect(style.backgroundColor).toBe('rgb(30, 30, 30)')
             expect(style.borderColor).toBe('rgb(55, 65, 81)')

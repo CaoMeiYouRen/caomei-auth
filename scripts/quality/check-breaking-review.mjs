@@ -20,6 +20,16 @@ const BREAKING_FOOTER_PATTERN = /^BREAKING[ -]CHANGE:/u
 
 const HINT_AMEND = '提示：amend / rebase / squash 改写后必须重新确认并更新记录。'
 
+/** 记录日期必须是真实日历日：拒绝 2026-02-30 这类格式正确但不存在的时间 */
+export function isValidIsoDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
+        return false
+    }
+    const [year, month, day] = value.split('-').map(Number)
+    const date = new Date(Date.UTC(year, month - 1, day))
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+}
+
 /**
  * @typedef {{ code: string, message: string }} BreakingReviewProblem
  * @typedef {{ breaking: boolean, headerBang: boolean, hasFooter: boolean, recordCount: number, problems: BreakingReviewProblem[] }} BreakingReviewResult
@@ -35,7 +45,8 @@ export function inspectBreakingReview(message) {
     const header = lines[0] ?? ''
     const headerMatch = HEADER_PATTERN.exec(header)
     const headerBang = Boolean(headerMatch?.groups?.bang)
-    const footerIndex = lines.findIndex((line) => BREAKING_FOOTER_PATTERN.test(line))
+    const footerIndexes = lines.flatMap((line, index) => (BREAKING_FOOTER_PATTERN.test(line) ? [index] : []))
+    const footerIndex = footerIndexes[0] ?? -1
     const hasFooter = footerIndex >= 0
     const breaking = headerBang || hasFooter
 
@@ -50,7 +61,15 @@ export function inspectBreakingReview(message) {
         if (!line.startsWith('Breaking-Review:')) {
             continue
         }
-        recordLines.push({ index, line, valid: BREAKING_REVIEW_PATTERN.test(line) })
+        /* 允许行尾空白，避免编辑器尾随空格被误判为格式错误 */
+        const trimmed = line.trimEnd()
+        const match = BREAKING_REVIEW_PATTERN.exec(trimmed)
+        recordLines.push({
+            index,
+            line: trimmed,
+            valid: Boolean(match),
+            dateValid: match ? isValidIsoDate(match[2]) : false,
+        })
     }
 
     if (headerBang) {
@@ -79,6 +98,11 @@ export function inspectBreakingReview(message) {
                 code: 'malformed-record',
                 message: `第 ${record.index + 1} 行「${record.line}」格式不合规：需为「Breaking-Review: <确认人> <YYYY-MM-DD> <approved|approved-with-migration>」，且独立成行。`,
             })
+        } else if (!record.dateValid) {
+            problems.push({
+                code: 'invalid-record-date',
+                message: `第 ${record.index + 1} 行的确认日期不是有效日历日期（${record.line.split(' ')[2]}）。`,
+            })
         }
     }
 
@@ -86,6 +110,13 @@ export function inspectBreakingReview(message) {
         problems.push({
             code: 'multiple-records',
             message: `检测到 ${recordLines.length} 条 Breaking-Review：若来自 squash 合并，请改用 rebase / merge commit，避免后一条记录被并入前一条 BREAKING CHANGE 的 note 文本。`,
+        })
+    }
+
+    if (footerIndexes.length > 1) {
+        problems.push({
+            code: 'multiple-footers',
+            message: `检测到 ${footerIndexes.length} 条 BREAKING CHANGE: footer：若来自 squash 合并，记录会被并入上一条 note 文本，请改用 rebase / merge commit。`,
         })
     }
 

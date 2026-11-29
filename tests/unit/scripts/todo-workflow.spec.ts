@@ -15,7 +15,8 @@ const workflow = readFileSync(join(import.meta.dirname, '..', '..', '..', '.gith
 function loadIgnorePatterns(): RegExp[] {
     const match = workflow.match(/^\s*IGNORE:\s*"([^"]+)"\s*$/mu)
     expect(match, 'todo.yml 必须配置 IGNORE').toBeTruthy()
-    return (match?.[1] ?? '').split(',').map((pattern) => new RegExp(pattern))
+    /* action 用 re.match（前缀锚定），本地守卫必须同口径，否则中间命中的正则会漏过测试 */
+    return (match?.[1] ?? '').split(',').map((pattern) => new RegExp(`^(?:${pattern})`))
 }
 
 function isIgnored(path: string): boolean {
@@ -26,6 +27,7 @@ describe('TODO-to-Issue 忽略范围', () => {
     it('忽略 i18n 占位文件与文档性注释来源', () => {
         expect(isIgnored('i18n/locales/ja-JP/app.json')).toBe(true)
         expect(isIgnored('tests/i18n/locale-parity-disabled.spec.ts')).toBe(true)
+        expect(isIgnored('tests/i18n/placeholder-locales.spec.ts')).toBe(true)
         expect(isIgnored('scripts/i18n/scaffold-placeholder-locales.mjs')).toBe(true)
     })
 
@@ -33,6 +35,10 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('composables/use-login-flow.ts')).toBe(false)
         expect(isIgnored('server/api/security/change-email.post.ts')).toBe(false)
         expect(isIgnored('components/base/language-switcher.vue')).toBe(false)
+        /* 同目录下未被列入的 i18n 测试不再被整目录忽略 */
+        expect(isIgnored('tests/i18n/message-catalog.spec.ts')).toBe(false)
+        /* 中间命中不等于前缀命中（与 action 的 re.match 对齐） */
+        expect(isIgnored('some/tests/i18n/locale-parity-disabled.spec.ts')).toBe(false)
     })
 
     it('保留 issues 写权限与 actions/checkout 的版本钉定', () => {

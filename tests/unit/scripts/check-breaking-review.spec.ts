@@ -1,5 +1,9 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { inspectBreakingReview } from '../../../scripts/quality/check-breaking-review.mjs'
+import { inspectBreakingReview, isValidIsoDate } from '../../../scripts/quality/check-breaking-review.mjs'
 
 const validRecord = 'Breaking-Review: CaoMeiYouRen 2026-11-30 approved'
 
@@ -50,6 +54,19 @@ describe('scripts/quality/check-breaking-review', () => {
         expect(codes(message)).toContain('malformed-record')
     })
 
+    it('记录日期必须是真实日历日', () => {
+        expect(isValidIsoDate('2026-02-30')).toBe(false)
+        expect(isValidIsoDate('2026-13-01')).toBe(false)
+        expect(isValidIsoDate('2026-11-30')).toBe(true)
+        const message = ['feat(api): x', '', 'Breaking-Review: CaoMeiYouRen 2026-02-30 approved', 'BREAKING CHANGE: y'].join('\n')
+        expect(codes(message)).toContain('invalid-record-date')
+    })
+
+    it('允许记录行尾空白', () => {
+        const message = ['feat(api): x', '', `${validRecord}   `, 'BREAKING CHANGE: y'].join('\n')
+        expect(codes(message)).toEqual([])
+    })
+
     it('记录写在 BREAKING CHANGE 之后', () => {
         const message = ['feat(api): x', '', 'BREAKING CHANGE: y', validRecord].join('\n')
         expect(codes(message)).toContain('record-after-footer')
@@ -70,6 +87,11 @@ describe('scripts/quality/check-breaking-review', () => {
         expect(codes(message)).toEqual(['bang-header'])
     })
 
+    it('一条记录 + 多个 footer 也提示 squash 风险', () => {
+        const message = ['feat(api): x', '', validRecord, 'BREAKING CHANGE: y', 'BREAKING CHANGE: z'].join('\n')
+        expect(codes(message)).toContain('multiple-footers')
+    })
+
     it('多条记录提示 squash 风险', () => {
         const message = [
             'feat(api): x',
@@ -85,5 +107,21 @@ describe('scripts/quality/check-breaking-review', () => {
     it('兼容 CRLF 换行', () => {
         const message = ['feat(api): x', '', validRecord, 'BREAKING CHANGE: y'].join('\r\n')
         expect(inspectBreakingReview(message).problems).toEqual([])
+    })
+
+    it('CLI：默认 warning 不阻断，--strict 阻断', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'breaking-review-'))
+        const file = join(dir, 'COMMIT_EDITMSG')
+        writeFileSync(file, 'feat(api): x\n\nBREAKING CHANGE: y\n', 'utf8')
+        const script = join(import.meta.dirname, '..', '..', '..', 'scripts', 'quality', 'check-breaking-review.mjs')
+
+        expect(() => execFileSync(process.execPath, [script, file], { stdio: 'pipe' })).not.toThrow()
+        expect(() => execFileSync(process.execPath, [script, file, '--strict'], { stdio: 'pipe' })).toThrow()
+    })
+
+    it('提交钩子调用机检且未使用 --no-verify', () => {
+        const hook = readFileSync(join(import.meta.dirname, '..', '..', '..', '.husky', 'commit-msg'), 'utf8')
+        expect(hook).toContain('check-breaking-review.mjs')
+        expect(hook).not.toContain('--no-verify')
     })
 })

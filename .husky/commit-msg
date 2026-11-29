@@ -1,5 +1,9 @@
 #!/bin/sh
 
 npx --no-install commitlint --edit "$1"
-# 破坏性提交人工审查记录：默认 warning 模式，不阻断提交（阶段 21 M3.1）
-node scripts/quality/check-breaking-review.mjs "$1" || true
+# 破坏性提交人工审查记录：默认 warning 模式（exit 0），脚本自身故障（exit 2+）仍要暴露
+status=0
+node scripts/quality/check-breaking-review.mjs "$1" || status=$?
+if [ "$status" -ge 2 ]; then
+    exit "$status"
+fi

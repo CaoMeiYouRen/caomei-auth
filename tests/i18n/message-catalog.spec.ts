@@ -30,10 +30,6 @@ const SIMPLIFIED_ONLY_CHARS = new Set([
     ...'这们应该户录验证设页载时间关于请谢语说读输类选择删认为无网络邮账显权开统图标题帮联变浏览广拦缓备链隐议决产监复击码识记忆转单员组构节环现发确实际质强败编辑',
 ])
 
-function localeCatalogPath(locale: string, moduleName: string): string {
-    return `../../i18n/locales/${locale}/${moduleName}.json`
-}
-
 function flattenMessages(value: unknown, prefix = ''): [string, string][] {
     if (typeof value !== 'object' || value === null || Array.isArray(value)) {
         return prefix ? [[prefix, String(value)]] : []
@@ -43,7 +39,7 @@ function flattenMessages(value: unknown, prefix = ''): [string, string][] {
     )
 }
 
-/** 找出非字符串叶子：语言包被编译成 AST 时叶子会变成对象，这条守卫会立即暴露 */
+/** 找出非字符串叶子：磁盘语言包的叶子必须是字符串，解析异常或误写 AST 结构会立即暴露 */
 function findNonStringLeaves(value: unknown, prefix = ''): string[] {
     if (Array.isArray(value)) {
         return value.flatMap((child, index) => findNonStringLeaves(child, `${prefix}[${index}]`))
@@ -83,7 +79,7 @@ describe('i18n 语言包运行时门禁', () => {
     })
 
     /* 阶段 21 M4.2 守卫：glob 只断言文件被装配；内容断言读磁盘，且不能退化成 AST / 空对象 */
-    it('内容断言读取原始文案而非编译后的 AST', () => {
+    it('内容断言读取原始文案且叶子均为字符串', () => {
         let totalKeys = 0
         for (const locale of ENABLED_LOCALES) {
             const files = getLocaleMessageFilePaths(locale.code)
@@ -94,7 +90,7 @@ describe('i18n 语言包运行时门禁', () => {
             const messages = mergeModules(locale.code)
             const entries = flattenMessages(messages)
             expect(entries.length, `${locale.code} 的语言包为空`).toBeGreaterThan(0)
-            expect(findNonStringLeaves(messages), `${locale.code} 的文案叶子被编译成了非字符串`).toEqual([])
+            expect(findNonStringLeaves(messages), `${locale.code} 的文案存在非字符串叶子`).toEqual([])
             totalKeys += entries.length
         }
         expect(totalKeys).toBeGreaterThan(0)
@@ -147,8 +143,8 @@ describe('i18n 语言包运行时门禁', () => {
                 return
             }
 
-            /* 直接读原始 JSON：主 vitest 配置（Nuxt 环境）下 `import.meta.glob` 取到的可能不是文案本身，
-             * 内容类断言会静默失效（见 docs/plan/backlog.md §3.2「message-catalog 内容断言覆盖范围待确认」） */
+            /* 直接读原始 JSON：主 vitest 配置（Nuxt 环境）下 glob 值会被编译成消息 AST，
+             * 内容类断言会静默失效；复现与处置见 docs/design/governance/2026-11-30-m4-i18n-governance.md §2 */
             const readModule = (moduleName: string) => flattenMessages(JSON.parse(readFileSync(
                 join(import.meta.dirname, '..', '..', 'i18n', 'locales', locale.code, `${moduleName}.json`),
                 'utf8',
