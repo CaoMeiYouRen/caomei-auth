@@ -29,6 +29,7 @@ vi.mock('caomei-ui', () => ({
 
 mockNuxtImport('useFetch', () => mockUseFetch)
 mockNuxtImport('navigateTo', () => mockNavigateTo)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 // Mock $fetch
 vi.mock('#build/fetch.mjs', () => ({

@@ -72,6 +72,7 @@ const useFetchMock = vi.hoisted(() => vi.fn())
 const useRuntimeConfigMock = vi.hoisted(() => vi.fn())
 
 mockNuxtImport('useFetch', () => useFetchMock)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 vi.mock('#app/nuxt', async (importOriginal) => {
     const actual = await importOriginal<typeof import('#app/nuxt')>()
     return {

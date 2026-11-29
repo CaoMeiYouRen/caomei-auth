@@ -1,6 +1,7 @@
 import { authClient } from '@/lib/auth-client'
 
 export async function useIndexFlow() {
+    const localePath = useLocalePath()
     // 使用 SSR 渲染，解决界面刷新时的 UI 重渲染问题
     const { data: session } = await authClient.useSession((url, options) => useFetch(url, {
         ...options,
@@ -11,27 +12,27 @@ export async function useIndexFlow() {
     }))
 
     function toLogin() {
-        navigateTo('/login')
+        navigateTo(localePath('/login'))
     }
 
     function toQuickLogin() {
-        navigateTo('/quick-login')
+        navigateTo(localePath('/quick-login'))
     }
 
     function toRegister() {
-        navigateTo('/register')
+        navigateTo(localePath('/register'))
     }
 
     function toForgotPassword() {
-        navigateTo('/forgot-password')
+        navigateTo(localePath('/forgot-password'))
     }
 
     function toProfile() {
-        navigateTo('/profile')
+        navigateTo(localePath('/profile'))
     }
 
     function toAdmin() {
-        navigateTo('/admin/users')
+        navigateTo(localePath('/admin/users'))
     }
 
     return {

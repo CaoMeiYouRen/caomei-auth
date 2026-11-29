@@ -10,6 +10,7 @@ import { useI18nText } from '@/composables/utils/use-i18n-text'
 import { throwIfAuthError } from '@/utils/shared/api-error'
 
 export async function useProfileFlow() {
+    const localePath = useLocalePath()
     const config = useRuntimeConfig().public
     const t = useI18nText()
     const phoneEnabled = !!config.phoneEnabled
@@ -206,15 +207,15 @@ export async function useProfileFlow() {
     }
 
     function goChangePassword() {
-        navigateTo('/change-password')
+        navigateTo(localePath('/change-password'))
     }
 
     function goOAuthClients() {
-        navigateTo('/oauth/clients')
+        navigateTo(localePath('/oauth/clients'))
     }
 
     function goSecurity() {
-        navigateTo('/security')
+        navigateTo(localePath('/security'))
     }
 
     async function performLogout() {
@@ -222,7 +223,7 @@ export async function useProfileFlow() {
             const response = await authClient.signOut({})
             throwIfAuthError(response, t('profile.flow.logoutFailedUnknown'))
             toast.success({ title: t('profile.flow.logoutSuccess'), duration: 2000 })
-            navigateTo('/login')
+            navigateTo(localePath('/login'))
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : t('profile.flow.logoutFailedUnknown')
             toast.danger({ title: t('profile.flow.logoutFailed'), description: errorMessage, duration: 5000 })

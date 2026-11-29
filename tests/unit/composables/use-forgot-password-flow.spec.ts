@@ -58,6 +58,7 @@ vi.mock('#app/nuxt', async (importOriginal) => {
     }
 })
 mockNuxtImport('navigateTo', () => mockNavigateTo)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 describe('useForgotPasswordFlow', () => {
     let toastMocks: any
@@ -203,7 +204,8 @@ describe('useForgotPasswordFlow', () => {
             expect(toastMocks.success).toHaveBeenCalled()
 
             vi.advanceTimersByTime(1600)
-            expect(mockNavigateTo).toHaveBeenCalledWith('/login?mode=email')
+            /* 阶段 20：改为 localePath({ path, query })，避免手工拼接丢语言前缀 */
+            expect(mockNavigateTo).toHaveBeenCalledWith({ path: '/login', query: { mode: 'email' } })
         })
 
         it('should handle reset password error', async () => {

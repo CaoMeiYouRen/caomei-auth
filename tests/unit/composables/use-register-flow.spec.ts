@@ -11,6 +11,7 @@ vi.mock('@/composables/use-captcha', async () => {
 
 vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-text'))
 mockNuxtImport('navigateTo', () => vi.fn())
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 // Mock Nuxt composables
 const { config, useToastMock, toastMocks } = vi.hoisted(() => {
     const hoistedToastMocks = { show: vi.fn(), success: vi.fn(), danger: vi.fn(), warning: vi.fn(), info: vi.fn() }
