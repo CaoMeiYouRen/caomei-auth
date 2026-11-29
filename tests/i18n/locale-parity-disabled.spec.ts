@@ -242,7 +242,7 @@ describe('语言目录级审计', () => {
         expect(parseAllowIncompleteArg([])).toEqual({ codes: [], bare: false })
     })
 
-    it('当前仓态：未启用语言目录未创建且不产生错误', async () => {
+    it('当前仓态：未启用语言目录已建立且结构同构、不产生错误', async () => {
         const registry = await loadLocaleRegistry()
         const directories = await listLocaleDirectories()
         const defaultLocale = String(registry.DEFAULT_LOCALE)
@@ -251,11 +251,7 @@ describe('语言目录级审计', () => {
             .map((locale: Record<string, unknown>) => String(locale.code))
         const baseLocale = await loadLocaleMessages(defaultLocale)
 
-        /* 补数据开始时，这里与 `i18n:check` 会同时变红：按需更新断言并走 --allow-incomplete 分批 */
-        expect(
-            disabledLocales,
-            '补数据开始时：更新本断言、在 package.json 的 i18n:check-sync 登记白名单，并把已同构语言移出 pending 期望',
-        ).toEqual(['es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'])
+        expect(disabledLocales).toEqual(['es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'])
 
         const result = await auditDisabledLocales({
             locales: disabledLocales,
@@ -264,8 +260,23 @@ describe('语言目录级审计', () => {
             baseLocale: defaultLocale,
         })
 
+        /* 阶段 20 M2：五个未启用语言已建立占位骨架（键同构、值带 TODO: 前缀），
+         * 因此不再出现在「待建」清单里，也不应有结构错误 */
         expect(result.errors).toEqual([])
-        expect(result.pending).toEqual(disabledLocales)
-        expect(result.reports).toEqual([])
+        expect(result.pending).toEqual([])
+
+        /* 目录已建立：每个未启用语言各生成一份「无差异」报告 */
+        const reports = result.reports as { locale: string, errors: unknown[], details: Record<string, unknown[]> }[]
+        expect(reports.map((report) => report.locale)).toEqual(disabledLocales)
+        for (const report of reports) {
+            expect(report.errors).toEqual([])
+            expect(report.details).toEqual({
+                extra: [],
+                extraFiles: [],
+                missing: [],
+                missingFiles: [],
+                placeholderDiffs: [],
+            })
+        }
     })
 })

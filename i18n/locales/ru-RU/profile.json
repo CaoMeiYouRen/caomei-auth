@@ -1,0 +1,153 @@
+{
+    "profile": {
+        "page": {
+            "title": "TODO: Profile",
+            "subtitle": "TODO: Manage your account information."
+        },
+        "header": {
+            "title": "TODO: Profile",
+            "subtitle": "TODO: Manage your account information",
+            "privacyEnableTip": "TODO: Turn on privacy mode to hide sensitive information",
+            "privacyDisableTip": "TODO: Turn off privacy mode to show full details",
+            "privacyOn": "TODO: Privacy mode",
+            "privacyOff": "TODO: Show details",
+            "oauthTip": "TODO: Manage authorized applications",
+            "oauth": "TODO: Authorized apps",
+            "securityTip": "TODO: Account security settings",
+            "security": "TODO: Security",
+            "logoutTip": "TODO: Sign out",
+            "logout": "TODO: Sign out"
+        },
+        "basic": {
+            "idLabel": "TODO: ID",
+            "idTipHidden": "TODO: User ID is hidden. Use the privacy toggle at the top to show it",
+            "idTip": "TODO: Unique identifier of the current user. Read-only",
+            "usernameLabel": "TODO: Username",
+            "usernameTipHidden": "TODO: Username is hidden. Use the privacy toggle at the top to show it",
+            "usernameTip": "TODO: Your current username. Read-only",
+            "setUsernameTip": "TODO: Set a username to sign in with username and password",
+            "setUsername": "TODO: Set username",
+            "unsetWarning": "TODO: No username yet, so you cannot sign in with username and password",
+            "nicknameLabel": "TODO: Nickname",
+            "nicknameTip": "TODO: Your display name, editable anytime. 2-36 characters."
+        },
+        "contact": {
+            "emailLabel": "TODO: Email",
+            "phoneLabel": "TODO: Phone",
+            "fullEmailTip": "TODO: Full email address: {email}",
+            "notBound": "TODO: Not linked",
+            "emailHiddenTip": "TODO: Email is hidden. Use the privacy toggle at the top to show it",
+            "changeVerifiedEmailTip": "TODO: Change the verified email address",
+            "edit": "TODO: Edit",
+            "emailVerifiedTip": "TODO: Email verified. Usable for sign-in and password recovery",
+            "verified": "TODO: Verified",
+            "verifyEmailTip": "TODO: Verify this email to sign in with it and recover your password",
+            "verify": "TODO: Verify",
+            "emailUnverifiedTip": "TODO: Email not verified. It cannot be used for sign-in or recovery",
+            "unverified": "TODO: Unverified",
+            "emailWarning": "TODO: Your email is not verified, so you cannot sign in with email or recover your password with it.",
+            "emailWarningStrong": "TODO: For your account security, please verify it as soon as possible.",
+            "phoneHiddenTip": "TODO: Phone number is hidden. Use the privacy toggle at the top to show it",
+            "changePhoneTip": "TODO: Change the linked phone number",
+            "bindPhoneTip": "TODO: Link a phone number for sign-in and verification",
+            "smsDisabledTip": "TODO: SMS is not enabled, so a phone number cannot be linked",
+            "bind": "TODO: Link",
+            "phoneVerifiedTip": "TODO: Phone verified. Usable for sign-in and verification"
+        },
+        "social": {
+            "label": "TODO: Linked accounts",
+            "unlinkTipPrivate": "TODO: Unlink {name} (ID: {id})",
+            "unlinkTipFull": "TODO: Unlink {name} (full ID: {id})",
+            "bind": "TODO: Link {name} account"
+        },
+        "avatar": {
+            "uploadTip": "TODO: Upload a new avatar",
+            "upload": "TODO: Upload avatar",
+            "invalidType": "TODO: Please choose an image file",
+            "tooLarge": "TODO: File size cannot exceed {size}",
+            "uploadFailed": "TODO: Avatar upload failed",
+            "uploadSuccess": "TODO: Avatar uploaded"
+        },
+        "actions": {
+            "saveTip": "TODO: Save the changes to your profile",
+            "save": "TODO: Save changes",
+            "changePasswordTip": "TODO: Go to the change password page",
+            "changePassword": "TODO: Change password"
+        },
+        "emailDialog": {
+            "titleEdit": "TODO: Change email",
+            "titleBind": "TODO: Link email",
+            "inputTip": "TODO: Enter the new email address",
+            "placeholder": "TODO: Enter the new email",
+            "submitTip": "TODO: Send a verification link to the new email",
+            "submit": "TODO: Send verification link",
+            "captchaRequired": "TODO: Please complete the captcha first",
+            "captchaNeeded": "TODO: Captcha required",
+            "sentToCurrent": "TODO: A verification link was sent to your current email",
+            "sent": "TODO: Verification email sent",
+            "sentDescription": "TODO: Check your new inbox for the verification email",
+            "bindFailed": "TODO: Link failed",
+            "bindFailedUnknown": "TODO: Unknown error while linking the email"
+        },
+        "phoneDialog": {
+            "titleEdit": "TODO: Change phone",
+            "titleBind": "TODO: Link phone",
+            "inputTip": "TODO: Enter the new phone number",
+            "placeholder": "TODO: Enter the new phone number",
+            "codeTip": "TODO: Enter the SMS code you received",
+            "codePlaceholder": "TODO: Code",
+            "submitTip": "TODO: Confirm the phone number change",
+            "submit": "TODO: Confirm",
+            "invalidPhone": "TODO: Enter a valid phone number",
+            "verifyFailed": "TODO: Phone verification failed",
+            "success": "TODO: Phone number updated",
+            "failed": "TODO: Phone number update failed",
+            "failedUnknown": "TODO: Unknown error while updating the phone number"
+        },
+        "usernameDialog": {
+            "title": "TODO: Set username",
+            "inputTip": "TODO: Enter the new username for username and password sign-in",
+            "placeholder": "TODO: Enter the new username",
+            "submitTip": "TODO: Confirm the new username",
+            "submit": "TODO: Confirm",
+            "success": "TODO: Username set",
+            "failed": "TODO: Failed to set username",
+            "failedUnknown": "TODO: Unknown error while setting the username"
+        },
+        "timezone": {
+            "title": "TODO: Time zone",
+            "followBrowser": "TODO: Follow browser time zone",
+            "description": "TODO: Used to display page times in your zone. Browser time zone is used when unset.",
+            "label": "TODO: Time zone",
+            "placeholder": "TODO: Select a time zone",
+            "savedTitle": "TODO: Updated",
+            "saved": "TODO: Time zone preference saved",
+            "failedTitle": "TODO: Update failed",
+            "failed": "TODO: Could not update time zone. Please try again."
+        },
+        "flow": {
+            "accountsLoadFailedTitle": "TODO: Failed to load linked accounts",
+            "accountsLoadFailed": "TODO: Failed to load linked account information",
+            "bindBlockedTitle": "TODO: Link failed",
+            "bindBlocked": "TODO: {name} sign-in is not enabled, so it cannot be linked",
+            "bindInProgress": "TODO: Linking {name}",
+            "bindFailed": "TODO: {name} link failed",
+            "bindFailedUnknown": "TODO: Unknown error while linking {name}",
+            "unlinkFailed": "TODO: {provider} unlink failed",
+            "unlinked": "TODO: Unlinked {provider}",
+            "unlinkFailedUnknown": "TODO: Unknown error while unlinking {provider}",
+            "confirmUnlinkTitle": "TODO: Unlink account",
+            "confirmUnlink": "TODO: Unlink {provider} (ID: {accountId})?",
+            "nicknameInvalidTitle": "TODO: Invalid nickname",
+            "nicknameInvalid": "TODO: Nickname must be 2-36 characters and may contain letters, numbers and common punctuation",
+            "saveFailed": "TODO: Failed to save the profile",
+            "saveFailedUnknown": "TODO: Unknown error while saving the profile",
+            "saved": "TODO: Profile saved",
+            "logoutSuccess": "TODO: Signed out",
+            "logoutFailed": "TODO: Sign out failed",
+            "logoutFailedUnknown": "TODO: Unknown error while signing out",
+            "confirmLogoutTitle": "TODO: Sign out",
+            "confirmLogout": "TODO: Sign out now? You will need to sign in again to access your account."
+        }
+    }
+}

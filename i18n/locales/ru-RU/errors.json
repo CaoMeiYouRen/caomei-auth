@@ -1,0 +1,128 @@
+{
+    "errors": {
+        "auth": {
+            "loginRequired": "TODO: Please sign in first",
+            "unauthorized": "TODO: Unauthorized",
+            "forbidden": "TODO: Access denied",
+            "demoAdminRequired": "TODO: Demo mode: administrator privileges required",
+            "rateLimited": "TODO: Too many requests, please try again later",
+            "oauthRegisterAdminOnly": "TODO: Only administrators can access the app registration endpoint",
+            "oauthManageAdminOnly": "TODO: Only administrators can manage OAuth applications",
+            "ssoManageAdminOnly": "TODO: Only administrators can access SSO provider management"
+        },
+        "oauth": {
+            "consentsFetchFailed": "TODO: Failed to load authorized applications",
+            "revokeSucceeded": "TODO: Authorization revoked successfully",
+            "consentNotFound": "TODO: No authorization record found for this application",
+            "revokeFailed": "TODO: Failed to revoke authorization",
+            "validationFailed": "TODO: Parameter validation failed",
+            "clientNotFound": "TODO: Application does not exist or has been disabled",
+            "clientFetchFailed": "TODO: Failed to load application information"
+        },
+        "sso": {
+            "methodNotAllowed": "TODO: Method not allowed"
+        },
+        "server": {
+            "internal": "TODO: Internal server error"
+        },
+        "registration": {
+            "emailDomainNotAllowed": "TODO: Registration is not available for this email domain",
+            "phoneCountryNotAllowed": "TODO: Registration is not available for this phone region",
+            "notAllowed": "TODO: Registration is currently unavailable. Please contact the administrator."
+        },
+        "admin": {
+            "registrationRuleExists": "TODO: A rule with the same type, mode and value already exists",
+            "registrationRuleNotFound": "TODO: Rule not found",
+            "registrationRuleUpdateFailed": "TODO: Failed to update registration rule",
+            "registrationRuleDeleteFailed": "TODO: Failed to delete registration rule",
+            "userNotFound": "TODO: Current user not found",
+            "adminOnly": "TODO: Only administrators can perform this action",
+            "cannotRemoveSelf": "TODO: You cannot remove your own admin role",
+            "roleSyncFailed": "TODO: Admin role operation failed",
+            "ssoProviderNotFound": "TODO: SSO provider not found",
+            "ssoProviderExists": "TODO: Provider ID already exists",
+            "ssoProviderIdRequired": "TODO: Missing provider ID",
+            "paramsInvalid": "TODO: Invalid parameters",
+            "logsStatsFailed": "TODO: Failed to load login statistics",
+            "logsSessionsFailed": "TODO: Failed to load login logs",
+            "roleSyncSucceeded": "TODO: Admin role synchronized",
+            "roleSyncFailedDescription": "TODO: Sync failed: user not found or not an admin",
+            "roleAddSucceeded": "TODO: Admin role added",
+            "roleAddFailed": "TODO: Add failed: user not found",
+            "roleRemoveSucceeded": "TODO: Admin role removed",
+            "roleRemoveFailed": "TODO: Remove failed: user not found or operation rejected",
+            "unsupportedAction": "TODO: Unsupported action",
+            "oauthAppCreated": "TODO: Application created",
+            "oauthAppCreateFailed": "TODO: Could not create the application",
+            "oauthAppUpdated": "TODO: Application updated",
+            "oauthAppUpdateFailed": "TODO: Could not update the application",
+            "oauthAppDeleted": "TODO: Deleted",
+            "oauthAppDeleteFailed": "TODO: Could not delete the application",
+            "oauthAppNotFound": "TODO: Application not found",
+            "oauthAppIncomplete": "TODO: Incomplete parameters",
+            "oauthAppEnabled": "TODO: Application enabled",
+            "oauthAppDisabled": "TODO: Application disabled",
+            "oauthAppListFailed": "TODO: Could not load applications",
+            "invalidRedirectUri": "TODO: Invalid redirect URI: {uri}",
+            "ssoCreated": "TODO: SSO provider created",
+            "ssoUpdated": "TODO: SSO provider updated",
+            "ssoDeleted": "TODO: SSO provider deleted"
+        },
+        "upload": {
+            "notLoggedIn": "TODO: Not signed in",
+            "notFound": "TODO: No uploaded file found",
+            "invalid": "TODO: Invalid file upload",
+            "tooLarge": "TODO: File exceeds the {limit} limit",
+            "dailyLimit": "TODO: Daily upload limit reached",
+            "failed": "TODO: File upload failed",
+            "userDailyLimit": "TODO: Daily upload limit reached for this account"
+        },
+        "demo": {
+            "adminRestricted": "TODO: Admin write operations are not allowed in demo mode",
+            "writeRestricted": "TODO: This operation is not allowed in demo mode",
+            "dangerousRestricted": "TODO: This dangerous operation is not allowed in demo mode"
+        },
+        "recovery": {
+            "channelNotConfigured": "TODO: SMS is not configured. Use email recovery instead.",
+            "targetTaken": "TODO: This email or phone number is already used by another account.",
+            "codeInvalid": "TODO: The verification code is incorrect.",
+            "codeExpired": "TODO: The verification code has expired. Request a new one.",
+            "requestNotFound": "TODO: The channel change request does not exist or has expired.",
+            "requestConsumed": "TODO: This channel change request has already been handled.",
+            "tooManyAttempts": "TODO: Too many verification attempts. Start a new request.",
+            "passwordResetRequired": "TODO: Reset your password before signing in.",
+            "adminDirectEditForbidden": "TODO: Administrators cannot edit email or phone directly. Start a channel change request instead.",
+            "adminPasswordForbidden": "TODO: Administrators cannot set user passwords. Ask the user to reset it.",
+            "sendFailed": "TODO: Failed to send the verification code. Try again later.",
+            "reasonRequired": "TODO: Provide a reason for this action.",
+            "targetInvalid": "TODO: Enter a valid email address or phone number.",
+            "notPending": "TODO: This channel change request cannot be handled in its current state.",
+            "noVerifiedChannel": "TODO: The user has no verified contact channel available.",
+            "confirmFailed": "TODO: Failed to confirm the channel change.",
+            "notifyFailed": "TODO: Failed to send the notification.",
+            "invalidChannel": "TODO: Unsupported channel change type.",
+            "channelChangeSmsNotice": "TODO: Your account contact was changed to {target}. If this was not you, contact the administrator immediately.",
+            "sessionNotFresh": "TODO: Your session is older than 15 minutes. Sign in again before continuing.",
+            "proofRequired": "TODO: This action needs a recovery code, authenticator code or backup code as a second factor.",
+            "proofInvalid": "TODO: Recovery proof verification failed. Check the code and try again.",
+            "proofConsumed": "TODO: This recovery code or verification code has already been used. Use another one.",
+            "proofLocked": "TODO: Too many recovery proof attempts. Try again later.",
+            "factorUnavailable": "TODO: No recovery factor is available for this account.",
+            "factorNotAllowed": "TODO: Phone verification codes cannot be used as a second factor for this action.",
+            "passwordInvalid": "TODO: The password is incorrect.",
+            "recoveryCodeNotFound": "TODO: The recovery code does not exist or belongs to another account.",
+            "alreadyEffective": "TODO: This change is already effective and cannot be cancelled.",
+            "noPendingRequest": "TODO: There is no pending change request.",
+            "kindMismatch": "TODO: This request can only be confirmed by an administrator.",
+            "proofOtpPhoneRequired": "TODO: Verify a phone number before using phone verification codes.",
+            "selfServicePasswordDisabled": "TODO: This account cannot set a password on its own.",
+            "passwordTooWeak": "TODO: Use a password between 6 and 64 characters."
+        },
+        "security": {
+            "trustedDeviceNotFound": "TODO: Trusted device not found or already revoked",
+            "captchaRequired": "TODO: Please complete the captcha verification",
+            "captchaInvalid": "TODO: Captcha verification failed, please try again",
+            "captchaUnavailable": "TODO: The captcha service is temporarily unavailable, please try again later"
+        }
+    }
+}
