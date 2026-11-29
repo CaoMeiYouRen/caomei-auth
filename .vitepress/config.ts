@@ -90,7 +90,8 @@ export default defineConfig({
                         { text: 'Node.js 部署', link: '/docs/deployment/nodejs' },
                         { text: 'Docker 部署', link: '/docs/deployment/docker' },
                         { text: 'Vercel 部署', link: '/docs/deployment/vercel' },
-                        { text: 'Cloudflare Workers 部署', link: '/docs/deployment/cloudflare' }
+                        { text: 'Cloudflare Workers 部署', link: '/docs/deployment/cloudflare' },
+                        { text: '本地 HTTPS 联调', link: '/docs/deployment/local-https' }
                     ]
                 },
                 {
