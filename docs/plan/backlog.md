@@ -12,7 +12,6 @@
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；发版后升级 |
-| [剩余站内字面路径 localePath 收敛](#32-质量与测试) | 3 | 2 | 延后 | 2026-11-25 扫描 18 文件 / 44 处 |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 `enabled=false` |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 1 | 延后 | 阶段 15 只做基础可用（D49） |
 | [OAuth web 客户端 http 回环](#35-移动端与认证可用性) | 2 | 1 | 延后 | 仅本地联调，native + PKCE 可用 |
@@ -121,7 +120,7 @@
 
 - **译文台账字段存在性断言**：`scripts/i18n/check-translation-provenance.mjs` 已断言条目集合（非 seo-ready 启用语言必须登记）、模块覆盖与重叠、`readiness` 与 `nativeReview`；`source` / `reviewLevel` / `updatedAt` 的存在性与格式仍未校验，台账可长期缺少来源说明而不报错。处理方向：补字段必填与日期格式断言，并与 `reviewLevel` 取值枚举一起收紧（需先确认历史条目是否需要回填）。
 
-- **剩余站内字面路径 localePath 收敛**（重要 3 / 紧急 2 · 延后）：阶段 14 D36 只覆盖登录页与页脚，以下仍直接写绝对路径（2026-11-25 扫描：18 文件 / 44 处；口径 `to="/…"`、`:to="'/…'"`、`navigateTo('/…')`、`navigateTo({ path: '/…' })`）：认证流程 `pages/register.vue`（terms / privacy / login）、`pages/quick-login.vue`、`pages/forgot-password.vue`、`pages/change-password.vue`、`pages/sso-login.vue`、`pages/channel-change/[id].vue`；静态内容页 `pages/about.vue`、`pages/privacy.vue`、`pages/terms.vue` 的「返回首页」；后台 `layouts/admin.vue` 导航、`components/admin/logs/login-events-panel.vue`；composable `navigateTo('/…')` 见 `use-profile-flow` / `use-oauth-clients` / `use-security-settings` / `use-oauth-consent` / `use-index-flow` / `use-forgot-password-flow` / `use-register-flow`。另有非 `navigateTo` 型字面跳转（`composables/use-change-password-flow.ts` 的 `window.location.href = '/login'`、`use-sso-login-flow` 的 `callbackURL` / `errorCallbackURL`）需在抽样时单独判定是否纳入。处理方向：先补一条「站内绝对路径必须经 localePath」的扫描门禁（可复用 `scripts/i18n`），再按认证流程 → 静态内容页 → 后台布局 → composable 的批次收敛，避免无门禁的全局禁令。
+- **剩余站内字面路径 localePath 收敛**（重要 3 / 紧急 2 · **已上收阶段 20（2026-11-29，用户审批）**）：阶段 14 D36 只覆盖登录页与页脚，以下仍直接写绝对路径（2026-11-25 扫描：18 文件 / 44 处；口径 `to="/…"`、`:to="'/…'"`、`navigateTo('/…')`、`navigateTo({ path: '/…' })`）：认证流程 `pages/register.vue`（terms / privacy / login）、`pages/quick-login.vue`、`pages/forgot-password.vue`、`pages/change-password.vue`、`pages/sso-login.vue`、`pages/channel-change/[id].vue`；静态内容页 `pages/about.vue`、`pages/privacy.vue`、`pages/terms.vue` 的「返回首页」；后台 `layouts/admin.vue` 导航、`components/admin/logs/login-events-panel.vue`；composable `navigateTo('/…')` 见 `use-profile-flow` / `use-oauth-clients` / `use-security-settings` / `use-oauth-consent` / `use-index-flow` / `use-forgot-password-flow` / `use-register-flow`。另有非 `navigateTo` 型字面跳转（`composables/use-change-password-flow.ts` 的 `window.location.href = '/login'`、`use-sso-login-flow` 的 `callbackURL` / `errorCallbackURL`）需在抽样时单独判定是否纳入。处理方向：先补一条「站内绝对路径必须经 localePath」的扫描门禁（可复用 `scripts/i18n`），再按认证流程 → 静态内容页 → 后台布局 → composable 的批次收敛，避免无门禁的全局禁令。
 
 ### 3.3 基础设施
 
