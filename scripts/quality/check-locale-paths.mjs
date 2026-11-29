@@ -15,7 +15,8 @@ import process from 'node:process'
  * - `:to="'/…'"` / `` :to="`/…`" `` 绑定字面路径；
  * - `navigateTo('/…')` / `navigateTo({ path: '/…' })`；
  * - `window.location.href = '/…'`；
- * - `router.push('/…')`。
+ * - `router.push('/…')`；
+ * - 项目延迟跳转封装器的字面调用（`navigateToWithDelay('/…')`）。
  *
  * 排除：外部 URL / 协议相对地址、已包在 `localePath(` 里的调用、纯锚点 `#…`、
  * 以变量或 `import.meta` 开头的表达式、以及 `/api` 前缀（服务端接口不是页面路由）。
@@ -49,6 +50,14 @@ export const JUMP_FIELDS = ['callbackURL', 'errorCallbackURL', 'redirectTo', 're
 /** 允许保留字面路径的文件（如纯服务端跳转、第三方 SDK 配置） */
 export const IGNORED_FILES = new Set()
 
+/**
+ * 项目内的「延迟跳转」封装器：首个参数语义与 `navigateTo` 相同，传字面路径同样会丢语言前缀。
+ * 变量 / `localePath()` 包装的调用由静态扫描放行；字面调用与本文件新增的别名必须同步补单测。
+ */
+export const NAVIGATION_WRAPPERS = ['navigateToWithDelay']
+
+const WRAPPER_PATTERN = new RegExp(`\\b(?:${NAVIGATION_WRAPPERS.join('|')})\\(\\s*['\`"](\\/[^'\`"]*)['\`"]`, 'gu')
+
 const PATTERNS = [
     /* to="/login" */
     { name: 'static-to', regex: /\sto="(\/[^"]*)"/gu },
@@ -64,6 +73,8 @@ const PATTERNS = [
     { name: 'router-push', regex: /router\.push\(\s*['`](\/[^'`]*)['`]/gu },
     /* 项目内的跳转别名：navigateHandler('/login') */
     { name: 'jump-alias', regex: /\b(?:navigateHandler)\(\s*['`"](\/[^'`"]*)['`"]/gu },
+    /* 延迟跳转封装器：navigateToWithDelay('/profile', 600) */
+    { name: 'wrapper-literal', regex: WRAPPER_PATTERN },
     /* 第三方回调字段：callbackURL: '/login'（只认已知跳转语义的键，避免图片等误报） */
     { name: 'jump-field', regex: /\b(?:callbackURL|errorCallbackURL|redirectTo|returnTo)\s*:\s*['`"](\/[^'`"]*)['`"]/gu },
 ]

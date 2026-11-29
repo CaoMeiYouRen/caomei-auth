@@ -242,7 +242,8 @@ export function useLoginFlow() {
             reset2FAState()
             toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.common.redirectHome'), duration: 2000 })
             if (redirect) {
-                navigateToWithDelay(redirect, 600)
+                /* challenge 的 redirect 来自 callbackURL，可能是未带语言前缀的站内路径 */
+                navigateToWithDelay(localePath(redirect), 600)
             } else {
                 navigateAfterLoginWithDelay(localePath, 600)
             }

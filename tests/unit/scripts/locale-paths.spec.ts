@@ -66,6 +66,27 @@ describe('scripts/quality/check-locale-paths', () => {
         expect(findLiteralPaths(content)).toEqual([])
     })
 
+    /* 阶段 21 M2：延迟跳转封装器不能绕过站内路径门禁 */
+    it('识别延迟跳转封装器的字面路径', () => {
+        const content = [
+            'navigateToWithDelay(\'/profile\', 600)',
+            'navigateToWithDelay(`/security`, 200)',
+        ].join('\n')
+        expect(findLiteralPaths(content).map((hit) => [hit.pattern, hit.target])).toEqual([
+            ['wrapper-literal', '/profile'],
+            ['wrapper-literal', '/security'],
+        ])
+    })
+
+    it('封装器接收变量或 localePath 包装时不误报', () => {
+        const content = [
+            'navigateToWithDelay(redirect, 600)',
+            'navigateToWithDelay(localePath(redirect), 600)',
+            'navigateAfterLoginWithDelay(localePath, 600)',
+        ].join('\n')
+        expect(findLiteralPaths(content)).toEqual([])
+    })
+
     it('扫描目录并按文件聚合', () => {
         const root = mkdtempSync(join(tmpdir(), 'locale-paths-'))
         mkdirSync(join(root, 'pages'), { recursive: true })
