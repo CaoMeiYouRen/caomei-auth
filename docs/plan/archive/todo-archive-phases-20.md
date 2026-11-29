@@ -4,8 +4,8 @@
 
 - **阶段**：阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」/ 2026-11-29 经用户审批立项（范围 ①②④，③ 不做）→ 2026-11-29 收口
 - **大条目**：M1 站内路径门禁与迁移（已闭环） / M2 i18n 多语言结构与占位（已闭环） / M3 OAuth 回环文档补强（已闭环） / M4 阶段收口（已闭环）
-- **提交清单**：立项 `979d8d6`；M1 `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781`；M2 `5c6bd4c`、`e87b5c3`、`4551b2f`；M3 `6b6f67a`；M4 收口提交
-- **质量门**：`lint`（0 error / 27 既有 warning）/ `lint:css` / `typecheck` / `test:coverage`（226 文件 / 1657 用例，Statements 79.29% / Branch 66.29% / Functions 72.78% / Lines 79.5%）/ `coverage:check` / `locale-paths:check`（0 处）/ `i18n:check`（含 45 例 i18n 门禁）/ `docs:anchors`（175 文件）/ `planning:check` / `ai:check` / `quality:file-size` / `lint:duplicate` / `migration:check-imports` / `build` / `docs:build` / `test:visual`（389 用例）全绿
+- **提交清单**：立项 `979d8d6`；M1 `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781`；RG-B1 返工 `9075668`；M2 `5c6bd4c`、`e87b5c3`、`4551b2f`；M3 `6b6f67a`；M4 收口提交
+- **质量门**：`lint`（0 error / 27 既有 warning）/ `lint:css` / `typecheck` / `test:coverage`（226 文件 / 1657 用例，Statements 79.29% / Branch 66.29% / Functions 72.78% / Lines 79.5%）/ `coverage:check` / `locale-paths:check`（0 处）/ `i18n:check`（含 45 例 i18n 门禁）/ `docs:anchors`（175 文件）/ `planning:check` / `ai:check` / `quality:file-size` / `lint:duplicate` / `migration:check-imports` / `build` / `docs:build` / `test:visual`（389 用例）全绿；独立复审复审基线见收口记录 §6
 - **Review Gate**：M1.1–M1.5 R1 Pass；M2.1–M2.3 R1 Pass；M3.1 / M3.2 R1 Pass；M4.1 R1 Pass（本地自审，证据为提交 diff 与门禁输出）
 - **未覆盖边界**：`navigateToWithDelay` 等封装器不在扫描口径内；未启用语言的占位文本与英文回退在文本层不可区分（以 Registry `enabled` 为准）；`allowInsecureRedirectUri` 保持关闭，是否在开发环境启用仍待维护者决策；未做浏览器级语言前缀端到端验证
 
@@ -17,7 +17,7 @@ _目标：① 把「站内跳转必须经 localePath()」变成门禁并收敛 4
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 站内路径门禁与迁移（①） | 5/5 | 已闭环 | `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781` | R1 Pass（M1.1–M1.5） | 5 → 7 commits |
+| M1 站内路径门禁与迁移（①） | 5/5 | 已闭环 | `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781`、`9075668` | R1 Pass → 独立复审 Reject（RG-B1）→ 返工 | 5 → 8 commits |
 | M2 i18n 多语言结构与占位（②） | 3/3 | 已闭环 | `5c6bd4c`、`e87b5c3`、`4551b2f` | R1 Pass（M2.1–M2.3） | 3 → 3 commits |
 | M3 OAuth 回环文档补强（④） | 2/2 | 已闭环 | `6b6f67a` | R1 Pass（M3.1 / M3.2） | 2 → 1 commit |
 | M4 阶段收口 | 1/1 | 已闭环 | 收口提交 | R1 Pass（M4.1） | 1 → 1 commit |
