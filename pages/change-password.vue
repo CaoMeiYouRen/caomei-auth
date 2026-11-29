@@ -17,7 +17,7 @@
                     <template #link>
                         <BaseTooltip :content="t('auth.changePassword.forgotTip')">
                             <NuxtLink
-                                :to="`/forgot-password`"
+                                :to="localePath('/forgot-password')"
                                 class="toggle-link"
                             >
                                 {{ t('auth.changePassword.forgotLink') }}
@@ -87,7 +87,7 @@
                 <div class="toggle-login">
                     <BaseTooltip :content="t('auth.changePassword.backTip')">
                         <NuxtLink
-                            :to="`/profile`"
+                            :to="localePath('/profile')"
                             class="toggle-link"
                         >
                             {{ t('auth.changePassword.backProfile') }}
@@ -107,6 +107,8 @@ import { useNoIndex } from '@/composables/utils/use-no-index'
 import PasswordStrength from '@/components/password-strength.vue'
 import { usePasswordHints } from '@/composables/utils/use-password-hints'
 import { useChangePasswordFlow } from '@/composables/use-change-password-flow'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 usePageMeta('auth.changePassword.title', 'auth.changePassword.subtitle')

@@ -183,7 +183,7 @@
             <div class="regular-login">
                 <p class="text-muted">
                     {{ t('sso.regularPrompt') }}
-                    <NuxtLink to="/login" class="login-link">
+                    <NuxtLink :to="localePath('/login')" class="login-link">
                         {{ t('sso.regularLink') }}
                     </NuxtLink>
                 </p>
@@ -195,6 +195,8 @@
 <script lang="ts" setup>
 import { useSsoLoginFlow } from '@/composables/use-sso-login-flow'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
+
+const localePath = useLocalePath()
 
 definePageMeta({
     layout: 'default',

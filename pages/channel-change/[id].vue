@@ -125,6 +125,8 @@ import { getApiErrorMessage } from '@/utils/shared/api-error'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
 import { useNoIndex } from '@/composables/utils/use-no-index'
 
+const localePath = useLocalePath()
+
 interface ChannelChangeInfo {
     id: string
     channel: 'email' | 'phone'
@@ -200,11 +202,11 @@ const confirmChange = async () => {
 
 const goReset = () => {
     const mode = requestInfo.value?.channel === 'phone' ? 'phone' : 'email'
-    void navigateTo(`/forgot-password?mode=${mode}`)
+    void navigateTo(localePath({ path: '/forgot-password', query: { mode } }))
 }
 
 const goLogin = () => {
-    void navigateTo('/login')
+    void navigateTo(localePath('/login'))
 }
 
 onMounted(() => {
