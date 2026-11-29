@@ -7,7 +7,7 @@
 - **提交清单**：立项 `979d8d6`；M1 `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781`；RG-B1 返工 `9075668`；M2 `5c6bd4c`、`e87b5c3`、`4551b2f`；M3 `6b6f67a`；M4 收口提交
 - **质量门**：`lint`（0 error / 27 既有 warning）/ `lint:css` / `typecheck` / `test:coverage`（226 文件 / 1660 用例，Statements 79.30% / Branch 66.31% / Functions 72.79% / Lines 79.51%）/ `coverage:check` / `locale-paths:check`（0 处）/ `i18n:check`（含 45 例 i18n 门禁）/ `docs:anchors`（178 文件）/ `planning:check` / `ai:check` / `quality:file-size` / `lint:duplicate` / `migration:check-imports` / `build` / `docs:build` / `test:visual`（389 用例）全绿；独立复审基线见收口记录 §6；门禁写法在 RG-B1 返工后扩为八类，阶段 21 M2 再扩为九类（新增 `navigateToWithDelay` 字面调用）
 - **Review Gate**：M1.1–M1.5 R1 Pass；M2.1–M2.3 R1 Pass；M3.1 / M3.2 R1 Pass；M4.1 R1 Pass（本地自审，证据为提交 diff 与门禁输出）
-- **未覆盖边界**：`navigateToWithDelay` 等封装器不在扫描口径内；未启用语言的占位文本与英文回退在文本层不可区分（以 Registry `enabled` 为准）；`allowInsecureRedirectUri` 保持关闭，是否在开发环境启用仍待维护者决策；未做浏览器级语言前缀端到端验证
+- **未覆盖边界**：`navigateToWithDelay` 等封装器不在扫描口径内（阶段 21 M2 已纳入字面调用扫描）；未启用语言的占位文本与英文回退在文本层不可区分（以 Registry `enabled` 为准）；`allowInsecureRedirectUri` 保持关闭，是否在开发环境启用仍待维护者决策；未做浏览器级语言前缀端到端验证
 
 ---
 

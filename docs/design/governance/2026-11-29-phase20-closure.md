@@ -40,7 +40,7 @@
 
 ## 5. 已知残留
 
-- `navigateToWithDelay`（`use-login-flow`）等项目封装器不在扫描口径内，仍直接接收字面路径；规范与收口记录均已留痕，另立候选。
+- `navigateToWithDelay`（`use-login-flow`）等项目封装器不在扫描口径内，仍直接接收字面路径；规范与收口记录均已留痕，另立候选（阶段 21 M2 已纳入字面调用扫描，2FA 回跳补 `localePath`）。
 - 占位值来自 en-US，文本层无法区分「英文回退」与「未翻译占位」；运行期以 Registry `enabled` 判定，不以文本判定。
 - `allowInsecureRedirectUri` 保持关闭；是否在开发环境启用仍需维护者单独评估（D77）。
 - 未做浏览器级语言前缀端到端验证（由 `localePath` 单测与组件 href 断言覆盖）。

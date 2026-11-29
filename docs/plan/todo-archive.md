@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 21 | 组件库升级与工程门禁收口 | [todo-archive-phases-21.md](./archive/todo-archive-phases-21.md) | 2026-11-30 |
 | 20 | 站内路径收敛、i18n 结构占位与 OAuth 回环文档 | [todo-archive-phases-20.md](./archive/todo-archive-phases-20.md) | 2026-11-29 |
 | 19 | OAuth 客户端 PKCE 可配置化 | [todo-archive-phases-19.md](./archive/todo-archive-phases-19.md) | 2026-11-28 |
 | 18 | 测试稳定性与质量门禁夯实 | [todo-archive-phases-18.md](./archive/todo-archive-phases-18.md) | 2026-11-28 |

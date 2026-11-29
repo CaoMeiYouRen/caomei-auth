@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**阶段 21「组件库升级与工程门禁收口」已于 2026-11-29 经用户审批立项，实施待确认。** 范围与决策见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)，条目见 [todo.md](./todo.md)。 阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」已于 2026-11-29 收口（里程碑见 [roadmap-phases-20](./archive/roadmap-phases-20.md)，阶段正文见 [todo-archive-phases-20](./archive/todo-archive-phases-20.md)，收口记录见 [阶段 20 收口记录](../design/governance/2026-11-29-phase20-closure.md)）。 阶段 19「OAuth 客户端 PKCE 可配置化」已于 2026-11-28 收口（里程碑见 [roadmap-phases-19](./archive/roadmap-phases-19.md)，阶段正文见 [todo-archive-phases-19](./archive/todo-archive-phases-19.md)，收口记录见 [阶段 19 收口记录](../design/governance/2026-11-28-phase19-closure.md)）。 阶段 18「测试稳定性与质量门禁夯实」已于 2026-11-28 收口（里程碑见 [roadmap-phases-18](./archive/roadmap-phases-18.md)，阶段正文见 [todo-archive-phases-18](./archive/todo-archive-phases-18.md)，收口记录见 [阶段 18 收口记录](../design/governance/2026-11-28-phase18-closure.md)）。 阶段 17「认证配置与服务端校验正确性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-17](./archive/roadmap-phases-17.md)，阶段正文见 [todo-archive-phases-17](./archive/todo-archive-phases-17.md)，收口记录见 [阶段 17 收口记录](../design/governance/2026-11-28-phase17-closure.md)）。 阶段 16「平板收尾与 Admin 移动端可访问性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-16](./archive/roadmap-phases-16.md)，阶段正文见 [todo-archive-phases-16](./archive/todo-archive-phases-16.md)，收口记录见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）。 阶段 15「认证移动端可用性」已于 2026-11-27 收口（里程碑见 [roadmap-phases-15](./archive/roadmap-phases-15.md)，阶段正文见 [todo-archive-phases-15](./archive/todo-archive-phases-15.md)，收口记录见 [阶段 15 收口记录](../design/governance/2026-11-27-phase15-closure.md)）。阶段 14「国际化门禁与前端健壮性」已于 2026-11-26 收口（里程碑见 [roadmap-phases-14](./archive/roadmap-phases-14.md)，阶段正文见 [todo-archive-phases-14](./archive/todo-archive-phases-14.md)，收口记录见 [阶段 14 收口记录](../design/governance/2026-11-26-phase14-closure.md)）。阶段 13「可观测性规模化与运维闭环」已于 2026-11-23 收口（里程碑见 [roadmap-phases-13](./archive/roadmap-phases-13.md)，阶段正文见 [todo-archive-phases-13](./archive/todo-archive-phases-13.md)）。阶段 12「安全可观测性与会话治理」已于 2026-11-23 收口（里程碑见 [roadmap-phases-12](./archive/roadmap-phases-12.md)，阶段正文见 [todo-archive-phases-12](./archive/todo-archive-phases-12.md)）。阶段 11「2FA 覆盖收紧与登录通道闭环」已于 2026-11-21 收口（里程碑见 [roadmap-phases-11](./archive/roadmap-phases-11.md)，阶段正文见 [todo-archive-phases-11](./archive/todo-archive-phases-11.md)）。阶段 10「用户侧替代证明」已于 2026-11-21 收口（里程碑见 [roadmap-phases-10](./archive/roadmap-phases-10.md)）。阶段 9「账号找回与 2FA 边界治理」已于 2026-11-20 收口（M1–M13 全部交付），记录见 [阶段 9 收口记录](../design/governance/2026-11-20-phase9-closure.md)；后续候选见 [backlog §2.12](./backlog.md)。
+> **当前状态**：**无进行中阶段。** 阶段 21「组件库升级与工程门禁收口」已于 2026-11-30 收口（里程碑见 [roadmap-phases-21](./archive/roadmap-phases-21.md)，阶段正文见 [todo-archive-phases-21](./archive/todo-archive-phases-21.md)，收口记录见 [阶段 21 收口记录](../design/governance/2026-11-30-phase21-closure.md)）；候选见 [backlog.md](./backlog.md)。 阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」已于 2026-11-29 收口（里程碑见 [roadmap-phases-20](./archive/roadmap-phases-20.md)，阶段正文见 [todo-archive-phases-20](./archive/todo-archive-phases-20.md)，收口记录见 [阶段 20 收口记录](../design/governance/2026-11-29-phase20-closure.md)）。 阶段 19「OAuth 客户端 PKCE 可配置化」已于 2026-11-28 收口（里程碑见 [roadmap-phases-19](./archive/roadmap-phases-19.md)，阶段正文见 [todo-archive-phases-19](./archive/todo-archive-phases-19.md)，收口记录见 [阶段 19 收口记录](../design/governance/2026-11-28-phase19-closure.md)）。 阶段 18「测试稳定性与质量门禁夯实」已于 2026-11-28 收口（里程碑见 [roadmap-phases-18](./archive/roadmap-phases-18.md)，阶段正文见 [todo-archive-phases-18](./archive/todo-archive-phases-18.md)，收口记录见 [阶段 18 收口记录](../design/governance/2026-11-28-phase18-closure.md)）。 阶段 17「认证配置与服务端校验正确性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-17](./archive/roadmap-phases-17.md)，阶段正文见 [todo-archive-phases-17](./archive/todo-archive-phases-17.md)，收口记录见 [阶段 17 收口记录](../design/governance/2026-11-28-phase17-closure.md)）。 阶段 16「平板收尾与 Admin 移动端可访问性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-16](./archive/roadmap-phases-16.md)，阶段正文见 [todo-archive-phases-16](./archive/todo-archive-phases-16.md)，收口记录见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）。 阶段 15「认证移动端可用性」已于 2026-11-27 收口（里程碑见 [roadmap-phases-15](./archive/roadmap-phases-15.md)，阶段正文见 [todo-archive-phases-15](./archive/todo-archive-phases-15.md)，收口记录见 [阶段 15 收口记录](../design/governance/2026-11-27-phase15-closure.md)）。阶段 14「国际化门禁与前端健壮性」已于 2026-11-26 收口（里程碑见 [roadmap-phases-14](./archive/roadmap-phases-14.md)，阶段正文见 [todo-archive-phases-14](./archive/todo-archive-phases-14.md)，收口记录见 [阶段 14 收口记录](../design/governance/2026-11-26-phase14-closure.md)）。阶段 13「可观测性规模化与运维闭环」已于 2026-11-23 收口（里程碑见 [roadmap-phases-13](./archive/roadmap-phases-13.md)，阶段正文见 [todo-archive-phases-13](./archive/todo-archive-phases-13.md)）。阶段 12「安全可观测性与会话治理」已于 2026-11-23 收口（里程碑见 [roadmap-phases-12](./archive/roadmap-phases-12.md)，阶段正文见 [todo-archive-phases-12](./archive/todo-archive-phases-12.md)）。阶段 11「2FA 覆盖收紧与登录通道闭环」已于 2026-11-21 收口（里程碑见 [roadmap-phases-11](./archive/roadmap-phases-11.md)，阶段正文见 [todo-archive-phases-11](./archive/todo-archive-phases-11.md)）。阶段 10「用户侧替代证明」已于 2026-11-21 收口（里程碑见 [roadmap-phases-10](./archive/roadmap-phases-10.md)）。阶段 9「账号找回与 2FA 边界治理」已于 2026-11-20 收口（M1–M13 全部交付），记录见 [阶段 9 收口记录](../design/governance/2026-11-20-phase9-closure.md)；后续候选见 [backlog §2.12](./backlog.md)。
 
 ---
 
@@ -202,17 +202,17 @@ _目标：把 ≤768 的平板修复扩到 ≤1024，补 1024 横向基线，接
 
 > 5 大条目 / 10 小条目；范围、决策 D52–D58 与不做边界见 [阶段 16 范围登记](../design/governance/2026-11-27-phase16-registration.md)，条目明细见 [todo-archive-phases-16](./archive/todo-archive-phases-16.md)。
 
-## 阶段 21: 组件库升级与工程门禁收口（2026-11-29 登记，待开工）
+## 阶段 21: 组件库升级与工程门禁收口（已完成，2026-11-30 归档）
 
 _目标：升级 caomei-ui 1.5.0 并回收 1.4.0 期间的 Button 根节点规避；把项目封装器纳入站内路径门禁、把破坏性提交纪律落成机检；补齐 i18n 台账与仓库治理缺口。_
 
-- **M1 caomei-ui 1.5.0 升级与规避回收**：升级与消费方变化核对、Button 规避回收、覆盖证据化与死规则清理、视觉基线全量重采。
-- **M2 站内跳转封装器门禁覆盖**：封装器清单与误报边界、门禁扩展与规范同步。
-- **M3 提交纪律机检与技能同步**：`commit-msg` 机检、技能副本同步、`AGENTS.md` 对齐（待授权）。
-- **M4 i18n 台账与仓库治理补强**：台账字段断言、`message-catalog` 复现、TODO-to-Issue 误报治理、阶段 20 复审残留。
-- **M5 阶段收口**：归档与索引。
+- **M1 caomei-ui 1.5.0 升级与规避回收**：精确锁定 1.5.0，删除 11 个文件的根节点规避，长语言改 `wrap`，视觉基线全量重采 140 张。
+- **M2 站内跳转封装器门禁覆盖**：新增 `wrapper-literal` 第 9 类写法，2FA 挑战回跳补 `localePath`。
+- **M3 提交纪律机检与技能同步**：`commit-msg` 破坏性提交 warning 机检，技能副本删除 `--no-verify`；`AGENTS.md` 对齐待用户授权。
+- **M4 i18n 台账与仓库治理补强**：台账三字段必填，`message-catalog` 改读磁盘，TODO-to-Issue 忽略文档性来源并关闭 #750，阶段 20 复审残留清零。
+- **M5 阶段收口**：归档、索引、roadmap 与 backlog 清理。
 
-> 5 大条目 / 14 小条目；范围、决策 D79–D88 与不做边界见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)，条目明细见 [todo.md](./todo.md)。
+> 5 大条目 / 14 小条目（13 闭环，M3.3 待授权）；范围、决策 D79–D88 见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)，交付摘要见 [阶段 21 里程碑](./archive/roadmap-phases-21.md)。
 
 ## 后续方向（未授权）
 
@@ -314,7 +314,7 @@ _目标：升级 caomei-ui 1.5.0 并回收 1.4.0 期间的 Button 根节点规�
         ▼
 阶段 20（2026-11-29 收口）：站内路径收敛、i18n 结构占位与 OAuth 回环文档
         ▼
-阶段 21（2026-11-29 登记，待开工）：组件库升级与工程门禁收口
+阶段 21（2026-11-30 收口）：组件库升级与工程门禁收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │

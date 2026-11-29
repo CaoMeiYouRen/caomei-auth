@@ -77,8 +77,8 @@ metadata:
 
 ## 项目覆盖锚点
 
-- 提交格式与破坏性口径：[Git 规范 §3.1 / §3.2](../../../docs/standards/git.md#31-提交消息格式)。
-- 项目提交纪律：[AGENTS.md §7.3](../../../AGENTS.md#73-提交规范-commit-convention)。
+- 提交格式与破坏性口径：[Git 规范 §3.1 / §3.2](../../../docs/standards/git.md)。
+- 项目提交纪律：[AGENTS.md §7.3](../../../AGENTS.md)。
 - 质量门与审计：[AGENTS.md](../../../AGENTS.md) 的 PDTFC 与 Review Gate。
 - 若项目提供 `.ai/overrides/skills/conventional-committer.md`，先加载覆盖文件，冲突以覆盖文件为准；覆盖文件只写差异，不重复本文件条款。
 
