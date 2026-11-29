@@ -127,11 +127,11 @@
 
                 <!-- 其他登录方式 -->
                 <div class="toggle-login">
-                    <NuxtLink to="/login" class="toggle-link">
+                    <NuxtLink :to="localePath('/login')" class="toggle-link">
                         {{ t('auth.quickLogin.passwordLogin') }}
                     </NuxtLink>
                     <span class="divider">|</span>
-                    <NuxtLink to="/register" class="toggle-link">
+                    <NuxtLink :to="localePath('/register')" class="toggle-link">
                         {{ t('auth.quickLogin.register') }}
                     </NuxtLink>
                 </div>
@@ -140,7 +140,7 @@
                 <div class="agreement-notice">
                     {{ t('auth.quickLogin.agreementPrefix') }}
                     <NuxtLink
-                        to="/terms"
+                        :to="localePath('/terms')"
                         target="_blank"
                         class="agreement-link"
                     >
@@ -148,7 +148,7 @@
                     </NuxtLink>
                     {{ t('auth.quickLogin.agreementAnd') }}
                     <NuxtLink
-                        to="/privacy"
+                        :to="localePath('/privacy')"
                         target="_blank"
                         class="agreement-link"
                     >
@@ -166,6 +166,8 @@ import { usePageMeta } from '@/composables/utils/use-page-meta'
 import SendCodeButtonV2 from '@/components/send-code-button-v2.vue'
 import Captcha from '@/components/captcha.vue'
 import { useQuickLoginFlow } from '@/composables/use-quick-login-flow'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 usePageMeta('auth.quickLogin.title', 'auth.quickLogin.subtitle')

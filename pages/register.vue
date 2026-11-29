@@ -169,7 +169,7 @@
                             <span class="checkbox-label">
                                 {{ t('auth.register.agreementCheckbox') }}
                                 <NuxtLink
-                                    to="/terms"
+                                    :to="localePath('/terms')"
                                     target="_blank"
                                     class="agreement-link"
                                     @click.stop
@@ -178,7 +178,7 @@
                                 </NuxtLink>
                                 {{ t('auth.register.agreementAnd') }}
                                 <NuxtLink
-                                    to="/privacy"
+                                    :to="localePath('/privacy')"
                                     target="_blank"
                                     class="agreement-link"
                                     @click.stop
@@ -241,6 +241,8 @@ import { usePageMeta } from '@/composables/utils/use-page-meta'
 import PasswordStrength from '@/components/password-strength.vue'
 import Captcha from '@/components/captcha.vue'
 import { useRegisterFlow } from '@/composables/use-register-flow'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 usePageMeta('auth.register.title', 'auth.register.subtitle')

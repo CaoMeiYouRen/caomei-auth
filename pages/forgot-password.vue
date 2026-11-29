@@ -141,7 +141,7 @@
                 </div>
                 <div class="toggle-login">
                     {{ t('auth.forgot.haveAccount') }} <NuxtLink
-                        :to="`/login?mode=${activeTab}`"
+                        :to="localePath({path: '/login', query: {mode: activeTab}})"
                         class="toggle-link"
                     >
                         {{ t('auth.forgot.loginNow') }}
@@ -161,6 +161,8 @@ import PasswordStrength from '@/components/password-strength.vue'
 import Captcha from '@/components/captcha.vue'
 import { usePasswordHints } from '@/composables/utils/use-password-hints'
 import { useForgotPasswordFlow } from '@/composables/use-forgot-password-flow'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 usePageMeta('auth.forgot.title', 'auth.forgot.subtitle')

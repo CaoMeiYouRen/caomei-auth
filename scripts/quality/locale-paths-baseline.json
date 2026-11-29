@@ -3,7 +3,6 @@
     "description": "站内绝对路径基线（阶段 20 D73）：文件 → 数量。新增或增加即失败；迁移后用 --update 收紧。",
     "updatedAt": "2026-11-29",
     "files": {
-        "components/admin/logs/login-events-panel.vue": 1,
         "composables/use-change-password-flow.ts": 1,
         "composables/use-forgot-password-flow.ts": 1,
         "composables/use-index-flow.ts": 6,
@@ -12,15 +11,6 @@
         "composables/use-profile-flow.ts": 4,
         "composables/use-register-flow.ts": 1,
         "composables/use-security-settings.ts": 3,
-        "layouts/admin.vue": 8,
-        "pages/about.vue": 1,
-        "pages/change-password.vue": 2,
-        "pages/channel-change/[id].vue": 2,
-        "pages/forgot-password.vue": 1,
-        "pages/privacy.vue": 1,
-        "pages/quick-login.vue": 4,
-        "pages/register.vue": 3,
-        "pages/sso-login.vue": 1,
-        "pages/terms.vue": 1
+        "pages/register.vue": 1
     }
 }

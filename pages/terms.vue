@@ -65,7 +65,7 @@
                 </NuxtLink>
             </div>
             <div class="auth-nav">
-                <NuxtLink to="/" class="back-home-btn">
+                <NuxtLink :to="localePath('/')" class="back-home-btn">
                     <i class="mdi mdi-home" />
                     {{ t('static.backHome') }}
                 </NuxtLink>
@@ -77,6 +77,8 @@
 <script setup lang="ts">
 import { useStaticPageFlow } from '@/composables/use-static-page-flow'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 usePageMeta('static.terms.title')
