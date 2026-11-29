@@ -1,0 +1,19 @@
+{
+    "common": {
+        "listSeparator": "TODO: ; ",
+        "status": {
+            "enabled": "TODO: Enabled",
+            "disabled": "TODO: Disabled",
+            "banned": "TODO: Disabled",
+            "normal": "TODO: Active",
+            "active": "TODO: Active",
+            "expired": "TODO: Expired",
+            "yes": "TODO: Yes",
+            "no": "TODO: No",
+            "role": {
+                "admin": "TODO: Admin",
+                "user": "TODO: User"
+            }
+        }
+    }
+}

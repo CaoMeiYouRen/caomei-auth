@@ -1,0 +1,141 @@
+{
+    "admin": {
+        "oauth": {
+            "page": {
+                "title": "TODO: Application management",
+                "subtitle": "TODO: Manage your OAuth 2.0 applications; administrators create and issue them to integrators",
+                "noticeLabel": "TODO: Note: ",
+                "noticeText": "TODO: The current OIDC implementation is based on Better Auth and supports only the OpenID Connect core features.",
+                "noticeText2": "TODO: Implicit, password and client credential flows are not supported.",
+                "apiDocs": "TODO: API docs",
+                "create": "TODO: Create application",
+                "searchPlaceholder": "TODO: Search applications (name, description, client ID)",
+                "searchLabel": "TODO: Search applications",
+                "refresh": "TODO: Refresh",
+                "listTitle": "TODO: Applications ({count})",
+                "empty": "TODO: No applications yet",
+                "createFirst": "TODO: Create the first application",
+                "columns": {
+                    "name": "TODO: Application",
+                    "scope": "TODO: Scopes",
+                    "status": "TODO: Status",
+                    "createdAt": "TODO: Created",
+                    "actions": "TODO: Actions"
+                },
+                "actions": {
+                    "edit": "TODO: Edit",
+                    "enable": "TODO: Enable application",
+                    "disable": "TODO: Disable application",
+                    "delete": "TODO: Delete"
+                }
+            },
+            "create": {
+                "titleCreate": "TODO: Create application",
+                "titleEdit": "TODO: Edit application",
+                "name": "TODO: Application name",
+                "namePlaceholder": "TODO: e.g. My blog application",
+                "nameRequired": "TODO: Application name is required",
+                "description": "TODO: Description",
+                "descriptionPlaceholder": "TODO: Briefly describe what your application does",
+                "redirect": "TODO: Redirect URLs",
+                "redirectHint": "TODO: Separate multiple URLs with commas",
+                "redirectRequired": "TODO: At least one redirect URL is required",
+                "homepage": "TODO: Homepage",
+                "homepageHint": "TODO: Official website of the application",
+                "logo": "TODO: Application logo",
+                "logoHint": "TODO: URL of the application icon",
+                "scope": "TODO: Scopes",
+                "scopeHint": "TODO: Separate scopes with spaces, e.g. openid profile email",
+                "scopeRequired": "TODO: Scopes are required",
+                "contact": "TODO: Contact email",
+                "contactHint": "TODO: Contact email of the application administrator; separate multiple emails with commas",
+                "authMethod": "TODO: Client authentication",
+                "authMethodHint": "TODO: How the client authenticates to the token endpoint (OIDC standard methods)",
+                "grantTypes": "TODO: Grant types",
+                "grantTypesHint": "TODO: OAuth 2.0 grant types the application may use",
+                "tos": "TODO: Terms of service URL",
+                "policy": "TODO: Privacy policy URL",
+                "cancel": "TODO: Cancel",
+                "save": "TODO: Save changes",
+                "create": "TODO: Create application",
+                "validationFailed": "TODO: Form validation failed",
+                "updateSuccessTitle": "TODO: Updated",
+                "createSuccessTitle": "TODO: Created",
+                "updateSuccess": "TODO: The application was updated",
+                "createSuccess": "TODO: The application was created",
+                "operationFailed": "TODO: Operation failed",
+                "updateFailedTitle": "TODO: Update failed",
+                "createFailedTitle": "TODO: Create failed",
+                "authMethods": {
+                    "basic": "TODO: Basic (recommended)",
+                    "post": "TODO: POST",
+                    "none": "TODO: None (public clients only)"
+                },
+                "grantTypesList": {
+                    "code": "TODO: Authorization code (recommended)",
+                    "refresh": "TODO: Refresh token",
+                    "implicit": "TODO: Implicit (not supported)",
+                    "password": "TODO: Password (not supported)",
+                    "clientCredentials": "TODO: Client credentials (not supported)"
+                },
+                "requirePkce": "TODO: Require PKCE",
+                "requirePkceHint": "TODO: When enabled, the authorization code flow must send a code_challenge. New applications default to on; public clients and offline_access requests are always forced by the provider. Disabling is only for legacy integrations and lowers security."
+            },
+            "secret": {
+                "title": "TODO: Application created",
+                "created": "TODO: Application \"{name}\" was created successfully!",
+                "copyClientId": "TODO: Copy client ID",
+                "copyClientSecret": "TODO: Copy client secret",
+                "warning": "TODO: Save these credentials now; the client secret cannot be shown again after this dialog is closed.",
+                "saved": "TODO: I have saved them",
+                "copiedTitle": "TODO: Copied",
+                "copied": "TODO: Copied to clipboard",
+                "copyFailedTitle": "TODO: Copy failed",
+                "copyFailed": "TODO: Could not copy to clipboard"
+            },
+            "docs": {
+                "title": "TODO: OIDC API endpoints",
+                "intro": "TODO: The OpenID Connect configuration endpoint, listing all supported endpoints and capabilities.",
+                "discoveryLabel": "TODO: Discovery endpoint",
+                "copyDiscovery": "TODO: Copy discovery endpoint",
+                "mainTitle": "TODO: Main OAuth 2.0 / OIDC endpoints",
+                "mainIntro": "TODO: The main OAuth 2.0 and OpenID Connect endpoints provided by this platform.",
+                "copyEndpoint": "TODO: Copy {label}",
+                "exampleTitle": "TODO: Discovery configuration example",
+                "exampleIntro": "TODO: Example configuration returned by the OpenID Connect discovery endpoint.",
+                "copyExample": "TODO: Copy configuration example",
+                "notesTitle": "TODO: Notes",
+                "note1": "TODO: The current OIDC implementation is based on Better Auth and supports only OpenID Connect core features",
+                "note2": "TODO: Authorization Code Flow and refresh tokens are supported",
+                "note3": "TODO: Implicit, password and client credential flows are not supported",
+                "note4": "TODO: Dynamic client registration is disabled; administrators create OAuth applications in the admin console",
+                "note5": "TODO: All endpoints require HTTPS",
+                "close": "TODO: Close",
+                "endpoints": {
+                    "authorize": "TODO: Authorization endpoint",
+                    "token": "TODO: Token endpoint",
+                    "userinfo": "TODO: UserInfo endpoint",
+                    "jwks": "TODO: JWKS endpoint"
+                },
+                "copiedTitle": "TODO: Copied",
+                "copied": "TODO: Copied to clipboard",
+                "copyFailedTitle": "TODO: Copy failed",
+                "copyFailed": "TODO: Could not copy to clipboard"
+            },
+            "flow": {
+                "successTitle": "TODO: Success",
+                "appEnabled": "TODO: Application enabled",
+                "appDisabled": "TODO: Application disabled",
+                "errorTitle": "TODO: Error",
+                "operationFailed": "TODO: Operation failed",
+                "deleteSuccessTitle": "TODO: Deleted",
+                "deleteSuccess": "TODO: Application deleted",
+                "deleteFailedTitle": "TODO: Delete failed",
+                "deleteFailed": "TODO: Delete failed",
+                "confirmDeleteTitle": "TODO: Delete application",
+                "confirmDelete": "TODO: Delete application \"{name}\"? This cannot be undone.",
+                "deleteLabel": "TODO: Delete"
+            }
+        }
+    }
+}

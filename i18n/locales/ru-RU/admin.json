@@ -1,0 +1,32 @@
+{
+    "admin": {
+        "registration": {
+            "title": "TODO: Registration control",
+            "subtitle": "TODO: Configure email domain and phone country allow/deny lists",
+            "type": "TODO: Rule type",
+            "mode": "TODO: Rule mode",
+            "value": "TODO: Match value",
+            "note": "TODO: Note",
+            "enabled": "TODO: Enabled",
+            "actions": "TODO: Actions",
+            "typeOptions": {
+                "email": "TODO: Email domain",
+                "phone": "TODO: Phone country code"
+            },
+            "modeOptions": {
+                "allow": "TODO: Allow list",
+                "deny": "TODO: Deny list"
+            },
+            "valuePlaceholder": "TODO: example.com or .edu.cn / +86",
+            "notePlaceholder": "TODO: Optional",
+            "add": "TODO: Add rule",
+            "delete": "TODO: Delete",
+            "empty": "TODO: No rules yet",
+            "hint": "TODO: When the allow list is not empty only matching values pass; deny matches are always rejected. Changes apply within 30 seconds.",
+            "saved": "TODO: Rule saved",
+            "deleted": "TODO: Rule deleted",
+            "failed": "TODO: Operation failed",
+            "refresh": "TODO: Refresh"
+        }
+    }
+}
