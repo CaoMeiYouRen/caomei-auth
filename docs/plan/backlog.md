@@ -112,6 +112,7 @@
 - **2FA / captcha / Toast 视觉覆盖**：为 2FA 弹窗、验证码启用态、提交中 / 提交成功 Toast 补充参考态与自基线；需已启用 2FA 的测试账号与 captcha provider。阶段 3 已登记为环境限制，M6-1 收口时迁入本候选（不再保留阶段编号）。
 - **API 参考文档同步**：M2-3 已覆盖 Zod 相关 API 文档；本条目只保留 `/api/admin/sso/providers` 系列补录（i18n 相关文档已在阶段 5 M19 同步）。
 - **`lib/auth.ts` 能力拆分**：注册准入校验已抽到 `server/utils/registration-guard.ts`（2026-11-21，CI 文件规模门禁修复），`lib/auth.ts` 由 609 降至 589 行并移出文件规模基线；基线条目原有的拆分计划（session / password / mfa 能力拆到 `lib/auth/` 子模块）随之失去记录位置，在此保留线索。处理方向：按 session / password / mfa 三段拆分，拆分后 `lib/auth.ts` 只保留实例装配。
+- **`AGENTS.md` §7.3 / §7.3.4 与 Git 规范对齐**（2026-11-30 阶段 21 M3.3 未授权保留）：`AGENTS.md` 的提交规范缺少 §3.2 破坏性提交确认 / 回填口径，§7.3.4 的提交粒度也没有指向 `docs/standards/git.md`。修改 `AGENTS.md` 需用户单独授权；授权后把两条改为「口径见 Git 规范 §3.1 / §3.2」的一行引用，并删除重复定义。现状差异已由 `git.md` / `ai-collaboration.md` 单点承担，不影响机检。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
 ### 3.3 基础设施
