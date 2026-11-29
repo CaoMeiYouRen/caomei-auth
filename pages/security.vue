@@ -429,16 +429,8 @@ const security = reactive(useSecuritySettings())
     margin-bottom: 0.5rem;
 }
 
-.security-actions {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-    justify-content: flex-end;
-
-    .btn {
-        max-width: 180px;
-    }
-}
+/* `.security-actions` 只存在于子组件内部，页面模板从未渲染该容器；1.4.0 的 `:deep()` 同样未命中，
+ * 属于死规则，随阶段 21 M1.3 删除。 */
 
 // TOTP 设置相关样式
 .totp-setup {
