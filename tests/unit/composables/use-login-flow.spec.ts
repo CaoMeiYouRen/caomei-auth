@@ -52,12 +52,13 @@ const { routeRef } = vi.hoisted(() => ({
 
 mockNuxtImport('useRoute', () => () => routeRef)
 mockNuxtImport('useFetch', () => useFetchMock)
+/* 返回带语言前缀的真实形态：2FA 挑战回跳必须证明经过 useLocalePath（阶段 21 M2） */
 mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
     if (typeof to === 'string') {
-        return to
+        return `/en-US${to}`
     }
     const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
-    return `${to.path}${query ? `?${query}` : ''}`
+    return `/en-US${to.path}${query ? `?${query}` : ''}`
 })
 vi.mock('#build/fetch.mjs', () => ({
     $fetch: fetchMock,
@@ -134,7 +135,7 @@ describe('useLoginFlow', () => {
         }
         await flow.verify2FA()
 
-        expect(navigateToWithDelay).toHaveBeenCalledWith('/profile?tab=security', 600)
+        expect(navigateToWithDelay).toHaveBeenCalledWith('/en-US/profile?tab=security', 600)
         expect(navigateAfterLoginWithDelay).not.toHaveBeenCalled()
     })
 

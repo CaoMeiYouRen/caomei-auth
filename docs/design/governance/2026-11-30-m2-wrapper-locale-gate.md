@@ -33,4 +33,4 @@
 ## 4. 迁移与验证
 
 -   `use-login-flow` 的挑战回跳改为 `navigateToWithDelay(localePath(redirect), 600)`。`localePath` 对已带前缀的路径按名称解析、不会重复拼前缀；对未带前缀的站内路径补当前语言前缀。
--   验证：`pnpm locale-paths:check`、`pnpm test tests/unit/scripts/locale-paths.spec.ts`、`pnpm i18n:check`。
+-   验证：`pnpm locale-paths:check`、`pnpm test tests/unit/scripts/locale-paths.spec.ts`、`pnpm i18n:check`；`use-login-flow` 单测把 localePath mock 改为 `/en-US` 前缀并断言 `navigateToWithDelay` 收到 `/en-US/profile?tab=security`，证明回跳确实补了前缀。
