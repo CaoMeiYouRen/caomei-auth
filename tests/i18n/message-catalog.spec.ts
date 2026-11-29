@@ -43,10 +43,33 @@ function flattenMessages(value: unknown, prefix = ''): [string, string][] {
     )
 }
 
+/** 找出非字符串叶子：语言包被编译成 AST 时叶子会变成对象，这条守卫会立即暴露 */
+function findNonStringLeaves(value: unknown, prefix = ''): string[] {
+    if (Array.isArray(value)) {
+        return value.flatMap((child, index) => findNonStringLeaves(child, `${prefix}[${index}]`))
+    }
+    if (typeof value !== 'object' || value === null) {
+        return typeof value === 'string' ? [] : [prefix]
+    }
+    return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) =>
+        findNonStringLeaves(child, prefix ? `${prefix}.${key}` : key),
+    )
+}
+
+/**
+ * 内容断言一律读磁盘（阶段 21 M4.2）。
+ *
+ * 复现：`pnpm exec vitest run tests/i18n/message-catalog.spec.ts`（Nuxt 环境）下，
+ * `@nuxtjs/i18n` 的 Vite 插件会把 locales 目录 JSON 的 glob 值编译成消息 AST
+ * （叶子变成 `{ type, loc, body }`，同一模块扁平键数从 53 涨到 1113）；`pnpm test:i18n`
+ * （node 环境）则是原始字符串。内容断言若直接消费 glob 值就会与运行环境耦合、静默失效，
+ * 因此 glob 只用于「模块文件是否被装配」，文案内容统一走 `readFileSync`。
+ */
 function mergeModules(locale: string): LocaleMessages {
     return LOCALE_MESSAGE_MODULES.reduce<LocaleMessages>((messages, moduleName) => {
-        const moduleMessages = catalogs[localeCatalogPath(locale, moduleName)] ?? {}
-        return { ...messages, ...moduleMessages }
+        const file = join(import.meta.dirname, '..', '..', 'i18n', 'locales', locale, `${moduleName}.json`)
+        const raw = readFileSync(file, 'utf8')
+        return { ...messages, ...JSON.parse(raw) }
     }, {})
 }
 
@@ -59,8 +82,27 @@ describe('i18n 语言包运行时门禁', () => {
         }
     })
 
+    /* 阶段 21 M4.2 守卫：glob 只断言文件被装配；内容断言读磁盘，且不能退化成 AST / 空对象 */
+    it('内容断言读取原始文案而非编译后的 AST', () => {
+        let totalKeys = 0
+        for (const locale of ENABLED_LOCALES) {
+            const files = getLocaleMessageFilePaths(locale.code)
+            expect(files.length, `${locale.code} 没有模块文件`).toBeGreaterThan(0)
+            for (const file of files) {
+                expect(catalogs[`../../i18n/locales/${file}`], file).toBeDefined()
+            }
+            const messages = mergeModules(locale.code)
+            const entries = flattenMessages(messages)
+            expect(entries.length, `${locale.code} 的语言包为空`).toBeGreaterThan(0)
+            expect(findNonStringLeaves(messages), `${locale.code} 的文案叶子被编译成了非字符串`).toEqual([])
+            totalKeys += entries.length
+        }
+        expect(totalKeys).toBeGreaterThan(0)
+    })
+
     it('各语言与默认语言的键集合一致', () => {
         const baseKeys = flattenMessages(mergeModules(DEFAULT_LOCALE)).map(([key]) => key).sort()
+        expect(baseKeys.length).toBeGreaterThan(0)
 
         for (const locale of ENABLED_LOCALES) {
             if (locale.code === DEFAULT_LOCALE) {
