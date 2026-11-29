@@ -196,7 +196,7 @@ export function useQuickLoginFlow() {
 
             toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.quickLogin.welcomeBack'), duration: 2000 })
 
-            navigateAfterLoginWithDelay(undefined, localePath)
+            navigateAfterLoginWithDelay(localePath)
         } catch (error: any) {
             const message = error.message || t('auth.quickLogin.invalidCode')
             errors.value.emailCode = message
@@ -235,7 +235,7 @@ export function useQuickLoginFlow() {
 
             toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.quickLogin.welcomeBack'), duration: 2000 })
 
-            navigateAfterLoginWithDelay(undefined, localePath)
+            navigateAfterLoginWithDelay(localePath)
         } catch (error: any) {
             const message = error.message || t('auth.quickLogin.invalidCode')
             errors.value.phoneCode = message

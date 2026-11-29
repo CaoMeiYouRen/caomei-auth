@@ -437,7 +437,7 @@ describe('useLoginFlow', () => {
         expect(verifyTotp).toHaveBeenCalledWith({ code: '123456', trustDevice: true })
         expect(show2FADialog.value).toBe(false)
         expect(verifying2FA.value).toBe(false)
-        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600, expect.any(Function))
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function), 600)
 
         twoFactorCode.value = '654321'
         activeAuthTab.value = 1
@@ -492,7 +492,7 @@ describe('useLoginFlow', () => {
         await loginWithSocial({ provider: 'anonymous', name: '匿名', enabled: true } as any)
 
         expect(anonymousMock).toHaveBeenCalled()
-        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600, expect.any(Function))
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function), 600)
     })
 
     it('reports social login failure', async () => {

@@ -10,7 +10,8 @@ type UseFetchHandler = typeof useFetch
  */
 export type PathResolver = (to: string) => string
 
-const identityPathResolver: PathResolver = (to) => to
+/* 单测与工具函数需要一个显式恒等解析器；生产入口必须传 useLocalePath()，默认值会让「忘传」静默丢前缀 */
+export const identityPathResolver: PathResolver = (to) => to
 
 let navigateHandler: NavigateHandler = navigateTo
 let useFetchHandler: UseFetchHandler = useFetch
@@ -37,7 +38,7 @@ export function resetNavigationDeps() {
  * 登录后的统一跳转逻辑
  * 如果是管理员，跳转到管理后台；否则跳转到个人中心
  */
-export async function navigateAfterLogin(resolvePath: PathResolver = identityPathResolver) {
+export async function navigateAfterLogin(resolvePath: PathResolver) {
     try {
         // 获取当前用户会话
         const { data: session } = await authClient.useSession(useFetchHandler)
@@ -61,7 +62,7 @@ export async function navigateAfterLogin(resolvePath: PathResolver = identityPat
  * 带延迟的登录后跳转
  * @param delay 延迟时间（毫秒），默认 1200ms
  */
-export function navigateAfterLoginWithDelay(delay: number = 1200, resolvePath: PathResolver = identityPathResolver) {
+export function navigateAfterLoginWithDelay(resolvePath: PathResolver, delay: number = 1200) {
     setTimeout(() => {
         void navigateAfterLogin(resolvePath)
     }, delay)

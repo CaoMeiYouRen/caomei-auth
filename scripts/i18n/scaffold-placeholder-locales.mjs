@@ -88,7 +88,12 @@ export async function resolveTargetLocales(force = false) {
         }))
         const disabled = definitions.filter((item) => !item.enabled).map((item) => item.code)
         if (force) {
-            return { targets: definitions.map((item) => item.code), skippedEnabled: [] }
+            /* 即使 --force 也不碰默认语言（键模板）与值来源语言（真实译文），否则会把模板/译文覆盖成占位 */
+            const protectedCodes = new Set([DEFAULT_LOCALE, VALUE_SOURCE_LOCALE])
+            return {
+                targets: definitions.map((item) => item.code).filter((code) => !protectedCodes.has(code)),
+                skippedEnabled: definitions.filter((item) => item.enabled && protectedCodes.has(item.code)).map((item) => item.code),
+            }
         }
         return {
             targets: disabled.length > 0 ? disabled : TARGET_LOCALES,
