@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：当前无授权进行中的阶段；阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」已于 2026-11-29 收口。本表只保留**尚未进入阶段**的候选与未完成项汇总。
+> **状态**：阶段 21「组件库升级与工程门禁收口」已于 2026-11-29 经用户审批立项，实施待确认（见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -14,13 +14,14 @@
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；发版后升级 |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 `enabled=false` |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 1 | 延后 | 阶段 15 只做基础可用（D49） |
-| [站内跳转封装器的门禁覆盖](#32-质量与测试) | 2 | 1 | 延后 | 门禁 8 类写法均不含项目封装器；缺口见 `i18n.md` §12 |
 | [OAuth web 客户端 http 回环](#35-移动端与认证可用性) | 2 | 1 | 延后 | 仅本地联调，native + PKCE 可用 |
+| [better-auth 1.7.20 → 1.7.29 升级](#33-基础设施) | 2 | 1 | 延后 | 三个包须同批升级；无功能阻塞 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
 > 2026-11-28：同分的 3/2 候选中，「OAuth 客户端 PKCE 策略可配置化」已上收**阶段 19**（见 [阶段 19 范围登记](../design/governance/2026-11-28-phase19-registration.md)）；`braces` 需等上游发版、localePath 收敛属 18 文件批量重构，两者继续延后，取舍理由见登记记录。
 > 2026-11-29：localePath 收敛已上收**阶段 20** 并随阶段收口交付（门禁 + 全部字面路径归零），该候选已从 §3.2 移除；`braces` 仍待上游发版（最新发布仍为 3.0.3）。
+> 2026-11-29：按用户选择立项**阶段 21**（组件库升级与工程门禁收口），上收 10 条候选——按钮根节点 scoped id 缺口、社交按钮等值覆盖、认证页死规则、站内跳转封装器门禁、破坏性提交机检、`conventional-committer` 副本、`AGENTS.md` §7.3 / §7.3.4 对齐、译文台账字段断言、`message-catalog` 断言复现；另新增 TODO-to-Issue 误报与阶段 20 复审残留两条落地项。剩余候选维持延后。
 
 ---
 
@@ -100,7 +101,6 @@
 - **caomei-ui DataTable 分页 / 排序能力补齐**：1.2.0 的 `CaomeiDataTable` 未透出 `CaomeiPaginator` 的 `showEdges`（迁移后首 / 末页按钮消失），且 `lazy` 只映射 `manualPagination`、未关闭客户端排序（未透出 `manualSorting`，当前页数据会被二次排序）。影响 `/admin/users`（M2）、`/admin/oauth/applications`（M4）与 `/admin/sso/providers`（M6）；`CaomeiDataTable` 的受控排序也不支持清除（空排序事件被忽略）。处理方向：向上游提能力需求，或明确接受并写入口径；不在页面内做临时绕过。
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
-- **`message-catalog` 内容断言覆盖范围待确认**：`tests/i18n/message-catalog.spec.ts` 用 `import.meta.glob` 读语言包；一次实测（`npx vitest run tests/i18n/kana-debug.spec.ts`，主配置 + Nuxt 环境）取到的是带 `type/start/end` 位置元数据的结构（`app.name` → `{type:'0',start:0,end:7}`，flatten 后 10185 条），内容类断言会静默失效；复核未复现（同配置下取到真实文案）。现状：内容类断言已改为 `readFileSync` 读原始 JSON（阶段 8 M8）；仍需确定稳定 repro（配置 / 版本 / 启动目录）后再决定是否把该文件从主配置 `include` 排除。
 - **根路径浏览器语言重定向不识别 `zh-Hant` / `zh-HK`**：`Accept-Language: zh-Hant` / `zh-HK` 首次访问根路径时由 `@nuxtjs/i18n` 自身匹配，落到 zh-CN，与 `matchDetectedLocale` 的别名口径不一致（邮件与服务端协商已落到 zh-TW）。处理方向：接受并写入口径，或补 `zh-HK` / `zh-MO` 别名并评估自定义探测回调。
 - **Admin 页面深度覆盖与 pages 分母口径**：当前页面测试只覆盖首页 / 登录页 / 静态页（pages 77.46% 仅统计测试导入的 5 个文件）；补 Admin 页 smoke 测试会加载大量低覆盖模板，把全局从 78.3% 拉到 73%（低于阶段 6 基线），故未纳入阶段 7。处理方向：为 Admin 页按交互深度补测（表格选择 / 筛选 / 对话框流程），达标后再纳入覆盖率分母，并同步评估 `coverage.include`。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
@@ -111,19 +111,13 @@
 - **caomei-ui FormItem 的必填语义与 label 可点击聚焦**：`CaomeiFormItem` 的 `required` 只渲染 `aria-hidden` 的 `*`，不向控件注入 `required` / `aria-required`；label 是 `<span aria-labelledby>`，点击标签不再聚焦输入框。M2 / M5 / M7 均沿用该约定，属于库级能力缺口。处理方向：向上游提能力需求（或由 FormItem 透传 `required` 语义），在上游补齐后统一评估。
 - **2FA / captcha / Toast 视觉覆盖**：为 2FA 弹窗、验证码启用态、提交中 / 提交成功 Toast 补充参考态与自基线；需已启用 2FA 的测试账号与 captcha provider。阶段 3 已登记为环境限制，M6-1 收口时迁入本候选（不再保留阶段编号）。
 - **API 参考文档同步**：M2-3 已覆盖 Zod 相关 API 文档；本条目只保留 `/api/admin/sso/providers` 系列补录（i18n 相关文档已在阶段 5 M19 同步）。
-- **`AGENTS.md` §7.3.4 提交粒度口径待同步**：规划规范 v1 新增「回填提交 / 阶段收口提交」两类不承载小条目的提交（回填只补表格字段、收口跨多个大条目），`AGENTS.md` §7.3.4 目前只覆盖「规划 / 治理类改动关联 backlog 候选」；修改 AGENTS.md 需用户授权，故先在规范侧按 §7.3.4 口径解释并保留差异。处理方向：取得授权后把两类例外写入 §7.3.4，并与 `git.md` §3 同批对齐。
 - **`lib/auth.ts` 能力拆分**：注册准入校验已抽到 `server/utils/registration-guard.ts`（2026-11-21，CI 文件规模门禁修复），`lib/auth.ts` 由 609 降至 589 行并移出文件规模基线；基线条目原有的拆分计划（session / password / mfa 能力拆到 `lib/auth/` 子模块）随之失去记录位置，在此保留线索。处理方向：按 session / password / mfa 三段拆分，拆分后 `lib/auth.ts` 只保留实例装配。
-- **破坏性提交 `commit-msg` 机检**：issue #746 本期只落人工纪律与 `Breaking-Review:` 记录格式（见 [Git 规范 §3.2](../standards/git.md#32-破坏性提交人工审查)）。待补 `.husky/commit-msg` 同构检查：消息含 `BREAKING CHANGE:` 或 `!` 头部时，要求存在独立成行的 `^Breaking-Review: [^\s]+ \d{4}-\d{2}-\d{2} (approved|approved-with-migration)$`，位于其所属 `BREAKING CHANGE:` 之前且中间最多一个空行，否则给出可操作提示。接入前先确认 `!` 头部判定口径（本仓 changelog parser 不识别 `!`，属上游独立缺陷），覆盖 amend 与「含破坏性提交禁止 squash」场景，并先以 warning 运行一个发布周期再考虑阻断。
-- **`AGENTS.md` §7.3 对齐破坏性提交确认**：issue #746 已把规则落到 [Git 规范 §3](../standards/git.md#3-提交规范)，但 `AGENTS.md` §7.3 仍是旧 6 条（第 6 条为提交钩子），两边编号与内容不一致。修改 `AGENTS.md` 需用户授权；待授权后把破坏性提交确认写入 §7.3（或改为一行引用 `git.md` §3.2），并同步 `docs/standards/ai-collaboration.md` 的提交前置检查。
-- **`conventional-committer` 项目副本落后上游**：`.github/skills/conventional-committer/SKILL.md` 是上游 `cmyr-skills-agents@41d9160` 的裁剪版，缺消息格式规范、多提交交付、项目覆盖锚点，且 Step 4.3 允许 `--no-verify`（与 `AGENTS.md` §7.3.6 冲突）。当前破坏性提交规则已把格式与示例改为指向 [Git 规范 §3.2](../standards/git.md#32-破坏性提交人工审查)，仅保留定义与约束；待整体同步上游时一并消除 `--no-verify` 口径差异。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
-
-- **译文台账字段存在性断言**：`scripts/i18n/check-translation-provenance.mjs` 已断言条目集合（非 seo-ready 启用语言必须登记）、模块覆盖与重叠、`readiness` 与 `nativeReview`；`source` / `reviewLevel` / `updatedAt` 的存在性与格式仍未校验，台账可长期缺少来源说明而不报错。处理方向：补字段必填与日期格式断言，并与 `reviewLevel` 取值枚举一起收紧（需先确认历史条目是否需要回填）。
-- **站内跳转封装器的门禁覆盖**（重要 2 / 紧急 1 · 延后）：`pnpm locale-paths:check` 只识别八类字面写法（`to` / `:to` / `navigateTo` / `navigateTo({ path })` / `window.location.href` / `router.push` / 跳转别名 / 第三方回调字段），项目封装器（如 `navigateToWithDelay`）仍直接接收字面路径而落在口径之外，已知缺口见 [国际化实施方案 §12](../standards/i18n.md)。处理方向：扩展门禁识别项目封装器签名，或在调用处统一要求经 `localePath()` 包装后再传入；需先确定封装器清单与误报边界。
 
 ### 3.3 基础设施
 
 - **注册规则多实例缓存**：规则缓存为进程内 30 秒 TTL，多实例部署时最坏 30 秒内仍按旧规则；如需强一致，引入 Redis 共享缓存并在管理端变更时发布失效。
+- **better-auth 1.7.20 → 1.7.29 升级**（重要 2 / 紧急 1 · 延后）：`better-auth` / `@better-auth/oauth-provider` / `@better-auth/sso` 三包同锁 1.7.20，上游最新 1.7.29（2026-11-29 复核）；跨 minor 需同批升级并复核 OAuth 回环（`allowInsecureRedirectUri`）、SSO 与插件行为，先读上游 changelog 再决定。
 
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
@@ -131,9 +125,6 @@
 
 ### 3.4 UI 与主题
 
-- **caomei-ui 1.4.0 按钮根节点 scoped id 缺口**：`CaomeiButton` 在未启用内建提示时也会把根节点包到 `CaomeiPassthrough` 组件，父组件 scoped 类无法落到内层 `<button>`，导致 `theme-toggle` / `.btn` / `.social-btn` 等根类样式失效。2026-11-22 升级已用 wrapper + `:deep()` 与局部 `!important` 规避（见 [升级记录](../design/governance/2026-11-22-caomei-ui-1.4.0-upgrade.md)）。处理方向：向上游提报最小复现；上游恢复「未启用提示时根节点即 button」后删除项目侧规避，并复核 `styles/_form.scss` 的 `!important` 与登录页 `white-space` 覆盖是否仍需要。
-- **社交按钮覆盖与库 token 同值**：`.caomei-button.social-btn` 的 `background-color` / `border-radius` / `font-size` 与 1.4.0 默认 token 恰好等值，视觉零差异无法证明覆盖生效；下次 caomei-ui 升级前改用库文档化钩子，或补计算样式断言。
-- **认证页死规则清理**：`login` / `register` / `forgot-password` / `change-password` 中与全局 `.btn` / `.btn-primary` 完全等值的 scoped 规则在 1.4.0 后已不可命中 CaomeiButton 根节点（`switch-btn` 的 `width: 100%` 由 `block` 兜底），随下一次触及这些文件的提交删除。
 - **Admin 数据表移动端卡片化**（重要 2 / 紧急 1 · 延后）（2026-11-26 阶段 15 D49 延后）：当前移动端只保证侧栏收起、输入字号 ≥16px 与表格横向滚动；卡片化需要新的行 / 列映射、选择态与视觉矩阵，待评估后另立条目。
 - **Demo 模式语言切换偏移验证**：`data-preset` / GitHub 角标与右上角语言切换共存时的偏移仅在 `NUXT_PUBLIC_DEMO_MODE=true` 下可见，需在 Demo 构建中补一次视觉确认。
 
@@ -148,7 +139,7 @@
 
 > 只记录组合与容量估算，不等于启动授权；启动须经用户决策并同步 todo / roadmap / 设计记录。
 
-### 4.1 暂无独立候选组合
+### 4.1 候选组合状态（未授权）
 
 认证移动端可用性已于 2026-11-26 上收阶段 15；剩余移动端候选合并到 [§3.5](#35-移动端与认证可用性)，不再单列组合。
 
@@ -159,7 +150,14 @@
 - Admin 数据表卡片化（2/1）：涉及行 / 列映射、选择态与视觉矩阵扩容的设计取舍；
 - OAuth web 回环（2/1）：剩余部分只是 `allowInsecureRedirectUri` 的部署取舍，需维护者裁定。
 
-上述任一条被用户选中后，再按 [规划规范](./../standards/planning.md) 登记阶段；当前待办见 [todo.md](./todo.md)。
+**2026-11-29 立项（阶段 21）**：用户从候选页选择「组件库升级与工程门禁收口」，已上收 caomei-ui 1.5.0 升级、封装器门禁、提交纪律、i18n 台账与仓库治理共 10 条候选（见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)）。剩余已评分候选与后续组合：
+
+- `braces`（3/2）：上游 3.0.3 无补丁，继续等待；
+- 视觉漂移可感知 / Admin 深度覆盖 / 视觉矩阵补位（2/2、2/1、1/1）：可作为下一阶段「测试与视觉基线治理」组合；
+- i18n 10 语（2/1）：需翻译与母语审校产能；
+- Admin 数据表卡片化（2/1）、OAuth web 回环（2/1）、better-auth 升级（2/1）：各自需设计或维护者决策。
+
+阶段 21 收口后，上述候选按 [规划规范](./../standards/planning.md) 重新评估；当前待办见 [todo.md](./todo.md)。
 
 ---
 
