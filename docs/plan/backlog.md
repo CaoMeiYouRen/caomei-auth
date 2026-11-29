@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：当前无进行中阶段；阶段 14「国际化门禁与前端健壮性」已于 2026-11-26 收口（见 [阶段正文](./archive/todo-archive-phases-14.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
+> **状态**：当前无授权进行中的阶段；阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」已于 2026-11-29 收口。本表只保留**尚未进入阶段**的候选与未完成项汇总。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -14,11 +14,13 @@
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；发版后升级 |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 `enabled=false` |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 1 | 延后 | 阶段 15 只做基础可用（D49） |
+| [站内跳转封装器的门禁覆盖](#32-质量与测试) | 2 | 1 | 延后 | 门禁 8 类写法均不含项目封装器；缺口见 `i18n.md` §12 |
 | [OAuth web 客户端 http 回环](#35-移动端与认证可用性) | 2 | 1 | 延后 | 仅本地联调，native + PKCE 可用 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
 > 2026-11-28：同分的 3/2 候选中，「OAuth 客户端 PKCE 策略可配置化」已上收**阶段 19**（见 [阶段 19 范围登记](../design/governance/2026-11-28-phase19-registration.md)）；`braces` 需等上游发版、localePath 收敛属 18 文件批量重构，两者继续延后，取舍理由见登记记录。
+> 2026-11-29：localePath 收敛已上收**阶段 20** 并随阶段收口交付（门禁 + 全部字面路径归零），该候选已从 §3.2 移除；`braces` 仍待上游发版（最新发布仍为 3.0.3）。
 
 ---
 
@@ -85,7 +87,6 @@
 ### 3.1 安全与合规
 
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`。`node-forge` 已升至 1.4.3（满足 GHSA-86w9-cpqp-85rv 的 ≥1.4.1），从本条移除。
-- **已上收阶段 17**：验证码插件注册条件、自定义端点服务端验证码校验与登录事件 IP 写入契约于 2026-11-28 立项，口径见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 
 ### 3.2 质量与测试
@@ -93,12 +94,11 @@
 - **改绑确认页视觉基线**：`/channel-change/[id]` 新增页面只做了浏览器功能验证，尚无桌面 / 移动 / 暗色自基线；待评估与认证页矩阵（390 / 768 / 1024）一并补采。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
-
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
 - **caomei-ui DataTable 分页 / 排序能力补齐**：1.2.0 的 `CaomeiDataTable` 未透出 `CaomeiPaginator` 的 `showEdges`（迁移后首 / 末页按钮消失），且 `lazy` 只映射 `manualPagination`、未关闭客户端排序（未透出 `manualSorting`，当前页数据会被二次排序）。影响 `/admin/users`（M2）、`/admin/oauth/applications`（M4）与 `/admin/sso/providers`（M6）；`CaomeiDataTable` 的受控排序也不支持清除（空排序事件被忽略）。处理方向：向上游提能力需求，或明确接受并写入口径；不在页面内做临时绕过。
-- **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；后续按 5 语批次复用同一翻译 / 校验流程后再启用。
+- **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **`message-catalog` 内容断言覆盖范围待确认**：`tests/i18n/message-catalog.spec.ts` 用 `import.meta.glob` 读语言包；一次实测（`npx vitest run tests/i18n/kana-debug.spec.ts`，主配置 + Nuxt 环境）取到的是带 `type/start/end` 位置元数据的结构（`app.name` → `{type:'0',start:0,end:7}`，flatten 后 10185 条），内容类断言会静默失效；复核未复现（同配置下取到真实文案）。现状：内容类断言已改为 `readFileSync` 读原始 JSON（阶段 8 M8）；仍需确定稳定 repro（配置 / 版本 / 启动目录）后再决定是否把该文件从主配置 `include` 排除。
 - **根路径浏览器语言重定向不识别 `zh-Hant` / `zh-HK`**：`Accept-Language: zh-Hant` / `zh-HK` 首次访问根路径时由 `@nuxtjs/i18n` 自身匹配，落到 zh-CN，与 `matchDetectedLocale` 的别名口径不一致（邮件与服务端协商已落到 zh-TW）。处理方向：接受并写入口径，或补 `zh-HK` / `zh-MO` 别名并评估自定义探测回调。
@@ -119,11 +119,9 @@
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
 - **译文台账字段存在性断言**：`scripts/i18n/check-translation-provenance.mjs` 已断言条目集合（非 seo-ready 启用语言必须登记）、模块覆盖与重叠、`readiness` 与 `nativeReview`；`source` / `reviewLevel` / `updatedAt` 的存在性与格式仍未校验，台账可长期缺少来源说明而不报错。处理方向：补字段必填与日期格式断言，并与 `reviewLevel` 取值枚举一起收紧（需先确认历史条目是否需要回填）。
-
-- **剩余站内字面路径 localePath 收敛**（重要 3 / 紧急 2 · **已上收阶段 20（2026-11-29，用户审批）**）：阶段 14 D36 只覆盖登录页与页脚，以下仍直接写绝对路径（2026-11-25 扫描：18 文件 / 44 处；口径 `to="/…"`、`:to="'/…'"`、`navigateTo('/…')`、`navigateTo({ path: '/…' })`）：认证流程 `pages/register.vue`（terms / privacy / login）、`pages/quick-login.vue`、`pages/forgot-password.vue`、`pages/change-password.vue`、`pages/sso-login.vue`、`pages/channel-change/[id].vue`；静态内容页 `pages/about.vue`、`pages/privacy.vue`、`pages/terms.vue` 的「返回首页」；后台 `layouts/admin.vue` 导航、`components/admin/logs/login-events-panel.vue`；composable `navigateTo('/…')` 见 `use-profile-flow` / `use-oauth-clients` / `use-security-settings` / `use-oauth-consent` / `use-index-flow` / `use-forgot-password-flow` / `use-register-flow`。另有非 `navigateTo` 型字面跳转（`composables/use-change-password-flow.ts` 的 `window.location.href = '/login'`、`use-sso-login-flow` 的 `callbackURL` / `errorCallbackURL`）需在抽样时单独判定是否纳入。处理方向：先补一条「站内绝对路径必须经 localePath」的扫描门禁（可复用 `scripts/i18n`），再按认证流程 → 静态内容页 → 后台布局 → composable 的批次收敛，避免无门禁的全局禁令。
+- **站内跳转封装器的门禁覆盖**（重要 2 / 紧急 1 · 延后）：`pnpm locale-paths:check` 只识别八类字面写法（`to` / `:to` / `navigateTo` / `navigateTo({ path })` / `window.location.href` / `router.push` / 跳转别名 / 第三方回调字段），项目封装器（如 `navigateToWithDelay`）仍直接接收字面路径而落在口径之外，已知缺口见 [国际化实施方案 §12](../standards/i18n.md)。处理方向：扩展门禁识别项目封装器签名，或在调用处统一要求经 `localePath()` 包装后再传入；需先确定封装器清单与误报边界。
 
 ### 3.3 基础设施
-
 
 - **注册规则多实例缓存**：规则缓存为进程内 30 秒 TTL，多实例部署时最坏 30 秒内仍按旧规则；如需强一致，引入 Redis 共享缓存并在管理端变更时发布失效。
 
@@ -142,7 +140,7 @@
 ### 3.5 移动端与认证可用性
 
 > 2026-11-25 移动端审计（390×844 / 360×640，5 语言 × 19 页）登记；完整证据、复测现状与排期建议见 [移动端认证审计](../design/governance/2026-11-25-mobile-auth-audit.md)。769–1024 平板断点、1024 横向基线、SSO 暗色与 Admin 移动端导航可访问性已于 2026-11-28 由阶段 16 交付（见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）；下列条目为剩余候选。
-- **OAuth web 客户端 http 回环回调**（重要 2 / 紧急 1 · 部分交付 2026-11-28）：better-auth 1.7.20 不允许 web 类型客户端使用 http 回环回调，本地联调直接 `invalid_request`；native + PKCE 与生产 https 不受影响。**文档侧已交付**：`docs/api/oauth.md` 增「本地联调（http 回环回调）」小节，写明 native + PKCE 与非回环 https 两条可行路径。**待定项**：是否在开发环境启用 `allowInsecureRedirectUri` 属部署安全取舍，需维护者评估后再决定，本条目暂不关闭。
+- **OAuth web 客户端 http 回环回调的部署开关**（重要 2 / 紧急 1 · 延后）：better-auth 1.7.20 不允许 web 类型客户端使用 http 回环回调，本地联调直接 `invalid_request`；native + PKCE 与生产 https 不受影响，本地联调替代路径见 [本地 HTTPS 联调](../deployment/local-https.md)。处理方向：是否在开发环境启用 `allowInsecureRedirectUri` 属部署安全取舍（D77），需维护者评估后再决定。
 
 ---
 
@@ -154,13 +152,12 @@
 
 认证移动端可用性已于 2026-11-26 上收阶段 15；剩余移动端候选合并到 [§3.5](#35-移动端与认证可用性)，不再单列组合。
 
-**2026-11-28 评估（阶段 19 收口后）**：剩余已评分候选均不满足「单轮可自动完成且不依赖外部决策」的立项条件，因此**不立项阶段 20**，保持无活跃阶段：
+**2026-11-29 评估（阶段 20 收口后）**：阶段 20 已交付原 3/2 候选「localePath 收敛」，剩余已评分候选仍不满足「单轮可自动完成且不依赖外部决策」的立项条件，因此保持无活跃阶段：
 
-- `braces`（3/2）：上游尚未发版，无补丁可升，只能等；
-- localePath 收敛（3/2）：18 文件 / 44 处的批量重构，且需先定「站内绝对路径必须经 localePath」的门禁口径与例外白名单，属架构判断；
+- `braces`（3/2）：上游最新发布仍为 3.0.3，无补丁可升，只能等；
 - i18n 10 语（2/1）：需要翻译与母语审校投入，机器翻译产物按现有 provenance 口径不能直接启用；
 - Admin 数据表卡片化（2/1）：涉及行 / 列映射、选择态与视觉矩阵扩容的设计取舍；
-- OAuth web 回环（2/1）：以文档口径为主，价值不足以单独立项。
+- OAuth web 回环（2/1）：剩余部分只是 `allowInsecureRedirectUri` 的部署取舍，需维护者裁定。
 
 上述任一条被用户选中后，再按 [规划规范](./../standards/planning.md) 登记阶段；当前待办见 [todo.md](./todo.md)。
 
