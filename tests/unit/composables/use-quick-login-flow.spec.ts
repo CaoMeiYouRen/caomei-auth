@@ -19,6 +19,9 @@ vi.mock('@/lib/auth-client', () => ({
         signIn: {
             emailOtp: vi.fn(),
         },
+        phoneNumber: {
+            verify: vi.fn(),
+        },
     },
 }))
 
@@ -197,6 +200,24 @@ describe('useQuickLoginFlow', () => {
         expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function))
     })
 
+    it('should handle successful phone login', async () => {
+        const { phone, phoneCode, loginWithPhone } = useQuickLoginFlow()
+
+        phone.value = '+8613800138000'
+        phoneCode.value = '123456'
+        vi.mocked(authClient.phoneNumber.verify).mockResolvedValue({ data: {}, error: null } as any)
+
+        await loginWithPhone()
+
+        expect(authClient.phoneNumber.verify).toHaveBeenCalledWith({
+            phoneNumber: '+8613800138000',
+            code: '123456',
+        })
+        expect(toastMocks.success).toHaveBeenCalled()
+        /* 阶段 20 / RG-W7：phone 成功路径同样必须带 localePath 解析器 */
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function))
+    })
+
     it('should handle failed email login', async () => {
         const { email, emailCode, loginWithEmail, errors } = useQuickLoginFlow()
 
@@ -211,5 +232,4 @@ describe('useQuickLoginFlow', () => {
 
         expect(errors.value.emailCode).toBe('Invalid code')
     })
-
 })

@@ -49,12 +49,13 @@ vi.mock('@/composables/core/use-form', () => ({
 
 mockNuxtImport('useI18n', () => () => ({ t: useI18nText(), locale: { value: 'zh-CN' } }))
 mockNuxtImport('$fetch', () => fetchMock)
+/* 返回带语言前缀的真实形态，证明 callbackURL 确实经过 useLocalePath（RG-W3-3） */
 mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
     if (typeof to === 'string') {
-        return to
+        return `/en-US${to}`
     }
     const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
-    return `${to.path}${query ? `?${query}` : ''}`
+    return `/en-US${to.path}${query ? `?${query}` : ''}`
 })
 
 const SlotStub = { template: '<div><slot /></div>' }
@@ -135,6 +136,9 @@ describe('components/profile/dialogs/edit-email-dialog', () => {
 
         expect(toast.success).toHaveBeenCalledWith(expect.objectContaining({
             title: '验证邮件已发送',
+        }))
+        expect(fetchMock).toHaveBeenCalledWith('/api/security/change-email', expect.objectContaining({
+            body: expect.objectContaining({ callbackURL: '/en-US/profile' }),
         }))
         expect(toast.danger).not.toHaveBeenCalled()
         expect(wrapper.emitted('update:user')).toBeTruthy()
