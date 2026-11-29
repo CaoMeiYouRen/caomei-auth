@@ -60,6 +60,7 @@ const emit = defineEmits<{
 const visible = defineModel<boolean>('visible', { required: true })
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const toast = useToast()
 const captchaEnabled = useCaptchaEnabled()
 const emailCaptcha = ref<CaptchaExpose | null>(null)
@@ -104,7 +105,7 @@ async function bindEmail() {
                 body: {
                     newEmail: vals.email,
                     // 验证后重定向
-                    callbackURL: '/profile',
+                    callbackURL: localePath('/profile'),
                 },
                 headers,
             })

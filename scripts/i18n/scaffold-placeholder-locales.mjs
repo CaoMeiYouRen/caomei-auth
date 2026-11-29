@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import process from 'node:process'
+import { loadLocaleRegistry } from './lib/locale-data.mjs'
 
 /**
  * 未启用语言的占位骨架生成器（阶段 20 D76）。
@@ -13,9 +14,10 @@ import process from 'node:process'
  * 非 CJK 语言的审计产生歧义；英文至少可作为临时回退阅读，但仍带 `TODO: ` 前缀，
  * 不会被误当作已翻译内容。
  *
- * 用法：`node scripts/i18n/scaffold-placeholder-locales.mjs`
- * - 只写入 `enabled=false` 的语言（由调用方传入或默认五个目标语言）；
- * - 已存在的文件会被覆盖，键顺序以默认语言为准；
+ * 用法：`pnpm i18n:scaffold-placeholders`（或 `node scripts/i18n/scaffold-placeholder-locales.mjs`）
+ * - 目标语言从 Locale Registry 读取：默认只处理 `enabled !== true` 的语言；
+ * - 已启用的语言默认跳过（避免把真实译文覆盖成占位），确有需要时加 `--force`；
+ * - 已存在的文件会被覆盖，键顺序以默认语言为准（输出不含时间戳，可重复执行）；
  * - 不修改 Registry、不登记 provenance、不启用语言。
  */
 
@@ -24,6 +26,7 @@ export const PLACEHOLDER_PREFIX = 'TODO: '
 const DEFAULT_LOCALE = 'zh-CN'
 const VALUE_SOURCE_LOCALE = 'en-US'
 
+/** 兜底目标语言：Registry 读取失败时使用（当前 5 个未启用语言） */
 export const TARGET_LOCALES = ['es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR']
 
 function readJson(file) {
@@ -73,12 +76,42 @@ function listModules(localesDir, locale) {
         .sort()
 }
 
-function main() {
+/**
+ * 解析目标语言：只取未启用语言；`--force` 才允许覆盖已启用语言（RG-W5）。
+ */
+export async function resolveTargetLocales(force = false) {
+    try {
+        const registry = await loadLocaleRegistry()
+        const definitions = registry.LOCALE_REGISTRY.map((item) => ({
+            code: String(item.code),
+            enabled: item.enabled === true,
+        }))
+        const disabled = definitions.filter((item) => !item.enabled).map((item) => item.code)
+        if (force) {
+            return { targets: definitions.map((item) => item.code), skippedEnabled: [] }
+        }
+        return {
+            targets: disabled.length > 0 ? disabled : TARGET_LOCALES,
+            skippedEnabled: definitions.filter((item) => item.enabled).map((item) => item.code),
+        }
+    } catch (error) {
+        console.warn(`[i18n] 无法读取 Locale Registry（${error instanceof Error ? error.message : String(error)}），回退到内置目标语言`)
+        return { targets: TARGET_LOCALES, skippedEnabled: [] }
+    }
+}
+
+async function main() {
     const rootDir = resolve(import.meta.dirname, '../..')
     const localesDir = resolve(rootDir, 'i18n', 'locales')
+    const force = process.argv.includes('--force')
+    const { targets, skippedEnabled } = await resolveTargetLocales(force)
     const written = []
 
-    for (const locale of TARGET_LOCALES) {
+    if (skippedEnabled.length > 0) {
+        console.log(`[i18n] 跳过已启用语言（避免覆盖真实译文）：${skippedEnabled.join(', ')}；如确需覆盖请加 --force`)
+    }
+
+    for (const locale of targets) {
         const targetDir = resolve(localesDir, locale)
         if (!existsSync(targetDir)) {
             mkdirSync(targetDir, { recursive: true })
@@ -99,9 +132,9 @@ function main() {
         }
     }
 
-    console.log(`[i18n] 已生成占位骨架：${written.length} 个文件（${TARGET_LOCALES.join(', ')}）`)
+    console.log(`[i18n] 已生成占位骨架：${written.length} 个文件（${targets.join(', ')}）`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
-    main()
+    await main()
 }

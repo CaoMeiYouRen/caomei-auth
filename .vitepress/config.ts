@@ -12,6 +12,9 @@ export default defineConfig({
     cleanUrls: true,
     // 不会因为死链而导致构建失败
     ignoreDeadLinks: true,
+    /* artifacts/ 是本地审查记录（gitignored），不参与文档站构建：
+     * 其中的尖括号占位（如 `<commit>`）会被当成 Vue 模板标签导致构建失败 */
+    srcExclude: ['artifacts/**'],
     // Markdown 配置
     markdown: {
         lineNumbers: true,

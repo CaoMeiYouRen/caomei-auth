@@ -4,6 +4,7 @@ import { authClient } from '@/lib/auth-client'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
 
 export function useSsoLoginFlow() {
+    const localePath = useLocalePath()
     const toast = useToast()
     const route = useRoute()
     const t = useI18nText()
@@ -55,8 +56,8 @@ export function useSsoLoginFlow() {
 
             const result = await authClient.signIn.sso({
                 email: emailForm.value.email,
-                callbackURL: '/profile',
-                errorCallbackURL: '/sso-login?error=sso_failed',
+                callbackURL: localePath('/profile'),
+                errorCallbackURL: localePath({ path: '/sso-login', query: { error: 'sso_failed' } }),
             })
 
             if (result.error) {
@@ -78,8 +79,8 @@ export function useSsoLoginFlow() {
 
             const result = await authClient.signIn.sso({
                 domain: domainForm.value.domain,
-                callbackURL: '/profile',
-                errorCallbackURL: '/sso-login?error=sso_failed',
+                callbackURL: localePath('/profile'),
+                errorCallbackURL: localePath({ path: '/sso-login', query: { error: 'sso_failed' } }),
             })
 
             if (result.error) {
@@ -99,8 +100,8 @@ export function useSsoLoginFlow() {
 
             const result = await authClient.signIn.sso({
                 organizationSlug: orgForm.value.organizationSlug,
-                callbackURL: '/profile',
-                errorCallbackURL: '/sso-login?error=sso_failed',
+                callbackURL: localePath('/profile'),
+                errorCallbackURL: localePath({ path: '/sso-login', query: { error: 'sso_failed' } }),
             })
 
             if (result.error) {
@@ -120,8 +121,8 @@ export function useSsoLoginFlow() {
 
             const result = await authClient.signIn.sso({
                 providerId: providerForm.value.providerId,
-                callbackURL: '/profile',
-                errorCallbackURL: '/sso-login?error=sso_failed',
+                callbackURL: localePath('/profile'),
+                errorCallbackURL: localePath({ path: '/sso-login', query: { error: 'sso_failed' } }),
             })
 
             if (result.error) {
@@ -141,8 +142,8 @@ export function useSsoLoginFlow() {
 
             const result = await authClient.signIn.sso({
                 providerId: provider.providerId,
-                callbackURL: '/profile',
-                errorCallbackURL: '/sso-login?error=sso_failed',
+                callbackURL: localePath('/profile'),
+                errorCallbackURL: localePath({ path: '/sso-login', query: { error: 'sso_failed' } }),
             })
 
             if (result.error) {

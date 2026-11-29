@@ -45,13 +45,13 @@ sudo security add-trusted-cert -d -r trustRoot \
   -k /Library/Keychains/System.keychain local-cert.pem
 ```
 
-把 `auth.local` 指到本机（`/etc/hosts`），再用 Nginx 或 Caddy 以该证书反代到 `127.0.0.1:3000`。
+把 `auth.local` 指到本机（`/etc/hosts`），再用 Nginx 或 Caddy 以该证书反代到 `127.0.0.1:3000`；采用本方案时，下文表格里的 `NUXT_PUBLIC_AUTH_BASE_URL` 与 Redirect URI 都要写成 `https://auth.local`（与方案一的主机名保持一致，二选一，不要混用）。
 
 ## 需要同步修改的配置
 
 | 位置 | 项 | 说明 |
 | :--- | :--- | :--- |
-| 环境变量 | `NUXT_PUBLIC_AUTH_BASE_URL` / `NUXT_PUBLIC_SITE_URL` | 改为 `https://auth.localhost`，否则 OAuth 发现文档与回调拼出的地址仍是 http |
+| 环境变量 | `NUXT_PUBLIC_AUTH_BASE_URL` | 改为 `https://auth.localhost`，否则 OAuth 发现文档与回调拼出的地址仍是 http（应用只读取该变量；`NUXT_PUBLIC_SITE_URL` 仅视觉测试使用，运行期不消费） |
 | 管理端 | 应用的 Redirect URI | 必须与上面改后的地址一致，否则 `redirect_uri` 校验失败 |
 | 浏览器 | 信任本地证书 | 未信任时授权页的 fetch / 回调都会被拦截 |
 
@@ -63,4 +63,4 @@ sudo security add-trusted-cert -d -r trustRoot \
 
 - **`invalid_request` 且回调是 http 回环**：说明仍在用 `web` 客户端 + http 回环，按本页改用 https 域名或 native 客户端。
 - **证书不受信**：先确认 `caddy trust` 或系统信任库已包含该证书；无痕窗口可避免缓存旧证书。
-- **回调 404**：检查 `NUXT_PUBLIC_AUTH_BASE_URL` 与 Redirect URI 是否都改成了 https 域名。
+- **回调 404**：检查 `NUXT_PUBLIC_AUTH_BASE_URL` 与 Redirect URI 是否都改成了同一个 https 域名（`auth.localhost` 与 `auth.local` 不要混用）。

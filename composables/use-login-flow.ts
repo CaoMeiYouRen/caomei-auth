@@ -35,6 +35,7 @@ function getFirstZodError(
 }
 
 export function useLoginFlow() {
+    const localePath = useLocalePath()
     const captchaEnabled = useCaptchaEnabled()
     const config = useRuntimeConfig().public
     const route = useRoute()
@@ -243,7 +244,7 @@ export function useLoginFlow() {
             if (redirect) {
                 navigateToWithDelay(redirect, 600)
             } else {
-                navigateAfterLoginWithDelay(600)
+                navigateAfterLoginWithDelay(600, localePath)
             }
         } catch (error: any) {
             twoFactorError.value = resolveTwoFactorErrorMessage(error.code, error.message, t)
@@ -294,7 +295,7 @@ export function useLoginFlow() {
                 }
 
                 toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.common.redirectHome'), duration: 2000 })
-                navigateAfterLoginWithDelay(600)
+                navigateAfterLoginWithDelay(600, localePath)
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : t('auth.common.loginError')
                 toast.danger({ title: t('auth.common.loginFailed'), description: errorMessage, duration: 5000 })
@@ -332,7 +333,7 @@ export function useLoginFlow() {
                 }
                 toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.common.redirectHome'), duration: 2000 })
 
-                navigateAfterLoginWithDelay(200)
+                navigateAfterLoginWithDelay(200, localePath)
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : t('auth.common.loginError')
                 toast.danger({ title: t('auth.common.loginFailed'), description: errorMessage, duration: 2000 })
@@ -381,7 +382,7 @@ export function useLoginFlow() {
                 }
 
                 toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.common.redirectHome'), duration: 2000 })
-                navigateAfterLoginWithDelay(600)
+                navigateAfterLoginWithDelay(600, localePath)
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : t('auth.common.loginError')
                 toast.danger({ title: t('auth.common.loginFailed'), description: errorMessage, duration: 2000 })
@@ -398,7 +399,7 @@ export function useLoginFlow() {
             }
 
             toast.success({ title: t('auth.login.anonymousSuccess'), description: t('auth.common.redirectHome'), duration: 2000 })
-            navigateAfterLoginWithDelay(600)
+            navigateAfterLoginWithDelay(600, localePath)
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : t('auth.login.anonymousError')
             toast.danger({ title: t('auth.login.anonymousFailed'), description: errorMessage, duration: 5000 })
@@ -426,7 +427,7 @@ export function useLoginFlow() {
                 throw new Error(result?.error?.message || t('auth.login.socialFailed', { name }))
             }
             toast.success({ title: t('auth.login.socialLoggingIn', { name }), description: t('auth.login.socialRedirect'), duration: 2000 })
-            navigateAfterLoginWithDelay(600)
+            navigateAfterLoginWithDelay(600, localePath)
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : t('auth.login.socialError', { name })
             toast.danger({ title: t('auth.login.socialFailed', { name }), description: errorMessage, duration: 5000 })

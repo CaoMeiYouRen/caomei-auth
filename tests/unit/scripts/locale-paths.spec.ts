@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { compareWithBaseline, findLiteralPaths, isIgnoredTarget, scan } from '../../../scripts/quality/check-locale-paths.mjs'
+import { compareWithBaseline, findLiteralPaths, isIgnoredTarget, MIN_FILES_SCANNED, scan, SCAN_ROOTS } from '../../../scripts/quality/check-locale-paths.mjs'
 
 /**
  * 阶段 20 M1.2：站内字面路径扫描与基线比较。
@@ -32,6 +32,35 @@ describe('scripts/quality/check-locale-paths', () => {
         expect(findLiteralPaths('navigateTo(\'/api/security/change-email\')')).toEqual([])
     })
 
+    /* RG-B1 回归：别名与第三方回调字段必须被检出，防止再次漏报 */
+    it('识别项目内的跳转别名与第三方回调字段', () => {
+        const content = [
+            'navigateHandler(\'/profile\')',
+            'navigateHandler(\'/admin/users\')',
+            'callbackURL: \'/profile\',',
+            'errorCallbackURL: \'/sso-login?error=sso_failed\',',
+            'redirectTo: \'/login\',',
+        ].join('\n')
+
+        const targets = findLiteralPaths(content).map((hit) => hit.target)
+        expect(targets).toEqual([
+            '/profile',
+            '/admin/users',
+            '/profile',
+            '/sso-login?error=sso_failed',
+            '/login',
+        ])
+    })
+
+    it('非跳转语义的字段不误报（图片、图标、静态资源）', () => {
+        const content = [
+            'image: \'/logo.png\',',
+            'icon: \'/favicon.ico\',',
+            'callbackURL: \'https://example.com/cb\',',
+        ].join('\n')
+        expect(findLiteralPaths(content)).toEqual([])
+    })
+
     it('已包在 localePath 的调用不重复计数', () => {
         const content = '<NuxtLink :to="localePath(\'/login\')">x</NuxtLink>'
         expect(findLiteralPaths(content)).toEqual([])
@@ -45,6 +74,11 @@ describe('scripts/quality/check-locale-paths', () => {
 
         const { counts } = scan(root, ['pages'])
         expect(counts).toEqual({ 'pages/a.vue': 1 })
+    })
+
+    it('扫描根包含根级 error.vue，并设有文件数下限', () => {
+        expect(SCAN_ROOTS).toContain('error.vue')
+        expect(MIN_FILES_SCANNED).toBeGreaterThan(0)
     })
 
     it('基线只拦新增文件与数量增加', () => {

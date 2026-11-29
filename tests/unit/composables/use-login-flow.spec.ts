@@ -52,6 +52,13 @@ const { routeRef } = vi.hoisted(() => ({
 
 mockNuxtImport('useRoute', () => () => routeRef)
 mockNuxtImport('useFetch', () => useFetchMock)
+mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
+    if (typeof to === 'string') {
+        return to
+    }
+    const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
+    return `${to.path}${query ? `?${query}` : ''}`
+})
 vi.mock('#build/fetch.mjs', () => ({
     $fetch: fetchMock,
 }))
@@ -430,7 +437,7 @@ describe('useLoginFlow', () => {
         expect(verifyTotp).toHaveBeenCalledWith({ code: '123456', trustDevice: true })
         expect(show2FADialog.value).toBe(false)
         expect(verifying2FA.value).toBe(false)
-        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600)
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600, expect.any(Function))
 
         twoFactorCode.value = '654321'
         activeAuthTab.value = 1
@@ -485,7 +492,7 @@ describe('useLoginFlow', () => {
         await loginWithSocial({ provider: 'anonymous', name: '匿名', enabled: true } as any)
 
         expect(anonymousMock).toHaveBeenCalled()
-        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600)
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(600, expect.any(Function))
     })
 
     it('reports social login failure', async () => {

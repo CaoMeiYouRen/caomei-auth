@@ -1,7 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ref } from 'vue'
+import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { useQuickLoginFlow } from '@/composables/use-quick-login-flow'
 import { authClient } from '@/lib/auth-client'
+
+mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
+    if (typeof to === 'string') {
+        return to
+    }
+    const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
+    return `${to.path}${query ? `?${query}` : ''}`
+})
 
 vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-text'))
 // Mock dependencies

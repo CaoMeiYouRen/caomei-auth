@@ -4,6 +4,14 @@ import { navigateTo, useFetch } from '#imports'
 type NavigateHandler = typeof navigateTo
 type UseFetchHandler = typeof useFetch
 
+/**
+ * 站内路径解析器：默认恒等，入口（composable）传入 `useLocalePath()` 的结果，
+ * 保证非默认语言下跳转带语言前缀（RG-B1）。
+ */
+export type PathResolver = (to: string) => string
+
+const identityPathResolver: PathResolver = (to) => to
+
 let navigateHandler: NavigateHandler = navigateTo
 let useFetchHandler: UseFetchHandler = useFetch
 
@@ -29,7 +37,7 @@ export function resetNavigationDeps() {
  * 登录后的统一跳转逻辑
  * 如果是管理员，跳转到管理后台；否则跳转到个人中心
  */
-export async function navigateAfterLogin() {
+export async function navigateAfterLogin(resolvePath: PathResolver = identityPathResolver) {
     try {
         // 获取当前用户会话
         const { data: session } = await authClient.useSession(useFetchHandler)
@@ -37,15 +45,15 @@ export async function navigateAfterLogin() {
         // 检查用户是否为管理员
         if (session.value?.user?.role?.includes('admin')) {
             // 管理员跳转到用户管理页
-            navigateHandler('/admin/users')
+            navigateHandler(resolvePath('/admin/users'))
         } else {
             // 普通用户跳转到个人中心
-            navigateHandler('/profile')
+            navigateHandler(resolvePath('/profile'))
         }
     } catch (error) {
         // 如果获取会话失败，默认跳转到个人中心
         console.warn('获取用户会话失败，使用默认跳转:', error)
-        navigateHandler('/profile')
+        navigateHandler(resolvePath('/profile'))
     }
 }
 
@@ -53,9 +61,9 @@ export async function navigateAfterLogin() {
  * 带延迟的登录后跳转
  * @param delay 延迟时间（毫秒），默认 1200ms
  */
-export function navigateAfterLoginWithDelay(delay: number = 1200) {
+export function navigateAfterLoginWithDelay(delay: number = 1200, resolvePath: PathResolver = identityPathResolver) {
     setTimeout(() => {
-        navigateAfterLogin()
+        void navigateAfterLogin(resolvePath)
     }, delay)
 }
 

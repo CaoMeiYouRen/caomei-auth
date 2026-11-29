@@ -58,7 +58,16 @@ vi.mock('#app/nuxt', async (importOriginal) => {
     }
 })
 mockNuxtImport('navigateTo', () => mockNavigateTo)
-mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
+const mockLocalePath = vi.fn((to: string | { path: string, query?: Record<string, unknown> }) => {
+    if (typeof to === 'string') {
+        return `/en-US${to}`
+    }
+    const query = Object.entries(to.query ?? {})
+        .map(([key, value]) => `${key}=${String(value)}`)
+        .join('&')
+    return `/en-US${to.path}${query ? `?${query}` : ''}`
+})
+mockNuxtImport('useLocalePath', () => () => mockLocalePath)
 
 describe('useForgotPasswordFlow', () => {
     let toastMocks: any
@@ -204,8 +213,10 @@ describe('useForgotPasswordFlow', () => {
             expect(toastMocks.success).toHaveBeenCalled()
 
             vi.advanceTimersByTime(1600)
-            /* 阶段 20：改为 localePath({ path, query })，避免手工拼接丢语言前缀 */
-            expect(mockNavigateTo).toHaveBeenCalledWith({ path: '/login', query: { mode: 'email' } })
+            /* 阶段 20 / RG-W7：断言 localePath 的入参形态，并断言最终跳转地址真的带上了语言前缀
+             * （LocalePathFunction 恒返回 string，不能断言 navigateTo 收到对象） */
+            expect(mockLocalePath).toHaveBeenCalledWith({ path: '/login', query: { mode: 'email' } })
+            expect(mockNavigateTo).toHaveBeenCalledWith('/en-US/login?mode=email')
         })
 
         it('should handle reset password error', async () => {

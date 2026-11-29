@@ -164,6 +164,9 @@ jobs:
       - name: Check i18n governance
         run: pnpm run i18n:check
 
+      - name: Check in-repo absolute paths
+        run: pnpm run locale-paths:check
+
       - name: Typecheck
         run: pnpm run typecheck
 
