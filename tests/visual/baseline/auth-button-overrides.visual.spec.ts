@@ -36,6 +36,11 @@ for (const theme of ['light', 'dark'] as const) {
         await applyTheme(page, theme)
         await page.goto('/login', { waitUntil: 'domcontentloaded' })
         await waitForVisualStable(page)
+        if (theme === 'dark') {
+            await expect(page.locator('html')).toHaveClass(/dark/u)
+        } else {
+            await expect(page.locator('html')).not.toHaveClass(/dark/u)
+        }
 
         const socialButton = page.locator('.social-login .social-btn').first()
         await expect(socialButton).toBeVisible()
@@ -60,6 +65,11 @@ for (const theme of ['light', 'dark'] as const) {
         await applyTheme(page, theme)
         await page.goto('/login', { waitUntil: 'domcontentloaded' })
         await waitForVisualStable(page)
+        if (theme === 'dark') {
+            await expect(page.locator('html')).toHaveClass(/dark/u)
+        } else {
+            await expect(page.locator('html')).not.toHaveClass(/dark/u)
+        }
 
         const button = page.locator('.theme-toggle button')
         await expect(button).toBeVisible()
