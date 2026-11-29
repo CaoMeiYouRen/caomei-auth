@@ -7,7 +7,7 @@
 | 大条目 | 交付 | 提交 |
 | :--- | :--- | :--- |
 | M1 站内路径门禁与迁移（①） | `check-locale-paths.mjs`（六类写法、排除 `/api`/静态/外部/锚点、文件→数量基线、`--update`）+ 初始基线（19 文件 / 45 处）；`pnpm locale-paths:check` 接入 `test.yml` + 5 例单测；页面（9 文件 15 处）、后台与日志面板（2 文件 9 处）、composable（8 文件 21 处）三批迁移，基线归零；i18n 规范 §12 | `89a8a9e`、`7125f05`、`4815d24`、`630f614`、`c05c8e2`、`fa63fe7`、`fd1e781` |
-| M2 i18n 结构与占位（②） | 5 语 × 18 模块 = 90 个占位文件（`TODO:` + en-US 文案，键与 zh-CN 同构）；生成器 `scaffold-placeholder-locales.mjs`；逐值占位 + 键同构 + Registry 未启用断言；i18n 规范 §13 | `5c6bd4c`、`e87b5c3` |
+| M2 i18n 结构与占位（②） | 5 语 × 18 模块 = 90 个占位文件（`TODO:` + en-US 文案，键与 zh-CN 同构）；生成器 `scaffold-placeholder-locales.mjs`；逐值占位 + 键同构 + Registry 未启用断言；i18n 规范 §13 | `5c6bd4c`、`e87b5c3`、`4551b2f` |
 | M3 OAuth 回环文档补强（④） | `docs/deployment/local-https.md`（Caddy / 自签证书两方案、需同步的三处配置、排查）；部署索引与侧边栏入口；安全规范补 `allowInsecureRedirectUri` 默认关闭口径；API 文档交叉引用 | `6b6f67a` |
 | M4 阶段收口 | 归档分片、索引、roadmap、收口记录 | 收口提交 |
 
@@ -19,7 +19,7 @@
 - 覆盖率：Statements 79.29%（+0.22）/ Branch 66.29%（+0.03）/ Functions 72.78%（0.00）/ Lines 79.5%（+0.23）；`coverage:check` 通过。
 - i18n：`i18n:check` 全链路通过（含 45 例 i18n 门禁：缺键、同构、台账、回退、硬编码、lint）。
 - 重复代码与文件规模通过；`build`（2m37）与 `docs:build`（30s）、`docs:anchors`（175 文件）通过；视觉 389 用例通过。
-- 提交：11 个条目提交 + 1 个收口提交。
+- 提交：12 个条目提交 + 1 个收口提交（M2.2 的类型断言修复单独成提交）。
 
 ## 3. Review Gate 轮次
 
