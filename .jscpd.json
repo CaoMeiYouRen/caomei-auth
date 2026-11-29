@@ -18,7 +18,8 @@
         "**/logs/**",
         "**/*.d.ts",
         "**/*.min.js",
-        "**/*.map"
+        "**/*.map",
+        "**/i18n/locales/**"
     ],
     "minLines": 5,
     "minTokens": 50,
