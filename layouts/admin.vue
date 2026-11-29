@@ -34,7 +34,7 @@
                     </h3>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.users') : ''">
                         <NuxtLink
-                            to="/admin/users"
+                            :to="localePath('/admin/users')"
                             class="nav-item"
                             active-class="active"
                             :aria-label="t('app.admin.nav.users')"
@@ -45,7 +45,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.applications') : ''">
                         <NuxtLink
-                            to="/admin/oauth/applications"
+                            :to="localePath('/admin/oauth/applications')"
                             class="nav-item"
                             active-class="active"
                             :aria-label="t('app.admin.nav.applications')"
@@ -56,7 +56,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.sso') : ''">
                         <NuxtLink
-                            to="/admin/sso/providers"
+                            :to="localePath('/admin/sso/providers')"
                             class="nav-item"
                             active-class="active"
                             :aria-label="t('app.admin.nav.sso')"
@@ -67,7 +67,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.registration') : ''">
                         <NuxtLink
-                            to="/admin/registration"
+                            :to="localePath('/admin/registration')"
                             class="nav-item"
                             active-class="active"
                             :aria-label="t('app.admin.nav.registration')"
@@ -78,7 +78,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.logs') : ''">
                         <NuxtLink
-                            to="/admin/logs"
+                            :to="localePath('/admin/logs')"
                             class="nav-item"
                             active-class="active"
                             :aria-label="t('app.admin.nav.logs')"
@@ -95,7 +95,7 @@
                     </h3>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.profile') : ''">
                         <NuxtLink
-                            to="/profile"
+                            :to="localePath('/profile')"
                             class="nav-item"
                             :aria-label="t('app.admin.nav.profile')"
                         >
@@ -105,7 +105,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.myApps') : ''">
                         <NuxtLink
-                            to="/oauth/clients"
+                            :to="localePath('/oauth/clients')"
                             class="nav-item"
                             :aria-label="t('app.admin.nav.myApps')"
                         >
@@ -128,7 +128,7 @@
                     </BaseTooltip>
                     <BaseTooltip side="right" :content="navCollapsed ? t('app.admin.nav.home') : ''">
                         <NuxtLink
-                            to="/"
+                            :to="localePath('/')"
                             class="nav-item"
                             :aria-label="t('app.admin.nav.home')"
                         >
@@ -163,6 +163,7 @@
 import { useNoIndex } from '@/composables/utils/use-no-index'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 useNoIndex()
 
 // 侧边栏收缩状态管理

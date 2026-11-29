@@ -156,7 +156,7 @@
             <template #cell-userId="{row}">
                 <NuxtLink
                     v-if="row.userId"
-                    :to="`/admin/users?userId=${encodeURIComponent(row.userId)}`"
+                    :to="localePath({path: '/admin/users', query: {userId: row.userId}})"
                     class="user-link"
                     :title="row.userId"
                 >
@@ -202,6 +202,8 @@ import {
 } from '@/utils/shared/login-events'
 import type { LoginEventView } from '@/utils/shared/api-schemas'
 import { loginEventChannelLabelKey, loginEventResultLabelKey, loginEventTypeLabelKey } from '@/utils/web/login-event-labels'
+
+const localePath = useLocalePath()
 
 const { t } = useI18n()
 const { formatDateTimeShort } = useLocaleDate()
