@@ -138,14 +138,14 @@
 }
 
 /*
- * 组件库 1.4.0 的 `.caomei-button[data-v-*]` 为双类特异性，与项目 `.caomei-button.social-btn`
- * 相同且后加载，会把 `display: flex` 改回 `inline-flex`（末项 margin 不再塌陷，卡片高 8px），
- * 也会覆盖项目边框色；因此这两项需 `!important` 才能保留认证页 / 个人中心既有观感。
+ * 组件库 1.5.0 起未启用内建提示的 `CaomeiButton` 根节点即 `<button>`，本项目规则经 scoped
+ * 属性获得 `.caomei-button.social-btn[data-v-*]`（三选择器）特异性，可稳定压过库内双选择器
+ * 基线，无需再用 `!important`。
  */
 .caomei-button.social-btn {
-    border: 1px solid $secondary-bg !important;
+    border: 1px solid $secondary-bg;
     background-color: $background-light;
-    display: flex !important;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
@@ -163,13 +163,17 @@
         color: #{$dark-secondary};
     }
 
-    .form-group .social-btn,
-    .social-btn {
-        background-color: #{$dark-background-light} !important;
-        border-color: #{$dark-border-color} !important;
+    .form-group .caomei-button.social-btn,
+    .caomei-button.social-btn {
+        background-color: #{$dark-background-light};
+        border-color: #{$dark-border-color};
         color: #{$dark-secondary};
     }
 
+    /*
+     * 库内 secondary hover 规则为「双类 + 两个伪类」（0,4,0），项目 scoped hover 只有 0,3,0，
+     * 同值层级下无法稳定压过；这一条保留 `!important`，其余声明已由三选择器层级承接。
+     */
     .form-group .social-btn:hover,
     .social-btn:hover {
         background-color: #{$dark-border-color} !important;

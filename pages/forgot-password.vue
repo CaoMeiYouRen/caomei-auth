@@ -278,28 +278,8 @@ const {
     align-items: center;
 }
 
-.btn {
-    width: 100%;
-    padding: 0.75rem 0;
-    font-weight: 500;
-    font-size: 1rem;
-    text-align: center;
-    border-radius: 8px;
-}
-
-.btn-primary {
-    width: 100%;
-    min-height: 44px;
-    color: $background-light !important;
-    background-color: $primary !important;
-    border: none !important;
-    box-shadow: none;
-    transition: background 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: $primary-dark !important;
-}
+/* `.btn` / `.btn-primary` 由 `styles/_form.scss` 经 Vite `additionalData` 注入到每个 scoped 块，
+ * 本地与全局完全等值的副本已删除，避免误判为独立覆盖源。 */
 
 .toggle-login {
     margin-top: 1.5rem;
