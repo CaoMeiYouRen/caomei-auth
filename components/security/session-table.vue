@@ -242,7 +242,7 @@ defineEmits<{
     margin-top: 1rem;
     justify-content: flex-end;
 
-    :deep(.btn) {
+    .btn {
         max-width: 180px;
     }
 }
@@ -279,7 +279,7 @@ defineEmits<{
             .device-action-col {
                 justify-content: flex-start;
 
-                :deep(.btn) {
+                .btn {
                     width: auto;
                 }
             }

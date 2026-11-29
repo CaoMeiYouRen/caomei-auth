@@ -56,7 +56,7 @@ const iconClass = computed(() => (effectiveDark.value ? 'mdi-weather-night' : 'm
     height: 44px;
 
     /* caomei-ui 1.4.0：CaomeiButton 根节点被内建提示包装层截断 scoped id，组件根样式改由祖先 :deep 命中 */
-    :deep(.caomei-button) {
+    .caomei-button {
         /* 用组件库文档化的覆盖钩子，保证 hover / active 由同一来源派生（避免 primary hover 覆盖成同色） */
         --caomei-button-bg: #fff;
         --caomei-button-fg: #{$primary};
@@ -72,12 +72,12 @@ const iconClass = computed(() => (effectiveDark.value ? 'mdi-weather-night' : 'm
         transition: all 0.3s ease;
     }
 
-    &:hover :deep(.caomei-button) {
+    &:hover .caomei-button {
         transform: translateY(-2px);
         box-shadow: 0 6px 16px rgb(0 0 0 / 0.24);
     }
 
-    :deep(.caomei-button):focus-visible {
+    .caomei-button:focus-visible {
         outline: 2px solid $primary;
         outline-offset: 2px;
     }
@@ -89,14 +89,14 @@ const iconClass = computed(() => (effectiveDark.value ? 'mdi-weather-night' : 'm
 
 @include dark-mode {
     .theme-toggle {
-        :deep(.caomei-button) {
+        .caomei-button {
             --caomei-button-bg: #1f2937;
             --caomei-button-fg: #fbbf24;
 
             box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
         }
 
-        &:hover :deep(.caomei-button) {
+        &:hover .caomei-button {
             box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
         }
     }

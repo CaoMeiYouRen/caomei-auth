@@ -138,7 +138,7 @@ async function onFileSelect(event: Event) {
         border-radius: 50%;
     }
 
-    :deep(.avatar-block__upload) {
+    .avatar-block__upload {
         position: absolute;
         right: 0;
         bottom: 0;

@@ -14,6 +14,7 @@
                         <CaomeiButtonGroup class="login-methods" :group-label="t('auth.login.methodLabel')">
                             <BaseTooltip v-if="usernameEnabled" :content="t('auth.login.methodUsernameTip')">
                                 <CaomeiButton
+                                    wrap
                                     :variant="activeTab === 'username' ? 'primary' : 'secondary'"
                                     :aria-pressed="activeTab === 'username'"
                                     @click="changeMode('username')"
@@ -26,6 +27,7 @@
                             </BaseTooltip>
                             <BaseTooltip :content="t('auth.login.methodEmailTip')">
                                 <CaomeiButton
+                                    wrap
                                     :variant="activeTab === 'email' ? 'primary' : 'secondary'"
                                     :aria-pressed="activeTab === 'email'"
                                     @click="changeMode('email')"
@@ -38,6 +40,7 @@
                             </BaseTooltip>
                             <BaseTooltip v-if="phoneEnabled" :content="t('auth.login.methodPhoneTip')">
                                 <CaomeiButton
+                                    wrap
                                     :variant="activeTab === 'phone' ? 'primary' : 'secondary'"
                                     :aria-pressed="activeTab === 'phone'"
                                     @click="changeMode('phone')"
@@ -217,6 +220,7 @@
                             :content="provider.tooltip"
                         >
                             <CaomeiButton
+                                wrap
                                 class="social-btn"
                                 :style="{'--social-color': provider.color}"
                                 variant="secondary"
@@ -318,23 +322,18 @@ const {
 }
 
 // 社交按钮品牌色：按 CSS 变量切换，避免 SSR 依赖系统主题
-// caomei-ui 1.4.0：CaomeiButton 根节点的 scoped id 被内建 tooltip 包装层截断，改用祖先 + :deep 命中
-.social-login :deep(.social-btn) {
+.social-login .social-btn {
     color: var(--social-color);
 }
 
 @include dark-mode {
     /* 暗色下沿用中性前景色（与既有基线一致），避免深色品牌色在深底上不可读 */
-    .social-login :deep(.social-btn) {
+    .social-login .social-btn {
         color: #{$dark-secondary};
     }
 }
 
-/* 长语言（ja / ko）下标签组与社交按钮不能被 1.4.0 的 nowrap 内容截断，恢复可换行语义 */
-.login-btn :deep(.caomei-button__content),
-.social-login :deep(.caomei-button__content) {
-    white-space: normal;
-}
+/* 长语言（ja / ko）标签用 1.5.0 的 `wrap` 开关换行，避免 nowrap 内容把卡片撑宽 */
 
 /*
  * 窄屏登录方式 Tab：caomei-ui 1.4.0 在 ≤1024 把 ButtonGroup 收敛为组内横向滚动，
@@ -351,7 +350,10 @@ const {
         width: 100%;
     }
 
-    .login-btn :deep(.caomei-button) {
+    .login-btn .caomei-button {
+        /* 3 列窄单元格里 "Username" 这类无空格单词只能断行，否则会被 ellipsis 截断 */
+        --caomei-button-wrap-line-height: 1.2;
+
         width: 100%;
         height: auto;
         min-height: var(--caomei-control-height-md);
@@ -360,16 +362,11 @@ const {
         font-size: 0.875rem;
         line-height: 1.2;
     }
-
-    /* 3 列窄单元格里 "Username" 这类无空格单词只能断行，否则会被 ellipsis 截断 */
-    .login-btn :deep(.caomei-button__content) {
-        overflow-wrap: anywhere;
-    }
 }
 
 // 添加媒体查询优化小屏幕显示
 @media (width <= 320px) {
-    .login-btn :deep(.caomei-button) {
+    .login-btn .caomei-button {
         padding: 0.5rem;
         font-size: 0.75rem;
     }
@@ -513,28 +510,8 @@ const {
     color: $secondary-light;
 }
 
-.btn {
-    width: 100%;
-    padding: 0.75rem 0;
-    font-weight: 500;
-    font-size: 1rem;
-    text-align: center;
-    border-radius: 8px;
-}
-
-.btn-primary {
-    width: 100%;
-    min-height: 44px;
-    color: $background-light !important;
-    background-color: $primary !important;
-    border: none !important;
-    box-shadow: none;
-    transition: background 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: $primary-dark !important;
-}
+/* `.btn` / `.btn-primary` 由 `styles/_form.scss` 经 Vite `additionalData` 注入到每个 scoped 块，
+ * 本地与全局完全等值的副本已删除，避免误判为独立覆盖源。 */
 
 .switch-btn {
     width: 100%;

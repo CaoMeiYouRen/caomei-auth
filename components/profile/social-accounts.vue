@@ -102,7 +102,7 @@ const getProviderColor = (provider: string) => {
         color: #fff;
     }
 
-    :deep(.social-btn) {
+    .social-btn {
         margin-bottom: 0.2rem;
     }
 }

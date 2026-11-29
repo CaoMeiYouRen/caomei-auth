@@ -168,7 +168,7 @@ const security = reactive(useSecuritySettings())
     justify-content: flex-end;
     margin-bottom: 0.5rem;
 
-    :deep(.btn-link) {
+    .btn-link {
         flex: 0 1 auto;
     }
 }
@@ -357,7 +357,7 @@ const security = reactive(useSecuritySettings())
     justify-content: flex-end;
     margin-bottom: 0.5rem;
 
-    :deep(.btn-link) {
+    .btn-link {
         flex: 0 1 auto;
     }
 }
@@ -435,7 +435,7 @@ const security = reactive(useSecuritySettings())
     margin-top: 1rem;
     justify-content: flex-end;
 
-    :deep(.btn) {
+    .btn {
         max-width: 180px;
     }
 }

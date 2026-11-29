@@ -358,7 +358,7 @@ const {
     }
 
     .provider-action {
-        :deep(.caomei-button) {
+        .caomei-button {
             width: 100%;
         }
     }
