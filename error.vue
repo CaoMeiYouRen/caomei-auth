@@ -62,6 +62,7 @@ const props = defineProps({
 
 const router = useRouter()
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 const view = computed(() => resolveErrorView({
     statusCode: props.error?.statusCode || 404,
@@ -70,10 +71,10 @@ const view = computed(() => resolveErrorView({
 }, t))
 
 function goHome() {
-    navigateTo('/')
+    navigateTo(localePath('/'))
 }
 function goBack() {
-    window.history.length > 1 ? router.back() : navigateTo('/')
+    window.history.length > 1 ? router.back() : navigateTo(localePath('/'))
 }
 </script>
 

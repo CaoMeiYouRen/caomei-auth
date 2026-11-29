@@ -49,6 +49,13 @@ vi.mock('@/composables/core/use-form', () => ({
 
 mockNuxtImport('useI18n', () => () => ({ t: useI18nText(), locale: { value: 'zh-CN' } }))
 mockNuxtImport('$fetch', () => fetchMock)
+mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
+    if (typeof to === 'string') {
+        return to
+    }
+    const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
+    return `${to.path}${query ? `?${query}` : ''}`
+})
 
 const SlotStub = { template: '<div><slot /></div>' }
 const InputStub = { template: '<input />' }

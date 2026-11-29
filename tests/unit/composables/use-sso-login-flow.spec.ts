@@ -31,6 +31,13 @@ vi.mock('vue', async (importOriginal) => {
 // Stub globals
 const useRouteMock = vi.hoisted(() => vi.fn())
 mockNuxtImport('useRoute', () => useRouteMock)
+mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
+    if (typeof to === 'string') {
+        return to
+    }
+    const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
+    return `${to.path}${query ? `?${query}` : ''}`
+})
 
 const fetchMock = vi.hoisted(() => vi.fn())
 vi.mock('#build/fetch.mjs', () => ({
@@ -90,6 +97,7 @@ describe('useSsoLoginFlow', () => {
 
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             email: 'test@example.com',
+            /* 阶段 20 / RG-B1：回调地址经 localePath 解析；mock 保留 query，值不变 */
             callbackURL: '/profile',
             errorCallbackURL: '/sso-login?error=sso_failed',
         })

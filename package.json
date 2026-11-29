@@ -12,6 +12,7 @@
     "i18n:audit:missing": "node scripts/i18n/audit-locale-keys.mjs --only=missing --fail-on-missing",
     "i18n:audit:duplicates": "node scripts/i18n/audit-duplicate-messages.mjs",
     "i18n:audit:hardcoded": "node scripts/i18n/audit-hardcoded-text.mjs",
+    "i18n:scaffold-placeholders": "node scripts/i18n/scaffold-placeholder-locales.mjs",
     "i18n:audit:hardcoded:update": "node scripts/i18n/audit-hardcoded-text.mjs --update",
     "i18n:check-sync": "node scripts/i18n/check-locale-parity.mjs",
     "i18n:check-provenance": "node scripts/i18n/check-translation-provenance.mjs",

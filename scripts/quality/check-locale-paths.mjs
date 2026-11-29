@@ -24,7 +24,27 @@ import process from 'node:process'
  * 新增文件或数量增加即失败；迁移后运行 `--update` 收紧基线。
  */
 
-export const SCAN_ROOTS = ['pages', 'components', 'layouts', 'composables', 'middleware', 'utils']
+export const SCAN_ROOTS = [
+    'pages',
+    'components',
+    'layouts',
+    'composables',
+    'middleware',
+    'utils',
+    /* 根级错误页也含站内跳转（RG-B1） */
+    'error.vue',
+]
+
+/**
+ * 已知的「跳转入口」：不是 `navigateTo` 本体，但语义等价。
+ *
+ * RG-B1 的教训：只按 `navigateTo` 字面匹配会漏掉项目封装器与第三方回调字段。
+ * 这里显式枚举，新增入口时必须同时补单测。
+ */
+export const JUMP_ALIASES = ['navigateHandler']
+
+/** 语义等价于跳转目标的字段名（第三方 SDK 的回调参数），只认这些键避免误报 */
+export const JUMP_FIELDS = ['callbackURL', 'errorCallbackURL', 'redirectTo', 'returnTo']
 
 /** 允许保留字面路径的文件（如纯服务端跳转、第三方 SDK 配置） */
 export const IGNORED_FILES = new Set()
@@ -42,6 +62,10 @@ const PATTERNS = [
     { name: 'location-href', regex: /window\.location\.href\s*=\s*['`](\/[^'`]*)['`]/gu },
     /* router.push('/login') */
     { name: 'router-push', regex: /router\.push\(\s*['`](\/[^'`]*)['`]/gu },
+    /* 项目内的跳转别名：navigateHandler('/login') */
+    { name: 'jump-alias', regex: /\b(?:navigateHandler)\(\s*['`"](\/[^'`"]*)['`"]/gu },
+    /* 第三方回调字段：callbackURL: '/login'（只认已知跳转语义的键，避免图片等误报） */
+    { name: 'jump-field', regex: /\b(?:callbackURL|errorCallbackURL|redirectTo|returnTo)\s*:\s*['`"](\/[^'`"]*)['`"]/gu },
 ]
 
 export function isIgnoredTarget(path) {
@@ -103,7 +127,8 @@ function collectFiles(rootDir, entries = SCAN_ROOTS) {
 export function scan(rootDir, entries = SCAN_ROOTS) {
     const counts = {}
     const details = []
-    for (const file of collectFiles(rootDir, entries)) {
+    const files = collectFiles(rootDir, entries)
+    for (const file of files) {
         const rel = relative(rootDir, file).replaceAll('\\', '/')
         if (IGNORED_FILES.has(rel)) {
             continue
@@ -117,7 +142,7 @@ export function scan(rootDir, entries = SCAN_ROOTS) {
             details.push({ file: rel, ...hit })
         }
     }
-    return { counts, details }
+    return { counts, details, filesScanned: files.length }
 }
 
 /**
@@ -138,10 +163,24 @@ export function compareWithBaseline(counts, baseline) {
 
 const BASELINE_PATH = 'scripts/quality/locale-paths-baseline.json'
 
+/** 扫描文件数下限：目录改名 / 迁移会让扫描结果归零，门禁不能把「没扫到」当成「没问题」（RG-W8） */
+export const MIN_FILES_SCANNED = 100
+
 function main() {
     const rootDir = resolve(import.meta.dirname, '../..')
     const baselineFile = resolve(rootDir, BASELINE_PATH)
-    const { counts, details } = scan(rootDir)
+
+    const missingRoots = SCAN_ROOTS.filter((entry) => !existsSync(resolve(rootDir, entry)))
+    if (missingRoots.length > 0) {
+        console.error(`[locale-paths] 扫描根缺失：${missingRoots.join('、')}（目录改名或迁移后必须同步更新 SCAN_ROOTS）`)
+        process.exit(1)
+    }
+
+    const { counts, details, filesScanned } = scan(rootDir)
+    if (filesScanned < MIN_FILES_SCANNED) {
+        console.error(`[locale-paths] 只扫描到 ${filesScanned} 个文件（下限 ${MIN_FILES_SCANNED}），疑似扫描根失效，按未通过处理`)
+        process.exit(1)
+    }
     const total = Object.values(counts).reduce((sum, value) => sum + value, 0)
     const isUpdate = process.argv.includes('--update')
 
@@ -179,7 +218,7 @@ function main() {
 
     const files = Object.keys(counts).length
     const baselineTotal = Object.values(baseline.files ?? {}).reduce((sum, value) => sum + value, 0)
-    console.log(`[locale-paths] 门禁通过：当前 ${total} 处（基线 ${baselineTotal} 处 / ${files} 个文件）`)
+    console.log(`[locale-paths] 门禁通过：当前 ${total} 处（基线 ${baselineTotal} 处 / ${files} 个问题文件），扫描 ${filesScanned} 个文件`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {

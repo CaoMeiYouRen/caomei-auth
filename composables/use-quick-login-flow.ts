@@ -27,6 +27,7 @@ function getFirstZodError(
 }
 
 export function useQuickLoginFlow() {
+    const localePath = useLocalePath()
     // 配置
     const config = useRuntimeConfig().public
     const translate = useValidationMessage()
@@ -195,7 +196,7 @@ export function useQuickLoginFlow() {
 
             toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.quickLogin.welcomeBack'), duration: 2000 })
 
-            navigateAfterLoginWithDelay()
+            navigateAfterLoginWithDelay(undefined, localePath)
         } catch (error: any) {
             const message = error.message || t('auth.quickLogin.invalidCode')
             errors.value.emailCode = message
@@ -234,7 +235,7 @@ export function useQuickLoginFlow() {
 
             toast.success({ title: t('auth.common.loginSuccess'), description: t('auth.quickLogin.welcomeBack'), duration: 2000 })
 
-            navigateAfterLoginWithDelay()
+            navigateAfterLoginWithDelay(undefined, localePath)
         } catch (error: any) {
             const message = error.message || t('auth.quickLogin.invalidCode')
             errors.value.phoneCode = message
