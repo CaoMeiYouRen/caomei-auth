@@ -3,7 +3,26 @@
  *
  * 台账 `i18n/translation-provenance.json` 记录非 seo-ready 启用语言的译文来源与审校状态；
  * 本模块把「台账条目集合」与「登记字段」同时对齐 Registry / 模块表，供 `pnpm i18n:check` 调用。
+ * 阶段 21 M4.1 起 `source` / `reviewLevel` / `updatedAt` 为必填：缺失或格式错会直接失败，
+ * 避免台账长期只靠人工自觉。
  */
+
+/**
+ * 允许的译文审校档位（阶段 21 M4.1）。新增档位必须同步 docs/standards/i18n.md §5.1 与单测。
+ * - `machine`：纯机器翻译 draft；
+ * - `machine+glossary`：机器翻译 + 术语表 / 人工术语校订。
+ */
+export const REVIEW_LEVELS = ['machine', 'machine+glossary']
+
+/** `updatedAt` 的严格日历校验：拒绝 2026-02-30 这类格式正确但不存在的日期 */
+export function isValidIsoDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
+        return false
+    }
+    const [year, month, day] = value.split('-').map(Number)
+    const date = new Date(Date.UTC(year, month - 1, day))
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+}
 
 /**
  * @param {object} options
@@ -65,6 +84,18 @@ export function validateTranslationProvenance({ provenance, localeModules, local
             continue
         }
 
+        if (typeof entry.source !== 'string' || entry.source.trim().length === 0) {
+            errors.push(`${code} 的 source 必须为非空字符串`)
+        }
+        if (!REVIEW_LEVELS.includes(entry.reviewLevel)) {
+            errors.push(`${code} 的 reviewLevel 非法（${String(entry.reviewLevel)}）：允许 ${REVIEW_LEVELS.join('、')}`)
+        }
+        if (!isValidIsoDate(entry.updatedAt)) {
+            const shapeValid = typeof entry.updatedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(entry.updatedAt)
+            errors.push(shapeValid
+                ? `${code} 的 updatedAt 不是有效日期（${String(entry.updatedAt)}）`
+                : `${code} 的 updatedAt 必须为 YYYY-MM-DD`)
+        }
         if (typeof entry.nativeReview !== 'boolean') {
             errors.push(`${code} 的 nativeReview 必须为布尔值`)
         }

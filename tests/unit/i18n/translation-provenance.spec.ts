@@ -17,6 +17,9 @@ const jaDefinition: LocaleDefinition[] = [{ code: 'ja-JP', readiness: 'ui-ready'
 
 function entry(overrides: Record<string, unknown> = {}) {
     return {
+        source: '机器翻译 draft',
+        reviewLevel: 'machine',
+        updatedAt: '2026-11-30',
         nativeReview: false,
         readiness: 'ui-ready',
         reviewedModules: ['app'],
@@ -43,6 +46,31 @@ describe('译文台账校验', () => {
     it('readiness 与 Registry 不一致时报错', () => {
         expect(validate({ locales: { 'ja-JP': entry({ readiness: 'seo-ready' }) } })).toEqual([
             'ja-JP 的 readiness（seo-ready）与 Registry（ui-ready）不一致',
+        ])
+    })
+
+    /* 阶段 21 M4.1：来源 / 审校档位 / 更新时间必须存在且格式合法 */
+    it('source 缺失或为空时报错', () => {
+        expect(validate({ locales: { 'ja-JP': entry({ source: undefined }) } })).toEqual([
+            'ja-JP 的 source 必须为非空字符串',
+        ])
+        expect(validate({ locales: { 'ja-JP': entry({ source: '   ' }) } })).toEqual([
+            'ja-JP 的 source 必须为非空字符串',
+        ])
+    })
+
+    it('reviewLevel 不在枚举内时报错', () => {
+        expect(validate({ locales: { 'ja-JP': entry({ reviewLevel: 'draft' }) } })).toEqual([
+            'ja-JP 的 reviewLevel 非法（draft）：允许 machine、machine+glossary',
+        ])
+    })
+
+    it('updatedAt 格式或日历非法时报错', () => {
+        expect(validate({ locales: { 'ja-JP': entry({ updatedAt: '2026/11/30' }) } })).toEqual([
+            'ja-JP 的 updatedAt 必须为 YYYY-MM-DD',
+        ])
+        expect(validate({ locales: { 'ja-JP': entry({ updatedAt: '2026-02-30' }) } })).toEqual([
+            'ja-JP 的 updatedAt 不是有效日期（2026-02-30）',
         ])
     })
 
