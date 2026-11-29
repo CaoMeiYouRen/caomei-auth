@@ -31,12 +31,13 @@ vi.mock('vue', async (importOriginal) => {
 // Stub globals
 const useRouteMock = vi.hoisted(() => vi.fn())
 mockNuxtImport('useRoute', () => useRouteMock)
+/* 阶段 20 / RG-W7：返回带语言前缀的地址，断言回调真的带上了前缀（而非只锁对象形状） */
 mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?: Record<string, unknown> }) => {
     if (typeof to === 'string') {
-        return to
+        return `/en-US${to}`
     }
     const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
-    return `${to.path}${query ? `?${query}` : ''}`
+    return `/en-US${to.path}${query ? `?${query}` : ''}`
 })
 
 const fetchMock = vi.hoisted(() => vi.fn())
@@ -98,8 +99,8 @@ describe('useSsoLoginFlow', () => {
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             email: 'test@example.com',
             /* 阶段 20 / RG-B1：回调地址经 localePath 解析；mock 保留 query，值不变 */
-            callbackURL: '/profile',
-            errorCallbackURL: '/sso-login?error=sso_failed',
+            callbackURL: '/en-US/profile',
+            errorCallbackURL: '/en-US/sso-login?error=sso_failed',
         })
     })
 
@@ -130,8 +131,8 @@ describe('useSsoLoginFlow', () => {
 
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             domain: 'example.com',
-            callbackURL: '/profile',
-            errorCallbackURL: '/sso-login?error=sso_failed',
+            callbackURL: '/en-US/profile',
+            errorCallbackURL: '/en-US/sso-login?error=sso_failed',
         })
     })
 
@@ -161,8 +162,8 @@ describe('useSsoLoginFlow', () => {
 
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             organizationSlug: 'my-org',
-            callbackURL: '/profile',
-            errorCallbackURL: '/sso-login?error=sso_failed',
+            callbackURL: '/en-US/profile',
+            errorCallbackURL: '/en-US/sso-login?error=sso_failed',
         })
     })
 
@@ -192,8 +193,8 @@ describe('useSsoLoginFlow', () => {
 
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             providerId: 'provider-123',
-            callbackURL: '/profile',
-            errorCallbackURL: '/sso-login?error=sso_failed',
+            callbackURL: '/en-US/profile',
+            errorCallbackURL: '/en-US/sso-login?error=sso_failed',
         })
     })
 
@@ -226,8 +227,8 @@ describe('useSsoLoginFlow', () => {
 
         expect(authClient.signIn.sso).toHaveBeenCalledWith({
             providerId: 'p1',
-            callbackURL: '/profile',
-            errorCallbackURL: '/sso-login?error=sso_failed',
+            callbackURL: '/en-US/profile',
+            errorCallbackURL: '/en-US/sso-login?error=sso_failed',
         })
     })
 

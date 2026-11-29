@@ -58,7 +58,7 @@ describe('utils/navigation', () => {
                 },
             })
 
-            await navigation!.navigateAfterLogin()
+            await navigation!.navigateAfterLogin(navigation!.identityPathResolver)
 
             expect(useSessionMock).toHaveBeenCalled()
             expect(navigateToMock).toHaveBeenCalledTimes(1)
@@ -76,7 +76,7 @@ describe('utils/navigation', () => {
                 },
             })
 
-            await navigation!.navigateAfterLogin()
+            await navigation!.navigateAfterLogin(navigation!.identityPathResolver)
 
             expect(useSessionMock).toHaveBeenCalled()
             expect(navigateToMock).toHaveBeenCalledTimes(1)
@@ -87,7 +87,7 @@ describe('utils/navigation', () => {
             const error = new Error('network down')
             useSessionMock.mockRejectedValueOnce(error)
 
-            await navigation!.navigateAfterLogin()
+            await navigation!.navigateAfterLogin(navigation!.identityPathResolver)
 
             expect(useSessionMock).toHaveBeenCalled()
             expect(navigateToMock).toHaveBeenCalledWith('/profile')
@@ -108,7 +108,7 @@ describe('utils/navigation', () => {
                 },
             })
 
-            navigation!.navigateAfterLoginWithDelay(500)
+            navigation!.navigateAfterLoginWithDelay(navigation!.identityPathResolver, 500)
 
             expect(navigateToMock).not.toHaveBeenCalled()
             await vi.advanceTimersByTimeAsync(500)

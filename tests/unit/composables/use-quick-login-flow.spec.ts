@@ -42,8 +42,11 @@ vi.mock('@/composables/use-otp', () => ({
     usePhoneOtp: () => ({ send: sendPhoneSpy, sending: ref(false) }),
 }))
 
-vi.mock('@/utils/web/navigation', () => ({
+const { navigateAfterLoginWithDelay } = vi.hoisted(() => ({
     navigateAfterLoginWithDelay: vi.fn(),
+}))
+vi.mock('@/utils/web/navigation', () => ({
+    navigateAfterLoginWithDelay,
 }))
 
 const useRuntimeConfigMock = vi.hoisted(() => vi.fn())
@@ -190,6 +193,8 @@ describe('useQuickLoginFlow', () => {
             otp: '123456',
         })
         expect(toastMocks.success).toHaveBeenCalled()
+        /* 阶段 20 / RG-W7：延迟跳转必须带上 localePath 解析器，否则会静默丢前缀 */
+        expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function))
     })
 
     it('should handle failed email login', async () => {
@@ -206,4 +211,5 @@ describe('useQuickLoginFlow', () => {
 
         expect(errors.value.emailCode).toBe('Invalid code')
     })
+
 })
