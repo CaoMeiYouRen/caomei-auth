@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ref } from 'vue'
+import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { useChangePasswordFlow } from '../../../composables/use-change-password-flow'
 import { authClient } from '../../../lib/auth-client'
+
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-text'))
 // Mock dependencies

@@ -15,6 +15,7 @@ const navigateToMock = vi.hoisted(() => vi.fn())
 
 mockNuxtImport('useFetch', () => useFetchMock)
 mockNuxtImport('navigateTo', () => navigateToMock)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 describe('useIndexFlow', () => {
     beforeEach(() => {

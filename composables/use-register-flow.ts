@@ -12,6 +12,7 @@ import { resolveCaptchaToken, type CaptchaExpose, type ResolvedCaptchaToken } fr
 import { useForm } from '@/composables/core/use-form'
 
 export function useRegisterFlow() {
+    const localePath = useLocalePath()
     const captchaEnabled = useCaptchaEnabled()
     const config = useRuntimeConfig().public
     const translate = useValidationMessage()
@@ -194,7 +195,7 @@ export function useRegisterFlow() {
                 })
 
                 setTimeout(() => {
-                    navigateTo(`/login?mode=${activeTab.value}`)
+                    navigateTo(localePath({ path: '/login', query: { mode: activeTab.value } }))
                 }, 500)
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : t('auth.register.unknownError')

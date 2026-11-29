@@ -40,6 +40,7 @@ interface AuthorizedApp {
 }
 
 export async function useOAuthClients() {
+    const localePath = useLocalePath()
     const toast = useToast()
     const t = useI18nText()
     const { formatDateTimeShort: formatDateTime } = useLocaleDate()
@@ -144,11 +145,11 @@ export async function useOAuthClients() {
     }
 
     function goProfile() {
-        navigateTo('/profile')
+        navigateTo(localePath('/profile'))
     }
 
     function goSecurity() {
-        navigateTo('/security')
+        navigateTo(localePath('/security'))
     }
 
     function goDocs() {

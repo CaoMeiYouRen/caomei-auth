@@ -7,6 +7,7 @@ import { changePasswordFormSchema } from '@/utils/shared/schemas'
 import { throwIfAuthError } from '@/utils/shared/api-error'
 
 export function useChangePasswordFlow() {
+    const localePath = useLocalePath()
     const toast = useToast()
     const t = useI18nText()
     const revokeOtherSessions = ref(true)
@@ -37,7 +38,7 @@ export function useChangePasswordFlow() {
                 throwIfAuthError(response, t('auth.changePassword.unknownError'))
                 toast.success({ title: t('auth.changePassword.success'), description: t('auth.common.useNewPassword'), duration: 2500 })
                 setTimeout(() => {
-                    window.location.href = '/login'
+                    window.location.href = localePath('/login')
                 }, 1500)
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : t('auth.changePassword.unknownError')

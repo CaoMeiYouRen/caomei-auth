@@ -19,6 +19,7 @@ function resolveLocale(): Ref<string> {
 }
 
 export function useSecuritySettings() {
+    const localePath = useLocalePath()
     const toast = useToast()
     const t = useI18nText()
     const locale = resolveLocale()
@@ -311,7 +312,7 @@ export function useSecuritySettings() {
             await listSessions()
             showRevokeAllSessionsConfirm.value = false
             toast.success({ title: t('security.flow.successTitle'), description: t('security.sessions.revokedAllSuccess'), duration: 2500 })
-            void navigateTo('/login')
+            void navigateTo(localePath('/login'))
         } catch (error: unknown) {
             const errorMessage = getApiErrorMessage(error, t('security.flow.unknownError'))
             toast.danger({
@@ -323,11 +324,11 @@ export function useSecuritySettings() {
     }
 
     const goProfile = () => {
-        void navigateTo('/profile')
+        void navigateTo(localePath('/profile'))
     }
 
     const goOAuthClients = () => {
-        void navigateTo('/oauth/clients')
+        void navigateTo(localePath('/oauth/clients'))
     }
 
     onMounted(() => {

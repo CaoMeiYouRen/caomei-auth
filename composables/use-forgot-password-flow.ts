@@ -27,6 +27,7 @@ function getFirstZodError(
 }
 
 export function useForgotPasswordFlow() {
+    const localePath = useLocalePath()
     const config = useRuntimeConfig().public
     const translate = useValidationMessage()
     const t = useI18nText()
@@ -181,7 +182,7 @@ export function useForgotPasswordFlow() {
             }
             toast.success({ title: t('auth.forgot.success'), description: t('auth.common.useNewPassword'), duration: 2500 })
             setTimeout(() => {
-                navigateTo(`/login?mode=${activeTab.value}`)
+                navigateTo(localePath({ path: '/login', query: { mode: activeTab.value } }))
             }, 1500)
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : t('auth.forgot.resetFailed')

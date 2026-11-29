@@ -49,6 +49,7 @@ vi.mock('#app/nuxt', async (importOriginal) => {
     }
 })
 mockNuxtImport('navigateTo', () => mockNavigateTo)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 // Mock window.location
 const originalLocation = window.location

@@ -2,15 +2,5 @@
     "version": 1,
     "description": "站内绝对路径基线（阶段 20 D73）：文件 → 数量。新增或增加即失败；迁移后用 --update 收紧。",
     "updatedAt": "2026-11-29",
-    "files": {
-        "composables/use-change-password-flow.ts": 1,
-        "composables/use-forgot-password-flow.ts": 1,
-        "composables/use-index-flow.ts": 6,
-        "composables/use-oauth-clients.ts": 2,
-        "composables/use-oauth-consent.ts": 2,
-        "composables/use-profile-flow.ts": 4,
-        "composables/use-register-flow.ts": 1,
-        "composables/use-security-settings.ts": 3,
-        "pages/register.vue": 1
-    }
+    "files": {}
 }

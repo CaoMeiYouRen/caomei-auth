@@ -35,6 +35,7 @@ interface ApplicationInfo {
 }
 
 export async function useOAuthConsent() {
+    const localePath = useLocalePath()
     const toast = useToast()
     const t = useI18nText()
     const config = useRuntimeConfig()
@@ -99,7 +100,7 @@ export async function useOAuthConsent() {
 
     // 封装导航函数
     const handleGoHome = () => {
-        navigateTo('/profile')
+        navigateTo(localePath('/profile'))
     }
 
     // 处理错误和验证
@@ -181,7 +182,7 @@ export async function useOAuthConsent() {
                 toast.info({ title: t('oauth.flow.deniedTitle'), description: t('oauth.flow.denied'), duration: 3000 })
                 // 可以重定向到首页或其他页面
                 setTimeout(() => {
-                    navigateTo('/profile')
+                    navigateTo(localePath('/profile'))
                 }, 2000)
             }
         } catch (error: any) {
