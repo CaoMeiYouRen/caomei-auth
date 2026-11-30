@@ -179,17 +179,23 @@ describe('useApplicationManagement', () => {
         })
 
         it('搜索输入：防抖后写入查询条件并重新加载', async () => {
-            const { onSearchInput, searchQuery } = useApplicationManagement()
+            vi.useFakeTimers()
+            try {
+                const { onSearchInput, searchQuery } = useApplicationManagement()
 
-            onSearchInput('草梅')
-            expect(searchQuery.value).toBe('')
-            await new Promise((resolve) => setTimeout(resolve, 350))
+                onSearchInput('草梅')
+                expect(searchQuery.value).toBe('')
 
-            expect(searchQuery.value).toBe('草梅')
-            /* 初始化列表 + 防抖后的搜索请求 */
-            expect(fetchMock).toHaveBeenCalledTimes(2)
-            expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/admin/oauth/applications')
-            expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({ query: expect.objectContaining({ search: '草梅' }) })
+                await vi.advanceTimersByTimeAsync(300)
+
+                expect(searchQuery.value).toBe('草梅')
+                /* 初始化列表 + 防抖后的搜索请求 */
+                expect(fetchMock).toHaveBeenCalledTimes(2)
+                expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/admin/oauth/applications')
+                expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({ query: expect.objectContaining({ search: '草梅' }) })
+            } finally {
+                vi.useRealTimers()
+            }
         })
     })
 })

@@ -19,6 +19,7 @@ import {
 const globalCovered = { statements: 7000, branches: 4000, functions: 1300, lines: 6800 }
 
 const baseline = {
+    version: 2,
     global: { statements: 79.02, branches: 66.16, functions: 72.78, lines: 79.23 },
     covered: globalCovered,
 }
@@ -75,6 +76,7 @@ describe('scripts/quality/check-coverage', () => {
             modules: { pages: 40, plugins: 40 },
             files: [REQUIRED_IN_DENOMINATOR[0]!.path],
             requiredFiles: { [REQUIRED_IN_DENOMINATOR[0]!.path]: { covered: 1, total: 2 } },
+            globalCovered: covered,
         }
 
         const failures = evaluateGate(summary, baseline)
@@ -93,6 +95,7 @@ describe('scripts/quality/check-coverage', () => {
                 [REQUIRED_IN_DENOMINATOR[0]!.path]: { covered: 0, total: 0 },
                 [REQUIRED_IN_DENOMINATOR[1]!.path]: { covered: 0, total: 8 },
             },
+            globalCovered: covered,
         }
 
         const failures = evaluateGate(placeholder, baseline)
@@ -104,7 +107,7 @@ describe('scripts/quality/check-coverage', () => {
 
     it('模块低于下限时失败并点名', () => {
         const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
-        const failures = evaluateGate({ global: { ...baseline.global }, modules: { pages: 39.9, plugins: 50 }, files, requiredFiles }, baseline)
+        const failures = evaluateGate({ global: { ...baseline.global }, modules: { pages: 39.9, plugins: 50 }, files, requiredFiles, globalCovered: covered }, baseline)
         expect(failures).toHaveLength(1)
         expect(failures[0]).toContain('pages')
         expect(MODULE_THRESHOLDS.map((item) => item.label)).toEqual(['pages', 'plugins'])
@@ -165,6 +168,46 @@ describe('scripts/quality/check-coverage', () => {
         const relaxed = { global: { statements: 78.4, branches: 65.8, functions: 71.9, lines: 78.8 }, covered: globalCovered }
 
         expect(evaluateGate(summary, relaxed)).toEqual([])
+    })
+
+    it('v2 基线缺 covered 或报告缺覆盖数时 fail closed', () => {
+        const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
+        const summary = {
+            global: { ...baseline.global },
+            modules: { pages: 50, plugins: 50 },
+            files,
+            requiredFiles,
+            globalCovered: covered,
+        }
+
+        const missingBaseline = evaluateGate(summary, { version: 2, global: { ...baseline.global } })
+        expect(missingBaseline.filter((failure) => failure.includes('缺少全局') && failure.includes('covered'))).toHaveLength(GLOBAL_METRICS.length)
+
+        const missingSummary = evaluateGate({ ...summary, globalCovered: undefined }, baseline)
+        expect(missingSummary.filter((failure) => failure.includes('globalCovered'))).toHaveLength(GLOBAL_METRICS.length)
+    })
+
+    it('v1 基线（无 covered）仍可只按百分比判定', () => {
+        const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
+        const summary = {
+            global: { ...baseline.global },
+            modules: { pages: 50, plugins: 50 },
+            files,
+            requiredFiles,
+        }
+
+        expect(evaluateGate(summary, { version: 1, global: { ...baseline.global } })).toEqual([])
+    })
+
+    it('rootDir 用反斜杠、报告 key 用正斜杠时仍能归一化', () => {
+        const coverage = fakeCoverage([
+            { path: 'C:/app/pages/admin/oauth/applications.vue', statements: [1, 0], lines: [1, 2] },
+        ])
+
+        const summary = summarizeCoverage(coverage, 'C:\\app')
+
+        expect(summary.files).toEqual(['pages/admin/oauth/applications.vue'])
+        expect(summary.requiredFiles['pages/admin/oauth/applications.vue']).toEqual({ covered: 1, total: 2 })
     })
 
     it('Windows 路径分隔符归一化后仍能匹配模块与关键页面', () => {

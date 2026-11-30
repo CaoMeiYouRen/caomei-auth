@@ -21,7 +21,9 @@
 | 三个 OAuth 对话框（被 applications 页静态 import、在测试里被 stub） | 21 / 179 | 11.7% | −1.29（79.30 → 78.01） |
 | `utils/web/data-table-selection.ts` | 13 / 13 | 100% | +0.03 |
 
-三者合计把全局从 79.54 拉到 78.01（−1.53），`pages` 模块 77.42 → 70.13。其中 `components/admin/oauth/create-application-dialog.vue` 只有 1/91 语句（1.1%），是全仓最差文件，**没有独立测试**——它是本次分母膨胀的主因，不能记在「页面测试正常摊薄」账上。
+表中「影响」列是**留一法边际值**（从本次终态剔除该来源后重算，再与 78.01 对锚），三者不可直接相加（存在交互项）；合计口径是「剔除全部新增文件后 79.54 → 78.01（−1.53）」。79.42 是阶段 21 收口的实测值，与 79.54 的 0.12 差异来自阶段 21 之后新增的 better-auth 定向测试与测试集变化。
+
+`pages` 模块 77.42 → 70.13。其中 `components/admin/oauth/create-application-dialog.vue` 只有 1/91 语句（1.1%），是全仓最差文件，**没有独立测试**——它是本次分母膨胀的主因，不能记在「页面测试正常摊薄」账上。
 
 ## 2. 分母口径（M3.2）
 
@@ -63,4 +65,4 @@
 | :--- | :--- |
 | `pnpm test:coverage` | 233 文件 / 1726 用例通过，全局 78.01 / 64.60 / 68.56 / 78.21 |
 | `pnpm coverage:check` | 通过；`pages 70.13%`（下限 40）、`plugins 92.05%`（下限 40）、关键页面分母 2/2 已进入并被执行 |
-| `npx vitest run tests/unit/scripts/check-coverage.spec.ts` | 9 条通过（含硬下限与占位 0/0 两条负向用例） |
+| `npx vitest run tests/unit/scripts/check-coverage.spec.ts` | 15 条通过（含硬下限、占位 0/0、覆盖数下降、v2 基线缺 covered 的 fail-closed、Windows 双向分隔符等负向 / 边界用例） |

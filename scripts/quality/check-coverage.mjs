@@ -63,9 +63,11 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
 
     const fileStatements = new Map()
     for (const [file, data] of Object.entries(coverageMap)) {
-        const relative = rootDir && file.startsWith(rootDir) ? file.slice(rootDir.length) : file
-        /* 统一分隔符：Windows 本地跑门禁时路径是 `pages\admin\x.vue`，否则前缀与清单都匹配不上 */
-        const normalized = relative.replaceAll('\\', '/').replace(/^\/+/u, '')
+        /* 两侧都归一化再比较：Windows 上 istanbul 可能用正斜杠、rootDir 来自 path.resolve 用反斜杠 */
+        const normalizedFile = file.replaceAll('\\', '/')
+        const normalizedRoot = (rootDir ?? '').replaceAll('\\', '/')
+        const relative = normalizedRoot && normalizedFile.startsWith(normalizedRoot) ? normalizedFile.slice(normalizedRoot.length) : normalizedFile
+        const normalized = relative.replace(/^\/+/u, '')
         const statementCounts = Object.values(data.s ?? {})
         const functionCounts = Object.values(data.f ?? {})
         const branchCounts = Object.values(data.b ?? {}).flat()
@@ -173,10 +175,16 @@ export function evaluateGate(summary, baseline) {
             failures.push(`全局 ${metric} ${actual}% 低于基线 ${expected}%`)
         }
 
-        /* 绝对数守卫：基线只允许「分母变大、覆盖数不变」的更新，不允许覆盖数下降 */
+        /* 绝对数守卫（fail closed）：基线只允许「分母变大、覆盖数不变」的更新；
+         * v2 基线缺 covered / 报告缺 globalCovered 都视为未通过，避免「顺手清理基线」废掉守卫。 */
+        const requiresCovered = typeof baseline.version === 'number' && baseline.version >= 2
         const expectedCovered = baseline.covered?.[metric]
         const actualCovered = summary.globalCovered?.[metric]
-        if (typeof expectedCovered === 'number' && typeof actualCovered === 'number' && actualCovered < expectedCovered) {
+        if (requiresCovered && typeof expectedCovered !== 'number') {
+            failures.push(`基线（v${baseline.version}）缺少全局 ${metric} 的 covered 记录`)
+        } else if (requiresCovered && typeof actualCovered !== 'number') {
+            failures.push(`覆盖率报告缺少全局 ${metric} 的覆盖数（globalCovered）`)
+        } else if (typeof expectedCovered === 'number' && typeof actualCovered === 'number' && actualCovered < expectedCovered) {
             failures.push(`全局 ${metric} 覆盖数 ${actualCovered} 低于基线 ${expectedCovered}（分母扩大不等于覆盖变少）`)
         }
     }
