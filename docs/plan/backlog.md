@@ -92,6 +92,8 @@
 
 ### 3.1 安全与合规
 
+- **管理端会话令牌改按会话 ID 撤销**（重要 2 / 紧急 1 · 延后）：管理端日志与用户会话弹窗目前会向前端下发 `sessionToken`（better-auth `listUserSessions` / `revokeUserSession` 契约）。计划改为服务端按会话 ID 查询令牌并撤销，前端不再接触 bearer 凭据；需同步日志页与用户会话弹窗。
+- **微博 `emailVerified` 语义核验**（重要 2 / 紧急 1 · 延后）：`lib/auth/generic-oauth.ts` 目前以 `!!userInfo.email` 作为 `emailVerified`。需确认微博 `users/show` 返回邮箱是否必然经过微博验证；若否，应改为 false 或显式绑定流程，避免同邮箱隐式关联。
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`。`node-forge` 已升至 1.4.3（满足 GHSA-86w9-cpqp-85rv 的 ≥1.4.1），从本条移除。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 

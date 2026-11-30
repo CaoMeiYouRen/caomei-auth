@@ -28,7 +28,8 @@ services:
             - NODE_ENV=production
             - TZ=Asia/Shanghai
             - NUXT_PUBLIC_AUTH_BASE_URL=http://localhost:3000
-            - AUTH_SECRET=your-super-secret-key-at-least-32-characters
+            # 至少 32 字符的随机值；示例值会被生产配置守卫拒绝
+            - AUTH_SECRET=CHANGE_ME_please_run_openssl_rand_base64_32
             # 使用默认 SQLite 配置
             - DATABASE_TYPE=sqlite
             - DATABASE_PATH=database/caomei-auth.sqlite
@@ -58,7 +59,8 @@ services:
             # Better Auth 的基础 URL
             - NUXT_PUBLIC_AUTH_BASE_URL=http://localhost:3000
             # 用于加密、签名和哈希的密钥
-            - AUTH_SECRET=your-super-secret-key-at-least-32-characters
+            # 至少 32 字符的随机值；示例值会被生产配置守卫拒绝
+            - AUTH_SECRET=CHANGE_ME_please_run_openssl_rand_base64_32
             # 数据库配置
             - DATABASE_TYPE=postgres
             - DATABASE_URL=postgresql://caomei_auth:password@db:5432/caomei_auth
@@ -200,7 +202,8 @@ docker-compose logs db | grep "database system is ready to accept connections"
 NUXT_PUBLIC_AUTH_BASE_URL=https://your-domain.com
 NUXT_PUBLIC_CONTACT_EMAIL=contact@your-domain.com
 NUXT_PUBLIC_APP_NAME=草梅Auth
-AUTH_SECRET=your-super-secret-key-at-least-32-characters
+# 至少 32 字符的随机值（openssl rand -base64 32）；示例值会被生产配置守卫拒绝
+AUTH_SECRET="CHANGE_ME_please_run_openssl_rand_base64_32"
 
 # 数据库配置
 DATABASE_TYPE=postgres
@@ -305,12 +308,17 @@ server {
         proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # 单级反代：覆盖客户端自带的 XFF，避免伪造来源 IP
+        proxy_set_header X-Forwarded-For $remote_addr;
+        # 多级反代：改用 $proxy_add_x_forwarded_for，并把所有代理网段写入 TRUSTED_PROXIES
+        # proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_cache_bypass $http_upgrade;
     }
 }
 ```
+
+> 应用默认只信任回环与私有网段作为反向代理（`TRUSTED_PROXIES`）。若前面还有一层负载均衡 / CDN，请在 `.env` 中登记所有代理网段（逗号分隔的 IP / CIDR），否则来源 IP 会回落到直连地址，影响限流与审计口径。
 
 完整的生产环境 `docker-compose.yml`：
 
@@ -346,7 +354,8 @@ services:
             - NODE_ENV=production
             - TZ=Asia/Shanghai
             - NUXT_PUBLIC_AUTH_BASE_URL=https://your-domain.com
-            - AUTH_SECRET=your-super-secret-key-at-least-32-characters
+            # 至少 32 字符的随机值；示例值会被生产配置守卫拒绝
+            - AUTH_SECRET=CHANGE_ME_please_run_openssl_rand_base64_32
             - DATABASE_TYPE=postgres
             - DATABASE_URL=postgresql://caomei_auth:password@db:5432/caomei_auth
             - DATABASE_SSL=false
