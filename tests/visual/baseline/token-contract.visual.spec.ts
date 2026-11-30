@@ -54,11 +54,11 @@ for (const theme of ['light', 'dark'] as const) {
             await page.goto('/login', { waitUntil: 'domcontentloaded' })
             await waitForVisualStable(page)
 
-            /* token 本身：存在、非空，且与组件解析出的最终颜色一致 */
+            /* token 本身钉到设计值：只断言「非空」时，token 改了但组件没消费仍然会绿 */
             const surfaceToken = await readToken(page, '--admin-surface')
             const borderToken = await readToken(page, '--admin-border')
-            expect(surfaceToken).not.toBe('')
-            expect(borderToken).not.toBe('')
+            expect(surfaceToken.toLowerCase()).toBe(theme === 'light' ? '#fff' : '#1e1e1e')
+            expect(borderToken.toLowerCase()).toBe(theme === 'light' ? '#e2e8f0' : '#374151')
 
             const trigger = page.locator('.language-switcher__trigger')
             await expect(trigger).toBeVisible()
@@ -85,7 +85,10 @@ for (const theme of ['light', 'dark'] as const) {
             await page.goto('/login', { waitUntil: 'domcontentloaded' })
             await waitForVisualStable(page)
 
-            const submit = page.locator('.btn.btn-primary').first()
+            const submit = page.locator('.btn.btn-primary')
+            /* 与 DOM 顺序解耦：主按钮在当前页面唯一，且必须是登录提交按钮 */
+            await expect(submit).toHaveCount(1)
+            await expect(submit).toHaveText('登录')
             await expect(submit).toBeVisible()
 
             const style = await submit.evaluate((element) => {

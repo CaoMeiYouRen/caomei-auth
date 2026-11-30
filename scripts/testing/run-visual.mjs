@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { buildReportArgs } from './visual-recapture-report.mjs'
 
 /**
  * 视觉层统一入口：本地在固定 Playwright 容器内运行，CI 直接在容器镜像里运行。
@@ -60,10 +61,13 @@ run('docker', [
     'bash', '-lc', `npm i -g pnpm@${pnpmVersion} >/dev/null && pnpm i --frozen-lockfile && pnpm build && pnpm ${mode.raw} ${forwardedCommand}`,
 ])
 copyBack()
-/* 全量重采后生成「构建提交 / 受影响页」记录（阶段 22 M2.2 / D92）；
- * 增量重采不作为验收依据，故只在 --update（全量）时生成。 */
+/* 重采后生成「构建提交 / 受影响页」记录（阶段 22 M2.2 / D92）。
+ *
+ * 只有不带任何过滤参数的重采才算全量；`--grep` / 位置参数这类过滤式重采会被标注为增量，
+ * 「增量不作为验收依据」的口径由报告脚本按 `--partial` 落地，而不是靠调用方自觉。
+ * 容器 / CI 路径（VISUAL_IN_CONTAINER=1 或 /ms-playwright）拿不到 .git，不会生成记录。 */
 if (modeFlag === '--update') {
-    run('node', ['scripts/testing/visual-recapture-report.mjs'])
+    run('node', buildReportArgs(forwarded, forwardedCommand))
 }
 
 /** 把工作区源码同步到临时目录；依赖与构建产物保留在临时目录中复用。 */
