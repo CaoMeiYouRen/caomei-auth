@@ -81,4 +81,5 @@
 -   **升级联动**：升级 `@playwright/test` 必须同批重采自基线并说明差异。
 -   **时序型用例口径（阶段 18 D64 / D65）**：不得用 `sleep` 等真实等待制造 TTL 过期或等待 emit —— better-auth 的魔法链接与可信设备都以 `verification.expiresAt` 判过期，测试直接把内存库记录改成过去时间即可（`expireVerifications`）；组件断言在 `trigger` 后显式 `await nextTick()` 再读 `emitted`，并断言「多等一个 tick 不产生重复 emit」。调大超时或重试不解决问题，视为未修复。
 -   **覆盖率门禁（阶段 18 D66）**：`pnpm coverage:check` 读 `coverage/coverage-final.json`，按目录前缀判定 `pages ≥ 40%` / `plugins ≥ 40%`，并把全局 Statements / Branch / Functions / Lines 与 `scripts/quality/coverage-baseline.json` 比较（容差 0.05，只要求不降低）；报告缺失按未通过处理。基线调整需单独提交并说明原因，CI 在 `test:coverage` 之后执行该门禁。
+-   **覆盖率分母口径（阶段 22 M3.2 / D94）**：不配置 `coverage.include`——Vitest 4 只统计测试导入过的文件，直接纳入 `pages/**` 会把未测页面按 0% 计入并击穿下限。替代做法是「关键页面必须进入分母并被真实执行」：`REQUIRED_IN_DENOMINATOR` 列出 Admin 用户页与 OAuth 应用页，门禁要求它们在报告中既有语句、又有已执行语句（只有 0/0 占位也算未通过）；新增关键页面测试后若分母扩大导致全局百分比回落，可同批更新 `coverage-baseline.json`，但不得跌破 `GLOBAL_HARD_FLOOR`（阶段 6 基线 statements 76.07 / lines 76.36）。
 -   详见 [视觉参考态基座](../design/governance/2026-11-08-visual-baseline-harness.md)。

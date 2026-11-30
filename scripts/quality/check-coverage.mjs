@@ -23,8 +23,33 @@ export const MODULE_THRESHOLDS = [
 
 export const GLOBAL_METRICS = ['statements', 'branches', 'functions', 'lines']
 
+/**
+ * 必须进入覆盖率分母的关键页面（阶段 22 M3.2 / D94）。
+ *
+ * Vitest 4 移除 `coverage.all` 后只统计被测试导入的文件；`pages` 77% 的分母其实只含 5 个
+ * 被页面测试导入的文件。直接配置 `coverage.include: ['pages/**']` 会把 19 个未测页面按 0%
+ * 计入，把 40% 下限直接击穿——那是「为了数字改分母」，不是补测。
+ *
+ * 因此这里反向守卫：**关键页面必须有测试导入**，否则门禁失败并点名，避免它悄悄从分母里消失。
+ */
+export const REQUIRED_IN_DENOMINATOR = [
+    { path: 'pages/admin/users.vue', reason: 'Admin 用户页（阶段 22 M3.1 交互补测）' },
+    { path: 'pages/admin/oauth/applications.vue', reason: 'Admin OAuth 应用页（阶段 22 M3.1 交互补测）' },
+]
+
 /** 舍入容差：报告保留两位小数，避免 79.019 与 79.02 这类差异误报 */
 export const TOLERANCE = 0.05
+
+/**
+ * 全局硬下限（阶段 6 基线，2026-11-17 记录）。
+ *
+ * 非回归基线（`coverage-baseline.json`）会随分母扩大而更新；硬下限独立存在，
+ * 防止「更新基线」被当成放宽口径：分母变化可以让全局百分比下降，但不能跌破阶段 6 的地板。
+ */
+export const GLOBAL_HARD_FLOOR = {
+    statements: 76.07,
+    lines: 76.36,
+}
 
 /** istanbul 覆盖率文件的最小结构 */
 export function summarizeCoverage(coverageMap, rootDir = '') {
@@ -36,6 +61,7 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
     }
     const modules = Object.fromEntries(MODULE_THRESHOLDS.map((item) => [item.label, { covered: 0, total: 0 }]))
 
+    const fileStatements = new Map()
     for (const [file, data] of Object.entries(coverageMap)) {
         const relative = rootDir && file.startsWith(rootDir) ? file.slice(rootDir.length) : file
         const normalized = relative.replace(/^\/+/u, '')
@@ -59,6 +85,10 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
         }
 
         add(totals.statements, statementCounts)
+        fileStatements.set(normalized, {
+            covered: statementCounts.filter((value) => value > 0).length,
+            total: statementCounts.length,
+        })
         add(totals.functions, functionCounts)
         add(totals.branches, branchCounts)
         add(totals.lines, lineCounts)
@@ -73,6 +103,13 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
     const percent = (target) => (target.total === 0 ? 0 : Number(((target.covered / target.total) * 100).toFixed(2)))
 
     return {
+        /* 进入分母的文件清单（相对路径），供「关键页面必须被导入」守卫使用 */
+        files: [...fileStatements.keys()],
+        /* 关键页面逐文件的语句执行情况：只有 0/0 的文件是占位，不能算「已进入分母」 */
+        requiredFiles: Object.fromEntries(REQUIRED_IN_DENOMINATOR.map((item) => [
+            item.path,
+            fileStatements.get(item.path) ?? null,
+        ])),
         global: {
             statements: percent(totals.statements),
             branches: percent(totals.branches),
@@ -93,6 +130,29 @@ export function evaluateGate(summary, baseline) {
         const actual = summary.modules[item.label] ?? 0
         if (actual < item.minimum) {
             failures.push(`${item.label} 语句覆盖率 ${actual}% 低于下限 ${item.minimum}%`)
+        }
+    }
+
+    const files = new Set(summary.files ?? [])
+    for (const item of REQUIRED_IN_DENOMINATOR) {
+        const statements = summary.requiredFiles?.[item.path]
+        if (!files.has(item.path)) {
+            failures.push(`${item.reason} 未进入覆盖率分母（${item.path} 没有被任何测试导入）`)
+            continue
+        }
+        if (!statements || statements.total === 0) {
+            failures.push(`${item.reason} 只有占位记录、没有可执行语句（${item.path}）`)
+            continue
+        }
+        if (statements.covered === 0) {
+            failures.push(`${item.reason} 的语句一条都没有执行（${item.path} 0/${statements.total}）`)
+        }
+    }
+
+    for (const [metric, floor] of Object.entries(GLOBAL_HARD_FLOOR)) {
+        const actual = summary.global[metric]
+        if (typeof actual === 'number' && actual < floor) {
+            failures.push(`全局 ${metric} ${actual}% 跌破阶段 6 硬下限 ${floor}%`)
         }
     }
 
@@ -132,6 +192,11 @@ function main() {
 
     console.log(`[coverage] 全局：${GLOBAL_METRICS.map((metric) => `${metric} ${summary.global[metric]}%`).join(' / ')}`)
     console.log(`[coverage] 模块：${MODULE_THRESHOLDS.map((item) => `${item.label} ${summary.modules[item.label] ?? 0}%（下限 ${item.minimum}%）`).join(' / ')}`)
+    const entered = REQUIRED_IN_DENOMINATOR.filter((item) => {
+        const statements = summary.requiredFiles?.[item.path]
+        return Boolean(statements && statements.total > 0 && statements.covered > 0)
+    })
+    console.log(`[coverage] 关键页面分母：${entered.length}/${REQUIRED_IN_DENOMINATOR.length} 已进入并被执行${entered.length < REQUIRED_IN_DENOMINATOR.length ? `（缺 ${REQUIRED_IN_DENOMINATOR.filter((item) => !entered.includes(item)).map((item) => item.path).join('、')}）` : ''}`)
 
     if (failures.length > 0) {
         console.error('[coverage] 门禁未通过：')
