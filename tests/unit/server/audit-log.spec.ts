@@ -68,7 +68,8 @@ describe('server/utils/audit-log', () => {
         const request = new Request('https://example.com', {
             headers: { 'x-forwarded-for': '203.0.113.9, 10.0.0.1', 'user-agent': 'vitest' },
         })
-        expect(requestAuditMeta(request)).toEqual({ ip: '203.0.113.9', userAgent: 'vitest' })
+        /* 无 socket 时取 XFF 最右侧（反代追加）值，避免直接采信客户端可伪造的首段 */
+        expect(requestAuditMeta(request)).toEqual({ ip: '10.0.0.1', userAgent: 'vitest' })
         expect(requestAuditMeta(null)).toEqual({ ip: null, userAgent: null })
 
         const event = {

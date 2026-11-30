@@ -17,6 +17,21 @@ export const ICP_BEIAN_NUMBER = import.meta.env.NUXT_PUBLIC_ICP_BEIAN_NUMBER
 export const PUBLIC_SECURITY_BEIAN_NUMBER = import.meta.env.NUXT_PUBLIC_PUBLIC_SECURITY_BEIAN_NUMBER
 // 用于加密、签名和哈希的密钥。生产环境必须设置
 export const AUTH_SECRET = process.env.AUTH_SECRET || process.env.BETTER_AUTH_SECRET || ''
+/**
+ * 可信反向代理网段（逗号分隔的 IP / CIDR）。
+ *
+ * 只有直接连接方（socket 地址）落在这些网段时，才采信 `x-forwarded-for`；
+ * 否则一律使用 socket 地址，避免客户端自行伪造来源 IP 绕过限流。
+ * 默认覆盖回环与 RFC1918 私有网段，匹配 Docker / 同机 Nginx 的常见部署。
+ * 显式设为空字符串等价于「不信任任何代理」。
+ */
+const DEFAULT_TRUSTED_PROXIES = '127.0.0.1/32,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'
+export const TRUSTED_PROXIES = (process.env.TRUSTED_PROXIES ?? DEFAULT_TRUSTED_PROXIES)
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+/** 单个可信 IP 每日最多触发的发送类请求数（邮箱 / 短信验证码、魔法链接等） */
+export const AUTH_SEND_IP_DAILY_LIMIT = Number(process.env.AUTH_SEND_IP_DAILY_LIMIT || '10')
 // 应用名称
 export const APP_NAME = process.env.NUXT_PUBLIC_APP_NAME || import.meta.env.NUXT_PUBLIC_APP_NAME || '草梅Auth'
 
@@ -87,6 +102,10 @@ export const DATABASE_URL = process.env.DATABASE_URL
 export const DATABASE_PATH = DEMO_MODE ? ':memory:' : (process.env.DATABASE_PATH || 'database/caomei-auth.sqlite')
 // 是否启用 SSL 连接 (true/false)
 export const DATABASE_SSL = process.env.DATABASE_SSL === 'true'
+// 是否校验证书链。默认 true；仅在自签证书且未提供 CA 时才需要显式关闭
+export const DATABASE_SSL_REJECT_UNAUTHORIZED = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false'
+// 数据库服务端 CA 证书（PEM 文本，可换行）
+export const DATABASE_SSL_CA = process.env.DATABASE_SSL_CA
 // 数据库字符集 (仅MySQL使用)
 export const DATABASE_CHARSET = process.env.DATABASE_CHARSET || 'utf8_general_ci'
 // 数据库时区 (仅MySQL使用)

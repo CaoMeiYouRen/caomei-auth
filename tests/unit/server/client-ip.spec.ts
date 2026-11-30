@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_IP_TEXT_LENGTH, normalizeClientIp, resolveClientIp } from '@/server/utils/client-ip'
+import {
+    MAX_IP_TEXT_LENGTH,
+    isTrustedProxyAddress,
+    normalizeClientIp,
+    resolveClientIp,
+    resolveForwardedClientIp,
+    resolveTrustedClientIp,
+} from '@/server/utils/client-ip'
 
 /**
  * 阶段 17 M3.1：来源 IP 归一化边界矩阵。
@@ -49,5 +56,48 @@ describe('server/utils/client-ip', () => {
         expect(resolveClientIp(undefined, '198.51.100.7:443')).toBe('198.51.100.7')
         expect(resolveClientIp('garbage', 'also-garbage')).toBeNull()
         expect(resolveClientIp(undefined, undefined)).toBeNull()
+    })
+
+    it('只信任回环与私有网段作为反向代理', () => {
+        expect(isTrustedProxyAddress('127.0.0.1')).toBe(true)
+        expect(isTrustedProxyAddress('::1')).toBe(true)
+        expect(isTrustedProxyAddress('::ffff:127.0.0.1')).toBe(true)
+        expect(isTrustedProxyAddress('172.17.0.2')).toBe(true)
+        expect(isTrustedProxyAddress('8.8.8.8')).toBe(false)
+        expect(isTrustedProxyAddress('not-an-ip')).toBe(false)
+        expect(isTrustedProxyAddress(null)).toBe(false)
+    })
+
+    it('可信代理才采信 XFF，且从右向左跳过可信跳数', () => {
+        /* 直连客户端伪造 XFF 不生效 */
+        expect(resolveTrustedClientIp({ socketAddress: '203.0.113.10', forwardedFor: '198.51.100.9' }))
+            .toBe('203.0.113.10')
+        /* 可信代理转发：取右侧第一个不可信地址 */
+        expect(resolveTrustedClientIp({ socketAddress: '127.0.0.1', forwardedFor: '198.51.100.9' }))
+            .toBe('198.51.100.9')
+        expect(resolveTrustedClientIp({ socketAddress: '10.1.2.3', forwardedFor: '1.1.1.1, 198.51.100.9' }))
+            .toBe('198.51.100.9')
+        expect(resolveTrustedClientIp({ socketAddress: '10.1.2.3', forwardedFor: '203.0.113.7, 10.0.0.5' }))
+            .toBe('203.0.113.7')
+        expect(resolveTrustedClientIp({ socketAddress: '::ffff:127.0.0.1', forwardedFor: '198.51.100.9' }))
+            .toBe('198.51.100.9')
+        /* 没有 XFF 时回退 X-Real-IP，再回退 socket */
+        expect(resolveTrustedClientIp({ socketAddress: '127.0.0.1', realIp: '198.51.100.11' }))
+            .toBe('198.51.100.11')
+        expect(resolveTrustedClientIp({ socketAddress: '127.0.0.1' })).toBe('127.0.0.1')
+    })
+
+    it('无 socket（Serverless）时只采信单值 XFF', () => {
+        expect(resolveTrustedClientIp({ forwardedFor: '203.0.113.7' })).toBe('203.0.113.7')
+        expect(resolveTrustedClientIp({ forwardedFor: '203.0.113.7, 10.0.0.5' })).toBeNull()
+        expect(resolveTrustedClientIp({ forwardedFor: 'garbage', realIp: '198.51.100.8' }))
+            .toBe('198.51.100.8')
+    })
+
+    it('审计场景取 XFF 最右侧合法地址', () => {
+        expect(resolveForwardedClientIp('203.0.113.9, 10.0.0.1')).toBe('10.0.0.1')
+        expect(resolveForwardedClientIp('garbage, 198.51.100.7')).toBe('198.51.100.7')
+        expect(resolveForwardedClientIp(undefined, '198.51.100.6')).toBe('198.51.100.6')
+        expect(resolveForwardedClientIp('garbage', 'also-garbage')).toBeNull()
     })
 })

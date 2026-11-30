@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { resolveClientIp } from './client-ip'
+import { resolveForwardedClientIp, resolveRequestIp } from './client-ip'
 import logger from './logger'
 import { maskEmail, maskPhone } from './privacy'
 
@@ -151,7 +151,8 @@ export function requestAuditMeta(request?: RequestLike | null): { ip: string | n
         return { ip: null, userAgent: null }
     }
     return {
-        ip: resolveClientIp(headers.get('x-forwarded-for'), headers.get('x-real-ip')),
+        /* 这里拿不到 socket 地址，只能取 XFF 最右侧（反代追加）值，避免直接采信首段 */
+        ip: resolveForwardedClientIp(headers.get('x-forwarded-for'), headers.get('x-real-ip')),
         userAgent: headers.get('user-agent') || null,
     }
 }
@@ -163,11 +164,9 @@ export function eventAuditMeta(event: H3Event): {
     actorId: string | null
 } {
     const headers = event.node?.req?.headers
-    const forwarded = typeof headers?.['x-forwarded-for'] === 'string' ? headers['x-forwarded-for'] : undefined
-    const realIp = typeof headers?.['x-real-ip'] === 'string' ? headers['x-real-ip'] : undefined
     const userAgent = typeof headers?.['user-agent'] === 'string' ? headers['user-agent'] : null
     return {
-        ip: resolveClientIp(forwarded, realIp),
+        ip: resolveRequestIp(event),
         userAgent,
         actorId: (event.context?.authUserId as string | undefined) ?? null,
     }

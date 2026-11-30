@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
     evaluateRules,
     extractEmailDomain,
+    isPlaceholderEmail,
     matchesDomain,
     normalizeRuleValue,
 } from '@/server/utils/registration-policy'
@@ -35,10 +36,27 @@ describe('server/utils/registration-policy', () => {
         expect(evaluateRules([], { email: 'a@blocked.test' }).allowed).toBe(true)
     })
 
-    it('系统占位邮箱域名不受域名规则影响', () => {
+    it('占位邮箱域名默认仍受域名规则约束（避免用户自填 example.com 绕过白名单）', () => {
+        expect(isPlaceholderEmail('random@example.com')).toBe(true)
+        expect(isPlaceholderEmail('random@anonymous.com')).toBe(true)
+        expect(isPlaceholderEmail('random@company.com')).toBe(false)
+
+        const denyRules = [rule({ value: 'example.com' }), rule({ value: 'anonymous.com' })]
+        expect(evaluateRules(denyRules, { email: 'random@example.com' }).allowed).toBe(false)
+        expect(evaluateRules(denyRules, { email: 'random@anonymous.com' }).allowed).toBe(false)
+
+        const allowRules = [rule({ mode: 'allow', value: '.edu.cn' })]
+        expect(evaluateRules(allowRules, { email: 'random@example.com' }).allowed).toBe(false)
+    })
+
+    it('仅系统生成占位邮箱的流程可跳过域名规则', () => {
         const rules = [rule({ value: 'example.com' }), rule({ value: 'anonymous.com' })]
-        expect(evaluateRules(rules, { email: 'random@example.com' }).allowed).toBe(true)
-        expect(evaluateRules(rules, { email: 'random@anonymous.com' }).allowed).toBe(true)
+        expect(evaluateRules(rules, { email: 'random@example.com', allowPlaceholderEmail: true }).allowed).toBe(true)
+        expect(evaluateRules(rules, { email: 'random@anonymous.com', allowPlaceholderEmail: true }).allowed).toBe(true)
+        expect(evaluateRules([rule({ mode: 'allow', value: '.edu.cn' })], {
+            email: 'random@example.com',
+            allowPlaceholderEmail: true,
+        }).allowed).toBe(true)
     })
 
     it('白名单非空时仅放行命中项', () => {

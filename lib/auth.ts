@@ -54,6 +54,7 @@ import {
     AUTH_BASE_URL,
     APP_NAME,
     EMAIL_REQUIRE_VERIFICATION,
+    TRUSTED_PROXIES,
 } from '@/utils/shared/env'
 import type { User } from '@/server/entities/user'
 import { getTempEmail, getTempName } from '@/server/utils/auth-generators'
@@ -104,6 +105,7 @@ function createAuthInstance() {
                         await assertRegistrationAllowed({
                             email: user.email,
                             phone: (user as { phoneNumber?: string | null }).phoneNumber,
+                            emailVerified: (user as { emailVerified?: boolean | null }).emailVerified,
                         }, context)
                         return { data: user }
                     },
@@ -155,6 +157,8 @@ function createAuthInstance() {
                 // 通过雪花算法 生成一个 16 进制的 ID
                 generateId: () => snowflake.generateId(),
             },
+            // 可信代理清单（与 server/utils/client-ip.ts 共用）；否则 1.7 的多值 XFF 会退化为全局限流桶
+            ...(TRUSTED_PROXIES.length ? { ipAddress: { trustedProxies: TRUSTED_PROXIES } } : {}),
         },
         rateLimit: {
             window: 60, // time window in seconds

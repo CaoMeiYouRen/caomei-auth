@@ -1,5 +1,6 @@
 import logger from '@/server/utils/logger'
 import { auth } from '@/lib/auth'
+import { resolveRequestIp } from '@/server/utils/client-ip'
 
 export default defineEventHandler(async (event) => {
     // 只记录 API 请求
@@ -10,7 +11,7 @@ export default defineEventHandler(async (event) => {
     const startTime = Date.now()
     const method = event.method
     const path = event.path
-    const ip = getRequestIP(event, { xForwardedFor: true }) || 'unknown'
+    const ip = resolveRequestIp(event) || 'unknown'
     const userAgent = getHeader(event, 'user-agent') || ''
     const locale = detectUserLocale(event)
 

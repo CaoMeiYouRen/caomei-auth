@@ -1,3 +1,4 @@
+import logger from './logger'
 import { dataSource } from '@/server/database'
 import { RegistrationRule } from '@/server/entities/registration-rule'
 import { ANONYMOUS_EMAIL_DOMAIN_NAME, TEMP_EMAIL_DOMAIN_NAME } from '@/utils/shared/env'
@@ -11,11 +12,18 @@ const IGNORED_EMAIL_DOMAINS = new Set([
 export interface RegistrationInput {
     email?: string | null
     phone?: string | null
+    /**
+     * 是否允许系统占位邮箱域名跳过域名规则。
+     *
+     * 只有手机注册 / 匿名登录 / 无邮箱第三方登录这类「邮箱由系统生成」的流程才应传 true；
+     * 用户自行填写邮箱（邮箱注册、改绑邮箱）必须走域名规则，否则白名单可被 `@example.com` 绕过。
+     */
+    allowPlaceholderEmail?: boolean
 }
 
 export interface RegistrationDecision {
     allowed: boolean
-    reason?: 'email-domain' | 'phone-country'
+    reason?: 'email-domain' | 'phone-country' | 'policy-unavailable'
 }
 
 /** 统一小写并去掉空白；前导点表示「后缀匹配」 */
@@ -44,10 +52,17 @@ function pickRules(rules: RegistrationRule[], type: RegistrationRule['type'], mo
     return rules.filter((rule) => rule.enabled && rule.type === type && rule.mode === mode)
 }
 
+/** 是否为系统占位邮箱域名（example.com / anonymous.com） */
+export function isPlaceholderEmail(email?: string | null): boolean {
+    const domain = extractEmailDomain(email)
+    return Boolean(domain && IGNORED_EMAIL_DOMAINS.has(domain))
+}
+
 /** 纯函数：按规则集合判断是否允许注册（allow 非空则需命中，deny 命中即拒绝） */
 export function evaluateRules(rules: RegistrationRule[], input: RegistrationInput): RegistrationDecision {
     const domain = extractEmailDomain(input.email)
-    if (domain && !IGNORED_EMAIL_DOMAINS.has(domain)) {
+    const skipDomainRules = isPlaceholderEmail(input.email) && input.allowPlaceholderEmail === true
+    if (domain && !skipDomainRules) {
         const denied = pickRules(rules, 'email-domain', 'deny').some((rule) => matchesDomain(rule.value, domain))
         if (denied) {
             return { allowed: false, reason: 'email-domain' }
@@ -93,11 +108,19 @@ async function loadRules(): Promise<RegistrationRule[]> {
     return rules
 }
 
-/** 读取规则并判定（DB 不可用时放行，避免注册入口整体不可用） */
+/**
+ * 读取规则并判定。
+ *
+ * 读库失败时 fail-closed：注册限制属于准入控制，不能因为数据库抖动而放行任意来源；
+ * 同时记录错误，便于区分「策略不可用」与「明确拒绝」。
+ */
 export async function evaluateRegistration(input: RegistrationInput): Promise<RegistrationDecision> {
     try {
         return evaluateRules(await loadRules(), input)
-    } catch {
-        return { allowed: true }
+    } catch (error) {
+        logger.error('Failed to evaluate registration rules; failing closed', {
+            error: error instanceof Error ? error.message : String(error),
+        })
+        return { allowed: false, reason: 'policy-unavailable' }
     }
 }

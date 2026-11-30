@@ -29,9 +29,11 @@ beforeEach(() => {
 
 describe('server/utils/rate-limit', () => {
     it('allows requests while usage stays within the limit', async () => {
-        getRequestIPMock.mockReturnValue('203.0.113.5')
         incrementMock.mockResolvedValue(1)
-        const event = { path: '/api/login' } as H3Event
+        const event = {
+            path: '/api/login',
+            node: { req: { headers: {}, socket: { remoteAddress: '203.0.113.5' } } },
+        } as unknown as H3Event
 
         await expect(rateLimit(event, { window: 60, max: 3 })).resolves.toBeUndefined()
 
@@ -49,9 +51,11 @@ describe('server/utils/rate-limit', () => {
     })
 
     it('throws a 429 error once the quota is exceeded', async () => {
-        getRequestIPMock.mockReturnValue('198.51.100.10')
         incrementMock.mockResolvedValue(6)
-        const event = { path: '/api/login' } as H3Event
+        const event = {
+            path: '/api/login',
+            node: { req: { headers: {}, socket: { remoteAddress: '198.51.100.10' } } },
+        } as unknown as H3Event
 
         await expect(rateLimit(event, { window: 60, max: 5 })).rejects.toMatchObject({
             statusCode: 429,
