@@ -37,8 +37,8 @@ zh-CN/app.json 为原始字符串（53 个叶子）
 
 - **原因**：`tests/i18n/locale-parity-disabled.spec.ts` 的说明性注释描述了「占位值带 `TODO:` 前缀」，action 把注释正文当成待办，生成 issue #750。
 - **修复**：`.github/workflows/todo.yml` 配置 `IGNORE`（逗号分隔正则）：
-  - `i18n/locales/`：占位语言的 90 个文件，值统一以 `TODO: ` 开头；
-  - `tests/i18n/`：占位 / 审计测试的注释在描述标记本身；
+  - `i18n/locales/`：占位语言的 90 个文件，值统一以 `TODO:` 前缀开头；
+  - `tests/i18n/locale-parity-disabled.spec.ts` / `tests/i18n/placeholder-locales.spec.ts`：注释在描述标记本身；
   - `scripts/i18n/scaffold-placeholder-locales[.]mjs`：生成器注释同样描述占位前缀。
 - **保留能力**：`composables/` / `server/` / `components/` 等源码路径不在忽略范围，真实 `TODO` 仍会开单。`tests/unit/scripts/todo-workflow.spec.ts` 用与 action 同口径的正则断言「文档性来源被忽略、真实源码不被忽略」，作为本地可重复的试运行替代。
 - **issue**：#750 已用 `gh issue close` 关闭并注明依据（2026-11-30）。
