@@ -61,6 +61,31 @@ vi.mock('@/utils/shared/env', async () => {
     }
 })
 
+/**
+ * 构造带 Content-Length 的最小事件。
+ *
+ * 上传端点在读取 multipart 之前会拒绝缺失 / 超限的 Content-Length，
+ * 避免整包缓冲造成内存耗尽。
+ */
+function createEvent(contentLength: number | null = 1024) {
+    const nodeHeaders: Record<string, string> = contentLength === null ? {} : { 'content-length': String(contentLength) }
+    return {
+        headers: {
+            get: vi.fn((key: string) => {
+                const name = key.toLowerCase()
+                if (name === 'content-type') {
+                    return 'multipart/form-data'
+                }
+                if (name === 'content-length') {
+                    return contentLength === null ? undefined : String(contentLength)
+                }
+                return undefined
+            }),
+        },
+        node: { req: { headers: nodeHeaders } },
+    } as any
+}
+
 describe('server/api/file/upload.post', () => {
     const mockStorage = {
         upload: vi.fn(),
@@ -84,11 +109,7 @@ describe('server/api/file/upload.post', () => {
         vi.mocked(getFileExtension).mockReturnValue('.png')
         mockStorage.upload.mockResolvedValue({ url: 'https://example.com/uploads/test.png' })
 
-        const event = {
-            headers: new Map([['Content-Type', 'multipart/form-data']]),
-        }
-        // Mock event.headers.get for the handler
-        event.headers.get = vi.fn((key) => key === 'Content-Type' ? 'multipart/form-data' : undefined)
+        const event = createEvent()
 
         const result = await handler(event as any)
 
@@ -138,8 +159,7 @@ describe('server/api/file/upload.post', () => {
     it('should return 400 if no file uploaded', async () => {
         vi.mocked(readMultipartFormData).mockResolvedValue(undefined)
 
-        const event = { headers: new Map() }
-        event.headers.get = vi.fn()
+        const event = createEvent()
         const result = await handler(event as any)
 
         expect(result).toEqual({
@@ -152,8 +172,7 @@ describe('server/api/file/upload.post', () => {
     it('should return 400 if file part is invalid', async () => {
         vi.mocked(readMultipartFormData).mockResolvedValue([])
 
-        const event = { headers: new Map() }
-        event.headers.get = vi.fn()
+        const event = createEvent()
         const result = await handler(event as any)
 
         expect(result).toEqual({
@@ -169,8 +188,7 @@ describe('server/api/file/upload.post', () => {
             { name: 'file', filename: 'large.png', data: largeData, type: 'image/png' },
         ])
 
-        const event = { headers: new Map() }
-        event.headers.get = vi.fn()
+        const event = createEvent()
         const result = await handler(event as any)
 
         expect(result).toEqual({
@@ -191,8 +209,7 @@ describe('server/api/file/upload.post', () => {
         const error = new Error('Upload failed')
         mockStorage.upload.mockRejectedValue(error)
 
-        const event = { headers: new Map() }
-        event.headers.get = vi.fn()
+        const event = createEvent()
         
         const result = await handler(event as any)
 
@@ -201,5 +218,35 @@ describe('server/api/file/upload.post', () => {
             success: false,
             message: '文件上传失败',
         })
+    })
+
+    it('should reject requests without Content-Length before reading the body', async () => {
+        const result = await handler(createEvent(null) as any)
+
+        expect(result).toMatchObject({ status: 411, success: false })
+        expect(readMultipartFormData).not.toHaveBeenCalled()
+    })
+
+    it('should reject oversized Content-Length before reading the body', async () => {
+        const result = await handler(createEvent(7 * 1024 * 1024) as any)
+
+        expect(result).toMatchObject({ status: 413, success: false })
+        expect(readMultipartFormData).not.toHaveBeenCalled()
+    })
+
+    it.each([
+        ['text/html', '.html'],
+        ['image/svg+xml', '.svg'],
+    ])('should reject non-bitmap content type %s', async (detectedType) => {
+        vi.mocked(readMultipartFormData).mockResolvedValue([
+            { name: 'file', filename: 'payload.bin', data: Buffer.from('payload'), type: detectedType },
+        ])
+        vi.mocked(getFileType).mockResolvedValue(detectedType)
+        vi.mocked(getFileExtension).mockReturnValue('.html')
+
+        const result = await handler(createEvent() as any)
+
+        expect(result).toMatchObject({ status: 400, success: false, message: '无效的文件上传' })
+        expect(mockStorage.upload).not.toHaveBeenCalled()
     })
 })

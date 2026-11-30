@@ -1,5 +1,4 @@
-import path from 'path'
-import { defineEventHandler, readMultipartFormData } from 'h3'
+import { defineEventHandler, readMultipartFormData, type H3Event } from 'h3'
 import dayjs from 'dayjs'
 import { type FileStorageEnv, getFileStorage } from '@/server/storage/factory'
 import { getFileExtension, getFileType } from '@/server/utils/file'
@@ -17,6 +16,25 @@ import {
     BUCKET_PREFIX,
 } from '@/utils/shared/env'
 import { createLocalizedError, getServerI18n } from '@/server/utils/i18n'
+
+/** multipart 边界与字段头的合理开销上限；超出部分不属于文件内容 */
+const MAX_MULTIPART_OVERHEAD = 1024 * 1024
+
+/** 头像上传只允许常见位图格式；SVG 可以携带脚本，明确排除 */
+const ALLOWED_IMAGE_TYPES = new Set([
+    'image/jpeg',
+    'image/png',
+    'image/gif',
+    'image/webp',
+])
+
+function readContentLength(event: H3Event): number | null {
+    const nodeHeaders = event.node?.req?.headers
+    const raw = nodeHeaders?.['content-length'] ?? event.headers?.get?.('content-length')
+    const value = Array.isArray(raw) ? raw[0] : raw
+    const parsed = Number(value)
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+}
 
 export default defineEventHandler(async (event): Promise<{
     status: number
@@ -62,6 +80,24 @@ export default defineEventHandler(async (event): Promise<{
         })
     }
 
+    /* 读取前先按 Content-Length 拒绝超大 / 无法确定长度的请求：
+     * readMultipartFormData 会把整个 body 缓冲进内存，事后校验文件大小已经来不及。 */
+    const contentLength = readContentLength(event)
+    if (contentLength === null) {
+        return {
+            status: 411,
+            success: false,
+            message: t('errors.upload.invalid'),
+        }
+    }
+    if (contentLength > MAX_UPLOAD_SIZE + MAX_MULTIPART_OVERHEAD) {
+        return {
+            status: 413,
+            success: false,
+            message: t('errors.upload.tooLarge', { limit: MAX_UPLOAD_SIZE_TEXT }),
+        }
+    }
+
     try {
 
         // 获取存储实例
@@ -96,10 +132,24 @@ export default defineEventHandler(async (event): Promise<{
         // 上传文件
 
         const fileBuffer = Buffer.from(filePart.data)
-        // 优先使用文件部分自带的 Content-Type，其次尝试从 buffer 检测，最后默认为 application/octet-stream
-        const contentType = filePart.type || await getFileType(fileBuffer) || 'application/octet-stream'
-        // 获取文件后缀名
-        const extension = getFileExtension(contentType) || path.extname(filePart.filename)
+        // 只信任魔数检测结果：客户端提供的 Content-Type / filename 都可伪造
+        const contentType = await getFileType(fileBuffer)
+        if (!contentType || !ALLOWED_IMAGE_TYPES.has(contentType)) {
+            return {
+                status: 400,
+                success: false,
+                message: t('errors.upload.invalid'),
+            }
+        }
+        // 后缀只由检测出的 MIME 决定，避免 .html / .svg 等可执行后缀落盘
+        const extension = getFileExtension(contentType)
+        if (!extension) {
+            return {
+                status: 400,
+                success: false,
+                message: t('errors.upload.invalid'),
+            }
+        }
         const timestamp = dayjs().format('YYYYMMDDHHmmssSSS') // 时间戳
         const random = Math.random().toString(36).slice(2, 9) // 随机字符串，避免文件名冲突
         const key = `${BUCKET_PREFIX}${timestamp}-${random}${extension}` // 文件名

@@ -1,0 +1,38 @@
+import { defineEventHandler, getRequestHeader, setResponseHeaders } from 'h3'
+import { AUTH_BASE_URL } from '@/utils/shared/env'
+
+/**
+ * 全站安全响应头（阶段 23 安全加固）。
+ *
+ * 认证站点的登录页、OAuth 同意页都属于高价值决策界面：
+ * - `frame-ancestors 'none'` / `X-Frame-Options: DENY` 阻断点击劫持（OAuth 同意页尤其关键）；
+ * - `nosniff` 阻止浏览器把上传内容嗅探成 HTML；
+ * - `Referrer-Policy` 避免完整 URL（含 OAuth state / 令牌参数）经 Referer 外泄。
+ *
+ * 这里只设置不与现有内联脚本冲突的指令；完整 CSP（script-src / style-src）需要配合构建期
+ * nonce 或 hash 单独推进，避免误伤 Nuxt payload 与统计脚本。
+ */
+const SECURITY_HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': 'frame-ancestors \'none\'; base-uri \'self\'',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+} as const
+
+function isHttpsRequest(forwardedProto: string | undefined): boolean {
+    const proto = forwardedProto?.split(',')[0]?.trim().toLowerCase()
+    if (proto) {
+        return proto === 'https'
+    }
+    return AUTH_BASE_URL.startsWith('https://')
+}
+
+export default defineEventHandler((event) => {
+    setResponseHeaders(event, { ...SECURITY_HEADERS })
+    if (isHttpsRequest(getRequestHeader(event, 'x-forwarded-proto'))) {
+        setResponseHeaders(event, {
+            'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+        })
+    }
+})
