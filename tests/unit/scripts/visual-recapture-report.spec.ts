@@ -65,20 +65,20 @@ describe('buildRecaptureReport', () => {
 })
 
 describe('buildReportArgs', () => {
-    it('全量重采不加 --partial', () => {
+    it('无过滤参数时显式 --full', () => {
         const args = buildReportArgs([], '')
 
         expect(args).toContain('--command=pnpm test:visual:update')
-        expect(args).not.toContain('--partial')
+        expect(args).toContain('--full')
     })
 
-    it('过滤式重采（--grep / 位置参数）标记为增量', () => {
+    it('过滤式重采（--grep / 位置参数）不写 --full，报告按增量输出', () => {
         const grep = buildReportArgs(['--grep', 'login'], '\'--grep\' \'login\'')
-        expect(grep).toContain('--partial')
+        expect(grep).not.toContain('--full')
         expect(grep).toContain('--command=pnpm test:visual:update \'--grep\' \'login\'')
 
         const positional = buildReportArgs(['token-contract'], '\'token-contract\'')
-        expect(positional).toContain('--partial')
+        expect(positional).not.toContain('--full')
     })
 })
 
@@ -94,11 +94,14 @@ describe('parsePorcelain', () => {
         ])
     })
 
-    it('按前缀过滤只保留基线目录', () => {
-        const raw = 'M  tests/visual/__screenshots__/auth.visual.spec.ts/a.png\0 M src/app.vue\0'
+    it('解析状态码（含未跟踪 ?? 与空格路径）', () => {
+        const raw = '?? tests/visual/reference/a b.png\0 M src/app.vue\0'
 
-        const entries = parsePorcelain(raw, { onlyPaths: ['tests/visual/__screenshots__'] })
+        const entries = parsePorcelain(raw)
 
-        expect(entries.map((entry) => entry.path)).toEqual(['tests/visual/__screenshots__/auth.visual.spec.ts/a.png'])
+        expect(entries).toEqual([
+            { status: '??', path: 'tests/visual/reference/a b.png' },
+            { status: 'M', path: 'src/app.vue' },
+        ])
     })
 })

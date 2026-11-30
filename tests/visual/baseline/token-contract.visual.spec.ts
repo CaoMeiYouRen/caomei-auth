@@ -23,6 +23,19 @@ const ADMIN_BORDER: Record<VisualTheme, string> = {
 
 const PRIMARY = 'rgb(230, 57, 70)'
 
+/** 把任意合法颜色写法（hex / rgb / 命名色）经浏览器解析为 rgb 三元组 */
+async function resolveCssColor(page: Page, value: string): Promise<[number, number, number]> {
+    const resolved = await page.evaluate((color) => {
+        const probe = document.createElement('span')
+        probe.style.color = color
+        document.body.append(probe)
+        const computed = getComputedStyle(probe).color
+        probe.remove()
+        return computed
+    }, value)
+    return parseRgb(resolved)
+}
+
 /** 读取 `:root` 上的 CSS 变量原始值（用于确认 token 存在且随主题切换） */
 async function readToken(page: Page, name: string): Promise<string> {
     return page.evaluate((token) => getComputedStyle(document.documentElement).getPropertyValue(token).trim(), name)
@@ -54,11 +67,12 @@ for (const theme of ['light', 'dark'] as const) {
             await page.goto('/login', { waitUntil: 'domcontentloaded' })
             await waitForVisualStable(page)
 
-            /* token 本身钉到设计值：只断言「非空」时，token 改了但组件没消费仍然会绿 */
+            /* token 本身钉到设计值：只断言「非空」时，token 改了但组件没消费仍然会绿。
+             * 比较的是解析后的颜色而不是书写形态：`#fff` / `#ffffff` / `rgb(255,255,255)` 等价。 */
             const surfaceToken = await readToken(page, '--admin-surface')
             const borderToken = await readToken(page, '--admin-border')
-            expect(surfaceToken.toLowerCase()).toBe(theme === 'light' ? '#fff' : '#1e1e1e')
-            expect(borderToken.toLowerCase()).toBe(theme === 'light' ? '#e2e8f0' : '#374151')
+            expect(await resolveCssColor(page, surfaceToken)).toEqual(parseRgb(ADMIN_SURFACE[theme]))
+            expect(await resolveCssColor(page, borderToken)).toEqual(parseRgb(ADMIN_BORDER[theme]))
 
             const trigger = page.locator('.language-switcher__trigger')
             await expect(trigger).toBeVisible()

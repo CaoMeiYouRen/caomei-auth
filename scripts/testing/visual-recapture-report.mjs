@@ -18,8 +18,8 @@ import process from 'node:process'
  *
  * 用法：
  *   pnpm test:visual:update                       # 由 run-visual.mjs 在 copyBack 后自动调用（全量）
- *   pnpm test:visual:update --grep login          # 过滤式重采，自动标注为增量
- *   node scripts/testing/visual-recapture-report.mjs [--partial] [--command "<原始命令>"] [--dry-run]
+ *   pnpm test:visual:update --grep login          # 过滤式重采，自动标注为增量（报告默认增量）
+ *   node scripts/testing/visual-recapture-report.mjs [--full] [--command "<原始命令>"] [--dry-run]
  */
 
 const projectRoot = resolve(import.meta.dirname, '../..')
@@ -103,17 +103,16 @@ export function buildRecaptureReport(input) {
  * `-z` 用 `\0` 分隔、路径不加引号，避免中文 / 空格路径被 C 风格引号包起来；
  * `--no-renames` 避免 `R  old -> new` 的两段式记录。
  *
+ * 路径过滤由 `git status -- <pathspec>` 承担，这里只做解析。
+ *
  * @param {string} raw
- * @param {{ onlyPaths?: string[] }} [options]
  * @returns {Array<{ path: string, status: string }>}
  */
-export function parsePorcelain(raw, options = {}) {
-    const onlyPaths = options.onlyPaths
+export function parsePorcelain(raw) {
     return raw
         .split('\0')
         .filter((entry) => entry.trim() !== '')
         .map((entry) => ({ status: entry.slice(0, 2).trim(), path: entry.slice(3) }))
-        .filter((entry) => !onlyPaths || onlyPaths.some((prefix) => entry.path.startsWith(prefix)))
 }
 
 /** 读取基线改动（相对仓库根的路径 + git 状态字母） */
@@ -147,12 +146,14 @@ export function isSourceDirty(root = projectRoot) {
  * @returns {string[]}
  */
 export function buildReportArgs(forwarded, forwardedCommand) {
-    const command = forwarded.length > 0
+    const filtered = forwarded.length > 0
+    const command = filtered
         ? `pnpm test:visual:update ${forwardedCommand}`.trim()
         : 'pnpm test:visual:update'
     const args = ['scripts/testing/visual-recapture-report.mjs', `--command=${command}`]
-    if (forwarded.length > 0) {
-        args.push('--partial')
+    /* 默认按增量输出；只有明确不带过滤参数的全量重采才写「全量（验收依据）」 */
+    if (!filtered) {
+        args.push('--full')
     }
     return args
 }
@@ -174,7 +175,8 @@ function readOption(argv, name) {
 function main() {
     const argv = process.argv.slice(2)
     const dryRun = argv.includes('--dry-run')
-    const partial = argv.includes('--partial')
+    /* 默认增量：只有显式 --full（由 run-visual 在无过滤参数时传入）才写「全量（验收依据）」 */
+    const full = argv.includes('--full')
     const command = readOption(argv, '--command')
     const sha = gitValue(['rev-parse', '--short', 'HEAD'])
     const branch = gitValue(['rev-parse', '--abbrev-ref', 'HEAD'])
@@ -186,7 +188,7 @@ function main() {
         sourceDirty: isSourceDirty(),
         capturedAt: new Date().toISOString(),
         changes,
-        full: !partial,
+        full,
         command,
     })
 
