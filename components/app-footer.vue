@@ -48,7 +48,7 @@
                     {{ t('footer.profile') }}
                 </NuxtLink>
                 <NuxtLink
-                    v-if="session?.user?.role?.includes('admin')"
+                    v-if="hasAdminRole(session?.user?.role)"
                     :to="localePath('/admin/users')"
                     class="app-footer__bottom-link"
                 >
@@ -123,6 +123,7 @@
 
 <script setup lang="ts">
 import { authClient } from '@/lib/auth-client'
+import { hasAdminRole } from '@/utils/shared/roles'
 
 /* 必须在顶层 await 之前调用，保证 setup 上下文可用 */
 const { t } = useI18n()

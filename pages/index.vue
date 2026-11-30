@@ -29,7 +29,7 @@
                 <div class="button-group">
                     <!-- 如果是管理员，显示管理后台按钮 -->
                     <CaomeiButton
-                        v-if="session?.user?.role?.includes('admin')"
+                        v-if="hasAdminRole(session?.user?.role)"
                         block
                         tone="warning"
                         @click="toAdmin"
@@ -108,6 +108,7 @@
 import { useNoIndex } from '@/composables/utils/use-no-index'
 import AuthLeft from '@/components/auth-left.vue'
 import { useIndexFlow } from '@/composables/use-index-flow'
+import { hasAdminRole } from '@/utils/shared/roles'
 
 const { t } = useI18n()
 useNoIndex()

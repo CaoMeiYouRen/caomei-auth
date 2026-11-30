@@ -132,7 +132,7 @@
                         {{ t('admin.users.detail.syncAdminRole') }}
                     </CaomeiButton>
                     <CaomeiButton
-                        v-if="!user.role?.includes('admin')"
+                        v-if="!hasAdminRole(user.role)"
                         variant="secondary"
                         tone="primary"
                         :loading="loading"
@@ -144,7 +144,7 @@
                         {{ t('admin.users.detail.makeAdmin') }}
                     </CaomeiButton>
                     <CaomeiButton
-                        v-else-if="user.role?.includes('admin') && !isCurrentUser(user.id)"
+                        v-else-if="hasAdminRole(user.role) && !isCurrentUser(user.id)"
                         variant="secondary"
                         tone="danger"
                         :loading="loading"
@@ -156,7 +156,7 @@
                         {{ t('admin.users.detail.removeAdmin') }}
                     </CaomeiButton>
                     <CaomeiButton
-                        v-else-if="user.role?.includes('admin') && isCurrentUser(user.id)"
+                        v-else-if="hasAdminRole(user.role) && isCurrentUser(user.id)"
                         variant="secondary"
                         tone="danger"
                         disabled
@@ -167,7 +167,7 @@
                         {{ t('admin.users.detail.cannotRemoveSelf') }}
                     </CaomeiButton>
                     <CaomeiButton
-                        v-if="!user.banned && user.role !== 'admin' && !isCurrentUser(user.id)"
+                        v-if="!user.banned && !hasAdminRole(user.role) && !isCurrentUser(user.id)"
                         variant="secondary"
                         tone="warning"
                         @click="$emit('ban', user)"
@@ -309,10 +309,10 @@ import { useForm } from '@/composables/core/use-form'
 import { updateUserFormSchema } from '@/utils/shared/schemas'
 import type { AdminUserProfile } from '@/types/admin'
 import { getApiErrorMessage, throwIfAuthError } from '@/utils/shared/api-error'
+import { hasAdminRole } from '@/utils/shared/roles'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
 const { formatDateTimeFull } = useLocaleDate()
-
 const props = defineProps<{
     visible: boolean
     user: AdminUserProfile | null

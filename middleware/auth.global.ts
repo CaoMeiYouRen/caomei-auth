@@ -1,6 +1,7 @@
 import { publicPaths } from '@/utils/shared/public-paths'
 import { authClient } from '@/lib/auth-client'
 import { stripLocalePrefix } from '@/i18n/config/locale-registry'
+import { hasAdminRole } from '@/utils/shared/roles'
 
 export default defineNuxtRouteMiddleware(async (to) => {
     const localePath = useLocalePath()
@@ -33,7 +34,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     }
     // 如果访问管理界面，检查用户是否为管理员
     if (pathname.startsWith('/api/auth/admin') || pathname.startsWith('/admin')) {
-        if (!session.value.user?.role?.includes('admin')) {
+        if (!hasAdminRole(session.value.user?.role)) {
             // 如果不是管理员，拒绝访问
             return false
         }

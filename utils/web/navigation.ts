@@ -1,4 +1,5 @@
 import { authClient } from '@/lib/auth-client'
+import { hasAdminRole } from '@/utils/shared/roles'
 import { navigateTo, useFetch } from '#imports'
 
 type NavigateHandler = typeof navigateTo
@@ -44,7 +45,7 @@ export async function navigateAfterLogin(resolvePath: PathResolver) {
         const { data: session } = await authClient.useSession(useFetchHandler)
 
         // 检查用户是否为管理员
-        if (session.value?.user?.role?.includes('admin')) {
+        if (hasAdminRole(session.value?.user?.role)) {
             // 管理员跳转到用户管理页
             navigateHandler(resolvePath('/admin/users'))
         } else {

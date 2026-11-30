@@ -2,6 +2,9 @@ import logger from './logger'
 // import { dataSource } from '@/server/database'
 import { User } from '@/server/entities/user'
 import { ADMIN_USER_IDS } from '@/utils/shared/env'
+import { hasAdminRole } from '@/utils/shared/roles'
+
+export { hasAdminRole }
 
 /**
  * 检查用户是否为管理员，并自动同步角色信息
@@ -86,18 +89,7 @@ export async function checkAndSyncAdminRoleWithUser(user: User): Promise<boolean
     }
 }
 
-/**
- * 判断角色字符串是否包含管理员角色。
- *
- * better-auth 的 `role` 可能是逗号分隔的多角色（如 `member,admin`），
- * 必须精确匹配单个角色，避免 `not-admin`、`superadmin` 被误判为管理员。
- *
- * @param role 角色字符串
- * @returns 是否包含 `admin` 角色
- */
-export function hasAdminRole(role?: string | null): boolean {
-    return role?.split(/[\s,]+/).includes('admin') ?? false
-}
+/* `hasAdminRole` 统一由 utils/shared/roles.ts 提供（前后端同一判定口径） */
 
 /**
  * 检查用户是否为管理员（更轻量级的版本，不进行数据库同步）
