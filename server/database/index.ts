@@ -28,11 +28,29 @@ import {
     DATABASE_PATH,
     DATABASE_URL,
     DATABASE_SSL,
+    DATABASE_SSL_REJECT_UNAUTHORIZED,
+    DATABASE_SSL_CA,
     DATABASE_CHARSET,
     DATABASE_TIMEZONE,
     DATABASE_ENTITY_PREFIX,
     DEMO_MODE,
 } from '@/utils/shared/env'
+
+/**
+ * 数据库 TLS 配置。
+ *
+ * 默认校验证书链（`rejectUnauthorized: true`）；自签证书需通过 `DATABASE_SSL_CA`
+ * 提供 CA，而不是关闭校验，避免数据库链路被中间人窃听 / 篡改。
+ */
+function buildDatabaseSslOptions(): false | { rejectUnauthorized: boolean, ca?: string } {
+    if (!DATABASE_SSL) {
+        return false
+    }
+    return {
+        rejectUnauthorized: DATABASE_SSL_REJECT_UNAUTHORIZED,
+        ...(DATABASE_SSL_CA ? { ca: DATABASE_SSL_CA } : {}),
+    }
+}
 
 /**
  * Demo 模式数据预填充函数 - 异步执行以避免死锁
@@ -313,7 +331,7 @@ export const initializeDB = async () => {
                 url: DATABASE_URL,
                 supportBigNumbers: true, // 处理数据库中的大数字
                 bigNumberStrings: false, // 仅当它们无法用 JavaScript Number 对象准确表示时才会返回大数字作为 String 对象
-                ssl: DATABASE_SSL ? { rejectUnauthorized: false } : false, // 是否启用 SSL
+                ssl: buildDatabaseSslOptions(), // 是否启用 SSL（默认校验证书链）
                 connectTimeout: ms('60 s'), // 连接超时设置为 60 秒
                 charset: DATABASE_CHARSET, // 连接的字符集
                 timezone: DATABASE_TIMEZONE, // 连接的时区
@@ -324,7 +342,7 @@ export const initializeDB = async () => {
                 type: actualDbType as any,
                 url: DATABASE_URL,
                 parseInt8: true, // 解析 bigint 为 number。将 64 位整数（int8）解析为 JavaScript 整数
-                ssl: DATABASE_SSL ? { rejectUnauthorized: false } : false, // 是否启用 SSL
+                ssl: buildDatabaseSslOptions(), // 是否启用 SSL（默认校验证书链）
                 extra: {
                     max: 20,
                     connectionTimeoutMillis: ms('60s'), // 连接超时设置为 60 秒

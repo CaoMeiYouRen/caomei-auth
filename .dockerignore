@@ -1,5 +1,18 @@
 node_modules
 npm-debug.log
+# 运行时配置与本地数据不得进入构建上下文
+.env
+.env.*
+logs
+database/*.sqlite
+database/*.sqlite3
+database/.visual
+.session
+artifacts
+dependfix-reports
+test-results
+playwright-report
+jscpd-report
 Dockerfile*
 docker-compose*
 .dockerignore
@@ -27,7 +40,7 @@ app.json
 
 .travis.yml
 
-#git but keep the git commit hash
+# git but keep the git commit hash
 .git
 # src
 logs
