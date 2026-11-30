@@ -73,7 +73,7 @@
     "@mdi/font": "^7.4.47",
     "@microsoft/clarity": "^1.0.2",
     "@nuxtjs/i18n": "10.7.0",
-    "@sentry/nuxt": "^11.12.0",
+    "@sentry/nuxt": "^11.20.0",
     "@vercel/blob": "^2.9.0",
     "@vueuse/core": "^15.1.0",
     "animate.css": "^4.1.1",
