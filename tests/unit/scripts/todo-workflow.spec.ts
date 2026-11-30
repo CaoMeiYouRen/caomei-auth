@@ -30,6 +30,9 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('tests/i18n/placeholder-locales.spec.ts')).toBe(true)
         expect(isIgnored('tests/unit/scripts/todo-workflow.spec.ts')).toBe(true)
         expect(isIgnored('scripts/i18n/scaffold-placeholder-locales.mjs')).toBe(true)
+        /* 工作流自身的注释也在描述 `TODO:` 标记，未忽略会每次 push 重复开单（issue #752）。
+           反过来，一旦注释里不再出现该标记，这条忽略就应随之清理，避免死配置长期滞留。 */
+        expect(isIgnored('.github/workflows/todo.yml')).toBe(workflow.includes('TODO:'))
     })
 
     it('真实源码仍会被扫描', () => {
@@ -40,6 +43,8 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('tests/i18n/message-catalog.spec.ts')).toBe(false)
         /* 中间命中不等于前缀命中（与 action 的 re.match 对齐） */
         expect(isIgnored('some/tests/i18n/locale-parity-disabled.spec.ts')).toBe(false)
+        /* 只忽略本工作流文件，其它工作流仍可被扫描 */
+        expect(isIgnored('.github/workflows/test.yml')).toBe(false)
     })
 
     it('保留 issues 写权限与 actions/checkout 的版本钉定', () => {

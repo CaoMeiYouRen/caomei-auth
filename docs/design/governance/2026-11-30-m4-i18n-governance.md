@@ -40,8 +40,9 @@ zh-CN/app.json 为原始字符串（53 个叶子）
   - `i18n/locales/`：占位语言的 90 个文件，值统一以 `TODO:` 前缀开头；
   - `tests/i18n/locale-parity-disabled.spec.ts` / `tests/i18n/placeholder-locales.spec.ts`：注释在描述标记本身；
   - `scripts/i18n/scaffold-placeholder-locales[.]mjs`：生成器注释同样描述占位前缀。
+  - **补充（2026-11-30，issue #752）**：本工作流文件 `.github/workflows/todo.yml` 的说明性注释同样在描述该标记，已将其（`[.]github/workflows/todo[.]yml`）加入 `IGNORE`；守卫测试同步补正例与该文件、反例（`test.yml` 仍被扫描）。
 - **保留能力**：`composables/` / `server/` / `components/` 等源码路径不在忽略范围，真实 `TODO` 仍会开单。`tests/unit/scripts/todo-workflow.spec.ts` 用与 action 同口径的正则断言「文档性来源被忽略、真实源码不被忽略」，作为本地可重复的试运行替代。
-- **issue**：#750 已用 `gh issue close` 关闭并注明依据（2026-11-30）。
+- **issue**：#750 已用 `gh issue close` 关闭并注明依据（2026-11-30）；#751 为同源递归误报（守卫测试注释）已关闭；#752 同为同源递归误报（工作流文件注释），待本次修复随 `master` 推送生效、确认不再重复开单后关闭。
 - **生效时机**：工作流改动随阶段 21 合并到 `master` 后生效。
 
 ## 4. M4.4 阶段 20 复审残留
