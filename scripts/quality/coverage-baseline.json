@@ -1,11 +1,11 @@
 {
     "version": 1,
-    "description": "覆盖率非回归基线（阶段 18 D66）：全局四项指标不得低于本文件记录值（容差 0.05）。更新需单独提交并说明原因。",
-    "updatedAt": "2026-11-28",
+    "description": "覆盖率非回归基线（阶段 18 D66）：全局四项指标不得低于本文件记录值（容差 0.05）。2026-11-30 阶段 22 M3 更新：Admin 用户页 / OAuth 应用页通过页面级测试进入分母（此前仅有 0/0 占位），分母扩大使全局百分比回落约 1 个点；模块下限（pages / plugins ≥ 40%）与阶段 6 硬下限（statements 76.07 / lines 76.36）不变。更新需单独提交并说明原因。",
+    "updatedAt": "2026-11-30",
     "global": {
-        "statements": 79.02,
-        "branches": 66.16,
-        "functions": 72.78,
-        "lines": 79.23
+        "statements": 78.0,
+        "branches": 64.59,
+        "functions": 68.55,
+        "lines": 78.21
     }
 }
