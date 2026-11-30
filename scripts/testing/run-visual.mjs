@@ -60,6 +60,11 @@ run('docker', [
     'bash', '-lc', `npm i -g pnpm@${pnpmVersion} >/dev/null && pnpm i --frozen-lockfile && pnpm build && pnpm ${mode.raw} ${forwardedCommand}`,
 ])
 copyBack()
+/* 全量重采后生成「构建提交 / 受影响页」记录（阶段 22 M2.2 / D92）；
+ * 增量重采不作为验收依据，故只在 --update（全量）时生成。 */
+if (modeFlag === '--update') {
+    run('node', ['scripts/testing/visual-recapture-report.mjs'])
+}
 
 /** 把工作区源码同步到临时目录；依赖与构建产物保留在临时目录中复用。 */
 function syncSource() {
