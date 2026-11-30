@@ -72,10 +72,38 @@ D90 风险项「1.7.27 修复 Nuxt `POST` 无 body 415 后，既有 workaround �
 | `pnpm test` | 228 文件 / 1686 用例通过 | 首次跑暴露 `better-auth-sso-contract` 静态契约失败，按 §5 修正后全绿 |
 | `pnpm lint` | 0 error（27 条既有 warning） | 无新增告警 |
 
-## 8. 后续
+## 8. M1.2 定向回归（2026-11-30）
 
-- M1.2 定向回归与 M1.3 全量门禁记录在后续提交中补齐（同属阶段 22 M1）。
+新增 `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（4 条用例，内存适配器 + 真实 `auth.handler`，不发真实网络请求）：
 
-## 9. 结论
+| 用例 | 测量点 | 1.7.20 实测 | 1.7.29 实测 | 是否区分旧行为 |
+| :--- | :--- | :--- | :--- | :--- |
+| 匿名登录 origin | 跨域 `Origin` → `/sign-in/anonymous` | 403 | 403 | 否（行为锁定守卫） |
+| 邮箱 OTP 重发 | 重发后旧码 / 新码各自 `/sign-in/email-otp` | 旧码 400 `INVALID_OTP`、新码 200 | 同左 | 否（行为锁定守卫） |
+| 2FA 过期挑战 | 挑战过期后 `/two-factor/verify-otp` | 400 `OTP_HAS_EXPIRED`，验证记录被消费 | 401 `INVALID_TWO_FACTOR_COOKIE`，不发新码、不计失败次数、验证记录保留 | **是**（1.7.26 #12626） |
+| 会话撤销 cookie | `/revoke-session` 后客户端是否仍持会话 cookie | 仍持有（撤销后 cookie 未过期） | cookie 已过期 | **是**（1.7.22 #12321） |
+
+测量方法：同一段请求序列在隔离目录安装 `better-auth@1.7.20` 与仓库内 1.7.29 各跑一遍（脚本见 `.session/tmp`，不随仓库提交），再固化为上表用例。
+
+测试环境差异说明：better-auth 在 `NODE_ENV=test` 下默认跳过 origin 校验（`isTest()` → `skipOriginCheck`），用例显式设置 `advanced: { disableOriginCheck: false }` 以对齐生产口径；未设置时跨域匿名登录在单测里会误显示为 200。
+
+定向套件结果：
+
+| 套件 | 结果 |
+| :--- | :--- |
+| `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（新增） | 4 通过 |
+| `tests/unit/server/auth/oauth-registration-contract.spec.ts` | 通过（DCR 关闭契约未受升级影响） |
+| `tests/unit/server/auth/sso-management-contract.spec.ts` | 通过 |
+| `tests/unit/server/two-factor-coverage-{core,email-phone,factors,social,sso}.spec.ts` | 通过（2FA / OTP / SSO 覆盖面） |
+| `tests/unit/server/better-auth-sso-contract.spec.ts` | 通过（子路径契约） |
+| 全量 `pnpm test` | 229 文件 / 1690 用例通过 |
+
+## 9. 全量门禁（M1.3）
+
+见本文档后续更新（M1.3 完成后回填）。
+
+## 10. 结论
 
 - 三包同批 1.7.29，无破坏性变更命中；唯一项目侧改动是 sso 静态契约测试随上游 bundle 形态调整。
+- D90 六条链路中，2FA 过期挑战与会话撤销 cookie 两条可观测行为发生变化，已由新增用例锁定；其余四条为行为保持。
+
