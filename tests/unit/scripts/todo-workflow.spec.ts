@@ -28,6 +28,7 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('i18n/locales/ja-JP/app.json')).toBe(true)
         expect(isIgnored('tests/i18n/locale-parity-disabled.spec.ts')).toBe(true)
         expect(isIgnored('tests/i18n/placeholder-locales.spec.ts')).toBe(true)
+        expect(isIgnored('tests/unit/scripts/todo-workflow.spec.ts')).toBe(true)
         expect(isIgnored('scripts/i18n/scaffold-placeholder-locales.mjs')).toBe(true)
     })
 
