@@ -169,10 +169,10 @@ export default defineEventHandler(async (event) => {
 
 遵循 RESTful 设计原则：
 
--   `GET /api/auth/session` - 获取当前会话
--   `POST /api/auth/sign-in` - 用户登录
--   `POST /api/auth/sign-up` - 用户注册
--   `DELETE /api/auth/sign-out` - 用户登出
+-   `GET /api/auth/get-session` - 获取当前会话
+-   `POST /api/auth/sign-in/email` - 邮箱 + 密码登录
+-   `POST /api/auth/sign-up/email` - 邮箱注册
+-   `POST /api/auth/sign-out` - 用户登出
 
 ## 开发工具
 

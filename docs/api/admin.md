@@ -5,18 +5,20 @@
 ## 基础信息
 
 -   **API 基础地址**: `https://auth.example.com/api`
--   **认证方式**: Bearer Token
+-   **认证方式**: Session Cookie（better-auth 会话）
 -   **权限要求**: 管理员权限
 -   **数据格式**: JSON
 -   **字符编码**: UTF-8
 
 ## 权限验证
 
-所有管理员 API 调用都需要在请求头中包含有效的访问令牌：
+所有管理员 API 调用都需要携带有效的 better-auth 会话 Cookie：
 
 ```http
-Authorization: Bearer <access_token>
+Cookie: better-auth.session_token=<session-token>
 ```
+
+管理员权限由 `checkAdmin` 校验；未登录返回 401，非管理员返回 403。
 
 ## 参数校验
 
@@ -48,54 +50,43 @@ Authorization: Bearer <access_token>
 
 ### 获取用户列表
 
-#### POST /auth/admin/list-users
+#### GET /auth/admin/list-users
 
 获取系统中所有用户的列表，支持分页、搜索和筛选。
 
-**请求体:**
+**查询参数:**
 
-```json
-{
-    "query": {
-        "limit": 20,
-        "offset": 0,
-        "searchField": "email",
-        "searchOperator": "contains",
-        "searchValue": "user@example.com",
-        "filterField": "role",
-        "filterOperator": "eq",
-        "filterValue": "admin"
-    }
-}
+```http
+GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperator=contains&searchValue=user@example.com&filterField=role&filterOperator=eq&filterValue=admin
 ```
 
 **响应示例:**
 
 ```json
 {
-    "data": {
-        "users": [
-            {
-                "id": "123456789",
-                "name": "用户名",
-                "email": "user@example.com",
-                "username": "username",
-                "phoneNumber": "+86 12312345678",
-                "phoneNumberVerified": true,
-                "emailVerified": true,
-                "image": "https://example.com/avatar.jpg",
-                "role": "user",
-                "banned": false,
-                "banReason": null,
-                "banExpires": null,
-                "twoFactorEnabled": false,
-                "isAnonymous": false,
-                "createdAt": "2024-01-01T00:00:00Z",
-                "updatedAt": "2024-01-01T00:00:00Z"
-            }
-        ],
-        "total": 100
-    }
+    "users": [
+        {
+            "id": "123456789",
+            "name": "用户名",
+            "email": "user@example.com",
+            "username": "username",
+            "phoneNumber": "+86 12312345678",
+            "phoneNumberVerified": true,
+            "emailVerified": true,
+            "image": "https://example.com/avatar.jpg",
+            "role": "user",
+            "banned": false,
+            "banReason": null,
+            "banExpires": null,
+            "twoFactorEnabled": false,
+            "isAnonymous": false,
+            "createdAt": "2024-01-01T00:00:00Z",
+            "updatedAt": "2024-01-01T00:00:00Z"
+        }
+    ],
+    "total": 100,
+    "limit": 20,
+    "offset": 0
 }
 ```
 
@@ -626,7 +617,7 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 
 ## 使用示例
 
-### JavaScript SDK
+### better-auth 客户端示例
 
 ```javascript
 import { authClient } from "@/lib/auth-client";
@@ -646,24 +637,20 @@ await authClient.admin.banUser({
     banReason: "违规行为",
 });
 
-// 获取统计信息
-const stats = await authClient.admin.getStats({
-    period: "week",
-});
+// 获取统计信息（自定义管理端点）
+const stats = await $fetch("/api/admin/logs/stats");
 ```
 
 ### cURL 示例
 
 ```bash
 # 获取用户列表
-curl -X POST https://auth.example.com/api/auth/admin/list-users \
-  -H "Authorization: Bearer <access_token>" \
-  -H "Content-Type: application/json" \
-  -d '{"query": {"limit": 10}}'
+curl "https://auth.example.com/api/auth/admin/list-users?limit=10&searchField=email&searchValue=@example.com" \
+  -H "Cookie: better-auth.session_token=<session-token>"
 
 # 创建OAuth应用
 curl -X POST https://auth.example.com/api/admin/oauth/applications \
-  -H "Authorization: Bearer <access_token>" \
+  -H "Cookie: better-auth.session_token=<session-token>" \
   -H "Content-Type: application/json" \
   -d '{
     "client_name": "新应用",

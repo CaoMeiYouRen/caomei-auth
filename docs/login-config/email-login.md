@@ -295,9 +295,9 @@ const buttonText = computed(() => {
 const sendCode = async () => {
     isLoading.value = true;
     try {
-        await $fetch("/api/auth/send-email-code", {
+        await $fetch("/api/auth/email-otp/send-verification-otp", {
             method: "POST",
-            body: { email: email.value },
+            body: { email: email.value, type: "sign-in" },
         });
         step.value = 2;
         startCountdown();
@@ -311,9 +311,9 @@ const sendCode = async () => {
 const loginWithCode = async () => {
     isLoading.value = true;
     try {
-        await authClient.signIn.emailCode({
+        await authClient.signIn.emailOtp({
             email: email.value,
-            code: code.value,
+            otp: code.value,
         });
         await navigateTo("/");
     } catch (error) {
@@ -370,12 +370,12 @@ EMAIL_VERIFICATION_EXPIRES=24      # 邮箱验证链接有效期(小时)
 
 ```bash
 # 测试邮件发送
-curl -X POST http://localhost:3000/api/auth/send-email-code \
+curl -X POST http://localhost:3000/api/auth/email-otp/send-verification-otp \
   -H "Content-Type: application/json" \
-  -d '{"email": "test@example.com"}'
+  -d '{"email": "test@example.com", "type": "sign-in"}'
 
 # 测试登录
-curl -X POST http://localhost:3000/api/auth/sign-in \
+curl -X POST http://localhost:3000/api/auth/sign-in/email \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@example.com",

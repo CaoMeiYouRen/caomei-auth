@@ -30,7 +30,7 @@
 将用户重定向到授权端点：
 
 ```javascript
-const authUrl = `https://auth.example.com/oauth/authorize?` +
+const authUrl = `https://auth.example.com/api/auth/oauth2/authorize?` +
   `client_id=YOUR_CLIENT_ID&` +
   `response_type=code&` +
   `redirect_uri=YOUR_REDIRECT_URI&` +
@@ -61,7 +61,7 @@ if (state !== EXPECTED_STATE) {
 使用授权码换取访问令牌：
 
 ```javascript
-const response = await fetch('https://auth.example.com/oauth/token', {
+const response = await fetch('https://auth.example.com/api/auth/oauth2/token', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/x-www-form-urlencoded',
@@ -84,7 +84,7 @@ const accessToken = tokenData.access_token;
 使用访问令牌获取用户信息：
 
 ```javascript
-const userResponse = await fetch('https://auth.example.com/api/user', {
+const userResponse = await fetch('https://auth.example.com/api/auth/oauth2/userinfo', {
   headers: {
     'Authorization': `Bearer ${accessToken}`,
   },
@@ -145,7 +145,7 @@ AUTH_BASE_URL=https://auth.example.com
             const state = Math.random().toString(36).substring(2);
             localStorage.setItem('oauth_state', state);
             
-            const authUrl = `${CONFIG.authBaseUrl}/oauth/authorize?` +
+            const authUrl = `${CONFIG.authBaseUrl}/api/auth/oauth2/authorize?` +
                 `client_id=${CONFIG.clientId}&` +
                 `response_type=code&` +
                 `redirect_uri=${encodeURIComponent(CONFIG.redirectUri)}&` +
@@ -172,7 +172,7 @@ AUTH_BASE_URL=https://auth.example.com
             
             try {
                 // 交换令牌
-                const tokenResponse = await fetch(`${CONFIG.authBaseUrl}/oauth/token`, {
+                const tokenResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/token`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -210,7 +210,7 @@ AUTH_BASE_URL=https://auth.example.com
             if (!accessToken) return;
             
             try {
-                const userResponse = await fetch(`${CONFIG.authBaseUrl}/api/user`, {
+                const userResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/userinfo`, {
                     headers: {
                         'Authorization': `Bearer ${accessToken}`,
                     },
@@ -236,7 +236,7 @@ AUTH_BASE_URL=https://auth.example.com
             document.getElementById('user-info').innerHTML = `
                 <p><strong>用户名:</strong> ${userInfo.name || userInfo.username}</p>
                 <p><strong>邮箱:</strong> ${userInfo.email}</p>
-                <p><strong>头像:</strong> <img src="${userInfo.avatar}" alt="头像" style="width: 50px; height: 50px; border-radius: 50%;"></p>
+                <p><strong>头像:</strong> <img src="${userInfo.picture}" alt="头像" style="width: 50px; height: 50px; border-radius: 50%;"></p>
             `;
         }
 

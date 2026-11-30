@@ -6,7 +6,7 @@
 
 -   **API 基础地址**: `https://auth.example.com/api/auth`
 -   **认证框架**: [better-auth](https://www.better-auth.com/)
--   **认证方式**: Session Cookie / Bearer Token
+-   **认证方式**: Session Cookie（better-auth 端点）/ Bearer Token（OIDC userinfo）
 -   **数据格式**: JSON
 -   **字符编码**: UTF-8
 

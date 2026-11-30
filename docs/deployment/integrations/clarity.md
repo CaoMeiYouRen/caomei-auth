@@ -37,8 +37,8 @@ NUXT_PUBLIC_CLARITY_PROJECT_ID=your_project_id_here
 const clarity = useClarity();
 
 // 页面加载时标识用户
-onMounted(() => {
-    const user = await $fetch("/api/auth/session");
+onMounted(async () => {
+    const user = await $fetch("/api/auth/get-session");
     if (user?.user?.id) {
         // 为用户设置自定义标识符
         clarity.identify(user.user.id, undefined, route.path, user.user.name);
@@ -66,7 +66,7 @@ const upgradeSession = () => {
 // 在每个页面都可以调用 identify API
 const clarity = useClarity();
 const route = useRoute();
-const { data: session } = await $fetch("/api/auth/session");
+const { data: session } = await useFetch("/api/auth/get-session");
 
 onMounted(() => {
     if (session?.user?.id) {

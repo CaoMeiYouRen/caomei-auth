@@ -140,14 +140,14 @@ MICROSOFT_CLIENT_SECRET=your-microsoft-client-secret
 pnpm dev
 
 # 测试邮件发送
-curl -X POST http://localhost:3000/api/auth/send-email-code \
+curl -X POST http://localhost:3000/api/auth/email-otp/send-verification-otp \
   -H "Content-Type: application/json" \
-  -d '{"email": "test@example.com"}'
+  -d '{"email": "test@example.com", "type": "sign-in"}'
 
 # 测试短信发送
-curl -X POST http://localhost:3000/api/auth/send-phone-code \
+curl -X POST http://localhost:3000/api/auth/phone-number/send-otp \
   -H "Content-Type: application/json" \
-  -d '{"phone": "+86138****8888"}'
+  -d '{"phoneNumber": "+86138****8888"}'
 ```
 
 ### 社交登录测试

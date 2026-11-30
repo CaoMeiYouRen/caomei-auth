@@ -5,7 +5,7 @@
 ## 基础信息
 
 -   **API 基础地址**: `https://auth.example.com/api`
--   **认证方式**: Bearer Token
+-   **认证方式**: Session Cookie（需登录）
 -   **支持格式**: JPEG, PNG, GIF, WebP
 -   **最大文件大小**: 5MB
 -   **数据格式**: multipart/form-data
@@ -29,7 +29,7 @@
 ```http
 POST /api/file/upload
 Content-Type: multipart/form-data
-Authorization: Bearer <access_token>
+Cookie: better-auth.session_token=<session-token>
 
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="file"; filename="avatar.jpg"
@@ -61,25 +61,19 @@ Content-Type: image/jpeg
 
 ```json
 {
-    "data": {
-        "url": "https://your-domain.com/uploads/avatars/1234567890_avatar.jpg",
-        "filename": "avatar.jpg",
-        "size": 102400,
-        "mimetype": "image/jpeg",
-        "uploadedAt": "2024-01-01T12:00:00Z"
-    }
+    "status": 200,
+    "success": true,
+    "url": "https://your-domain.com/uploads/avatar.jpg"
 }
 ```
 
 **字段说明:**
 
-| 字段         | 类型   | 描述                     |
-| ------------ | ------ | ------------------------ |
-| `url`        | string | 文件的访问 URL           |
-| `filename`   | string | 原始文件名               |
-| `size`       | number | 文件大小（字节）         |
-| `mimetype`   | string | 文件 MIME 类型           |
-| `uploadedAt` | string | 上传时间 (ISO 8601 格式) |
+| 字段      | 类型    | 描述           |
+| --------- | ------- | -------------- |
+| `status`  | number  | HTTP 状态码    |
+| `success` | boolean | 是否上传成功   |
+| `url`     | string  | 文件的访问 URL |
 
 ## 错误处理
 
@@ -87,14 +81,9 @@ Content-Type: image/jpeg
 
 ```json
 {
-    "error": {
-        "code": "FILE_TOO_LARGE",
-        "message": "文件大小超过限制",
-        "details": {
-            "maxSize": 5242880,
-            "actualSize": 10485760
-        }
-    }
+    "status": 401,
+    "success": false,
+    "message": "请先登录"
 }
 ```
 
@@ -115,19 +104,17 @@ Content-Type: image/jpeg
 try {
     const response = await fetch("/api/file/upload", {
         method: "POST",
-        headers: {
-            Authorization: `Bearer ${accessToken}`,
-        },
+        credentials: "include",
         body: formData,
     });
 
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error.message);
+        throw new Error(error.message);
     }
 
     const result = await response.json();
-    console.log("上传成功:", result.data.url);
+    console.log("上传成功:", result.url);
 } catch (error) {
     console.error("上传失败:", error.message);
 }
@@ -162,16 +149,14 @@ BLOB_READ_WRITE_TOKEN=your-vercel-blob-token
 #### 基础上传
 
 ```javascript
-async function uploadFile(file, accessToken) {
+async function uploadFile(file) {
     const formData = new FormData();
     formData.append("file", file);
 
     try {
         const response = await fetch("/api/file/upload", {
             method: "POST",
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-            },
+            credentials: "include",
             body: formData,
         });
 
@@ -180,7 +165,7 @@ async function uploadFile(file, accessToken) {
         }
 
         const result = await response.json();
-        return result.data.url;
+        return result.url;
     } catch (error) {
         console.error("上传错误:", error);
         throw error;
@@ -190,13 +175,13 @@ async function uploadFile(file, accessToken) {
 // 使用示例
 const fileInput = document.getElementById("avatar-input");
 const file = fileInput.files[0];
-const avatarUrl = await uploadFile(file, accessToken);
+const avatarUrl = await uploadFile(file);
 ```
 
 #### 带进度条的上传
 
 ```javascript
-async function uploadFileWithProgress(file, accessToken, onProgress) {
+async function uploadFileWithProgress(file, onProgress) {
     const formData = new FormData();
     formData.append("file", file);
 
@@ -213,7 +198,7 @@ async function uploadFileWithProgress(file, accessToken, onProgress) {
         xhr.addEventListener("load", () => {
             if (xhr.status === 200) {
                 const result = JSON.parse(xhr.responseText);
-                resolve(result.data.url);
+                resolve(result.url);
             } else {
                 reject(new Error("上传失败"));
             }
@@ -224,7 +209,7 @@ async function uploadFileWithProgress(file, accessToken, onProgress) {
         });
 
         xhr.open("POST", "/api/file/upload");
-        xhr.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+        xhr.withCredentials = true;
         xhr.send(formData);
     });
 }
@@ -233,7 +218,6 @@ async function uploadFileWithProgress(file, accessToken, onProgress) {
 const file = fileInput.files[0];
 const avatarUrl = await uploadFileWithProgress(
     file,
-    accessToken,
     (progress) => {
         console.log(`上传进度: ${progress}%`);
     }
@@ -267,7 +251,7 @@ function previewImage(file) {
 }
 
 // 完整的上传流程
-async function handleFileUpload(file, accessToken) {
+async function handleFileUpload(file) {
     try {
         // 验证文件
         validateFile(file);
@@ -279,14 +263,13 @@ async function handleFileUpload(file, accessToken) {
         // 上传文件
         const avatarUrl = await uploadFileWithProgress(
             file,
-            accessToken,
             (progress) => {
                 updateProgressBar(progress);
             }
         );
 
         // 更新用户头像
-        await updateUserAvatar(avatarUrl, accessToken);
+        await updateUserAvatar(avatarUrl);
 
         console.log("头像更新成功!");
     } catch (error) {
@@ -322,9 +305,7 @@ async function handleFileUpload(file, accessToken) {
 
 <script setup>
 import { ref } from "vue";
-import { useAuth } from "@/composables/use-auth";
 
-const { accessToken } = useAuth();
 const fileInput = ref();
 const previewUrl = ref("");
 const uploading = ref(false);
@@ -378,9 +359,7 @@ async function uploadFile(file) {
     try {
         const response = await fetch("/api/file/upload", {
             method: "POST",
-            headers: {
-                Authorization: `Bearer ${accessToken.value}`,
-            },
+            credentials: "include",
             body: formData,
         });
 
@@ -391,7 +370,7 @@ async function uploadFile(file) {
         const result = await response.json();
 
         // 更新用户头像
-        await updateUserAvatar(result.data.url);
+        await updateUserAvatar(result.url);
 
         console.log("头像更新成功!");
     } finally {
@@ -420,7 +399,7 @@ export function useFileUpload() {
     const [progress, setProgress] = useState(0);
 
     const uploadFile = useCallback(
-        async (file: File, accessToken: string): Promise<UploadResult> => {
+        async (file: File): Promise<UploadResult> => {
             const formData = new FormData();
             formData.append("file", file);
 
@@ -430,19 +409,17 @@ export function useFileUpload() {
             try {
                 const response = await fetch("/api/file/upload", {
                     method: "POST",
-                    headers: {
-                        Authorization: `Bearer ${accessToken}`,
-                    },
+                    credentials: "include",
                     body: formData,
                 });
 
                 if (!response.ok) {
                     const error = await response.json();
-                    throw new Error(error.error.message);
+                    throw new Error(error.message);
                 }
 
                 const result = await response.json();
-                return result.data;
+                return result;
             } finally {
                 setUploading(false);
                 setProgress(0);

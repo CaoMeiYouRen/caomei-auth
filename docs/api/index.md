@@ -1,253 +1,189 @@
 # API 文档
 
-草梅 Auth 提供了完整的 RESTful API，支持用户认证、OAuth2.0、用户管理等功能。本文档介绍自定义的 API 接口，不包括 Better-Auth 框架自带的接口。
+草梅 Auth 的对外 API 由两部分组成：
+
+-   **better-auth 端点**：挂载在 `/api/auth/*`，覆盖登录、注册、会话、社交登录、两步验证、管理员用户管理与 OAuth/OIDC 等能力。
+-   **项目自定义端点**：位于 `/api/admin/*`、`/api/security/*`、`/api/oauth/*`、`/api/file/*` 等，补充管理后台、安全设置与文件上传等业务能力。
+
+具体端点见各子页面。
 
 ## 基础信息
 
-- **基础 URL**: `https://your-domain.com/api`
-- **认证方式**: Bearer Token / Session Cookie
-- **响应格式**: JSON
-- **字符编码**: UTF-8
+-   **基础 URL**: `https://your-domain.com/api`
+-   **认证方式**: better-auth Session Cookie（管理端与自助接口）；OAuth/OIDC 资源端点使用 Bearer access token
+-   **响应格式**: JSON
+-   **字符编码**: UTF-8
 
 ## API 概览
 
 ### [认证 API](./authentication)
-用户登录、注册、验证码等认证相关接口。
+
+登录、注册、验证码、会话与社交登录等 better-auth 端点。
 
 ### [OAuth API](./oauth)
-OAuth2.0 授权服务器相关接口，支持第三方应用集成。
+
+OAuth 2.0 / OIDC 授权服务器端点，支持第三方应用接入。
 
 ### [用户管理 API](./users)
-用户信息管理、资料修改、安全设置等接口。
+
+管理员用户管理端点（better-auth admin 插件）。
 
 ### [管理员 API](./admin)
-系统管理、用户管理、统计分析等管理员专用接口。
+
+项目自定义的管理后台端点：登录事件、日志、OAuth 应用、SSO 与注册规则。
 
 ### [文件上传 API](./file)
-头像上传、文件管理等文件处理接口。
+
+头像与文件上传端点。
 
 ## 通用规范
 
 ### 请求头
 
+Session Cookie：
+
 ```http
 Content-Type: application/json
-Authorization: Bearer <your-token>
-User-Agent: YourApp/1.0
+Cookie: better-auth.session_token=<session-token>
 ```
+
+OAuth/OIDC 资源端点：
+
+```http
+Content-Type: application/json
+Authorization: Bearer <access-token>
+```
+
+> HTTPS 部署下，better-auth 会话 Cookie 可能带 `__Secure-` 前缀。
 
 ### 响应格式
 
-#### 成功响应
+响应结构由具体端点决定：
 
-```json
-{
-  "success": true,
-  "data": {
-    // 响应数据
-  },
-  "message": "操作成功"
-}
-```
+-   better-auth 端点返回 better-auth 定义的结构（例如 `{ user, session }`、`{ users, total }`），错误使用 `{ code, message }`。
+-   项目自定义端点通常返回 `{ status, success, message?, data? }`；文件上传返回 `{ status, success, url }`。
 
-#### 错误响应
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "INVALID_CREDENTIALS",
-    "message": "用户名或密码错误",
-    "details": {}
-  }
-}
-```
+请以各端点文档与实际响应的字段为准，不要假设所有接口共享同一层包装。
 
 ### 状态码
 
-| 状态码 | 含义 | 说明 |
-|--------|------|------|
-| 200 | OK | 请求成功 |
-| 201 | Created | 资源创建成功 |
-| 400 | Bad Request | 请求参数错误 |
-| 401 | Unauthorized | 未授权 |
-| 403 | Forbidden | 禁止访问 |
-| 404 | Not Found | 资源不存在 |
-| 429 | Too Many Requests | 请求频率超限 |
-| 500 | Internal Server Error | 服务器内部错误 |
+| 状态码 | 含义                  | 说明                     |
+| ------ | --------------------- | ------------------------ |
+| 200    | OK                    | 请求成功                 |
+| 201    | Created               | 资源创建成功             |
+| 400    | Bad Request           | 请求参数错误             |
+| 401    | Unauthorized          | 未登录或会话失效         |
+| 403    | Forbidden             | 权限不足                 |
+| 404    | Not Found             | 资源不存在               |
+| 409    | Conflict              | 资源冲突（如邮箱已占用） |
+| 429    | Too Many Requests     | 请求频率超限             |
+| 500    | Internal Server Error | 服务器内部错误           |
 
 ## 认证机制
 
-### Bearer Token
-
-```http
-GET /api/user/profile
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
 ### Session Cookie
 
+浏览器与同源管理端默认使用 better-auth 会话 Cookie：
+
 ```http
-GET /api/user/profile
-Cookie: session=abcdef123456; Path=/; HttpOnly; Secure
+GET /api/auth/get-session
+Cookie: better-auth.session_token=<session-token>
 ```
+
+### OAuth 访问令牌
+
+第三方应用通过 OAuth 2.0 获取访问令牌后，调用 OIDC 资源端点：
+
+```http
+GET /api/auth/oauth2/userinfo
+Authorization: Bearer <access-token>
+```
+
+普通业务接口不校验 OAuth 访问令牌，仍以 Session Cookie 为准。
 
 ## 限流规则
 
-### 全局限流
+限流由 better-auth `rateLimit` 与项目自定义 `rateLimit` 共同实现（窗口默认 60 秒）：
 
-- **通用 API**: 每分钟 100 次请求
-- **认证 API**: 每分钟 20 次请求
-- **文件上传**: 每分钟 10 次请求
+-   **默认端点**: 60 次/分钟
+-   **敏感端点**: 3 次/分钟，覆盖登录、注册、邮箱/手机 OTP、魔术链接、忘记密码、重置密码、改邮箱、登出、两步验证与 OAuth2 端点
+-   **会话查询**: `GET /api/auth/get-session` 10 次/分钟
+-   **管理员端点**: `/api/auth/admin/*` 10 次/分钟
+-   **文件上传**: 按环境变量配置的全局每日配额与单用户每日配额限制（见 [文件上传 API](./file)）
 
-### 特殊限流
-
-- **验证码发送**: 每个邮箱/手机号每分钟 1 次
-- **密码重置**: 验证码通道；发送与提交端点各按 IP 每分钟 3 次（链接重置通道已下线）
-- **登录尝试**: 每个 IP 每分钟 10 次
+具体规则见 `lib/auth.ts` 与 `server/utils/rate-limit.ts`。
 
 ## 错误代码
 
-### 认证错误
+错误码由具体端点决定，常见形式：
 
-| 错误代码 | 说明 |
-|----------|------|
-| `INVALID_CREDENTIALS` | 用户名或密码错误 |
-| `EMAIL_NOT_VERIFIED` | 邮箱未验证 |
-| `ACCOUNT_LOCKED` | 账户被锁定 |
-| `TOKEN_EXPIRED` | 令牌已过期 |
-| `INVALID_TOKEN` | 令牌无效 |
+-   better-auth: `{ "code": "INVALID_EMAIL", "message": "..." }`
+-   自定义端点: `{ "status": 400, "success": false, "message": "...", "data": null }`
 
-### 验证错误
+常见错误码包括：
 
-| 错误代码 | 说明 |
-|----------|------|
-| `INVALID_EMAIL` | 邮箱格式错误 |
-| `INVALID_PHONE` | 手机号格式错误 |
-| `PASSWORD_TOO_WEAK` | 密码强度不足 |
-| `CODE_EXPIRED` | 验证码已过期 |
-| `CODE_INVALID` | 验证码错误 |
-
-### 业务错误
-
-| 错误代码 | 说明 |
-|----------|------|
-| `USER_NOT_FOUND` | 用户不存在 |
-| `EMAIL_ALREADY_EXISTS` | 邮箱已存在 |
-| `PHONE_ALREADY_EXISTS` | 手机号已存在 |
-| `INSUFFICIENT_PERMISSIONS` | 权限不足 |
-| `RESOURCE_NOT_FOUND` | 资源不存在 |
+| 错误代码                    | 说明                         |
+| --------------------------- | ---------------------------- |
+| `INVALID_EMAIL`             | 邮箱格式错误                 |
+| `INVALID_PHONE_NUMBER`      | 手机号格式错误               |
+| `INVALID_PASSWORD`          | 密码错误                     |
+| `SESSION_EXPIRED`           | 会话已过期                   |
+| `BANNED_USER`               | 用户已被禁用                 |
+| `FIELD_NOT_ALLOWED`         | 提交了不允许更新的字段       |
+| `EMAIL_CAN_NOT_BE_UPDATED`  | 不允许通过该端点修改邮箱     |
+| `PASSWORD_RESET_REQUIRED`   | 需要先完成强制密码重置       |
+| `ADMIN_DIRECT_EDIT_FORBIDDEN` | 管理员不能直接修改邮箱或手机号 |
 
 ## 分页和排序
 
-### 分页参数
+管理员用户列表由 better-auth `GET /api/auth/admin/list-users` 提供，分页参数放在查询字符串中：
 
 ```http
-GET /api/admin/users?page=1&limit=20&sortBy=createdAt&sortOrder=desc
+GET /api/auth/admin/list-users?limit=20&offset=0&sortBy=createdAt&sortDirection=desc
 ```
 
 参数说明：
-- `page`: 页码，从 1 开始
-- `limit`: 每页数量，最大 100
-- `sortBy`: 排序字段
-- `sortOrder`: 排序方向 (`asc` 或 `desc`)
 
-### 分页响应
+-   `limit`: 每页数量
+-   `offset`: 跳过的记录数
+-   `sortBy`: 排序字段
+-   `sortDirection`: `asc` 或 `desc`
+
+响应结构：
 
 ```json
 {
-  "success": true,
-  "data": {
-    "items": [...],
-    "pagination": {
-      "page": 1,
-      "limit": 20,
-      "total": 100,
-      "pages": 5,
-      "hasNext": true,
-      "hasPrev": false
-    }
-  }
+    "users": [],
+    "total": 100,
+    "limit": 20,
+    "offset": 0
 }
 ```
 
 ## 过滤和搜索
 
-### 过滤参数
+同一端点支持查询字符串过滤与搜索：
 
 ```http
-GET /api/admin/users?filter[status]=active&filter[role]=user
+GET /api/auth/admin/list-users?filterField=role&filterOperator=eq&filterValue=user
+GET /api/auth/admin/list-users?searchField=name&searchOperator=contains&searchValue=john
 ```
 
-### 搜索参数
+-   `searchField`: `email` 或 `name`
+-   `searchOperator`: `contains`、`starts_with`、`ends_with`
+-   `filterOperator`: 由 better-auth 的 where 操作符决定
 
-```http
-GET /api/admin/users?search=john&searchFields[]=name&searchFields[]=email
-```
+## Webhook（计划中）
 
-## Webhook
+当前版本尚未实现 Webhook。用户创建、更新、删除与登录、登出等事件只写入审计日志与登录事件表，不会主动推送。
 
-### 事件类型
+## 客户端接入
 
-- `user.created` - 用户注册
-- `user.updated` - 用户信息更新
-- `user.deleted` - 用户删除
-- `auth.login` - 用户登录
-- `auth.logout` - 用户登出
-- `oauth.authorized` - OAuth 授权
+项目暂未发布官方 SDK。推荐：
 
-### Webhook 格式
-
-```json
-{
-  "id": "webhook_123456",
-  "event": "user.created",
-  "timestamp": "2024-01-01T00:00:00.000Z",
-  "data": {
-    "user": {
-      "id": "user_123",
-      "email": "user@example.com",
-      "name": "John Doe"
-    }
-  }
-}
-```
-
-## SDK 和客户端
-
-### JavaScript SDK
-
-```javascript
-import { CaomeiAuth } from '@caomei/auth-sdk'
-
-const auth = new CaomeiAuth({
-  baseURL: 'https://your-domain.com/api',
-  clientId: 'your-client-id'
-})
-
-// 用户登录
-const { user, token } = await auth.signIn({
-  email: 'user@example.com',
-  password: 'password'
-})
-```
-
-### Python SDK
-
-```python
-from caomei_auth import CaomeiAuth
-
-auth = CaomeiAuth(
-    base_url='https://your-domain.com/api',
-    client_id='your-client-id'
-)
-
-# 用户登录
-user = auth.sign_in(
-    email='user@example.com',
-    password='password'
-)
-```
+-   浏览器 / Node.js：使用 better-auth 客户端（`createAuthClient`）。
+-   服务端：直接使用本仓库导出的 `auth.api.*`。
+-   其他语言：按本文档与 better-auth 官方文档调用标准 HTTP 端点。
 
 ## 开发工具
 
@@ -255,40 +191,29 @@ user = auth.sign_in(
 
 推荐使用以下工具进行 API 调试：
 
-- **Postman**: 图形化 API 测试工具
-- **curl**: 命令行 API 测试
-- **HTTPie**: 现代化命令行 HTTP 客户端
+-   **Postman**: 图形化 API 测试工具
+-   **curl**: 命令行 API 测试
+-   **HTTPie**: 现代化命令行 HTTP 客户端
 
 ### 示例请求
 
 ```bash
-# 使用 curl 测试登录 API
-curl -X POST https://your-domain.com/api/auth/sign-in \
+# 邮箱 + 密码登录
+curl -X POST https://your-domain.com/api/auth/sign-in/email \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
     "password": "password"
   }'
 
-# 使用 HTTPie 测试
-http POST https://your-domain.com/api/auth/sign-in \
-  email=user@example.com \
-  password=password
+# 获取当前会话（需要携带登录返回的 Cookie）
+curl https://your-domain.com/api/auth/get-session \
+  -H "Cookie: better-auth.session_token=<session-token>"
 ```
 
 ## 版本控制
 
-### API 版本
-
-当前 API 版本：`v1`
-
-版本化 URL 格式：`/api/v1/...`
-
-### 版本兼容性
-
-- **向后兼容**: 新版本保持对旧版本的兼容
-- **废弃通知**: 废弃的 API 会提前 6 个月通知
-- **迁移指南**: 提供详细的版本迁移指南
+当前 API 未启用 URL 版本前缀，端点直接位于 `/api/...`。兼容性变更与废弃说明以仓库根目录的 `CHANGELOG.md` 与各端点文档为准。
 
 ## 最佳实践
 
@@ -297,11 +222,11 @@ http POST https://your-domain.com/api/auth/sign-in \
 1. **错误处理**: 优雅处理各种错误情况
 2. **重试机制**: 对临时失败进行重试
 3. **缓存策略**: 合理缓存 API 响应
-4. **安全存储**: 安全存储认证令牌
+4. **安全存储**: 妥善保存会话 Cookie，避免写入前端可读存储
 
 ### 性能优化
 
-1. **批量请求**: 使用批量 API 减少请求次数
+1. **批量请求**: 合并可并行的请求
 2. **条件请求**: 使用 ETag 和 Last-Modified
 3. **压缩传输**: 启用 gzip 压缩
 4. **连接复用**: 使用 HTTP 连接池
@@ -310,15 +235,15 @@ http POST https://your-domain.com/api/auth/sign-in \
 
 ### Q: 如何处理 401 错误？
 
-A: 401 错误表示认证失败，需要重新登录获取新的令牌。
+A: 401 表示未登录或会话失效，需要重新登录获取新的会话 Cookie。
 
 ### Q: API 调用频率限制是多少？
 
 A: 不同类型的 API 有不同的限制，详见 [限流规则](#限流规则) 部分。
 
-### Q: 如何获取 API 密钥？
+### Q: 如何获取 OAuth 应用凭据？
 
-A: 在管理后台的应用设置中可以生成和管理 API 密钥。
+A: 在管理后台的 OAuth 应用页面创建应用，获取 `client_id` 与 `client_secret`；普通业务接口使用会话 Cookie，不需要 API 密钥。
 
 ### Q: 是否支持 GraphQL？
 
@@ -326,20 +251,7 @@ A: 当前版本只支持 REST API，GraphQL 支持在计划中。
 
 ## 更新日志
 
-### v1.2.0 (2024-01-01)
-- 新增文件上传 API
-- 优化错误响应格式
-- 增加 Webhook 支持
-
-### v1.1.0 (2023-12-01)
-- 新增 OAuth2.0 API
-- 增加管理员 API
-- 优化分页和搜索
-
-### v1.0.0 (2023-11-01)
-- 初始版本发布
-- 基础认证 API
-- 用户管理 API
+详见仓库根目录的 `CHANGELOG.md`。
 
 ## 技术支持
 

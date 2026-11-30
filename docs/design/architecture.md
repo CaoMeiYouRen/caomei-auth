@@ -112,47 +112,69 @@ caomei-auth/
 
 ### 核心模块
 
-#### 1. 认证模块 (Auth)
+#### 1. 认证与会话（better-auth）
+
+登录、注册、会话、社交登录、两步验证、管理员用户管理与 OAuth/OIDC 端点统一由 `server/api/auth/[...all].ts` 转发给 better-auth，不在 `server/api` 下逐条手写：
 
 ```typescript
-// server/api/auth/
-├── sign-in.post.ts          # 用户登录
-├── sign-up.post.ts          # 用户注册
-├── sign-out.post.ts         # 用户登出
-├── session.get.ts           # 获取会话信息
-├── send-email-code.post.ts  # 发送邮箱验证码
-└── send-phone-code.post.ts  # 发送手机验证码
+// server/api/auth/[...all].ts
+export default defineEventHandler((event) => {
+    // 兼容旧版 .well-known 路径后，其余请求全部交给 better-auth
+    return auth.handler(toWebRequest(event))
+})
 ```
 
-#### 2. 用户管理模块 (User)
+实际端点位于 `/api/auth/*`，例如 `POST /api/auth/sign-in/email`、`GET /api/auth/get-session`、`POST /api/auth/update-user`。
+
+#### 2. 用户资料与安全设置
+
+用户资料由 better-auth 的 `/api/auth/update-user` 与会话端点维护；本项目补充自助安全设置与改绑确认端点：
 
 ```typescript
-// server/api/user/
-├── profile.get.ts           # 获取用户资料
-├── profile.patch.ts         # 更新用户资料
-├── change-password.post.ts  # 修改密码
-└── upload-avatar.post.ts    # 上传头像
+// server/api/security/
+├── change-email.post.ts          # 发起改邮箱
+├── bind-phone.post.ts            # 绑定 / 换绑手机号
+├── password/self-service.post.ts # 自助修改密码
+├── two-factor/                   # 两步验证开关与 OTP
+├── recovery-codes/               # 恢复码
+├── trusted-devices/              # 可信设备
+└── email/change-with-proof/      # 带凭证的邮箱改绑流程
+
+// server/api/channel-change/
+└── [id].get.ts / [id].post.ts    # 改绑确认页与验证码确认
 ```
 
-#### 3. OAuth 模块
+#### 3. OAuth / OIDC 模块
 
 ```typescript
 // server/api/oauth/
-├── authorize.get.ts         # OAuth 授权端点
-├── token.post.ts           # 获取访问令牌
-├── applications.get.ts     # 获取应用列表
-└── consent.post.ts         # 用户授权确认
+├── client/[id].get.ts       # 公开的 OAuth 客户端信息
+├── consents.get.ts          # 当前用户已授权的应用
+└── revoke-consent.post.ts   # 撤销授权
+
+// server/api/oauth-entry/
+├── login.get.ts             # 授权登录入口
+└── consent.get.ts           # 授权同意页
+
+// server/routes/.well-known/
+├── openid-configuration.get.ts
+└── oauth-authorization-server.get.ts
 ```
 
-#### 4. 管理员模块 (Admin)
+#### 4. 管理员模块（Admin）
 
 ```typescript
 // server/api/admin/
-├── users.get.ts            # 获取用户列表
-├── users/[id].patch.ts     # 更新用户信息
-├── users/[id].delete.ts    # 删除用户
-└── logs.get.ts             # 获取系统日志
+├── login-events/            # 登录事件与统计
+├── logs/                    # 会话日志与统计
+├── oauth/applications/      # OAuth 应用管理
+├── registration/rules/      # 注册规则
+├── sso/                     # SSO 提供商与安全排查
+├── sync-admin-role.post.ts  # 管理员角色同步
+└── users/[id]/              # 改绑、撤销会话、可信设备
 ```
+
+所有 `server/api/admin/*` 端点都通过 `checkAdmin` 校验管理员角色（`sync-admin-role` 在 handler 内做等价校验）。
 
 ## 数据流架构
 

@@ -5,7 +5,7 @@
 ## 基础信息
 
 -   **API 基础地址**: `https://auth.example.com/api`
--   **认证方式**: Bearer Token
+-   **认证方式**: Session Cookie（better-auth 会话）
 -   **权限要求**: 管理员权限
 -   **数据格式**: JSON
 -   **字符编码**: UTF-8
@@ -14,7 +14,7 @@
 
 | 端点                               | 方法 | 描述             | 权限要求 |
 | ---------------------------------- | ---- | ---------------- | -------- |
-| `/auth/admin/list-users`           | POST | 获取用户列表     | 管理员   |
+| `/auth/admin/list-users`           | GET  | 获取用户列表     | 管理员   |
 | `/auth/admin/create-user`          | POST | 创建用户         | 管理员   |
 | `/auth/admin/remove-user`          | POST | 删除用户         | 管理员   |
 | `/auth/admin/ban-user`             | POST | 禁用用户         | 管理员   |
@@ -26,39 +26,30 @@
 
 ## 获取用户列表
 
-### POST /auth/admin/list-users
+### GET /auth/admin/list-users
 
 获取系统中所有用户的列表，支持分页、搜索和筛选。
 
-#### 请求参数
+#### 查询参数
 
-```json
-{
-    "query": {
-        "limit": 20,
-        "offset": 0,
-        "searchField": "email",
-        "searchOperator": "contains",
-        "searchValue": "user@example.com",
-        "filterField": "role",
-        "filterOperator": "eq",
-        "filterValue": "admin"
-    }
-}
+```http
+GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperator=contains&searchValue=user@example.com&filterField=role&filterOperator=eq&filterValue=admin
 ```
 
 #### 参数说明
 
-| 参数                   | 类型   | 必需 | 描述                                       |
-| ---------------------- | ------ | ---- | ------------------------------------------ |
-| `query.limit`          | number | 否   | 每页返回的用户数量，默认 20                |
-| `query.offset`         | number | 否   | 跳过的用户数量，用于分页                   |
-| `query.searchField`    | string | 否   | 搜索字段，支持 `email`、`name`、`username` |
-| `query.searchOperator` | string | 否   | 搜索操作符，支持 `contains`、`eq`          |
-| `query.searchValue`    | string | 否   | 搜索值                                     |
-| `query.filterField`    | string | 否   | 筛选字段，支持 `role`、`banned`            |
-| `query.filterOperator` | string | 否   | 筛选操作符，支持 `eq`                      |
-| `query.filterValue`    | any    | 否   | 筛选值                                     |
+| 参数             | 类型   | 必需 | 描述                                       |
+| ---------------- | ------ | ---- | ------------------------------------------ |
+| `limit`          | number | 否   | 每页返回的用户数量                         |
+| `offset`         | number | 否   | 跳过的用户数量，用于分页                   |
+| `searchField`    | string | 否   | 搜索字段，支持 `email`、`name`             |
+| `searchOperator` | string | 否   | 搜索操作符，支持 `contains`、`starts_with`、`ends_with` |
+| `searchValue`    | string | 否   | 搜索值                                     |
+| `filterField`    | string | 否   | 筛选字段                                   |
+| `filterOperator` | string | 否   | 筛选操作符，支持 `eq` 等 where 操作符      |
+| `filterValue`    | any    | 否   | 筛选值                                     |
+| `sortBy`         | string | 否   | 排序字段                                   |
+| `sortDirection`  | string | 否   | 排序方向，`asc` 或 `desc`                  |
 
 #### 响应示例
 
@@ -66,29 +57,29 @@
 
 ```json
 {
-    "data": {
-        "users": [
-            {
-                "id": "123456",
-                "name": "用户名",
-                "email": "user@example.com",
-                "username": "username",
-                "phoneNumber": "+86 12312345678",
-                "phoneNumberVerified": true,
-                "emailVerified": true,
-                "image": "https://example.com/avatar.jpg",
-                "role": "user",
-                "banned": false,
-                "banReason": null,
-                "banExpires": null,
-                "twoFactorEnabled": false,
-                "isAnonymous": false,
-                "createdAt": "2024-01-01T00:00:00Z",
-                "updatedAt": "2024-01-01T00:00:00Z"
-            }
-        ],
-        "total": 100
-    }
+    "users": [
+        {
+            "id": "123456",
+            "name": "用户名",
+            "email": "user@example.com",
+            "username": "username",
+            "phoneNumber": "+86 12312345678",
+            "phoneNumberVerified": true,
+            "emailVerified": true,
+            "image": "https://example.com/avatar.jpg",
+            "role": "user",
+            "banned": false,
+            "banReason": null,
+            "banExpires": null,
+            "twoFactorEnabled": false,
+            "isAnonymous": false,
+            "createdAt": "2024-01-01T00:00:00Z",
+            "updatedAt": "2024-01-01T00:00:00Z"
+        }
+    ],
+    "total": 100,
+    "limit": 20,
+    "offset": 0
 }
 ```
 
@@ -182,17 +173,17 @@
 {
     "userId": "123456",
     "banReason": "违反用户协议",
-    "banDuration": 86400
+    "banExpiresIn": 86400
 }
 ```
 
 #### 参数说明
 
-| 参数          | 类型   | 必需 | 描述                           |
-| ------------- | ------ | ---- | ------------------------------ |
-| `userId`      | string | 是   | 要禁用的用户 ID                |
-| `banReason`   | string | 否   | 禁用原因                       |
-| `banDuration` | number | 否   | 禁用时长（秒），不传则永久禁用 |
+| 参数           | 类型   | 必需 | 描述                           |
+| -------------- | ------ | ---- | ------------------------------ |
+| `userId`       | string | 是   | 要禁用的用户 ID                |
+| `banReason`    | string | 否   | 禁用原因                       |
+| `banExpiresIn` | number | 否   | 禁用时长（秒），不传则永久禁用 |
 
 #### 响应示例
 
@@ -388,15 +379,15 @@
 ```javascript
 // 获取用户列表
 async function getUsers(query = {}) {
+    const params = new URLSearchParams();
+    Object.entries(query).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) params.set(key, String(value));
+    });
     const response = await fetch(
-        "https://auth.example.com/api/auth/admin/list-users",
+        `https://auth.example.com/api/auth/admin/list-users?${params}`,
         {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer YOUR_ACCESS_TOKEN",
-            },
-            body: JSON.stringify({ query }),
+            method: "GET",
+            credentials: "include",
         }
     );
 
@@ -409,9 +400,9 @@ async function createUser(userData) {
         "https://auth.example.com/api/auth/admin/create-user",
         {
             method: "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: "Bearer YOUR_ACCESS_TOKEN",
             },
             body: JSON.stringify(userData),
         }
@@ -421,18 +412,19 @@ async function createUser(userData) {
 }
 
 // 禁用用户
-async function banUser(userId, banReason) {
+async function banUser(userId, banReason, banExpiresIn) {
     const response = await fetch(
         "https://auth.example.com/api/auth/admin/ban-user",
         {
             method: "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: "Bearer YOUR_ACCESS_TOKEN",
             },
             body: JSON.stringify({
                 userId,
                 banReason,
+                banExpiresIn,
             }),
         }
     );
@@ -447,17 +439,14 @@ async function banUser(userId, banReason) {
 import requests
 
 class AuthUserAPI:
-    def __init__(self, base_url, access_token):
+    def __init__(self, base_url, session_token):
         self.base_url = base_url
-        self.headers = {
-            'Content-Type': 'application/json',
-            'Authorization': f'Bearer {access_token}'
-        }
+        self.session = requests.Session()
+        self.session.cookies.set('better-auth.session_token', session_token)
 
-    def get_users(self, query=None):
+    def get_users(self, **query):
         url = f'{self.base_url}/api/auth/admin/list-users'
-        data = {'query': query} if query else {}
-        response = requests.post(url, json=data, headers=self.headers)
+        response = self.session.get(url, params=query)
         return response.json()
 
     def create_user(self, name, email, password, role='user'):
@@ -468,16 +457,16 @@ class AuthUserAPI:
             'password': password,
             'role': role
         }
-        response = requests.post(url, json=data, headers=self.headers)
+        response = self.session.post(url, json=data)
         return response.json()
 
-    def ban_user(self, user_id, ban_reason=None, ban_duration=None):
+    def ban_user(self, user_id, ban_reason=None, ban_expires_in=None):
         url = f'{self.base_url}/api/auth/admin/ban-user'
         data = {'userId': user_id}
         if ban_reason:
             data['banReason'] = ban_reason
-        if ban_duration:
-            data['banDuration'] = ban_duration
-        response = requests.post(url, json=data, headers=self.headers)
+        if ban_expires_in:
+            data['banExpiresIn'] = ban_expires_in
+        response = self.session.post(url, json=data)
         return response.json()
 ```

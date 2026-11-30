@@ -336,9 +336,9 @@ const buttonText = computed(() => {
 const sendSmsCode = async () => {
     isLoading.value = true;
     try {
-        await $fetch("/api/auth/send-phone-code", {
+        await $fetch("/api/auth/phone-number/send-otp", {
             method: "POST",
-            body: { phone: phone.value },
+            body: { phoneNumber: phone.value },
         });
         step.value = 2;
         startCountdown();
@@ -352,8 +352,8 @@ const sendSmsCode = async () => {
 const loginWithSmsCode = async () => {
     isLoading.value = true;
     try {
-        await authClient.signIn.phoneCode({
-            phone: phone.value,
+        await authClient.phoneNumber.verify({
+            phoneNumber: phone.value,
             code: code.value,
         });
         await navigateTo("/");
@@ -604,15 +604,15 @@ PHONE_EXPIRES_IN=600  # 延长到10分钟
 
 ```bash
 # 测试短信发送API
-curl -X POST http://localhost:3000/api/auth/send-phone-code \
+curl -X POST http://localhost:3000/api/auth/phone-number/send-otp \
   -H "Content-Type: application/json" \
-  -d '{"phone": "+86138****8888"}'
+  -d '{"phoneNumber": "+86138****8888"}'
 
 # 测试手机号登录
-curl -X POST http://localhost:3000/api/auth/sign-in \
+curl -X POST http://localhost:3000/api/auth/sign-in/phone-number \
   -H "Content-Type: application/json" \
   -d '{
-    "phone": "+86138****8888",
+    "phoneNumber": "+86138****8888",
     "password": "password123"
   }'
 ```
