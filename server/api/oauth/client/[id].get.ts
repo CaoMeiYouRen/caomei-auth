@@ -5,6 +5,8 @@ import { getServerI18n } from '@/server/utils/i18n'
 import { validateParamsSafe } from '@/server/utils/validation'
 import { idParamSchema } from '@/utils/shared/api-schemas'
 import { createZodErrorMap } from '@/utils/shared/zod-error-map'
+import logger from '@/server/utils/logger'
+import { sanitizeHttpUrl } from '@/utils/shared/validate'
 
 export default defineEventHandler(async (event) => {
     const { t } = await getServerI18n(event)
@@ -44,11 +46,12 @@ export default defineEventHandler(async (event) => {
                 clientId: application.clientId,
                 name: application.name,
                 description: application.description,
-                clientUri: application.uri,
-                logoUri: application.icon,
+                /* 历史数据可能包含非 http(s) 协议，输出前统一兜底 */
+                clientUri: sanitizeHttpUrl(application.uri),
+                logoUri: sanitizeHttpUrl(application.icon),
                 scope: (application.scopes ?? []).join(' '),
-                tosUri: application.tos,
-                policyUri: application.policy,
+                tosUri: sanitizeHttpUrl(application.tos),
+                policyUri: sanitizeHttpUrl(application.policy),
                 type: application.applicationType,
                 // 不返回敏感信息
                 // clientSecret: application.clientSecret,
@@ -56,10 +59,13 @@ export default defineEventHandler(async (event) => {
             },
         }
     } catch (error) {
+        logger.error('Failed to load public OAuth client metadata', {
+            error: error instanceof Error ? error.message : String(error),
+        })
         return {
             status: 500,
             success: false,
-            message: error instanceof Error ? error.message : t('errors.oauth.clientFetchFailed'),
+            message: t('errors.oauth.clientFetchFailed'),
             data: null,
         }
     }

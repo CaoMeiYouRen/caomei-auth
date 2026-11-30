@@ -4,6 +4,8 @@ import { OAuthClient } from '@/server/entities/oauth-client'
 import { dataSource } from '@/server/database'
 import { getUserSession } from '@/server/utils/get-user-session'
 import { getServerI18n } from '@/server/utils/i18n'
+import logger from '@/server/utils/logger'
+import { sanitizeHttpUrl } from '@/utils/shared/validate'
 
 export default defineEventHandler(async (event) => {
     const { t } = await getServerI18n(event)
@@ -36,10 +38,10 @@ export default defineEventHandler(async (event) => {
             application: {
                 name: string
                 description: string
-                logoUri: string
-                clientUri: string
-                tosUri: string
-                policyUri: string
+                logoUri?: string
+                clientUri?: string
+                tosUri?: string
+                policyUri?: string
             }
         }[] = []
         for (const consent of consents) {
@@ -58,10 +60,10 @@ export default defineEventHandler(async (event) => {
                     application: {
                         name: application.name,
                         description: application.description,
-                        logoUri: application.icon,
-                        clientUri: application.uri,
-                        tosUri: application.tos,
-                        policyUri: application.policy,
+                        logoUri: sanitizeHttpUrl(application.icon),
+                        clientUri: sanitizeHttpUrl(application.uri),
+                        tosUri: sanitizeHttpUrl(application.tos),
+                        policyUri: sanitizeHttpUrl(application.policy),
                     },
                 })
             }
@@ -77,10 +79,13 @@ export default defineEventHandler(async (event) => {
             throw error
         }
 
+        logger.error('Failed to list OAuth consents', {
+            error: error instanceof Error ? error.message : String(error),
+        })
         return {
             status: 500,
             success: false,
-            message: error instanceof Error ? error.message : t('errors.oauth.consentsFetchFailed'),
+            message: t('errors.oauth.consentsFetchFailed'),
             data: null,
         }
     }

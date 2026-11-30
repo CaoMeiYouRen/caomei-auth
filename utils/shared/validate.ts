@@ -24,6 +24,42 @@ export function validatePhone(phone: string, locale: 'any' | validator.MobilePho
     })
 }
 
+/**
+ * 只保留 http / https 绝对地址。
+ *
+ * 用于把数据库中的历史 URL 渲染成外链 / 图片之前做一次兜底：
+ * `javascript:` / `data:` 等协议一律丢弃，避免管理员误填或历史脏数据形成 XSS。
+ */
+export function sanitizeHttpUrl(value?: string | null): string | undefined {
+    if (!value) {
+        return undefined
+    }
+    try {
+        const parsed = new URL(value)
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? value : undefined
+    } catch {
+        return undefined
+    }
+}
+
+/** 明确禁止的重定向协议；自定义 App scheme（如 `com.example.app:/cb`）仍可用于 native 客户端 */
+const UNSAFE_REDIRECT_PROTOCOLS = new Set(['javascript:', 'data:', 'vbscript:', 'file:'])
+
+/**
+ * 校验 OAuth 重定向地址。
+ *
+ * 与 `validateUrl` 的区别：允许 native 应用的自定义 scheme（RFC 8252），
+ * 但必须能被 `new URL` 解析，且不是 `javascript:` / `data:` 等可执行协议。
+ */
+export function isSafeRedirectUrl(value: string): boolean {
+    try {
+        const parsed = new URL(value)
+        return Boolean(parsed.protocol) && !UNSAFE_REDIRECT_PROTOCOLS.has(parsed.protocol)
+    } catch {
+        return false
+    }
+}
+
 export function validateUrl(url: string): boolean {
     return isURL(url, {
         protocols: ['http', 'https'], // 只允许 http 和 https 协议

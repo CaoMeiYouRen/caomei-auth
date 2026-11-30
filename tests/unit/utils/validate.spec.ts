@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
+import { isSafeRedirectUrl, validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
 
 describe('utils/validate', () => {
     describe('validateEmail', () => {
@@ -61,6 +61,21 @@ describe('utils/validate', () => {
 
         it('rejects URLs using unsupported protocols', () => {
             expect(validateUrl('ftp://example.com')).toBe(false)
+        })
+    })
+
+    describe('isSafeRedirectUrl', () => {
+        it('accepts http(s) and native app schemes', () => {
+            expect(isSafeRedirectUrl('https://example.com/callback')).toBe(true)
+            expect(isSafeRedirectUrl('http://127.0.0.1:3000/callback')).toBe(true)
+            expect(isSafeRedirectUrl('com.example.app:/callback')).toBe(true)
+        })
+
+        it('rejects executable protocols and malformed values', () => {
+            expect(isSafeRedirectUrl('javascript:alert(1)')).toBe(false)
+            expect(isSafeRedirectUrl('data:text/html,<script>alert(1)</script>')).toBe(false)
+            expect(isSafeRedirectUrl('file:///etc/passwd')).toBe(false)
+            expect(isSafeRedirectUrl('not-a-url')).toBe(false)
         })
     })
 

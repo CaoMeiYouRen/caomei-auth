@@ -6,7 +6,7 @@ import {
     nicknameSchema,
     passwordSchema,
 } from './validators'
-import { validateEmail, validateUrl } from './validate'
+import { isSafeRedirectUrl, validateEmail, validateUrl } from './validate'
 
 // ========== 登录表单 Schemas ==========
 
@@ -151,22 +151,40 @@ export const updateUserFormSchema = z.object({
     role: z.string().min(1, 'validation.roleRequired'),
 })
 
+/** 可选 http(s) 绝对地址（服务端 schema 与前端表单共用同一协议白名单） */
+const optionalHttpUrlSchema = z.string().optional().refine((value) => !value || validateUrl(value), {
+    message: 'validation.urlInvalid',
+})
+
+/** 单个重定向地址（允许 native 自定义 scheme，拒绝 javascript: / data: 等可执行协议） */
+const redirectUriSchema = z.string().min(1).refine(isSafeRedirectUrl, {
+    message: 'validation.redirectUrlInvalid',
+})
+
+/** 兼容「逗号分隔字符串」与「字符串数组」两种历史输入 */
+const redirectUriValueSchema = z.union([
+    z.array(redirectUriSchema),
+    z.string().refine((value) => value.split(',').map((item) => item.trim()).filter(Boolean).every((item) => isSafeRedirectUrl(item)), {
+        message: 'validation.redirectUrlInvalid',
+    }),
+])
+
 // OAuth Application Base Schema
 export const oauthApplicationBaseSchema = z.object({
     client_name: z.string().optional(),
     name: z.string().optional(),
-    redirect_uris: z.union([z.array(z.string()), z.string()]).optional(),
-    redirectURLs: z.union([z.array(z.string()), z.string()]).optional(),
+    redirect_uris: redirectUriValueSchema.optional(),
+    redirectURLs: redirectUriValueSchema.optional(),
     token_endpoint_auth_method: z.string().default('client_secret_basic'),
     grant_types: z.array(z.string()).default(['authorization_code']),
     response_types: z.array(z.string()).default(['code']),
-    client_uri: z.string().optional(),
-    logo_uri: z.string().optional(),
+    client_uri: optionalHttpUrlSchema,
+    logo_uri: optionalHttpUrlSchema,
     scope: z.string().optional(),
     contacts: z.array(z.string()).optional(),
-    tos_uri: z.string().optional(),
-    policy_uri: z.string().optional(),
-    jwks_uri: z.string().optional(),
+    tos_uri: optionalHttpUrlSchema,
+    policy_uri: optionalHttpUrlSchema,
+    jwks_uri: optionalHttpUrlSchema,
     jwks: z.any().optional(),
     metadata: z.any().optional(),
     software_id: z.string().optional(),
@@ -197,24 +215,28 @@ export const ssoProviderBaseSchema = z.object({
     providerId: z.string().min(1, 'validation.providerIdRequiredEn'),
     name: z.string().optional(),
     description: z.string().optional(),
-    issuer: z.string().min(1, 'validation.issuerRequiredEn'),
+    issuer: z.string().min(1, 'validation.issuerRequiredEn').refine(validateUrl, {
+        message: 'validation.issuerUrlInvalid',
+    }),
     domain: z.string().min(1, 'validation.domainRequiredEn'),
     organizationId: z.string().optional(),
     enabled: z.boolean().optional(),
-    metadataUrl: z.string().optional(),
+    metadataUrl: optionalHttpUrlSchema,
     clientId: z.string().optional(),
     clientSecret: z.string().optional(),
-    redirectUri: z.string().optional(),
+    redirectUri: optionalHttpUrlSchema,
     scopes: z.array(z.string()).optional(),
     oidcConfig: z.object({
         clientId: z.string().min(1, 'validation.clientIdRequiredEn'),
         clientSecret: z.string().min(1, 'validation.clientSecretRequiredEn'),
-        authorizationUrl: z.string().optional(),
-        tokenUrl: z.string().optional(),
-        userInfoUrl: z.string().optional(),
+        authorizationUrl: optionalHttpUrlSchema,
+        tokenUrl: optionalHttpUrlSchema,
+        userInfoUrl: optionalHttpUrlSchema,
     }).optional(),
     samlConfig: z.object({
-        entryPoint: z.string().min(1, 'validation.entryPointRequiredEn'),
+        entryPoint: z.string().min(1, 'validation.entryPointRequiredEn').refine(validateUrl, {
+            message: 'validation.urlInvalid',
+        }),
         cert: z.string().min(1, 'validation.certRequiredEn'),
         issuer: z.string().optional(),
     }).optional(),

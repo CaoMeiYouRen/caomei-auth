@@ -156,7 +156,7 @@ describe('server/api/admin/oauth/applications/index.post', () => {
 
         expect(result.status).toBe(400)
         expect(result.success).toBe(false)
-        expect(result.message).toContain('无效的重定向URI')
+        expect(result.message).toContain('重定向URL格式无效')
         expect(mockSave).not.toHaveBeenCalled()
     })
 

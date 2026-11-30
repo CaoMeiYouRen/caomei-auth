@@ -163,7 +163,8 @@ describe('server/api/oauth/revoke-consent.post', () => {
         expect(result).toEqual({
             status: 500,
             success: false,
-            message: 'Database error',
+            /* 不再回显内部异常，统一返回本地化提示 */
+            message: '撤销授权失败',
             data: null,
         })
     })

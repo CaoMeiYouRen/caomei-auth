@@ -6,6 +6,7 @@ import { getServerI18n } from '@/server/utils/i18n'
 import { revokeConsentSchema } from '@/utils/shared/schemas'
 import { createZodErrorMap } from '@/utils/shared/zod-error-map'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
+import logger from '@/server/utils/logger'
 
 export default defineEventHandler(async (event) => {
     const { t } = await getServerI18n(event)
@@ -64,10 +65,13 @@ export default defineEventHandler(async (event) => {
             throw error
         }
 
+        logger.error('Failed to revoke OAuth consent', {
+            error: error instanceof Error ? error.message : String(error),
+        })
         return {
             status: 500,
             success: false,
-            message: error instanceof Error ? error.message : t('errors.oauth.revokeFailed'),
+            message: t('errors.oauth.revokeFailed'),
             data: null,
         }
     }

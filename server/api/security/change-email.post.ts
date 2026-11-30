@@ -7,11 +7,13 @@ import { dataSource } from '@/server/database'
 import { User } from '@/server/entities/user'
 import { getUserSession } from '@/server/utils/get-user-session'
 import { createLocalizedError } from '@/server/utils/i18n'
+import { resolveSafeRedirect } from '@/server/utils/two-factor-coverage/channels'
 import { emailSchema } from '@/utils/shared/validators'
 
 const changeEmailBodySchema = z.object({
     newEmail: emailSchema,
-    callbackURL: z.string().max(2048).optional(),
+    /* 只允许站内相对路径：该端点直接调用 auth.api.changeEmail，不经过 better-auth 路由层 originCheck */
+    callbackURL: z.string().max(2048).optional().transform((value) => (value ? resolveSafeRedirect(value) : value)),
 })
 
 /**

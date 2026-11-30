@@ -100,7 +100,8 @@ async function discardSessionAndCookie(
     if (sessionToken) {
         const deleteSession = challengeContext.context.internalAdapter?.deleteSession
         if (!deleteSession) {
-            logger.warn('2FA coverage: internalAdapter.deleteSession is unavailable; orphan session may remain', { sessionToken })
+            /* 禁止把会话令牌写入日志：只记录是否存在，便于定位即可 */
+            logger.warn('2FA coverage: internalAdapter.deleteSession is unavailable; orphan session may remain', { hasSessionToken: Boolean(sessionToken) })
         } else {
             try {
                 await deleteSession(sessionToken)

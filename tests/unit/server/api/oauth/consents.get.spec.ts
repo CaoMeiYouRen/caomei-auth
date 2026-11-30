@@ -129,7 +129,8 @@ describe('server/api/oauth/consents.get', () => {
         expect(result).toEqual({
             status: 500,
             success: false,
-            message: 'Database error',
+            /* 不再回显内部异常，统一返回本地化提示 */
+            message: '获取授权应用列表失败',
             data: null,
         })
     })
