@@ -13,14 +13,24 @@
 | `pages` 模块 | 77.42% | 70.13% | −7.29 |
 | 单测文件 / 用例 | 228 / 1686 | 233 / 1726 | +5 / +40 |
 
-**下降原因是分母扩大，不是覆盖丢失**：`pages/admin/users.vue`（49/78 语句，62.8%）与 `pages/admin/oauth/applications.vue`（40/65，61.5%）此前在报告里只是 Nuxt 生成的 0/0 占位，现在被页面级测试真实执行。新增 143 条语句、其中 89 条已执行，把全局百分比摊薄约 1.4 个点、`pages` 摊薄 7.3 个点。
+**下降原因是分母扩大，不是覆盖丢失**，且摊薄主要来自「页面测试连带 import 的子组件」，不是页面本身：
+
+| 来源 | 语句（覆盖/总数） | 自身覆盖率 | 对全局的影响 |
+| :--- | :--- | :--- | :--- |
+| `pages/admin/users.vue` + `pages/admin/oauth/applications.vue` | 89 / 143 | 62.2% | −0.24（78.25 → 78.01） |
+| 三个 OAuth 对话框（被 applications 页静态 import、在测试里被 stub） | 21 / 179 | 11.7% | −1.29（79.30 → 78.01） |
+| `utils/web/data-table-selection.ts` | 13 / 13 | 100% | +0.03 |
+
+三者合计把全局从 79.54 拉到 78.01（−1.53），`pages` 模块 77.42 → 70.13。其中 `components/admin/oauth/create-application-dialog.vue` 只有 1/91 语句（1.1%），是全仓最差文件，**没有独立测试**——它是本次分母膨胀的主因，不能记在「页面测试正常摊薄」账上。
 
 ## 2. 分母口径（M3.2）
 
 - 不配置 `coverage.include`：Vitest 4 只统计被测试导入的文件，直接把 `pages/**` 纳入会让 5 个未测页面按 0% 计入，`pages` 会跌破 40% 下限——那是改分母而不是补测。
 - 改为反向守卫 `REQUIRED_IN_DENOMINATOR`：关键页面必须在报告里**既有语句、又有已执行语句**；只有 0/0 占位（Nuxt 自动生成的空模块）同样判失败。
 - 新增 `GLOBAL_HARD_FLOOR`（阶段 6 基线 statements 76.07 / lines 76.36）：非回归基线可随分母扩大更新，但任何一次更新都不得跌破该地板。
-- 本次同步更新 `scripts/quality/coverage-baseline.json`（78.01 / 64.60 / 68.56 / 78.21），理由写在文件 `description` 内。
+- 基线升级为「百分比 + 绝对数」双口径：`global` 记百分比，`covered` 记已覆盖绝对数；分母扩大时百分比可回落，但覆盖数只增不减，避免「更新百分比基线」被当成放宽口径。
+- 本次同步更新 `scripts/quality/coverage-baseline.json`（78.01 / 64.60 / 68.56 / 78.21；covered 7314 / 4067 / 1319 / 7096），理由写在文件 `description` 内。
+- 注意：页面测试 `import` 子组件即计入分母，即使测试里用 `stubs` 替换渲染——stub 只影响渲染与交互，不阻止模块求值。
 
 ## 3. 各页面覆盖现状
 
@@ -41,9 +51,11 @@
 
 ## 4. 剩余缺口与后续候选
 
-1. **三个 Admin 数据页进入分母**（logs / registration / sso providers）：需要视觉夹具同源的确定性数据与会话，属独立治理项，登记 backlog。
-2. **`pages/oauth/clients.vue`**：与 OAuth 应用页共享 composable 逻辑，可按同一模式补挂载测试。
-3. **Functions 覆盖率**：本页新增的函数多为模板内联 handler，页面级测试覆盖不到；后续可通过交互用例（打开对话框、提交表单）提升，而不是调低基线。
+1. **`components/admin/oauth/create-application-dialog.vue`（1/91，1.1%）**：无独立测试，是本次分母膨胀的第一来源；补组件测试后再看基线能否回升（已登记 backlog §3.2）。
+2. **`api-docs-dialog.vue`（12/57）与 `application-secret-dialog.vue`（8/31）**：同样只被页面测试连带 import；前者已有视觉 Toast 用例，但单元测试仍缺。
+3. **三个 Admin 数据页进入分母**（logs / registration / sso providers）：需要视觉夹具同源的确定性数据与会话，属独立治理项，登记 backlog。
+4. **`pages/oauth/clients.vue`**：与 OAuth 应用页共享 composable 逻辑，可按同一模式补挂载测试。
+5. **Functions 覆盖率**：新增函数多为模板内联 handler 与对话框内部方法，页面级测试覆盖不到；应通过交互用例（打开对话框、提交表单）提升，而不是调低基线。
 
 ## 5. 验证
 

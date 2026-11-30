@@ -16,8 +16,11 @@ import {
  * 重点不是覆盖率数字本身，而是「低于阈值必须非零退出、报告缺失必须报错」这两条不变量。
  */
 
+const globalCovered = { statements: 7000, branches: 4000, functions: 1300, lines: 6800 }
+
 const baseline = {
     global: { statements: 79.02, branches: 66.16, functions: 72.78, lines: 79.23 },
+    covered: globalCovered,
 }
 
 function fakeCoverage(entries: Array<{ path: string, statements: number[], lines: number[] }>) {
@@ -53,6 +56,7 @@ describe('scripts/quality/check-coverage', () => {
     })
 
     const requiredFiles = Object.fromEntries(REQUIRED_IN_DENOMINATOR.map((item) => [item.path, { covered: 12, total: 20 }]))
+    const covered = { ...globalCovered }
 
     it('达标时返回空失败清单', () => {
         const summary = {
@@ -60,6 +64,7 @@ describe('scripts/quality/check-coverage', () => {
             modules: { pages: 40, plugins: 40 },
             files: REQUIRED_IN_DENOMINATOR.map((item) => item.path),
             requiredFiles,
+            globalCovered: covered,
         }
         expect(evaluateGate(summary, baseline)).toEqual([])
     })
@@ -108,14 +113,14 @@ describe('scripts/quality/check-coverage', () => {
     it('全局指标低于基线时失败，容差内不失败', () => {
         const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
         const dropped = evaluateGate(
-            { global: { ...baseline.global, lines: baseline.global.lines - 0.5 }, modules: { pages: 50, plugins: 50 }, files, requiredFiles },
+            { global: { ...baseline.global, lines: baseline.global.lines - 0.5 }, modules: { pages: 50, plugins: 50 }, files, requiredFiles, globalCovered: covered },
             baseline,
         )
         expect(dropped).toHaveLength(1)
         expect(dropped[0]).toContain('lines')
 
         const withinTolerance = evaluateGate(
-            { global: { ...baseline.global, lines: baseline.global.lines - TOLERANCE }, modules: { pages: 50, plugins: 50 }, files, requiredFiles },
+            { global: { ...baseline.global, lines: baseline.global.lines - TOLERANCE }, modules: { pages: 50, plugins: 50 }, files, requiredFiles, globalCovered: covered },
             baseline,
         )
         expect(withinTolerance).toEqual([])
@@ -124,10 +129,54 @@ describe('scripts/quality/check-coverage', () => {
     it('基线缺项时失败而不是静默跳过', () => {
         const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
         const failures = evaluateGate(
-            { global: { statements: 90, branches: 90, functions: 90, lines: 90 }, modules: { pages: 50, plugins: 50 }, files, requiredFiles },
+            { global: { statements: 90, branches: 90, functions: 90, lines: 90 }, modules: { pages: 50, plugins: 50 }, files, requiredFiles, globalCovered: covered },
             { global: { statements: 90 } },
         )
         expect(failures).toHaveLength(GLOBAL_METRICS.length - 1)
+    })
+
+    it('覆盖绝对数下降时失败，即使百分比在容差内', () => {
+        const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
+        const summary = {
+            global: { ...baseline.global },
+            modules: { pages: 50, plugins: 50 },
+            files,
+            requiredFiles,
+            globalCovered: { ...globalCovered, branches: globalCovered.branches - 1 },
+        }
+
+        const failures = evaluateGate(summary, baseline)
+
+        expect(failures).toHaveLength(1)
+        expect(failures[0]).toContain('覆盖数')
+        expect(failures[0]).toContain('branches')
+    })
+
+    it('分母扩大导致百分比回落但覆盖数上升时通过', () => {
+        const files = REQUIRED_IN_DENOMINATOR.map((item) => item.path)
+        const summary = {
+            /* 百分比略降（分母变大），覆盖数上升 */
+            global: { statements: 78.5, branches: 65.9, functions: 72.0, lines: 78.9 },
+            modules: { pages: 50, plugins: 50 },
+            files,
+            requiredFiles,
+            globalCovered: { statements: 7100, branches: 4100, functions: 1320, lines: 6900 },
+        }
+        const relaxed = { global: { statements: 78.4, branches: 65.8, functions: 71.9, lines: 78.8 }, covered: globalCovered }
+
+        expect(evaluateGate(summary, relaxed)).toEqual([])
+    })
+
+    it('Windows 路径分隔符归一化后仍能匹配模块与关键页面', () => {
+        const coverage = fakeCoverage([
+            { path: 'C:\\app\\pages\\admin\\users.vue', statements: [1, 1], lines: [1, 2] },
+        ])
+
+        const summary = summarizeCoverage(coverage, 'C:\\app')
+
+        expect(summary.files).toEqual(['pages/admin/users.vue'])
+        expect(summary.requiredFiles['pages/admin/users.vue']).toEqual({ covered: 2, total: 2 })
+        expect(summary.modules.pages).toBe(100)
     })
 
     it('跌破阶段 6 硬下限时失败（分母扩大不等于放宽口径）', () => {
@@ -137,6 +186,7 @@ describe('scripts/quality/check-coverage', () => {
             modules: { pages: 50, plugins: 50 },
             files,
             requiredFiles,
+            globalCovered: covered,
         }
         /* 基线同步下调也不会放过：硬下限独立于 baseline 文件 */
         const relaxedBaseline = { global: { ...summary.global } }

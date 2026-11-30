@@ -131,11 +131,13 @@ describe('useApplicationManagement', () => {
 
     describe('对话框流程', () => {
         it('新建：打开创建对话框且清空编辑目标', () => {
-            const { openCreateDialog, showCreateDialog, editingApplication } = useApplicationManagement()
+            /* 必须用同一个实例：composable 内的 dialog 状态是函数内 ref()，跨实例不共享，
+             * 分成两次调用会让断言恒真（新建是否清空都测不到）。 */
+            const { openCreateDialog, editApplication, showCreateDialog, editingApplication } = useApplicationManagement()
 
-            /* 先编辑一条，再走新建，确认不会带着上一条的编辑目标 */
-            const { editApplication } = useApplicationManagement()
             editApplication({ id: '1', clientId: 'client-1', name: '旧应用', createdAt: '2026-01-01T00:00:00.000Z', disabled: false })
+            expect(editingApplication.value).toMatchObject({ id: '1' })
+
             openCreateDialog()
 
             expect(showCreateDialog.value).toBe(true)

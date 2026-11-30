@@ -64,7 +64,8 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
     const fileStatements = new Map()
     for (const [file, data] of Object.entries(coverageMap)) {
         const relative = rootDir && file.startsWith(rootDir) ? file.slice(rootDir.length) : file
-        const normalized = relative.replace(/^\/+/u, '')
+        /* 统一分隔符：Windows 本地跑门禁时路径是 `pages\admin\x.vue`，否则前缀与清单都匹配不上 */
+        const normalized = relative.replaceAll('\\', '/').replace(/^\/+/u, '')
         const statementCounts = Object.values(data.s ?? {})
         const functionCounts = Object.values(data.f ?? {})
         const branchCounts = Object.values(data.b ?? {}).flat()
@@ -103,6 +104,13 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
     const percent = (target) => (target.total === 0 ? 0 : Number(((target.covered / target.total) * 100).toFixed(2)))
 
     return {
+        /* 已覆盖绝对数：分母扩大时百分比可回落，但覆盖数量必须只增不减 */
+        globalCovered: {
+            statements: totals.statements.covered,
+            branches: totals.branches.covered,
+            functions: totals.functions.covered,
+            lines: totals.lines.covered,
+        },
         /* 进入分母的文件清单（相对路径），供「关键页面必须被导入」守卫使用 */
         files: [...fileStatements.keys()],
         /* 关键页面逐文件的语句执行情况：只有 0/0 的文件是占位，不能算「已进入分母」 */
@@ -161,10 +169,15 @@ export function evaluateGate(summary, baseline) {
         const expected = baseline.global?.[metric]
         if (typeof expected !== 'number') {
             failures.push(`基线缺少全局 ${metric} 记录`)
-            continue
-        }
-        if (actual + TOLERANCE < expected) {
+        } else if (actual + TOLERANCE < expected) {
             failures.push(`全局 ${metric} ${actual}% 低于基线 ${expected}%`)
+        }
+
+        /* 绝对数守卫：基线只允许「分母变大、覆盖数不变」的更新，不允许覆盖数下降 */
+        const expectedCovered = baseline.covered?.[metric]
+        const actualCovered = summary.globalCovered?.[metric]
+        if (typeof expectedCovered === 'number' && typeof actualCovered === 'number' && actualCovered < expectedCovered) {
+            failures.push(`全局 ${metric} 覆盖数 ${actualCovered} 低于基线 ${expectedCovered}（分母扩大不等于覆盖变少）`)
         }
     }
 
@@ -190,7 +203,7 @@ function main() {
     const summary = loadCoverage(rootDir, coveragePath)
     const failures = evaluateGate(summary, baseline)
 
-    console.log(`[coverage] 全局：${GLOBAL_METRICS.map((metric) => `${metric} ${summary.global[metric]}%`).join(' / ')}`)
+    console.log(`[coverage] 全局：${GLOBAL_METRICS.map((metric) => `${metric} ${summary.global[metric]}%（覆盖 ${summary.globalCovered?.[metric] ?? '?'}）`).join(' / ')}`)
     console.log(`[coverage] 模块：${MODULE_THRESHOLDS.map((item) => `${item.label} ${summary.modules[item.label] ?? 0}%（下限 ${item.minimum}%）`).join(' / ')}`)
     const entered = REQUIRED_IN_DENOMINATOR.filter((item) => {
         const statements = summary.requiredFiles?.[item.path]
