@@ -3,7 +3,10 @@ import { findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard
 import logger from '@/server/utils/logger'
 
 /**
- * 启动期配置守卫：生产环境拒绝弱密钥 / 缺失基础 URL。
+ * 启动期配置守卫。
+ *
+ * 默认只做告警：生产环境常见的短密钥 / 缺失基础 URL 不应直接导致整站不可用。
+ * 需要强制拒绝启动的部署可通过 `STRICT_RUNTIME_CONFIG=true` 显式开启。
  *
  * 放在 Nitro 插件而不是模块顶层，避免 `nuxt build` 阶段因缺少运行时环境变量而失败。
  */
@@ -17,7 +20,11 @@ export default defineNitroPlugin(() => {
         return
     }
     for (const violation of violations) {
-        logger.error(`[security] refusing to start: ${violation}`)
+        logger.error(`[security] ${violation}`)
+    }
+    if (process.env.STRICT_RUNTIME_CONFIG !== 'true') {
+        logger.warn('[security] runtime configuration is not production-grade; set STRICT_RUNTIME_CONFIG=true to refuse startup')
+        return
     }
     throw new Error(`Insecure runtime configuration: ${violations.join('; ')}`)
 })
