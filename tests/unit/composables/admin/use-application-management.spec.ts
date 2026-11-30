@@ -129,6 +129,21 @@ describe('useApplicationManagement', () => {
         expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/admin/oauth/applications')
     })
 
+    it('刷新：清空搜索条件并重新加载列表', async () => {
+        const { handleRefreshApplications, searchQuery } = useApplicationManagement()
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        searchQuery.value = '旧关键字'
+
+        handleRefreshApplications()
+        await new Promise((resolve) => setTimeout(resolve, 0))
+
+        expect(searchQuery.value).toBe('')
+        /* 初始化列表 + 刷新请求 */
+        expect(fetchMock).toHaveBeenCalledTimes(2)
+        const lastQuery = fetchMock.mock.calls.at(-1)?.[1]?.query ?? {}
+        expect(lastQuery).not.toHaveProperty('search')
+    })
+
     describe('对话框流程', () => {
         it('新建：打开创建对话框且清空编辑目标', () => {
             /* 必须用同一个实例：composable 内的 dialog 状态是函数内 ref()，跨实例不共享，
