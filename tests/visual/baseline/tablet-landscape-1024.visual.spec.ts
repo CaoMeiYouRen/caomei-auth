@@ -63,7 +63,7 @@ test.describe('1024 横向平板基线', () => {
         await expect(page.locator('.security-device-list .device-list-row').first()).toBeVisible()
         await waitForVisualStable(page)
 
-        /* 1024 位于卡片 / 表格断点之上，基线必须锁住表格分支 */
+        /* 1024 位于卡片 / 表格断点之上：断言表格分支存在，像素上只覆盖首屏 */
         await expect(page.locator('.security-device-list .device-list-header')).toBeVisible()
         await expectNoHorizontalOverflow(page, '1024 安全页出现横向溢出')
         await expect(page).toHaveScreenshot('tablet-1024-security-light.png', { mask: dynamicMask(page) })
@@ -92,8 +92,10 @@ test.describe('1024 横向平板基线', () => {
 /**
  * 阶段 22 M4.1：给 `/security` 与 `/change-password` 补 1024×768 的第二主题。
  *
- * 既有 1024 层按 D53 只采浅色；这两页在 1024 断点会从卡片切到表格 / 双栏，暗色缺基线
- * 就等于「断点 + 主题」组合的盲区。登录 / 注册 / Admin 用户页维持浅色单张，控制视觉 CI 时长。
+ * 既有 1024 层只采浅色；这里补「断点 + 主题」组合，范围是**整页首屏**。
+ * 会话表的表格分支在 1024×768 首屏以下，不在本层像素范围内——它由
+ * `security-session-cards` 的 768 / 769 分支断言与溢出断言兜底。登录 / 注册 /
+ * Admin 用户页维持浅色单张，控制视觉 CI 时长。
  */
 test.describe('1024 横向平板双主题补位', () => {
     test.use({ viewport: VIEWPORT })

@@ -329,7 +329,7 @@ function defineInteractionStates(): void {
     })
 }
 
-/** 平板宽度：只覆盖核心页（登录 / 注册 / 个人资料），保持与桌面 / 移动基线同批验证。 */
+/** 平板宽度：只覆盖核心页（登录 / 注册 / 个人资料 / 安全 / 修改密码），保持与桌面 / 移动基线同批验证。 */
 function defineTabletStates(): void {
     /* 平板基线与参考态层无关：参考态采自迁移前提交，没有 tablet 快照 */
     if (isReferenceLayer()) {

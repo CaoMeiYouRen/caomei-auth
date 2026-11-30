@@ -20,6 +20,8 @@ test.describe('1024 横向平板交互态', () => {
         await applyTheme(page, 'light')
         await page.goto('/login', { waitUntil: 'domcontentloaded' })
         await expect(page.locator('.auth-card .btn.btn-primary')).toBeVisible()
+        /* 社交按钮来自异步 providers 接口：与 1024 默认态用例保持同一就绪口径 */
+        await expect(page.locator('.auth-card .social-btn')).toHaveCount(3)
         await waitForVisualStable(page)
 
         await page.locator('.auth-card .btn.btn-primary').click()
@@ -33,7 +35,9 @@ test.describe('1024 横向平板交互态', () => {
         await useAdminSession(page)
         await context.grantPermissions(['clipboard-read', 'clipboard-write'])
         await applyTheme(page, 'light')
-        await page.clock.setFixedTime(new Date(visualFixedNow))
+        /* install（而非 setFixedTime）会接管定时器：Toast 的 2000ms 自动关闭被冻住，
+         * 避免截图慢于 2s 时基线里在场、实际已退出（retries: 0 下即假红）。 */
+        await page.clock.install({ time: new Date(visualFixedNow) })
 
         await page.goto('/admin/oauth/applications', { waitUntil: 'domcontentloaded' })
         await expect(page.locator('.admin-clients')).toBeVisible()
@@ -47,6 +51,7 @@ test.describe('1024 横向平板交互态', () => {
         const toast = page.locator('.caomei-toast').filter({ hasText: '已复制' })
         await expect(toast).toBeVisible()
 
+        await expectNoHorizontalOverflow(page, '1024 Admin 应用页 Toast 态出现横向溢出')
         await expect(page).toHaveScreenshot('tablet-1024-admin-toast.png', { mask: dynamicMask(page) })
     })
 })

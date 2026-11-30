@@ -17,7 +17,7 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
 | M1 better-auth 1.7.29 三包升级与认证链路回归 | 3/3 | 已闭环 | `61fd1ca`、`5e52234`、`4f69a99` | R1 Reject → R3 Pass | 4–6 → 3 commits |
 | M2 视觉漂移可感知体系 | 3/3 | 已闭环 | `d4904ac`、`1273ee3`、`7279b12` | R1 Reject → R2 Pass | 3–4 → 3 commits |
 | M3 Admin 页面深度覆盖与覆盖率分母 | 3/3 | 已闭环 | `694c58d`、`85566a7`、`4a82a14` | R1 Reject → R2 Pass | 3–4 → 4 commits |
-| M4 核心页视觉矩阵补位 | 2/2 | 进行中 | — | — | 2–3 commits |
+| M4 核心页视觉矩阵补位 | 2/2 | 已闭环 | `60c5641`、`0155e76` | R1 Pass | 2–3 → 3 commits |
 | M5 阶段收口 | 0/1 | 未开始 | — | — | 1 commit |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5。
@@ -123,7 +123,7 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
 
 - **目标**: 补齐核心页在 768 / 1024 的双主题基线，以及无环境依赖的交互态。
 - **优先级**: P3（不阻塞交付，但移动 / 平板回归存在盲区）。
-- **范围**: `tests/visual/baseline/tablet-landscape-1024.visual.spec.ts`、`tests/visual/baseline/auth.visual.spec.ts`、视觉基线。
+- **范围**: `tests/visual/baseline/tablet-landscape-1024.visual.spec.ts`、`tests/visual/baseline/interaction-states-1024.visual.spec.ts`、`tests/visual/helpers/auth-matrix.ts`、视觉基线（新增 9 张）。
 - **验收标准**: `/security`、`/change-password` 的 768×1024 与 1024×768 双主题基线可回归；Toast / 表单错误态有覆盖；2FA / captcha 依赖项有结论。
 - **不做什么**: 不为无环境依赖的 2FA / captcha 强行造 fixture；不扩大到全部 19 页。
 - **依赖**: M2（重采记录）、M3（Admin 覆盖口径）。
