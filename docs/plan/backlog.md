@@ -123,6 +123,7 @@
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
 - **Nx / Turborepo 调研**：评估分模块构建的可行性，提升超大项目构建速度。
+- **GitHub Actions 供应链钉定**（重要 2 / 紧急 1 · 延后）（2026-11-30 巡检登记）：`.github/workflows/todo.yml` 等持有写权限的 job 使用可变 major tag（如 `alstr/todo-to-issue-action@v5`、`actions/checkout@v7`），上游改写 tag 即可获得 `issues: write` 能力。建议将持有写权限的 action 统一钉到 commit SHA，并保留真实版本号注释；需评估全仓 workflow 的升级维护成本后统一切换。
 
 ### 3.4 UI 与主题
 
