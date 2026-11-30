@@ -65,7 +65,7 @@
     "perf:check": "node scripts/perf/check-perf-threshold.mjs"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1166.0",
+    "@aws-sdk/client-s3": "^3.1178.0",
     "@axiomhq/winston": "^2.0.0",
     "@better-auth/oauth-provider": "1.7.29",
     "@better-auth/sso": "1.7.29",
