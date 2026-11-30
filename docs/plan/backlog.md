@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 经用户审批立项，实施待确认（见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
+> **状态**：阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 经用户审批立项并开工实施（见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -107,6 +107,7 @@
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **根路径浏览器语言重定向不识别 `zh-Hant` / `zh-HK`**：`Accept-Language: zh-Hant` / `zh-HK` 首次访问根路径时由 `@nuxtjs/i18n` 自身匹配，落到 zh-CN，与 `matchDetectedLocale` 的别名口径不一致（邮件与服务端协商已落到 zh-TW）。处理方向：接受并写入口径，或补 `zh-HK` / `zh-MO` 别名并评估自定义探测回调。
+- **锁文件 specifier / peer 元数据对齐**（2026-11-30 阶段 22 M1.1 登记）：三包 `packages:` 段的 `peerDependencies` 元数据仍是旧范围（如 `@better-auth/sso@1.7.29` 记 `better-auth: ^1.7.14`、`better-call: ^1.0.18`），与 registry manifest / `node_modules` 实际值（`^1.7.29` / `~1.4.5`）不符；`pnpm-workspace.yaml` 的 override 已随阶段 22 M1.1 收敛为 `~1.7.29`。当前解析结果满足真实 peer 范围，`--frozen-lockfile` 与 `--fix-lockfile` 均判为 up to date，不阻塞交付；`vite` / `zod` / `postcss` / `file-type` / `mjml` 存在同类历史漂移。处理方向：在无并发分支的窗口删除并重建锁文件，比对 specifier 与 peer 元数据，确认包体 / 测试 / 安装时间无回归后单独提交。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
 - **Admin 对话框视觉矩阵未覆盖内部滚动区**：视觉层只截整页首屏，SSO 创建对话框（900px 宽、内部滚动）的 OIDC / SAML / 属性映射配置段落在首屏之外，M7 迁移后自基线无像素变化，只能靠定向 Playwright 验收。处理方向：在矩阵中为长表单补充「滚动到指定分段后再截图」的交互态，或明确接受并写入口径。
 - **caomei-ui FormItem 的必填语义与 label 可点击聚焦**：`CaomeiFormItem` 的 `required` 只渲染 `aria-hidden` 的 `*`，不向控件注入 `required` / `aria-required`；label 是 `<span aria-labelledby>`，点击标签不再聚焦输入框。M2 / M5 / M7 均沿用该约定，属于库级能力缺口。处理方向：向上游提能力需求（或由 FormItem 透传 `required` 语义），在上游补齐后统一评估。

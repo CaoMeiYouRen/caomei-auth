@@ -91,7 +91,8 @@ overrides:
   "@opentelemetry/core": ^2.8.0
   "@babel/core": ^7.29.6
   "@nuxt/devtools": ^3.4.3
-  better-auth: ^1.7.14
+  # 认证主包统一锁定 1.7.x（阶段 22 D89）：避免 override 把范围放宽到 1.8
+  better-auth: ~1.7.29
   svgo: ^4.1.0
   mjml: ^5.0.0-alpha.9
   "@humanfs/node": ^0.16.8

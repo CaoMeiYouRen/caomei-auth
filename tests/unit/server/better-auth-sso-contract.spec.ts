@@ -9,8 +9,11 @@ import { beforeAll, describe, expect, it } from 'vitest'
  * Node ESM 在生产环境启动时抛 SyntaxError。本测试通过三层断言阻止同类
  * 回归再次发生：
  *
- *   1. 静态契约：扫描 sso dist 入口，提取所有 `import { ... } from "better-auth"`
- *      形式的命名导入；动态加载 better-auth 主包，校验每个符号确实存在。
+ *   1. 静态契约：扫描 sso dist 入口，提取所有 `import { ... } from "better-auth[/...]"`
+ *      形式的命名导入（主包与子路径分别校验）；动态加载对应模块，校验每个符号确实存在。
+ *      上游自 1.7.21（#12404）起让插件包只从 `better-auth/api` 等子路径取值；
+ *      本次升到 1.7.29 后主包裸路径引用归零，因此子路径必须逐个校验，
+ *      否则该断言会因「零引用」而失去保护效力。
  *   2. 运行时契约：`import('@better-auth/sso')` 必须成功，不能抛 SyntaxError，
  *      且核心插件工厂 `sso` 必须可用。
  *   3. peer dep 一致性：sso 的 peer dep 中 better-auth 范围必须与项目锁定版本主版本号一致。
@@ -124,29 +127,42 @@ describe('deps/@better-auth/sso <-> better-auth contract', () => {
         expect(ssoDistContent).toMatch(/^import\s/m)
     })
 
-    describe('静态契约：sso 引用的 better-auth 主包具名符号必须存在', () => {
-        let requestedNames: string[] = []
+    describe('静态契约：sso 引用的 better-auth 具名符号必须存在', () => {
+        let requestedBySubpath = new Map<string, string[]>()
 
         beforeAll(() => {
-            const imports = extractBetterAuthNamedImports(ssoDistContent)
-            requestedNames = imports.get('') ?? []
+            requestedBySubpath = extractBetterAuthNamedImports(ssoDistContent)
         })
 
-        it('sso 至少引用了 better-auth 主包的一个具名符号', () => {
-            // 防止误报：如果正则失效或 sso 不再 import 主包，应显式失败
-            expect(requestedNames.length).toBeGreaterThan(0)
+        it('sso 至少引用了 better-auth 的一个具名符号', () => {
+            // 防止误报：如果正则失效或 sso 不再 import better-auth 的任何模块，应显式失败
+            const total = [...requestedBySubpath.values()].reduce((sum, names) => sum + names.length, 0)
+            expect(total).toBeGreaterThan(0)
         })
 
-        it('sso 引用的所有 better-auth 主包符号都在主包中存在', async () => {
-            // 动态加载主包（vitest 环境走完整 ESM 解析路径，与生产 Nitro 一致）
-            const betterAuth = await import('better-auth')
-            const missing = requestedNames.filter((name) => !(name in betterAuth))
-            expect(missing, [
-                `sso v${ssoPkg.version} 引入了 better-auth 不再提供的具名符号：`,
-                missing.map((n) => `  - ${n}`).join('\n'),
+        it('sso 引用的所有 better-auth 符号都在对应模块中存在', async () => {
+            const failures: string[] = []
+            for (const [subpath, names] of requestedBySubpath) {
+                if (names.length === 0) {
+                    continue
+                }
+                const specifier = subpath ? `better-auth/${subpath}` : 'better-auth'
+                // 动态加载对应模块（vitest 环境走完整 ESM 解析路径，与生产 Nitro 一致）
+                const moduleExports = await import(/* @vite-ignore */ specifier)
+                // 官方包把命名导出的类型信息放在 `better-auth[-/subpath]`；运行时符号可能
+                // 由 `better-auth/api` 这类子路径重新导出，逐符号核对即可。
+                const missing = names.filter((name) => !(name in moduleExports))
+                if (missing.length > 0) {
+                    failures.push(
+                        `sso v${ssoPkg.version} 从 ${specifier} 引入了不存在的具名符号：${missing.join(', ')}`,
+                    )
+                }
+            }
+            expect(failures, [
+                ...failures,
                 '',
                 '这会导致生产环境启动时抛 SyntaxError：',
-                `  SyntaxError: The requested module 'better-auth' does not provide an export named '...'`,
+                `  SyntaxError: The requested module '...' does not provide an export named '...'`,
                 '',
                 '修复方法：将 sso 降至与 better-auth 主版本兼容的版本',
                 '（或升级 better-auth 主版本到 sso peer dep 覆盖的版本，需完整回归测试）。',
@@ -156,9 +172,10 @@ describe('deps/@better-auth/sso <-> better-auth contract', () => {
 
         it('回归保护：sso 与 better-auth 关于 PRIVATE_KEY_JWT_SIGNING_ALGORITHMS 的契约必须一致', async () => {
             // 双向断言：要么 sso 不引用 + better-auth 不导出（兼容），要么 sso 引用 + better-auth 导出（兼容）；
-            // 不允许 sso 引用但 better-auth 不导出（d69d9bd 引入的同款回归）。
+            // 不允许 sso 引用但更好的主包不导出（d69d9bd 引入的同款回归）。
             const betterAuth = await import('better-auth')
-            const ssoAsksForPrivateKeyJwt = requestedNames.includes('PRIVATE_KEY_JWT_SIGNING_ALGORITHMS')
+            const ssoAsksForPrivateKeyJwt = [...requestedBySubpath.values()]
+                .some((names) => names.includes('PRIVATE_KEY_JWT_SIGNING_ALGORITHMS'))
             const baHasPrivateKeyJwt = 'PRIVATE_KEY_JWT_SIGNING_ALGORITHMS' in betterAuth
             const ssoPeerRange = ssoPkg.peerDependencies?.['better-auth'] ?? ''
 
