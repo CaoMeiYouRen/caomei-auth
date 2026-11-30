@@ -28,7 +28,7 @@
         <input
             ref="fileinput"
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/gif,image/webp"
             hidden
             @change="onFileSelect"
         >

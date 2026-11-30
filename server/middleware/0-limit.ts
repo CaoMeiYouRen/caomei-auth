@@ -15,6 +15,10 @@ const AUTH_SEND_PATHS = [
     '/api/auth/send-verification-email',
     '/api/auth/magic-link',
     '/api/auth/forget-password',
+    '/api/auth/sign-in/email-otp',
+    '/api/auth/email-otp/request-password-reset',
+    '/api/auth/forget-password/email-otp',
+    '/api/auth/email-otp/request-email-change',
     '/api/auth/phone-number/send-otp',
     '/api/auth/phone-number/forget-password',
     '/api/auth/phone-number/request-password-reset',
@@ -23,7 +27,7 @@ const AUTH_SEND_PATHS = [
     '/api/auth/request-password-reset',
 ] as const
 
-function isAuthSendPath(path: string): boolean {
+export function isAuthSendPath(path: string): boolean {
     return AUTH_SEND_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
 }
 

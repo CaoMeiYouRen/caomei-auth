@@ -142,18 +142,26 @@ describe('server/api/file/upload.post', () => {
     })
 
     it('should throw error if global limit exceeded', async () => {
+        vi.mocked(readMultipartFormData).mockResolvedValue([
+            { name: 'file', filename: 'a.png', data: Buffer.from('x'), type: 'image/png' },
+        ])
+        vi.mocked(getFileType).mockResolvedValue('image/png')
+        vi.mocked(getFileExtension).mockReturnValue('.png')
         vi.mocked(limiterStorage.increment).mockResolvedValueOnce(101) // Global limit is 100
 
-        const event = { headers: new Map() }
-        await expect(handler(event as any)).rejects.toThrow('今日上传次数超出限制')
+        await expect(handler(createEvent() as any)).rejects.toThrow('今日上传次数超出限制')
     })
 
     it('should throw error if user limit exceeded', async () => {
+        vi.mocked(readMultipartFormData).mockResolvedValue([
+            { name: 'file', filename: 'a.png', data: Buffer.from('x'), type: 'image/png' },
+        ])
+        vi.mocked(getFileType).mockResolvedValue('image/png')
+        vi.mocked(getFileExtension).mockReturnValue('.png')
         vi.mocked(limiterStorage.increment).mockResolvedValueOnce(1) // Global ok
         vi.mocked(limiterStorage.increment).mockResolvedValueOnce(11) // User limit is 10
 
-        const event = { headers: new Map() }
-        await expect(handler(event as any)).rejects.toThrow('您今日上传次数超出限制')
+        await expect(handler(createEvent() as any)).rejects.toThrow('您今日上传次数超出限制')
     })
 
     it('should return 400 if no file uploaded', async () => {
@@ -220,10 +228,19 @@ describe('server/api/file/upload.post', () => {
         })
     })
 
-    it('should reject requests without Content-Length before reading the body', async () => {
+    it('should fall back to guarded read when Content-Length is missing', async () => {
+        vi.mocked(readMultipartFormData).mockResolvedValue(undefined)
+
         const result = await handler(createEvent(null) as any)
 
-        expect(result).toMatchObject({ status: 411, success: false })
+        expect(result).toMatchObject({ status: 400, success: false, message: '未找到上传文件' })
+        expect(readMultipartFormData).toHaveBeenCalled()
+    })
+
+    it('should reject an empty body before reading', async () => {
+        const result = await handler(createEvent(0) as any)
+
+        expect(result).toMatchObject({ status: 400, success: false, message: '无效的文件上传' })
         expect(readMultipartFormData).not.toHaveBeenCalled()
     })
 

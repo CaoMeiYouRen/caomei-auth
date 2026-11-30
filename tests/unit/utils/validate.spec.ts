@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isSafeRedirectUrl, validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
+import { isSafeRedirectUrl, sanitizeHttpUrl, validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
 
 describe('utils/validate', () => {
     describe('validateEmail', () => {
@@ -61,6 +61,19 @@ describe('utils/validate', () => {
 
         it('rejects URLs using unsupported protocols', () => {
             expect(validateUrl('ftp://example.com')).toBe(false)
+        })
+    })
+
+    describe('sanitizeHttpUrl', () => {
+        it('keeps http(s) and same-origin relative paths', () => {
+            expect(sanitizeHttpUrl('https://example.com/logo.png')).toBe('https://example.com/logo.png')
+            expect(sanitizeHttpUrl('/uploads/logo.png')).toBe('/uploads/logo.png')
+        })
+
+        it('drops protocol-relative and executable URLs', () => {
+            expect(sanitizeHttpUrl('//evil.example/logo.png')).toBeUndefined()
+            expect(sanitizeHttpUrl('javascript:alert(1)')).toBeUndefined()
+            expect(sanitizeHttpUrl('data:image/svg+xml,<svg/>')).toBeUndefined()
         })
     })
 

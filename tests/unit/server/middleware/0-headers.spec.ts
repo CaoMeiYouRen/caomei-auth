@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import handler from '@/server/middleware/0-headers'
 
-function createEvent(headers: Record<string, string> = {}) {
+function createEvent(headers: Record<string, string> = {}, socketAddress?: string) {
     const setHeader = vi.fn()
     return {
         setHeader,
         event: {
             node: {
-                req: { headers },
+                req: { headers, socket: socketAddress ? { remoteAddress: socketAddress } : undefined },
                 res: { setHeader },
             },
         } as any,
@@ -36,9 +36,12 @@ describe('server/middleware/0-headers', () => {
 
         const https = createEvent({ 'x-forwarded-proto': 'https' })
         handler(https.event)
-        expect(https.setHeader).toHaveBeenCalledWith(
-            'Strict-Transport-Security',
-            'max-age=31536000; includeSubDomains',
-        )
+        expect(https.setHeader).toHaveBeenCalledWith('Strict-Transport-Security', 'max-age=31536000')
+    })
+
+    it('ignores X-Forwarded-Proto from untrusted direct clients', () => {
+        const spoofed = createEvent({ 'x-forwarded-proto': 'https' }, '203.0.113.9')
+        handler(spoofed.event)
+        expect(spoofed.setHeader).not.toHaveBeenCalledWith('Strict-Transport-Security', expect.anything())
     })
 })

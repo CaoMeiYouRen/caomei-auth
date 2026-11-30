@@ -89,6 +89,8 @@ describe('security endpoints', () => {
         const result = await sendOtpHandler({ headers: new Headers(), context: {} } as never)
         expect(result).toEqual({ status: true, channel: 'email', fallback: false })
         expect(state.sendTwoFactorOTP).toHaveBeenCalled()
+        /* 2FA 登录挑战期没有 session，端点不得依赖 getUserSession */
+        expect(state.getUserSession).not.toHaveBeenCalled()
     })
 
     it('surfaces a 502 when no channel could deliver the 2FA OTP', async () => {

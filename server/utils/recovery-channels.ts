@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { APIError } from 'better-auth/api'
 import { sendPhoneOtp } from './sms'
 import { resolveRecoveryMessage } from './recovery-messages'
@@ -44,28 +45,40 @@ interface DeliveryRecord {
     error?: string
 }
 
-/** 按用户存放，避免并发请求下 A 用户读到 B 用户的投递结果 */
+/**
+ * 投递记录按「请求 cookie 指纹」存放。
+ *
+ * 2FA 登录挑战期 better-auth 会先删除会话、只保留 `two-factor` cookie，
+ * 因此端点不能依赖 session 取 userId；用 cookie 指纹既能在同一浏览器内关联
+ * 发送与查询，又不会把 A 用户的投递结果串给 B 用户。
+ */
 const latestDeliveries = new Map<string, DeliveryRecord>()
+
+/** 由 cookie 头生成投递记录键；缺失时使用固定兜底键 */
+export function resolveTwoFactorDeliveryKey(cookieHeader?: string | null): string {
+    if (!cookieHeader) {
+        return 'no-cookie'
+    }
+    return createHash('sha256').update(cookieHeader).digest('hex')
+}
 
 /** 仅供单测重置模块内状态 */
 export function resetTwoFactorDeliveryRecords(): void {
     latestDeliveries.clear()
 }
 
-/** 供前端查询本人最近一次两步验证码的投递结果 */
-export function consumeLatestTwoFactorDelivery(userId: string, maxAgeMs = 15000): DeliveryRecord | null {
-    const record = latestDeliveries.get(userId)
-    latestDeliveries.delete(userId)
+/** 按 cookie 指纹查询最近一次两步验证码的投递结果 */
+export function consumeLatestTwoFactorDelivery(deliveryKey: string, maxAgeMs = 15000): DeliveryRecord | null {
+    const record = latestDeliveries.get(deliveryKey)
+    latestDeliveries.delete(deliveryKey)
     if (!record || Date.now() - record.at > maxAgeMs) {
         return null
     }
     return record
 }
 
-function rememberDelivery(userId: string | null | undefined, record: DeliveryRecord): void {
-    if (userId) {
-        latestDeliveries.set(userId, record)
-    }
+function rememberDelivery(deliveryKey: string, record: DeliveryRecord): void {
+    latestDeliveries.set(deliveryKey, record)
 }
 
 /**
@@ -87,6 +100,7 @@ export async function deliverTwoFactorOtp(
     request?: RequestLike | null,
 ): Promise<TwoFactorDelivery> {
     const failures: string[] = []
+    const deliveryKey = resolveTwoFactorDeliveryKey(request?.headers?.get?.('cookie') ?? null)
     let attemptedEmail = false
 
     if (user.emailVerified && user.email) {
@@ -94,7 +108,7 @@ export async function deliverTwoFactorOtp(
         try {
             await emailService.sendTwoFactorOTP(user.email, otp, 1, { request: request as Request | null | undefined })
             const delivery: TwoFactorDelivery = { channel: 'email', fallback: false }
-            rememberDelivery(user.id, { at: Date.now(), delivery })
+            rememberDelivery(deliveryKey, { at: Date.now(), delivery })
             return delivery
         } catch (error) {
             failures.push(`email:${error instanceof Error ? error.message : String(error)}`)
@@ -105,7 +119,7 @@ export async function deliverTwoFactorOtp(
         try {
             await sendPhoneOtp(user.phoneNumber, otp, 60)
             const delivery: TwoFactorDelivery = { channel: 'phone', fallback: attemptedEmail }
-            rememberDelivery(user.id, { at: Date.now(), delivery })
+            rememberDelivery(deliveryKey, { at: Date.now(), delivery })
             return delivery
         } catch (error) {
             failures.push(`phone:${error instanceof Error ? error.message : String(error)}`)
@@ -113,7 +127,7 @@ export async function deliverTwoFactorOtp(
     }
 
     const reason = failures.length ? failures.join('; ') : 'no-verified-channel'
-    rememberDelivery(user.id, { at: Date.now(), error: reason })
+    rememberDelivery(deliveryKey, { at: Date.now(), error: reason })
     throw new APIError('INTERNAL_SERVER_ERROR', {
         message: resolveRecoveryMessage(request, 'sendFailed'),
         code: 'SEND_FAILED',

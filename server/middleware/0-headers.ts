@@ -1,5 +1,6 @@
-import { defineEventHandler, getRequestHeader, setResponseHeaders } from 'h3'
+import { defineEventHandler, getRequestHeader, setResponseHeaders, type H3Event } from 'h3'
 import { AUTH_BASE_URL } from '@/utils/shared/env'
+import { isTrustedProxyAddress } from '@/server/utils/client-ip'
 
 /**
  * 全站安全响应头（阶段 23 安全加固）。
@@ -20,9 +21,12 @@ const SECURITY_HEADERS = {
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 } as const
 
-function isHttpsRequest(forwardedProto: string | undefined): boolean {
-    const proto = forwardedProto?.split(',')[0]?.trim().toLowerCase()
-    if (proto) {
+function isHttpsRequest(event: H3Event): boolean {
+    const proto = getRequestHeader(event, 'x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase()
+    const socketAddress = event.node?.req?.socket?.remoteAddress
+    /* 只有可信代理写入的 X-Forwarded-Proto 才可信；直连客户端伪造时不写入 HSTS */
+    const trustedProto = proto && (!socketAddress || isTrustedProxyAddress(socketAddress))
+    if (trustedProto) {
         return proto === 'https'
     }
     return AUTH_BASE_URL.startsWith('https://')
@@ -30,9 +34,9 @@ function isHttpsRequest(forwardedProto: string | undefined): boolean {
 
 export default defineEventHandler((event) => {
     setResponseHeaders(event, { ...SECURITY_HEADERS })
-    if (isHttpsRequest(getRequestHeader(event, 'x-forwarded-proto'))) {
+    if (isHttpsRequest(event)) {
         setResponseHeaders(event, {
-            'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+            'Strict-Transport-Security': 'max-age=31536000',
         })
     }
 })

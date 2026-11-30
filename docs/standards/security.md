@@ -51,6 +51,8 @@
 -   **白名单同样要归一化**: 公开路径白名单（`utils/shared/public-paths.ts`）必须用归一化路径匹配，否则 `/login/../api/auth/oauth2/register` 会因原始前缀命中白名单而提前放行。
 -   **回归测试要求**: 新增或修改鉴权与白名单门禁时，测试必须覆盖 `.`、`..`、`%2e` 三种点段形态，以及白名单前缀穿越；断言"原始路径被拒绝"不足以证明安全。
 -   **反向代理不能替代应用校验**: 反向代理归一化 URI 只能作为纵深防御，不得作为唯一防线。
+-   **来源 IP 与可信代理**: 限流、审计与请求日志必须使用 `server/utils/client-ip.ts` 的 `resolveRequestIp`，禁止直接 `getRequestIP(..., { xForwardedFor: true })` 或裸取 XFF 首段。只有直接连接方（socket 地址）命中 `TRUSTED_PROXIES`（默认回环 + RFC1918）时才采信 `x-forwarded-for`，并从右向左跳过可信跳数取第一个不可信地址；直连客户端伪造 XFF 一律忽略。better-auth 侧同步配置 `advanced.ipAddress.trustedProxies`，避免 1.7 在反代追加后把多值 XFF 解析为空、退化为全局限流桶。`TRUSTED_PROXIES` 必须与实际代理拓扑一致，Vercel / Cloudflare 等托管平台按其出口网段配置；默认包含私有网段，因此同网段客户端仍可伪造 XFF，生产应按实际拓扑收紧。
+-   **限流存储**: 分钟级与每日配额都依赖 `server/database/storage.ts` 的 `limiterStorage`。内存实现为 LRU（上限 1000）且按实例计数，长窗口配额在多实例 / Serverless 下不可靠；生产多实例必须配置 `REDIS_URL` 使用共享存储。
 
 ## 1.3 2FA 覆盖边界与账号恢复等级 (2FA Coverage & Recovery Levels)
 
@@ -73,6 +75,7 @@
     4. 改绑与强制重置**不改变** `twoFactorEnabled` 与备份码集合。
     5. 自助换邮箱的同一用户同一通道同时只保留一条 pending 请求；新申请会取消旧请求，冷静期内不做二次改绑。
 -   **验证码与请求**: 统一 6 位数字验证码，有效期 10 分钟、最多 3 次尝试；验证码窗统一按 `createdAt + 10 分钟` 判定（`expiresAt` 只作老数据回落，不参与冷静期生效）；过期、已验证、已取消不可重放。恢复证明的因子失败按 `userId + factor` 计数（15 分钟 5 次锁定），计数写在业务事务之外，回滚不清零。
+-   **包装端点限流与密码失败锁定**: 通过 `auth.api.*` 直接调用上游的包装端点（2FA 开关、备份码重签、改邮箱等）会绕过 better-auth 路由层限流，必须在包装层补 `rateLimit`；任何要求输入当前密码的包装端点必须先走 `server/utils/password-guard.ts` 的 `requireAccountPassword`，密码失败按用户独立计数（15 分钟 5 次锁定），不得只依赖 IP 维度。
 -   **审计**: 改绑发起 / 确认 / 通知 / 撤销 / 生效、恢复码生成 / 重签 / 使用 / 删除、恢复证明校验与证明 OTP 发送、自助设置密码、2FA 开关、备份码再生成、密码重置请求 / 完成 / 强制重置、社交与手机绑定必须写入 `logger.audit` 结构化事件，包含 `action`、`actorId`、`targetUserId`、`before`、`after`、`result`、`reason`、`ip`、`userAgent`、`source`；禁止记录密码、验证码、恢复码、备份码明文。当前 `action` 枚举见 `server/utils/audit-log.ts` 的 `AUDIT_ACTIONS`（`recoveryCodes.*` / `proof.*` / `email.change.*` / `password.set.selfService` / `channel.change.*`）。
 
 ## 1.4 登录事件与可信设备访问矩阵 (Login Events & Trusted Devices)
@@ -91,12 +94,18 @@
 -   **防止注入**: 使用 TypeORM 的参数化查询与 Repository API，禁止拼接 SQL 字符串。
 -   **敏感信息脱敏**: API 返回前对用户对象进行处理（剔除密码哈希、Token、内部字段等）。
 -   **Secrets 管理**: 严禁将 API Keys、数据库密码等提交到 Git；一律使用 `.env` 环境变量并在 `nuxt.config.ts` / `server` 中读取，参考 `.env.example` 了解字段。
+-   **生产配置守卫**: 生产启动时必须通过 `server/utils/runtime-config-guard.ts`：`AUTH_SECRET` 缺失、短于 32 字符或等于示例值、`NUXT_PUBLIC_AUTH_BASE_URL` 缺失 / 非 http(s) 绝对地址均拒绝启动。禁止把 `.env.example` 的占位值直接用于生产。
+-   **数据库 TLS**: `DATABASE_SSL=true` 时默认 `rejectUnauthorized: true` 并校验证书链；自签 / 私有 CA 通过 `DATABASE_SSL_CA` 提供 CA（支持 `\n` 字面量），禁止以关闭校验作为常规方案。该默认值属于破坏性变更：既有「自签证书 + 未配置 CA」的部署升级后需补齐 CA，或在明确接受风险时显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`。
 
 ## 3. Web 安全防护 (Web Protection)
 
 -   **XSS 防护**: 默认使用 Vue 的模板转义。使用 `v-html` 前必须严格校验与清洗内容（可使用 `sanitize-html`）。
+-   **外链与重定向协议**: 管理端可配置的 OAuth / SSO 地址（`client_uri`、`logo_uri`、`tos_uri`、`policy_uri`、`redirect_uris`、`issuer`、`metadataUrl`、SAML `entryPoint`）在服务端 Zod Schema 中必须限定 `http(s)`；历史数据输出前经 `sanitizeHttpUrl` 兜底。用户可控的 `callbackURL` 只接受站内相对路径（`resolveSafeRedirect`），禁止依赖上游 origin 校验。
 -   **CSRF 防护**: 确保 API 使用 cookie 认证时带 SameSite 属性；敏感写操作按 better-auth 约定处理。
 -   **CORS 配置**: 禁止在生产环境放开 `Access-Control-Allow-Origin: *`；按 OAuth 应用配置白名单。
+-   **安全响应头**: 全站必须输出 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Content-Security-Policy: frame-ancestors 'none'`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy`；HTTPS 请求追加 HSTS。登录页与 OAuth 同意页不得被 iframe 嵌入。
+-   **文件上传**: 上传前按 `Content-Length` 拒绝超限 / 无法确定长度的请求（禁止先整包缓冲再校验）；只允许服务端魔数检测为 jpeg / png / gif / webp 的图片，后缀与存储 Content-Type 只由检测结果决定，禁止使用客户端 `Content-Type` 或文件名后缀。
+-   **注册准入**: 系统占位邮箱域名（`example.com` / `anonymous.com`）只在手机注册、匿名登录、无邮箱第三方登录等系统生成邮箱的流程跳过域名白名单；用户自填邮箱（邮箱注册、改绑）必须参与 allow / deny 规则。注册规则读库失败时 fail-closed，不得静默放行。
 -   **验证码与风控**: 登录、注册、验证码发送等接口接入 `server/utils/captcha-config.ts` / `rate-limit.ts` 能力，防止暴力破解与滥用。
     -   插件挂载只由服务端配置决定（阶段 17 D59）：`getCaptchaConfig()` 返回 `null`（provider 缺失、secret 缺失或不支持的 provider）时不挂载 better-auth captcha 插件，请求不会 500，等同于「未启用」。
     -   provider、secret 与公开 site key 必须成对配置：有 secret 缺 site key 时服务端仍要求 token 而前端不渲染验证码（用户侧一律被拒），有 site key 缺 secret 时前端渲染但服务端视为未启用；两种不一致都会在启动求值时 warn 一次并点名缺失项。前端判定（`utils/web/captcha.ts`，只看 provider + site key）保持同步契约，未改为异步配置接口（见[阶段 17 登记 §7](../design/governance/2026-11-28-phase17-registration.md#7-不做什么)）。
@@ -105,7 +114,7 @@
 ## 4. 日志与监控 (Logging & Monitoring)
 
 -   **日志记录**: 登录失败、权限拒绝、限流触发、敏感操作（改密、删除、授权）必须记录日志（使用内部 `logger` 模块）。
--   **禁止敏感信息日志**: 日志中严禁包含密码、Token、验证码、完整手机号等敏感字段。
+-   **禁止敏感信息日志**: 日志中严禁包含密码、Token、验证码、完整手机号等敏感字段；会话令牌（session token）、恢复码、备份码、OAuth client secret 同样禁止落日志，需要定位时只记录是否存在或数量。
 
 ## 5. 依赖与供应链安全 (Dependency & Supply Chain Security)
 

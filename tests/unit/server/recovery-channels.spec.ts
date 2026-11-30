@@ -32,6 +32,7 @@ const {
     deliverTwoFactorOtp,
     isPhoneChannelConfigured,
     resetTwoFactorDeliveryRecords,
+    resolveTwoFactorDeliveryKey,
     sendPasswordResetOtp,
 } = await import('@/server/utils/recovery-channels')
 
@@ -68,8 +69,8 @@ describe('server/utils/recovery-channels', () => {
             phoneNumberVerified: true,
         }, '123456')
         expect(delivery).toEqual({ channel: 'email', fallback: false })
-        expect(consumeLatestTwoFactorDelivery('u1')).toMatchObject({ delivery })
-        expect(consumeLatestTwoFactorDelivery('u1')).toBeNull()
+        expect(consumeLatestTwoFactorDelivery('no-cookie')).toMatchObject({ delivery })
+        expect(consumeLatestTwoFactorDelivery('no-cookie')).toBeNull()
     })
 
     it('falls back to the verified phone when email delivery fails', async () => {
@@ -93,19 +94,21 @@ describe('server/utils/recovery-channels', () => {
             email: 'a@example.com',
             emailVerified: true,
         }, '123456')).rejects.toMatchObject({ body: { code: 'SEND_FAILED' } })
-        expect(consumeLatestTwoFactorDelivery('u1')?.error).toContain('smtp down')
+        expect(consumeLatestTwoFactorDelivery('no-cookie')?.error).toContain('smtp down')
     })
 
-    it('keeps delivery records isolated per user', async () => {
+    it('keeps delivery records isolated per browser cookie', async () => {
         state.sendEmail.mockResolvedValue(undefined)
         await deliverTwoFactorOtp({
             id: 'u1',
             email: 'a@example.com',
             emailVerified: true,
-        }, '111111')
+        }, '111111', { headers: new Headers({ cookie: 'session=a' }) })
 
-        expect(consumeLatestTwoFactorDelivery('u2')).toBeNull()
-        expect(consumeLatestTwoFactorDelivery('u1')).toMatchObject({
+        const keyA = resolveTwoFactorDeliveryKey('session=a')
+        const keyB = resolveTwoFactorDeliveryKey('session=b')
+        expect(consumeLatestTwoFactorDelivery(keyB)).toBeNull()
+        expect(consumeLatestTwoFactorDelivery(keyA)).toMatchObject({
             delivery: { channel: 'email', fallback: false },
         })
     })

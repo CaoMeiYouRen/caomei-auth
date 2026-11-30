@@ -34,6 +34,10 @@ export function sanitizeHttpUrl(value?: string | null): string | undefined {
     if (!value) {
         return undefined
     }
+    /* 站内相对路径（/uploads/logo.png）是合法资源地址，保留 */
+    if (value.startsWith('/') && !value.startsWith('//')) {
+        return value
+    }
     try {
         const parsed = new URL(value)
         return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? value : undefined

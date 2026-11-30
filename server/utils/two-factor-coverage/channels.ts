@@ -120,8 +120,9 @@ export function resolveSafeRedirect(value: unknown): string {
     if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
         return '/'
     }
-    // 拒绝控制字符与双重编码绕过（浏览器会剥离制表符 / 换行）
-    if (value.includes('%5C') || value.includes('%2F%2F') || containsControlCharacters(value)) {
+    // 拒绝控制字符与双重编码绕过（浏览器会剥离制表符 / 换行；编码大小写不敏感）
+    const lower = value.toLowerCase()
+    if (lower.includes('%5c') || lower.includes('%2f%2f') || containsControlCharacters(value)) {
         return '/'
     }
     return value

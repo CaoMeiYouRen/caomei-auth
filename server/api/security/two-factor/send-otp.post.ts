@@ -1,7 +1,6 @@
 import { defineEventHandler } from 'h3'
 import { auth } from '@/lib/auth'
-import { getUserSession } from '@/server/utils/get-user-session'
-import { consumeLatestTwoFactorDelivery } from '@/server/utils/recovery-channels'
+import { consumeLatestTwoFactorDelivery, resolveTwoFactorDeliveryKey } from '@/server/utils/recovery-channels'
 import { createLocalizedError } from '@/server/utils/i18n'
 import logger from '@/server/utils/logger'
 import { rateLimit } from '@/server/utils/rate-limit'
@@ -21,13 +20,13 @@ export default defineEventHandler(async (event) => {
     await rateLimit(event, { window: 60, max: 3 })
     /* 验证码服务端校验（阶段 17 D60）：校验失败时不调用上游、不产生投递记录 */
     await requireCaptcha(event)
-    const { userId } = await getUserSession(event)
     await auth.api.sendTwoFactorOTP({
         headers: event.headers,
     })
 
-    /* 只读取当前用户的投递记录，避免并发请求串到其他账号 */
-    const record = consumeLatestTwoFactorDelivery(userId)
+    /* 2FA 登录挑战期没有 session，按 cookie 指纹读取本次请求的投递记录 */
+    const cookieHeader = event.node?.req?.headers?.cookie ?? event.headers?.get?.('cookie') ?? null
+    const record = consumeLatestTwoFactorDelivery(resolveTwoFactorDeliveryKey(cookieHeader))
     if (record?.error) {
         logger.warn('Two-factor OTP delivery failed', { error: record.error })
         throw await createLocalizedError(event, {

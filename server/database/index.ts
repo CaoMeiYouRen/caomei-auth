@@ -48,7 +48,8 @@ function buildDatabaseSslOptions(): false | { rejectUnauthorized: boolean, ca?: 
     }
     return {
         rejectUnauthorized: DATABASE_SSL_REJECT_UNAUTHORIZED,
-        ...(DATABASE_SSL_CA ? { ca: DATABASE_SSL_CA } : {}),
+        /* .env 中常用字面量 \n 表示换行，这里归一化后再交给 TLS 栈 */
+        ...(DATABASE_SSL_CA ? { ca: DATABASE_SSL_CA.replace(/\\n/gu, '\n') } : {}),
     }
 }
 

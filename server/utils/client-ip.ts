@@ -198,7 +198,8 @@ export function resolveForwardedClientIp(forwardedFor?: string | null, realIp?: 
 export function resolveRequestIp(event: H3Event): string | null {
     const headers = event.node?.req?.headers as Record<string, string | string[] | undefined> | undefined
     const forwardedHeader = headers?.['x-forwarded-for']
-    const realIpHeader = headers?.['x-real-ip']
+    /* Cloudflare Workers 等无 socket 运行时提供 cf-connecting-ip；仅在拿不到 socket 时作为回落 */
+    const realIpHeader = headers?.['x-real-ip'] ?? headers?.['cf-connecting-ip']
     return resolveTrustedClientIp({
         socketAddress: event.node?.req?.socket?.remoteAddress,
         forwardedFor: Array.isArray(forwardedHeader) ? forwardedHeader.join(',') : forwardedHeader,
