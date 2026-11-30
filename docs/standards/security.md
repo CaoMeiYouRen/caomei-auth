@@ -95,7 +95,7 @@
 -   **敏感信息脱敏**: API 返回前对用户对象进行处理（剔除密码哈希、Token、内部字段等）。
 -   **Secrets 管理**: 严禁将 API Keys、数据库密码等提交到 Git；一律使用 `.env` 环境变量并在 `nuxt.config.ts` / `server` 中读取，参考 `.env.example` 了解字段。
 -   **生产配置守卫**: `server/utils/runtime-config-guard.ts` 在启动时检查 `AUTH_SECRET`（缺失 / 短于 32 字符 / 等于示例值）与 `NUXT_PUBLIC_AUTH_BASE_URL`（缺失 / 非 http(s) 绝对地址）。默认仅记录 error 告警，避免历史部署升级后整站不可用；需要 fail-closed 的部署显式设置 `STRICT_RUNTIME_CONFIG=true` 拒绝启动。禁止把 `.env.example` 的占位值直接用于生产。
--   **数据库 TLS**: `DATABASE_SSL=true` 时默认 `rejectUnauthorized: true` 并校验证书链；自签 / 私有 CA 通过 `DATABASE_SSL_CA` 提供 CA（支持 `\n` 字面量），禁止以关闭校验作为常规方案。该默认值属于破坏性变更：既有「自签证书 + 未配置 CA」的部署升级后需补齐 CA，或在明确接受风险时显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`。
+-   **数据库 TLS**: `DATABASE_SSL=true` 时，提供 `DATABASE_SSL_CA`（支持 `\n` 字面量）默认启用 `rejectUnauthorized: true` 校验证书链；未提供 CA 的既有部署默认保持不校验以兼容自签数据库，但应尽快补齐 CA 并显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=true`。禁止长期以关闭校验作为常规方案。
 
 ## 3. Web 安全防护 (Web Protection)
 

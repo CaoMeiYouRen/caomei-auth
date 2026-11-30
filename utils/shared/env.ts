@@ -102,10 +102,17 @@ export const DATABASE_URL = process.env.DATABASE_URL
 export const DATABASE_PATH = DEMO_MODE ? ':memory:' : (process.env.DATABASE_PATH || 'database/caomei-auth.sqlite')
 // 是否启用 SSL 连接 (true/false)
 export const DATABASE_SSL = process.env.DATABASE_SSL === 'true'
-// 是否校验证书链。默认 true；仅在自签证书且未提供 CA 时才需要显式关闭
-export const DATABASE_SSL_REJECT_UNAUTHORIZED = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false'
 // 数据库服务端 CA 证书（PEM 文本，可换行）
 export const DATABASE_SSL_CA = process.env.DATABASE_SSL_CA
+/**
+ * 是否校验证书链。
+ *
+ * 未显式配置时：提供 `DATABASE_SSL_CA` 才校验（推荐）；未提供 CA 的既有部署保持
+ * 历史行为（不校验）以避免升级后立即连不上自签数据库。显式设置时以此为准。
+ */
+export const DATABASE_SSL_REJECT_UNAUTHORIZED = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== undefined
+    ? process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false'
+    : Boolean(DATABASE_SSL_CA)
 // 数据库字符集 (仅MySQL使用)
 export const DATABASE_CHARSET = process.env.DATABASE_CHARSET || 'utf8_general_ci'
 // 数据库时区 (仅MySQL使用)
