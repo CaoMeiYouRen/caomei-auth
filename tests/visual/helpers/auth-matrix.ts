@@ -88,6 +88,7 @@ const ROUTES: readonly VisualRoute[] = [
         path: '/change-password',
         slug: 'change-password',
         auth: true,
+        tablet: true,
         submitLabel: '修改密码',
         errorAnchor: '请输入当前密码',
     },
@@ -117,6 +118,7 @@ const ROUTES: readonly VisualRoute[] = [
         slug: 'security',
         auth: true,
         isolatedAccount: true,
+        tablet: true,
         readyText: '当前会话',
         states: [
             {

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { expect, test, type Page } from '@playwright/test'
 import { useAdminSession } from '../helpers/admin-session'
 import { visualBaseURL, visualFixedNow, visualSessionHeaders } from '../helpers/config'
-import { VISUAL_USER_ACCOUNT } from '../helpers/session'
+import { ensureVisualUserSession, VISUAL_USER_ACCOUNT } from '../helpers/session'
 import { applyTheme, dynamicMask, expectNoHorizontalOverflow, waitForVisualStable } from '../helpers/visual'
 
 /**
@@ -87,4 +87,40 @@ test.describe('1024 横向平板基线', () => {
         await expectNoHorizontalOverflow(page, '1024 Admin 用户页出现横向溢出')
         await expect(page).toHaveScreenshot('tablet-1024-admin-users-light.png', { mask: dynamicMask(page) })
     })
+})
+
+/**
+ * 阶段 22 M4.1：给 `/security` 与 `/change-password` 补 1024×768 的第二主题。
+ *
+ * 既有 1024 层按 D53 只采浅色；这两页在 1024 断点会从卡片切到表格 / 双栏，暗色缺基线
+ * 就等于「断点 + 主题」组合的盲区。登录 / 注册 / Admin 用户页维持浅色单张，控制视觉 CI 时长。
+ */
+test.describe('1024 横向平板双主题补位', () => {
+    test.use({ viewport: VIEWPORT })
+
+    test('security 默认态（暗色）', async ({ page }) => {
+        await signUpIsolatedAccount(page)
+        await applyTheme(page, 'dark')
+        await page.goto('/security', { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('.security-device-list .device-list-header')).toBeVisible()
+        await expect(page.locator('html')).toHaveClass(/dark/u)
+        await waitForVisualStable(page)
+
+        await expectNoHorizontalOverflow(page, '1024 暗色安全页出现横向溢出')
+        await expect(page).toHaveScreenshot('tablet-1024-security-dark.png', { mask: dynamicMask(page) })
+    })
+
+    for (const theme of ['light', 'dark'] as const) {
+        test(`change-password 默认态（${theme}）`, async ({ page }) => {
+            await ensureVisualUserSession(page)
+            await applyTheme(page, theme)
+            await page.goto('/change-password', { waitUntil: 'domcontentloaded' })
+            await expect(page.locator('.auth-card')).toBeVisible()
+            await expect(page.locator('.auth-card .btn.btn-primary')).toBeVisible()
+            await waitForVisualStable(page)
+
+            await expectNoHorizontalOverflow(page, `1024 ${theme} 修改密码页出现横向溢出`)
+            await expect(page).toHaveScreenshot(`tablet-1024-change-password-${theme}.png`, { mask: dynamicMask(page) })
+        })
+    }
 })
