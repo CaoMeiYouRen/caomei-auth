@@ -41,6 +41,7 @@
 -   [视觉参考态基座](./2026-11-08-visual-baseline-harness.md): 自基线与参考态两层的边界、矩阵、命令、差异处置与已知限制。
 -   [P4 交付摘要与收口](./2026-11-14-p4-closure.md): P4 交付范围、最终白名单、剩余 PrimeVue 清单、包体 / 视觉 / 回退与遗留项。
 -   [TypeORM 0.3 → 1.0 升级规划](./typeorm-1.0-upgrade.md): typeorm major 跨级升级的风险评估、四阶段执行路径、验证矩阵与回滚方案。dependabot 已配置 ignore（参考 `.github/dependabot.yml`）。
+-   [阶段 22 收口记录](./2026-11-30-phase22-closure.md): M1–M5 交付、质量门、四轮 Review Gate 与未覆盖边界（2026-11-30 收口）。
 -   [阶段 22 M3 覆盖率报告](./2026-11-30-coverage-report.md): Admin 页面进入覆盖率分母前后的全局 / 模块数字、关键页面守卫口径与剩余缺口（2026-11-30，阶段 22 M3）。
 -   [视觉预算分级与漂移允许清单](./2026-11-30-visual-drift.md): reader / admin 两档预算口径、漂移允许清单字段与到期复核规则、与像素门禁和重采记录的分工（2026-11-30，阶段 22 M2）。
 -   [better-auth 1.7.29 三包升级与认证链路回归记录](./2026-11-30-better-auth-1.7.29-upgrade.md): 三包 1.7.20 → 1.7.29 的版本事实、D90 六条链路 changelog 命中判定、Action required 复核与回退方式（2026-11-30，阶段 22 M1）。

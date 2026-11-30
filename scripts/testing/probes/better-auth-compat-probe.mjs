@@ -1,5 +1,6 @@
 /**
- * better-auth 行为探针（阶段 22 M1.2 取证脚本，非自动化测试）。
+ * better-auth 行为探针（非自动化测试；用途与双版本结论见
+ * docs/design/governance/2026-11-30-better-auth-1.7.29-upgrade.md §8）。
  *
  * 用途：对任意 better-auth 版本跑同一段请求序列，输出匿名登录 origin、邮箱 OTP 重发、
  * 2FA 过期挑战、会话撤销 cookie 四组观测值，用「双版本并排输出」判断升级是否改变行为。

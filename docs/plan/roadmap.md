@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 经用户审批立项，实施待确认。** 范围与决策见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，条目见 [todo.md](./todo.md)。阶段 21「组件库升级与工程门禁收口」已于 2026-11-30 收口（里程碑见 [roadmap-phases-21](./archive/roadmap-phases-21.md)，阶段正文见 [todo-archive-phases-21](./archive/todo-archive-phases-21.md)，收口记录见 [阶段 21 收口记录](../design/governance/2026-11-30-phase21-closure.md)）。 阶段 20「站内路径收敛、i18n 结构占位与 OAuth 回环文档」已于 2026-11-29 收口（里程碑见 [roadmap-phases-20](./archive/roadmap-phases-20.md)，阶段正文见 [todo-archive-phases-20](./archive/todo-archive-phases-20.md)，收口记录见 [阶段 20 收口记录](../design/governance/2026-11-29-phase20-closure.md)）。 阶段 19「OAuth 客户端 PKCE 可配置化」已于 2026-11-28 收口（里程碑见 [roadmap-phases-19](./archive/roadmap-phases-19.md)，阶段正文见 [todo-archive-phases-19](./archive/todo-archive-phases-19.md)，收口记录见 [阶段 19 收口记录](../design/governance/2026-11-28-phase19-closure.md)）。 阶段 18「测试稳定性与质量门禁夯实」已于 2026-11-28 收口（里程碑见 [roadmap-phases-18](./archive/roadmap-phases-18.md)，阶段正文见 [todo-archive-phases-18](./archive/todo-archive-phases-18.md)，收口记录见 [阶段 18 收口记录](../design/governance/2026-11-28-phase18-closure.md)）。 阶段 17「认证配置与服务端校验正确性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-17](./archive/roadmap-phases-17.md)，阶段正文见 [todo-archive-phases-17](./archive/todo-archive-phases-17.md)，收口记录见 [阶段 17 收口记录](../design/governance/2026-11-28-phase17-closure.md)）。 阶段 16「平板收尾与 Admin 移动端可访问性」已于 2026-11-28 收口（里程碑见 [roadmap-phases-16](./archive/roadmap-phases-16.md)，阶段正文见 [todo-archive-phases-16](./archive/todo-archive-phases-16.md)，收口记录见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）。 阶段 15「认证移动端可用性」已于 2026-11-27 收口（里程碑见 [roadmap-phases-15](./archive/roadmap-phases-15.md)，阶段正文见 [todo-archive-phases-15](./archive/todo-archive-phases-15.md)，收口记录见 [阶段 15 收口记录](../design/governance/2026-11-27-phase15-closure.md)）。阶段 14「国际化门禁与前端健壮性」已于 2026-11-26 收口（里程碑见 [roadmap-phases-14](./archive/roadmap-phases-14.md)，阶段正文见 [todo-archive-phases-14](./archive/todo-archive-phases-14.md)，收口记录见 [阶段 14 收口记录](../design/governance/2026-11-26-phase14-closure.md)）。阶段 13「可观测性规模化与运维闭环」已于 2026-11-23 收口（里程碑见 [roadmap-phases-13](./archive/roadmap-phases-13.md)，阶段正文见 [todo-archive-phases-13](./archive/todo-archive-phases-13.md)）。阶段 12「安全可观测性与会话治理」已于 2026-11-23 收口（里程碑见 [roadmap-phases-12](./archive/roadmap-phases-12.md)，阶段正文见 [todo-archive-phases-12](./archive/todo-archive-phases-12.md)）。阶段 11「2FA 覆盖收紧与登录通道闭环」已于 2026-11-21 收口（里程碑见 [roadmap-phases-11](./archive/roadmap-phases-11.md)，阶段正文见 [todo-archive-phases-11](./archive/todo-archive-phases-11.md)）。阶段 10「用户侧替代证明」已于 2026-11-21 收口（里程碑见 [roadmap-phases-10](./archive/roadmap-phases-10.md)）。阶段 9「账号找回与 2FA 边界治理」已于 2026-11-20 收口（M1–M13 全部交付），记录见 [阶段 9 收口记录](../design/governance/2026-11-20-phase9-closure.md)；后续候选见 [backlog §2.12](./backlog.md)。
+> **当前状态**：**无进行中阶段。** 阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（范围与决策见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，里程碑见 [roadmap-phases-22](./archive/roadmap-phases-22.md)，阶段正文见 [todo-archive-phases-22](./archive/todo-archive-phases-22.md)，收口记录见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。下一阶段需从 [backlog](./backlog.md) 候选中选择后再登记。
 
 ---
 
@@ -214,17 +214,17 @@ _目标：升级 caomei-ui 1.5.0 并回收 1.4.0 期间的 Button 根节点规�
 
 > 5 大条目 / 14 小条目（13 闭环，M3.3 待授权）；范围、决策 D79–D88 见 [阶段 21 范围登记](../design/governance/2026-11-29-phase21-registration.md)，交付摘要见 [阶段 21 里程碑](./archive/roadmap-phases-21.md)。
 
-## 阶段 22: 依赖升级与可视化质量治理（2026-11-30 登记，待开工）
+## 阶段 22: 依赖升级与可视化质量治理（已完成，2026-11-30 归档）
 
 _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值内的视觉漂移做成可感知断言；补 Admin 页面深度覆盖与核心页视觉矩阵。_
 
-- **M1 better-auth 1.7.29 三包升级与认证链路回归**：版本核对、匿名 / OTP / 2FA / OAuth / SSO 定向回归、全量门禁。
-- **M2 视觉漂移可感知体系**：关键 token 计算样式断言、重采来源记录、视觉预算分级。
-- **M3 Admin 页面深度覆盖与覆盖率分母**：users / applications 交互补测、`coverage.include` 口径、报告。
-- **M4 核心页视觉矩阵补位**：security / change-password 768 / 1024 双主题、Toast / 错误态。
-- **M5 阶段收口**：归档与索引。
+- **M1 better-auth 1.7.29 三包升级与认证链路回归**：三包同批升级、override 收敛、sso 契约测试扩展、4 条行为回归与升级记录。
+- **M2 视觉漂移可感知体系**：token 计算样式断言（逐通道精确比较）、全量重采记录脚本、reader / admin 预算与允许清单。
+- **M3 Admin 页面深度覆盖与覆盖率分母**：两页挂载测试与选择合并纯函数、关键页面分母守卫、覆盖数非回归、报告与基线更新。
+- **M4 核心页视觉矩阵补位**：security / change-password 768 与 1024 双主题、登录错误态与复制 Toast。
+- **M5 阶段收口**：归档、索引、roadmap 与 backlog 清理。
 
-> 5 大条目 / 12 小条目；范围、决策 D89–D96 与不做边界见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)。
+> 5 大条目 / 12 小条目全部闭环；范围、决策 D89–D96 见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，交付摘要见 [阶段 22 里程碑](./archive/roadmap-phases-22.md)，收口记录见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)。
 
 ## 后续方向（未授权）
 
@@ -328,7 +328,7 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
         ▼
 阶段 21（2026-11-30 收口）：组件库升级与工程门禁收口
         ▼
-阶段 22（2026-11-30 登记，待开工）：依赖升级与可视化质量治理
+阶段 22（2026-11-30 收口）：依赖升级与可视化质量治理
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │

@@ -74,7 +74,7 @@ D90 风险项「1.7.27 修复 Nuxt `POST` 无 body 415 后，既有 workaround �
 
 ## 8. M1.2 定向回归（2026-11-30）
 
-新增 `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（4 条用例，内存适配器 + 真实 `auth.handler`，不发真实网络请求）：
+新增 `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（5 条用例 = 4 条行为测量 + 1 条生产配置静态守卫，内存适配器 + 真实 `auth.handler`，不发真实网络请求）：
 
 | 用例 | 测量点 | 1.7.20 实测 | 1.7.29 实测 | 是否区分旧行为 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -98,7 +98,7 @@ node better-auth-compat-probe.mjs
 
 | 套件 | 结果 |
 | :--- | :--- |
-| `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（新增） | 4 通过 |
+| `tests/unit/server/auth/better-auth-1.7.29-regression.spec.ts`（新增） | 5 通过（4 条行为 + 1 条静态守卫） |
 | `tests/unit/server/auth/oauth-registration-contract.spec.ts` | 通过（DCR 关闭契约未受升级影响） |
 | `tests/unit/server/auth/sso-management-contract.spec.ts` | 通过 |
 | `tests/unit/server/two-factor-coverage-{core,email-phone,factors,social,sso}.spec.ts` | 通过（2FA / OTP / SSO 覆盖面） |

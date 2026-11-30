@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 经用户审批立项并开工实施（见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
+> **状态**：无进行中阶段。阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -163,7 +163,7 @@
 
 阶段 21 收口后，上述候选按 [规划规范](./../standards/planning.md) 重新评估；当前待办见 [todo.md](./todo.md)。
 
-**2026-11-30 立项（阶段 22）**：用户从候选页选择「依赖升级与可视化质量治理」，上收 better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选（见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)）。剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存。
+**2026-11-30 收口（阶段 22）**：better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选已随阶段 22 交付并移出候选池（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。当前剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存、Admin OAuth 对话框单元测试、锁文件 peer 元数据对齐、2FA / captcha 视觉覆盖条件。
 
 ---
 
