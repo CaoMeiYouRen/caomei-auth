@@ -244,6 +244,7 @@ import CreateApplicationDialog from '@/components/admin/oauth/create-application
 import ApplicationSecretDialog from '@/components/admin/oauth/application-secret-dialog.vue'
 import ApiDocsDialog from '@/components/admin/oauth/api-docs-dialog.vue'
 import type { AdminOAuthApplicationRow } from '@/types/admin'
+import { toPageState, toSortState } from '@/utils/web/data-table-selection'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
 const { formatDateTimeShort } = useLocaleDate()
@@ -311,15 +312,15 @@ function splitScopes(scope?: string | null) {
 
 /** 分页：`CaomeiDataTable` 的 `first` 为 0 基偏移，页面状态保持 0 基页码 */
 function onTablePage(event: DataTablePageEvent) {
-    onPage({ page: event.first / event.rows, rows: event.rows })
+    onPage(toPageState(event))
 }
 
 /** 排序：`asc` / `desc` 换算为页面状态的 1 / -1 */
 function onTableSort(event: DataTableSortEvent) {
-    if (!event.sortField || !event.sortOrder) {
-        return
+    const sort = toSortState(event)
+    if (sort) {
+        onSort(sort)
     }
-    onSort({ sortField: event.sortField, sortOrder: event.sortOrder === 'asc' ? 1 : -1 })
 }
 </script>
 

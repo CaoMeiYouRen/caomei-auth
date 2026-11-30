@@ -275,6 +275,7 @@ import BanUserDialog from '@/components/admin/users/ban-user-dialog.vue'
 import UserSessionsDialog from '@/components/admin/users/user-sessions-dialog.vue'
 import UserDetailDialog from '@/components/admin/users/user-detail-dialog.vue'
 import type { AdminUserRow as AdminUser } from '@/types/admin'
+import { mergePageSelection, toPageState, toSortState } from '@/utils/web/data-table-selection'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
 
 definePageMeta({
@@ -351,23 +352,20 @@ const visibleSelection = computed<AdminUser[]>(() => {
 
 /** 分页：`CaomeiDataTable` 的 `first` 为 0 基偏移，页面状态保持 0 基页码 */
 function onTablePage(event: DataTablePageEvent) {
-    onPageChange({ page: event.first / event.rows, rows: event.rows })
+    onPageChange(toPageState(event))
 }
 
 /** 排序：`asc` / `desc` 换算为页面状态的 1 / -1 */
 function onTableSort(event: DataTableSortEvent) {
-    if (!event.sortField || !event.sortOrder) {
-        return
+    const sort = toSortState(event)
+    if (sort) {
+        onSort(sort)
     }
-    onSort({ sortField: event.sortField, sortOrder: event.sortOrder === 'asc' ? 1 : -1 })
 }
 
 /** 选择：组件只回传当前页的选中行，跨页选择按 id 与其它页的历史选择合并 */
 function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
-    const pageIds = new Set(userRows.value.map((user) => user.id))
-    const currentPageSelection = Array.isArray(selection) ? selection : []
-    const otherPagesSelection = selectedUsers.value.filter((user) => !pageIds.has(user.id))
-    selectedUsers.value = [...otherPagesSelection, ...currentPageSelection]
+    selectedUsers.value = mergePageSelection(selectedUsers.value, userRows.value, selection)
 }
 </script>
 

@@ -128,4 +128,66 @@ describe('useApplicationManagement', () => {
         expect(fetchMock).toHaveBeenCalledTimes(3)
         expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/admin/oauth/applications')
     })
+
+    describe('对话框流程', () => {
+        it('新建：打开创建对话框且清空编辑目标', () => {
+            const { openCreateDialog, showCreateDialog, editingApplication } = useApplicationManagement()
+
+            /* 先编辑一条，再走新建，确认不会带着上一条的编辑目标 */
+            const { editApplication } = useApplicationManagement()
+            editApplication({ id: '1', clientId: 'client-1', name: '旧应用', createdAt: '2026-01-01T00:00:00.000Z', disabled: false })
+            openCreateDialog()
+
+            expect(showCreateDialog.value).toBe(true)
+            expect(editingApplication.value).toBeNull()
+        })
+
+        it('编辑：打开对话框并带上目标应用', () => {
+            const { editApplication, showCreateDialog, editingApplication } = useApplicationManagement()
+            const app = { id: '2', clientId: 'client-2', name: '待编辑', createdAt: '2026-01-01T00:00:00.000Z', disabled: true }
+
+            editApplication(app)
+
+            expect(showCreateDialog.value).toBe(true)
+            expect(editingApplication.value).toEqual(app)
+        })
+
+        it('创建成功：切到密钥对话框并刷新列表', async () => {
+            const { onApplicationCreated, showSecretDialog, newApplication } = useApplicationManagement()
+            const credentials = { client_id: 'client-new', client_secret: 'secret-new', client_name: '新应用' }
+
+            onApplicationCreated(credentials)
+            await new Promise((resolve) => setTimeout(resolve, 0))
+
+            expect(showSecretDialog.value).toBe(true)
+            expect(newApplication.value).toEqual(credentials)
+            /* 初始化列表 + 创建后刷新 */
+            expect(fetchMock).toHaveBeenCalledTimes(2)
+        })
+
+        it('更新成功：直接刷新列表且不改动编辑目标', async () => {
+            const { onApplicationUpdated, showCreateDialog, showSecretDialog } = useApplicationManagement()
+
+            onApplicationUpdated()
+            await new Promise((resolve) => setTimeout(resolve, 0))
+
+            expect(showCreateDialog.value).toBe(false)
+            expect(showSecretDialog.value).toBe(false)
+            expect(fetchMock).toHaveBeenCalledTimes(2)
+        })
+
+        it('搜索输入：防抖后写入查询条件并重新加载', async () => {
+            const { onSearchInput, searchQuery } = useApplicationManagement()
+
+            onSearchInput('草梅')
+            expect(searchQuery.value).toBe('')
+            await new Promise((resolve) => setTimeout(resolve, 350))
+
+            expect(searchQuery.value).toBe('草梅')
+            /* 初始化列表 + 防抖后的搜索请求 */
+            expect(fetchMock).toHaveBeenCalledTimes(2)
+            expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/admin/oauth/applications')
+            expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({ query: expect.objectContaining({ search: '草梅' }) })
+        })
+    })
 })
