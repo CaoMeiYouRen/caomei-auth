@@ -17,6 +17,8 @@ vi.mock('@/lib/auth', () => ({
 }))
 vi.mock('@/server/utils/get-user-session', () => ({ getUserSession: state.getUserSession }))
 vi.mock('@/server/utils/audit-log', () => ({ auditFromEvent: state.audit }))
+vi.mock('@/server/utils/rate-limit', () => ({ rateLimit: vi.fn(async () => undefined) }))
+vi.mock('@/server/utils/password-guard', () => ({ requireAccountPassword: vi.fn(async () => undefined) }))
 
 const enableHandler = (await import('@/server/api/security/two-factor/enable.post')).default
 const disableHandler = (await import('@/server/api/security/two-factor/disable.post')).default

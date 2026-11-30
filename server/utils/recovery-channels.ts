@@ -44,21 +44,28 @@ interface DeliveryRecord {
     error?: string
 }
 
-let latestDelivery: DeliveryRecord | null = null
+/** 按用户存放，避免并发请求下 A 用户读到 B 用户的投递结果 */
+const latestDeliveries = new Map<string, DeliveryRecord>()
 
 /** 仅供单测重置模块内状态 */
 export function resetTwoFactorDeliveryRecords(): void {
-    latestDelivery = null
+    latestDeliveries.clear()
 }
 
-/** 供前端查询最近一次两步验证码的投递结果 */
-export function consumeLatestTwoFactorDelivery(maxAgeMs = 15000): DeliveryRecord | null {
-    const record = latestDelivery
-    latestDelivery = null
+/** 供前端查询本人最近一次两步验证码的投递结果 */
+export function consumeLatestTwoFactorDelivery(userId: string, maxAgeMs = 15000): DeliveryRecord | null {
+    const record = latestDeliveries.get(userId)
+    latestDeliveries.delete(userId)
     if (!record || Date.now() - record.at > maxAgeMs) {
         return null
     }
     return record
+}
+
+function rememberDelivery(userId: string | null | undefined, record: DeliveryRecord): void {
+    if (userId) {
+        latestDeliveries.set(userId, record)
+    }
 }
 
 /**
@@ -87,7 +94,7 @@ export async function deliverTwoFactorOtp(
         try {
             await emailService.sendTwoFactorOTP(user.email, otp, 1, { request: request as Request | null | undefined })
             const delivery: TwoFactorDelivery = { channel: 'email', fallback: false }
-            latestDelivery = { at: Date.now(), delivery }
+            rememberDelivery(user.id, { at: Date.now(), delivery })
             return delivery
         } catch (error) {
             failures.push(`email:${error instanceof Error ? error.message : String(error)}`)
@@ -98,7 +105,7 @@ export async function deliverTwoFactorOtp(
         try {
             await sendPhoneOtp(user.phoneNumber, otp, 60)
             const delivery: TwoFactorDelivery = { channel: 'phone', fallback: attemptedEmail }
-            latestDelivery = { at: Date.now(), delivery }
+            rememberDelivery(user.id, { at: Date.now(), delivery })
             return delivery
         } catch (error) {
             failures.push(`phone:${error instanceof Error ? error.message : String(error)}`)
@@ -106,7 +113,7 @@ export async function deliverTwoFactorOtp(
     }
 
     const reason = failures.length ? failures.join('; ') : 'no-verified-channel'
-    latestDelivery = { at: Date.now(), error: reason }
+    rememberDelivery(user.id, { at: Date.now(), error: reason })
     throw new APIError('INTERNAL_SERVER_ERROR', {
         message: resolveRecoveryMessage(request, 'sendFailed'),
         code: 'SEND_FAILED',

@@ -44,6 +44,7 @@ const {
     PURPOSE_FACTORS,
     clearProofFailures,
     consumeProofFactor,
+    getPasswordFailureState,
     getProofFailureState,
     recordProofFailure,
     resetProofFailures,
@@ -230,5 +231,34 @@ describe('server/utils/recovery-proof', () => {
 
         state.consumeProofOtp.mockResolvedValue({ ok: true })
         expect(await consumeProofFactor({ userId: 'u1', factor: 'phone-otp', code: '123456' })).toEqual({ ok: true })
+    })
+
+    it('locks password verification per user after repeated failures', async () => {
+        state.verifyPassword.mockResolvedValue(false)
+        for (let index = 0; index < 5; index += 1) {
+            expect(await verifyRecoveryProof({
+                userId: 'u1',
+                purpose: 'change-email',
+                password: 'bad',
+                factor: 'recovery-code',
+                code: 'x',
+                now: NOW,
+            })).toEqual({ ok: false, reason: 'PASSWORD_INVALID' })
+        }
+        expect(getPasswordFailureState('u1', NOW)).toMatchObject({ locked: true })
+
+        /* 锁定期间即使密码正确也拒绝 */
+        state.verifyPassword.mockResolvedValue(true)
+        expect(await verifyRecoveryProof({
+            userId: 'u1',
+            purpose: 'change-email',
+            password: 'pw',
+            factor: 'recovery-code',
+            code: 'x',
+            now: NOW,
+        })).toEqual({ ok: false, reason: 'TOO_MANY_ATTEMPTS' })
+
+        /* 窗口过期后恢复 */
+        expect(getPasswordFailureState('u1', NOW + 16 * 60 * 1000)).toMatchObject({ locked: false })
     })
 })

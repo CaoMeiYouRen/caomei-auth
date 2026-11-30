@@ -68,8 +68,8 @@ describe('server/utils/recovery-channels', () => {
             phoneNumberVerified: true,
         }, '123456')
         expect(delivery).toEqual({ channel: 'email', fallback: false })
-        expect(consumeLatestTwoFactorDelivery()).toMatchObject({ delivery })
-        expect(consumeLatestTwoFactorDelivery()).toBeNull()
+        expect(consumeLatestTwoFactorDelivery('u1')).toMatchObject({ delivery })
+        expect(consumeLatestTwoFactorDelivery('u1')).toBeNull()
     })
 
     it('falls back to the verified phone when email delivery fails', async () => {
@@ -93,7 +93,21 @@ describe('server/utils/recovery-channels', () => {
             email: 'a@example.com',
             emailVerified: true,
         }, '123456')).rejects.toMatchObject({ body: { code: 'SEND_FAILED' } })
-        expect(consumeLatestTwoFactorDelivery()?.error).toContain('smtp down')
+        expect(consumeLatestTwoFactorDelivery('u1')?.error).toContain('smtp down')
+    })
+
+    it('keeps delivery records isolated per user', async () => {
+        state.sendEmail.mockResolvedValue(undefined)
+        await deliverTwoFactorOtp({
+            id: 'u1',
+            email: 'a@example.com',
+            emailVerified: true,
+        }, '111111')
+
+        expect(consumeLatestTwoFactorDelivery('u2')).toBeNull()
+        expect(consumeLatestTwoFactorDelivery('u1')).toMatchObject({
+            delivery: { channel: 'email', fallback: false },
+        })
     })
 
     it('uses verified phone directly when email is not verified', async () => {

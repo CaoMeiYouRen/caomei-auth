@@ -4,6 +4,7 @@ import { rateLimit } from '@/server/utils/rate-limit'
 import { auth } from '@/lib/auth'
 import { getUserSession } from '@/server/utils/get-user-session'
 import { auditFromEvent } from '@/server/utils/audit-log'
+import { requireAccountPassword } from '@/server/utils/password-guard'
 
 const bodySchema = z.object({
     password: z.string().min(1).max(64),
@@ -27,6 +28,8 @@ export default defineEventHandler(async (event) => {
             data: { code: 'PASSWORD_REQUIRED' },
         })
     }
+
+    await requireAccountPassword(event, userId, result.data.password)
 
     const response = await auth.api.generateBackupCodes({
         body: { password: result.data.password },

@@ -28,6 +28,7 @@ vi.mock('@/lib/auth', () => ({
 vi.mock('@/server/utils/get-user-session', () => ({ getUserSession: state.getUserSession }))
 vi.mock('@/server/utils/audit-log', () => ({ auditFromEvent: state.audit }))
 vi.mock('@/server/utils/rate-limit', () => ({ rateLimit: vi.fn(async () => undefined) }))
+vi.mock('@/server/utils/password-guard', () => ({ requireAccountPassword: vi.fn(async () => undefined) }))
 vi.mock('@/server/utils/captcha-guard', () => ({ requireCaptcha: state.requireCaptcha }))
 vi.mock('@/server/database', () => ({
     dataSource: {

@@ -68,13 +68,9 @@ function failureKey(userId: string, factor: ProofFactor): string {
     return `${userId}:${factor}`
 }
 
-/** 当前锁定状态（超过窗口的计数自动视为过期） */
-export function getProofFailureState(
-    userId: string,
-    factor: ProofFactor,
-    now = Date.now(),
-): { count: number, locked: boolean } {
-    const record = failureStore.get(failureKey(userId, factor))
+/** 读取某个计数键的锁定状态（超过窗口的计数自动视为过期） */
+function readFailureState(key: string, now: number): { count: number, locked: boolean } {
+    const record = failureStore.get(key)
     if (!record) {
         return { count: 0, locked: false }
     }
@@ -82,31 +78,98 @@ export function getProofFailureState(
         if (record.lockedUntil > now) {
             return { count: record.count, locked: true }
         }
-        failureStore.delete(failureKey(userId, factor))
+        failureStore.delete(key)
         return { count: 0, locked: false }
     }
     if (now - record.firstAt > PROOF_FAILURE_WINDOW_MS) {
-        failureStore.delete(failureKey(userId, factor))
+        failureStore.delete(key)
         return { count: 0, locked: false }
     }
     return { count: record.count, locked: false }
 }
 
-/** 记录一次因子校验失败；达到阈值后锁定 15 分钟 */
-export function recordProofFailure(userId: string, factor: ProofFactor, now = Date.now()): void {
-    const state = getProofFailureState(userId, factor, now)
+/** 记录一次失败；达到阈值后锁定 15 分钟 */
+function writeFailure(key: string, now: number): void {
+    const state = readFailureState(key, now)
     const count = state.count + 1
     const record: FailureRecord = {
         count,
-        firstAt: failureStore.get(failureKey(userId, factor))?.firstAt ?? now,
+        firstAt: failureStore.get(key)?.firstAt ?? now,
         lockedUntil: count >= PROOF_MAX_FAILURES ? now + PROOF_FAILURE_WINDOW_MS : null,
     }
-    failureStore.set(failureKey(userId, factor), record)
+    failureStore.set(key, record)
+}
+
+/** 当前锁定状态 */
+export function getProofFailureState(
+    userId: string,
+    factor: ProofFactor,
+    now = Date.now(),
+): { count: number, locked: boolean } {
+    return readFailureState(failureKey(userId, factor), now)
+}
+
+/** 记录一次因子校验失败；达到阈值后锁定 15 分钟 */
+export function recordProofFailure(userId: string, factor: ProofFactor, now = Date.now()): void {
+    writeFailure(failureKey(userId, factor), now)
 }
 
 /** 校验成功后清零该因子的失败计数 */
 export function clearProofFailures(userId: string, factor: ProofFactor): void {
     failureStore.delete(failureKey(userId, factor))
+}
+
+/** 密码失败计数与因子失败共用同一进程内存储，但使用独立键，互不影响 */
+function passwordFailureKey(userId: string): string {
+    return `${userId}:password`
+}
+
+export function getPasswordFailureState(
+    userId: string,
+    now = Date.now(),
+): { count: number, locked: boolean } {
+    return readFailureState(passwordFailureKey(userId), now)
+}
+
+export function recordPasswordFailure(userId: string, now = Date.now()): void {
+    writeFailure(passwordFailureKey(userId), now)
+}
+
+export function clearPasswordFailures(userId: string): void {
+    failureStore.delete(passwordFailureKey(userId))
+}
+
+export type PasswordVerificationFailure = 'PASSWORD_REQUIRED' | 'PASSWORD_INVALID' | 'TOO_MANY_ATTEMPTS'
+
+export type PasswordVerificationResult =
+    | { ok: true }
+    | { ok: false, reason: PasswordVerificationFailure }
+
+/**
+ * 校验当前账号密码，并按用户累计失败次数（15 分钟 5 次锁定）。
+ *
+ * 包装端点直接调用 `auth.api.*` 会绕过 better-auth 路由层限流，密码校验需要自己兜底：
+ * 2FA 开关、备份码重签等端点必须先经过本函数，避免会话窃取后无限猜密码。
+ */
+export async function verifyAccountPassword(
+    userId: string,
+    password: string | null | undefined,
+    options: { now?: number } = {},
+): Promise<PasswordVerificationResult> {
+    const now = options.now ?? Date.now()
+    if (!password) {
+        return { ok: false, reason: 'PASSWORD_REQUIRED' }
+    }
+    if (getPasswordFailureState(userId, now).locked) {
+        return { ok: false, reason: 'TOO_MANY_ATTEMPTS' }
+    }
+    const valid = await verifyPassword(userId, password)
+    if (!valid) {
+        recordPasswordFailure(userId, now)
+        return { ok: false, reason: 'PASSWORD_INVALID' }
+    }
+    clearPasswordFailures(userId)
+    return { ok: true }
 }
 
 async function verifyPassword(userId: string, password: string): Promise<boolean> {
@@ -168,14 +231,11 @@ export async function verifyRecoveryProof(input: VerifyRecoveryProofInput): Prom
         ? purposeFactors.filter((factor) => input.allowedFactors!.includes(factor))
         : purposeFactors
 
-    /* 1. 密码 */
+    /* 1. 密码（失败次数独立计数，避免无锁定的密码爆破） */
     if (input.purpose === 'change-email') {
-        if (!input.password) {
-            return { ok: false, reason: 'PASSWORD_REQUIRED' }
-        }
-        const validPassword = await verifyPassword(input.userId, input.password)
-        if (!validPassword) {
-            return { ok: false, reason: 'PASSWORD_INVALID' }
+        const passwordResult = await verifyAccountPassword(input.userId, input.password, { now })
+        if (!passwordResult.ok) {
+            return { ok: false, reason: passwordResult.reason }
         }
     }
 
