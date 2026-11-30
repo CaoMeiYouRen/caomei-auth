@@ -1,7 +1,7 @@
 # better-auth 1.7.29 三包升级与认证链路回归记录
 
 > **阶段**：22「依赖升级与可视化质量治理」M1（D89 / D90）。
-> **状态**：M1.1 依赖与 changelog 核对完成（2026-11-30）；M1.2 / M1.3 见后续章节。
+> **状态**：M1.1 依赖升级、M1.2 定向回归、M1.3 全量门禁均已完成（2026-11-30，Review Gate R1 Reject → R2 Pass）。
 > **范围**：`better-auth`、`@better-auth/oauth-provider`、`@better-auth/sso` 同批 1.7.20 → 1.7.29。
 
 ## 1. 版本事实
@@ -14,7 +14,7 @@
 
 - 传递依赖同步到 1.7.29：`@better-auth/core`、`@better-auth/utils`（0.5.1，未变）、`better-auth-localization@4.0.0` 的 peer 解析全部指向 1.7.29；锁文件内已无 `1.7.20` 残留（`grep -c '1.7.20' pnpm-lock.yaml` → `0`）。
 - override 同步：`pnpm-workspace.yaml` 的 `better-auth: ^1.7.14` 已改为 `~1.7.29`；否则该 override 会覆盖 `package.json` 的 `~` 范围，未来可在不告知的情况下装上 1.8。
-- 已知偏差：锁文件 `packages:` 段里三包的 `peerDependencies` 元数据仍是旧值（如 `@better-auth/sso@1.7.29` 记 `better-auth: ^1.7.14` / `better-call: ^1.0.18`），而 `node_modules` 解包与 registry manifest 已是 `^1.7.29` / `~1.4.5`；`pnpm install`（含 `--fix-lockfile`、`--frozen-lockfile`）均判为 up to date，解析结果（`better-call@1.4.5` / `kysely@0.28.19`）满足真实范围，故不阻塞；待后续集中重建锁文件时校正（已登记 backlog）。
+- 已知偏差：锁文件 `packages:` 段里三包的 `peerDependencies` 元数据仍是旧值（`@better-auth/sso@1.7.29` 的 `better-call: ^1.0.18` 未随 override 收窄，registry manifest 与 `node_modules` 为 `~1.4.5`）；`pnpm install`（含 `--fix-lockfile`、`--frozen-lockfile`）均判为 up to date，解析结果（`better-call@1.4.5` / `kysely@0.28.19`）满足真实范围，故不阻塞；待后续集中重建锁文件时校正（已登记 backlog）。
 - 上游发布节奏：`v1.7.21`（2026-11-11）至 `v1.7.29`（2026-11-28），区间内无 `BREAKING CHANGE`；`v1.7.21`、`v1.7.23`、`v1.7.24`、`v1.7.25`、`v1.7.26`、`v1.7.27`、`v1.7.29` 带「Action required」提示，逐条复核见 §3。
 
 ## 2. D90 六条链路：changelog 命中判定
@@ -83,7 +83,14 @@ D90 风险项「1.7.27 修复 Nuxt `POST` 无 body 415 后，既有 workaround �
 | 2FA 过期挑战 | 挑战过期后 `/two-factor/verify-otp` | 400 `OTP_HAS_EXPIRED`，验证记录被消费 | 401 `INVALID_TWO_FACTOR_COOKIE`，不发新码、不计失败次数、验证记录保留 | **是**（1.7.26 #12626） |
 | 会话撤销 cookie | `/revoke-session` 后客户端是否仍持会话 cookie | 仍持有（撤销后 cookie 未过期） | cookie 已过期 | **是**（1.7.22 #12321） |
 
-测量方法：同一段请求序列在隔离目录安装 `better-auth@1.7.20` 与仓库内 1.7.29 各跑一遍（脚本见 `.session/tmp`，不随仓库提交），再固化为上表用例。
+测量方法：同一段请求序列在隔离目录安装 `better-auth@1.7.20` 与仓库内 1.7.29 各跑一遍，再固化为上表用例。探针脚本已入库为 `scripts/testing/probes/better-auth-compat-probe.mjs`：
+
+```bash
+# 在任意目录安装目标版本（示例：1.7.20），再把脚本复制进去执行
+mkdir -p /tmp/ba-probe && cd /tmp/ba-probe && npm init -y >/dev/null && npm i better-auth@1.7.20
+cp /path/to/caomei-auth/scripts/testing/probes/better-auth-compat-probe.mjs .
+node better-auth-compat-probe.mjs
+```
 
 测试环境差异说明：better-auth 在 `NODE_ENV=test` 下默认跳过 origin 校验（`isTest()` → `skipOriginCheck`），用例显式设置 `advanced: { disableOriginCheck: false }` 以对齐生产口径；未设置时跨域匿名登录在单测里会误显示为 200。
 
@@ -100,10 +107,30 @@ D90 风险项「1.7.27 修复 Nuxt `POST` 无 body 415 后，既有 workaround �
 
 ## 9. 全量门禁（M1.3）
 
-见本文档后续更新（M1.3 完成后回填）。
+| 命令 | 结果 | 关键数字 |
+| :--- | :--- | :--- |
+| `pnpm lint` | 通过 | 0 error（27 条既有 warning） |
+| `pnpm lint:css` | 通过 | 无 stylelint 报错 |
+| `pnpm lint:md:check` | 通过 | 全仓 markdown 0 error |
+| `pnpm ai:check` | 通过 | 问题清单为空 |
+| `pnpm migration:check-imports` | 通过 | `useToast` / `useConfirm` 显式 import |
+| `pnpm i18n:check` | 通过 | 含 46 条 i18n 单测 |
+| `pnpm typecheck` | 通过 | 无类型错误 |
+| `pnpm build` | 通过 | Nitro 产物生成，构建 1m45s |
+| `pnpm migration:check-budget` | 通过 | 入口 CSS +1.51%（上限 +10%） |
+| `pnpm test` | 通过 | 229 文件 / 1690 用例 |
+| `pnpm test:coverage` | 通过 | Statements 79.41% / Branches 66.31% / Functions 72.85% / Lines 79.62% |
+| `pnpm lint:duplicate` | 通过 | 3.89% / 3.35%（451 clones，含测试文件） |
+| `pnpm test:visual` | 通过 | 394 用例（容器渲染，8m20s） |
+| `pnpm docs:anchors` | 通过 | 187 个文件锚点 |
+| `pnpm planning:check` | 通过 | 规划文档机检 |
+
+视觉门禁环境备注：首次执行时容器内 `pnpm i --frozen-lockfile` 因 better-sqlite3 触发源码编译（容器无 `make`）失败，重试后 prebuild 命中并正常完成；属环境瞬时问题，非本次升级引入。
 
 ## 10. 结论
 
-- 三包同批 1.7.29，无破坏性变更命中；唯一项目侧改动是 sso 静态契约测试随上游 bundle 形态调整。
+- 三包同批 1.7.29，无破坏性变更命中；项目侧改动为 sso 静态契约测试随上游 bundle 形态调整，以及 `pnpm-workspace.yaml` 的 better-auth override 收敛到 `~1.7.29`。
 - D90 六条链路中，2FA 过期挑战与会话撤销 cookie 两条可观测行为发生变化，已由新增用例锁定；其余四条为行为保持。
+- 未覆盖边界：真实部署下的匿名登录 origin 行为依赖 `AUTH_BASE_URL` 非空；Redis 二级存储相关的 #12806 修复未做多实例实测（单测覆盖撤销主路径）。
+- 回退方式见 §6，回退后需重跑 §9 全部门禁。
 

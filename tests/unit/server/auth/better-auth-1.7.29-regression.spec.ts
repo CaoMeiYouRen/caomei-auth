@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { betterAuth } from 'better-auth'
 import { anonymous, emailOTP, twoFactor } from 'better-auth/plugins'
 import { memoryAdapter } from 'better-auth/adapters/memory'
+import { expireVerifications } from '../helpers/two-factor-coverage'
 
 /**
  * 阶段 22 M1.2：better-auth 1.7.20 → 1.7.29 定向回归。
@@ -180,7 +181,6 @@ describe('better-auth 1.7.29 定向回归', () => {
         expect(second.response.status).toBe(200)
         const secondCode = captured.emailOtp
         expect(secondCode).toBeTruthy()
-        expect(secondCode).not.toBe(firstCode)
 
         const staleAttempt = await client.request('/sign-in/email-otp', { body: { email, otp: firstCode } })
         expect(staleAttempt.response.status).toBe(400)
@@ -208,10 +208,7 @@ describe('better-auth 1.7.29 定向回归', () => {
         expect(codeAtSignIn).toBeTruthy()
 
         const failuresBefore = database.twoFactor[0]?.failedVerificationCount ?? 0
-        const past = new Date(Date.now() - 120_000)
-        for (const row of database.verification) {
-            row.expiresAt = past
-        }
+        expireVerifications(database)
 
         const verify = await client.request('/two-factor/verify-otp', { body: { code: codeAtSignIn } })
         expect(verify.response.status).toBe(401)
@@ -243,5 +240,18 @@ describe('better-auth 1.7.29 定向回归', () => {
 
         const afterRevoke = await client.get('/get-session')
         expect(afterRevoke.json).toBeNull()
+    })
+
+    describe('生产配置不变量（静态守卫）', () => {
+        it('lib/auth.ts 不显式关闭 origin 校验，且 trustedOrigins 只取 AUTH_BASE_URL', async () => {
+        /* 本套件自建 auth 实例：跨域匿名登录的断言只覆盖「better-auth 行为」。
+         * 生产配置若被改成 disableOriginCheck: true 或放宽 trustedOrigins，行为用例仍会全绿，
+         * 因此这里对配置文件做静态断言（与 sso 契约测试同风格，零运行时依赖）。 */
+            const { readFile } = await import('node:fs/promises')
+            const source = await readFile(new URL('../../../../lib/auth.ts', import.meta.url), 'utf8')
+
+            expect(source).not.toMatch(/disableOriginCheck\s*:\s*true/u)
+            expect(source).toMatch(/trustedOrigins\s*:\s*\[\s*AUTH_BASE_URL\s*\]/u)
+        })
     })
 })

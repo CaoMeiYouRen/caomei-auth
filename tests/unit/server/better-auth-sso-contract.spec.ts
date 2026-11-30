@@ -172,7 +172,7 @@ describe('deps/@better-auth/sso <-> better-auth contract', () => {
 
         it('回归保护：sso 与 better-auth 关于 PRIVATE_KEY_JWT_SIGNING_ALGORITHMS 的契约必须一致', async () => {
             // 双向断言：要么 sso 不引用 + better-auth 不导出（兼容），要么 sso 引用 + better-auth 导出（兼容）；
-            // 不允许 sso 引用但更好的主包不导出（d69d9bd 引入的同款回归）。
+            // 不允许 sso 引用但 better-auth 主包不导出（d69d9bd 引入的同款回归）。
             const betterAuth = await import('better-auth')
             const ssoAsksForPrivateKeyJwt = [...requestedBySubpath.values()]
                 .some((names) => names.includes('PRIVATE_KEY_JWT_SIGNING_ALGORITHMS'))
