@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：当前无进行中阶段；阶段 23「依赖与 CI 供应链治理」已于 2026-12-01 收口（[收口记录](../design/governance/2026-12-01-phase23-closure.md)），M3 残余 3 个 spec 的断言迁移与 Playwright / 覆盖率口径等未完成项见 §3.2。
+> **状态**：进行中阶段：阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」（[范围登记](../design/governance/2026-12-01-phase24-registration.md)）。阶段 23 已于 2026-12-01 收口（[收口记录](../design/governance/2026-12-01-phase23-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -102,7 +102,6 @@
 
 ### 3.2 质量与测试
 
-- **改绑确认页视觉基线**：`/channel-change/[id]` 新增页面只做了浏览器功能验证，尚无桌面 / 移动 / 暗色自基线；待评估与认证页矩阵（390 / 768 / 1024）一并补采。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
@@ -112,18 +111,11 @@
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **根路径浏览器语言重定向不识别 `zh-Hant` / `zh-HK`**：`Accept-Language: zh-Hant` / `zh-HK` 首次访问根路径时由 `@nuxtjs/i18n` 自身匹配，落到 zh-CN，与 `matchDetectedLocale` 的别名口径不一致（邮件与服务端协商已落到 zh-TW）。处理方向：接受并写入口径，或补 `zh-HK` / `zh-MO` 别名并评估自定义探测回调。
-- **Admin OAuth 对话框单元测试**（2026-11-30 阶段 22 M3 登记）：`components/admin/oauth/create-application-dialog.vue` 语句覆盖 1/91（1.1%）、`api-docs-dialog.vue` 12/57、`application-secret-dialog.vue` 8/31，三者仅被 `pages/admin/oauth/applications.vue` 静态 import 而以低覆盖进入分母，把全局摊薄 1.29 个点。处理方向：按对话框补组件测试（打开 / 校验 / 提交 / 关闭），并评估能否把 `coverage-baseline.json` 的百分比回升；不通过 `vi.mock` 切断 import 的方式回避。
-- **Nuxt 4.7 剩余 3 个 spec 的 stub 断言迁移**（2026-12-01 阶段 23 M3.2 登记）：`#build/fetch` 对齐后单测失败文件由 13 降到 3，剩余 `components/app-footer.spec.ts`、`pages/login.spec.ts`、`components/admin/logs/login-events-panel.spec.ts` 均为 4.7 下「全局 `NuxtLink` stub 不再命中全部调用点」，`findAllComponents` 只匹配到部分实例、`.link-stub` 未渲染（DOM 文案与 href 本身正确）。处理方向：改用 DOM 断言（`findAll('a')` + 文案 / href），语义不减弱；不通过放宽断言或删除用例过门禁。PR #754 已转 draft 跟踪，证据见 [M3 记录](../design/governance/2026-12-01-phase23-m3-nuxt47-rootcause.md)。**取消 draft 的条件**：3 个 spec 改用 DOM 断言后，PR 分支上 `pnpm test` / `typecheck` / `build` 全绿且 `Test` + `Visual Regression` 双绿。
-- **Mergify 必备 check 名与 workflow job 名的机检**（2026-12-01 阶段 23 M2 登记）：`.github/mergify.yml` 的 `check-success=Visual Regression` 依赖 `test.yml` 的 job 名；job 改名或禁用会让自动合并**静默停摆**（fail-closed 但无告警）。处理方向：新增质量脚本断言「mergify 引用的 check 名必须在 workflow 里作为 job 名存在」，接入 `Test` 任务；同批可覆盖「工具链排除条件仍能匹配真实 Dependabot 提交格式」的回归断言。
-- **覆盖率统计排除 JSON 模块**（2026-12-01 阶段 23 M4.1 登记）：Vite 8.4 换用 Rolldown/oxc 的 JSON 处理路径后，i18n 语言包不再产生语句计数，全局 statements / lines 同时少 155 条（原本 100% 覆盖），导致百分比在工具链升级时自然回落 0.34 / 0.35 点——非真实缺口，但每次工具链升级都会与基线冲突。处理方向：`vitest.config.ts` 的覆盖率配置排除 `**/*.json`，随后按排除后的数值重算 `coverage-baseline.json`（覆盖绝对数不得减少，不得跌破 `GLOBAL_HARD_FLOOR`）；归因证据见 [M4.1 记录](../design/governance/2026-12-01-phase23-m4-vite-attribution.md)。
-- **Playwright / Chromium 升级与视觉基线重采**（重要 2 / 紧急 1 · 延后）（2026-12-01 阶段 23 M1 登记）：`@playwright/test` 1.65.1 绑定 chromium 1255（159.0.8154.6），当前基线在 1.65.0 / chromium 1254（158.0.8127.18）下采集；升级需要同步 409 条基线并逐项归因，否则会把真实回归写成基线。处理方向：单独开窗口在容器内升级镜像 + 全量重采，配合阶段 22 的预算分级与允许清单确认漂移面，再决定是否升级。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
-- **Admin 对话框视觉矩阵未覆盖内部滚动区**：视觉层只截整页首屏，SSO 创建对话框（900px 宽、内部滚动）的 OIDC / SAML / 属性映射配置段落在首屏之外，M7 迁移后自基线无像素变化，只能靠定向 Playwright 验收。处理方向：在矩阵中为长表单补充「滚动到指定分段后再截图」的交互态，或明确接受并写入口径。
 - **caomei-ui FormItem 的必填语义与 label 可点击聚焦**：`CaomeiFormItem` 的 `required` 只渲染 `aria-hidden` 的 `*`，不向控件注入 `required` / `aria-required`；label 是 `<span aria-labelledby>`，点击标签不再聚焦输入框。M2 / M5 / M7 均沿用该约定，属于库级能力缺口。处理方向：向上游提能力需求（或由 FormItem 透传 `required` 语义），在上游补齐后统一评估。
 - **2FA / captcha 视觉覆盖**：阶段 22 M4.2 已交付「复制提示 Toast」基线（`tests/visual/baseline/interaction-states-1024.visual.spec.ts`）与登录校验错误态；剩余 2FA 弹窗、验证码启用态、提交中 / 提交成功 Toast 仍需以下条件同时满足才能自动覆盖：① 视觉夹具预置一个已启用 2FA（TOTP）的账号；② captcha 使用可在测试环境跳过的 provider（或视觉环境关闭 captcha 并接受「启用态」与生产不一致）；③ 提交中态需要可控的网络延迟或请求拦截。条件不满足时保持人工抽查，不造假 fixture。
 - **API 参考文档同步**：M2-3 已覆盖 Zod 相关 API 文档；本条目只保留 `/api/admin/sso/providers` 系列补录（i18n 相关文档已在阶段 5 M19 同步）。
 - **`lib/auth.ts` 能力拆分**：注册准入校验已抽到 `server/utils/registration-guard.ts`（2026-11-21，CI 文件规模门禁修复），`lib/auth.ts` 由 609 降至 589 行并移出文件规模基线；基线条目原有的拆分计划（session / password / mfa 能力拆到 `lib/auth/` 子模块）随之失去记录位置，在此保留线索。处理方向：按 session / password / mfa 三段拆分，拆分后 `lib/auth.ts` 只保留实例装配。
-- **`AGENTS.md` §7.3 / §7.3.4 与 Git 规范对齐**（2026-11-30 阶段 21 M3.3 未授权保留）：`AGENTS.md` 的提交规范缺少 §3.2 破坏性提交确认 / 回填口径，§7.3.4 的提交粒度也没有指向 `docs/standards/git.md`。修改 `AGENTS.md` 需用户单独授权；授权后把两条改为「口径见 Git 规范 §3.1 / §3.2」的一行引用，并删除重复定义。现状差异已由 `git.md` §3.1 / §3.2 单点承担，不影响机检。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
 ### 3.3 基础设施
@@ -176,9 +168,11 @@
 
 后续阶段顺序（未授权，只记录顺序与边界）：
 
-1. 阶段 23：依赖与 CI 供应链治理（**2026-12-01 已收口**，M3 阻塞项转 backlog §3.2）。
-2. 阶段 24：测试与视觉覆盖补位——Admin OAuth 三对话框组件测试、长表单内部滚动区视觉、改绑确认页基线、2FA / captcha 视觉条件、覆盖率摊薄回收。
-3. 阶段 25：安全凭据与会话收敛——会话令牌按会话 ID 撤销、微博 `emailVerified` 语义核验、OAuth web http 回环部署开关、注册规则多实例缓存。
+1. 阶段 23：依赖与 CI 供应链治理（**2026-12-01 已收口**）。
+2. 阶段 24：依赖收敛、Nuxt 4.7 迁移与覆盖补位（**2026-12-01 已立项**，见 [范围登记](../design/governance/2026-12-01-phase24-registration.md)）。
+3. 阶段 25（未授权）：安全凭据与会话收敛——会话令牌按会话 ID 撤销、微博 `emailVerified` 语义核验、OAuth web http 回环部署开关、注册规则多实例缓存。
+
+**2026-12-01 立项（阶段 24）**：用户选择方案 A「依赖收敛 + 迁移收尾 + 覆盖补位」，上收 8 条候选——覆盖率统计排除 JSON、Nuxt 4.7 余 3 个 spec 的 stub 断言迁移、Playwright / Chromium 升级与基线重采、Admin OAuth 对话框单元测试、Admin 对话框内部滚动区视觉、改绑确认页视觉基线、Mergify 必备 check 名机检、`AGENTS.md` §7.3 / §7.3.4 对齐（用户同批授权）；并新增 Vite 8.4 合并与 Nuxt 4.7 rebase 收尾两条执行项。范围见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)。
 
 阶段 24 / 25 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
 
