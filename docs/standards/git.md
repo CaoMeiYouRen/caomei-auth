@@ -22,7 +22,7 @@
 
 ## 3. 提交规范
 
-所有 `git commit` 操作必须遵循以下约束（`AGENTS.md` §7.3 为摘要，本节为项目内细化；破坏性提交确认尚未回写 `AGENTS.md`，已登记 backlog 待授权同步）：
+所有 `git commit` 操作必须遵循以下约束（`AGENTS.md` §7.3 只保留纪律摘要与本节链接，本节为唯一细化事实源；破坏性提交口径见 [§3.2](#32-破坏性提交人工审查)）：
 
 1. **必须使用 `conventional-committer` skill**：任何代码、文档、配置或脚本的提交都必须通过 `conventional-committer` skill 执行。禁止直接使用 `git commit -m "..."` 裸提交。
 2. **格式要求**：提交消息必须符合 Conventional Commits 规范（`type(scope): description`），且 `description` 统一使用**中文或用户使用的语言**。
@@ -183,6 +183,7 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 | 跨 major 升级 | nuxt、vite、typescript、better-auth、typeorm | 否（规则排除 `semver-major`） | 迁移结论由阶段条目或人工决定，机器人无权决定 |
 
 - 规则形态见 `.github/mergify.yml`：`check-success=Test`、`check-success=Visual Regression`、`-draft`、`-dependabot-update-type~=semver-major`；工具链包用 `dependabot-dependency-name` 与 `head` 双条件排除（分别对应 Dependabot 提交 footer 的依赖名与分支名两个载体，任一变格式仍有一条生效），Actions 用 `head` 前缀排除。
+- 具体 check 名与 workflow job 名的一致性由 `pnpm quality:mergify-checks` 在 `Test` 任务机检（阶段 24 M6.1）：Mergify 只把 `check-success=<name>` 当字符串比较，job 改名不会报错而是让规则静默失效，因此改名或删除 job 时必须同批改 `mergify.yml`，反过来也一样。
 - 不得把 `Visual Regression` 从条件里删掉或降为可选：它在 PR 阶段确实执行（`needs: [test]`），失败即代表基线或渲染环境被破坏。2026-11-30 的事故正是「跑了但不算数」——两个视觉红灯的依赖 PR 被合并（[复盘](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md)）。
 - 「非 `package.json` 载体缺失」在 PR 阶段由 `pnpm quality:playwright-image` 发现；新增此类载体（镜像、运行时、基线文件）时同批补机检，不靠人工记忆。
 - 分组只覆盖存在直接依赖关系的包（如 `@playwright/test` 与 `playwright-core`），其余依赖保持每包一个 PR。

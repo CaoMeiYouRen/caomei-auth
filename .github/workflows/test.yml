@@ -29,6 +29,8 @@ jobs:
         run: pnpm run quality:playwright-image
       - name: Check Actions supply-chain pinning
         run: pnpm run quality:actions-pinning
+      - name: Check Mergify required checks
+        run: pnpm run quality:mergify-checks
       - run: pnpm run lint
       - run: pnpm run lint:css
       - run: pnpm run ai:check
