@@ -8,6 +8,15 @@
 
 M1.1 / M1.2 已作为插队修复先行落地（视觉门禁整体失效，阻塞交付）：`d6bf0d2` 回退 `@playwright/test` 到 1.65.0，`374caa5` 增加镜像联动守卫并在 Test 任务中阻断。
 
+**2026-12-01 18:00 推进记录**
+
+- M1.3：升级流程口径写入[视觉基座 §4.2](../design/governance/2026-11-08-visual-baseline-harness.md)（测试规范只留指针），同批把 `playwright-core` 精确锁到 1.65.0 并由 `pnpm quality:playwright-image` 机检三件同版本（单测 18/18）。
+- M2.1：复盘见 [M2 记录](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md)——视觉门禁在 PR 阶段**已执行并失败**（#766、#758），Mergify 旧规则只读 `Test` 才放行；首批红点为 21:54:38 的 `ab7522d`。
+- M2.2：`.github/mergify.yml` 增加 `check-success=Visual Regression`、`-draft`、排除 `semver-major`、按依赖名与分支名双条件排除工具链包与 Actions；`dependabot.yml` 只按直接依赖关系新增 `playwright-toolchain` 分组。**真实 PR 复核未完成**，随首个依赖 PR 回填证据（含工具链 PR 被跳过、视觉红不合并）。
+- M2.3：失败即停与回滚口径写入 [Git 规范 §7.2](../standards/git.md)，并完成一次 revert 演练（零差异 + 可逆，记录见复盘 §7）。
+- M3.1：根因 A 已定位并复现（[记录](../design/governance/2026-12-01-phase23-m3-nuxt47-rootcause.md)）：4.7 的 `$fetch` 全局按需安装让 spec 的 `#build/fetch.mjs` mock 失效，改为 `#build/fetch` 后 12/12 通过；根因 B（`mockNuxtImport` 失效）待续。
+- M4.1：覆盖率差额归因完成（[记录](../design/governance/2026-12-01-phase23-m4-vite-attribution.md)）：−155 条语句全部来自 `*.json`，非 JSON 覆盖无丢失；PR #771 为条件合入，口径改动落地前保持阻塞。
+
 ---
 
 ## 阶段 23：依赖与 CI 供应链治理（2026-12-01 登记）
@@ -16,10 +25,10 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 Playwright 版本联动与事故收口 | 2/3 | 进行中 | `d6bf0d2`、`374caa5` | R1 Pass（M1.1–M1.2） | 3 → 2 commits |
-| M2 Dependabot 自动合并与分组治理 | 0/3 | 未开始 | — | — | 3–4 → ? |
-| M3 Nuxt 4.7.0 升级跟进 | 0/3 | 未开始 | — | — | 3–4 → ? |
-| M4 Vite 8.4.0 与锁文件解析对齐 | 0/2 | 未开始 | — | — | 2–3 → ? |
+| M1 Playwright 版本联动与事故收口 | 3/3 | 已闭环 | `d6bf0d2`、`374caa5`、`0acefe2`、`003bc8d` | R1 Pass（M1.1–M1.2）／R2 Pass（M1.3） | 3 → 4 commits |
+| M2 Dependabot 自动合并与分组治理 | 3/3 | 已闭环 | `9d4637e`、`2eecaea` | R2 Pass（含 M2 复盘、规则与回滚口径） | 3–4 → 4 commits |
+| M3 Nuxt 4.7.0 升级跟进 | 1/3 | 进行中 | `682c253` | 待复审 | 3–4 → 1 文档 |
+| M4 Vite 8.4.0 与锁文件解析对齐 | 1/2 | 进行中 | `682c253` | 待复审 | 2–3 → 1 文档 |
 | M5 GitHub Actions 供应链钉定 | 0/2 | 未开始 | — | — | 2 → ? |
 | M6 阶段收口 | 0/2 | 未开始 | — | — | 2 → ? |
 
@@ -71,7 +80,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 
 #### M2.1 现状盘点与事故链路复盘
 
-- **目标**: 把「哪些包自动合并、PR 阶段哪些任务被跳过、为什么这次没拦住」写成事实清单。
+- **目标**: 把「哪些包自动合并、PR 阶段哪些任务执行了却不参与判定、为什么这次没拦住」写成事实清单。
 - **验收标准**: 列出自动合并条件、被跳过的工作流与触发条件、本次事故的每一步证据链。
 - **交付物**: 复盘记录（并入阶段登记或独立文档）。
 - **依赖**: M1。
