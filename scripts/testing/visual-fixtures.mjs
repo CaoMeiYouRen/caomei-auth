@@ -238,17 +238,22 @@ function buildLoginEvents(anchor) {
     })
 }
 
+/** 改绑验证码窗口：与 `server/utils/channel-change.ts` 的 `CHANNEL_CHANGE_EXPIRES_IN_MS` 一致 */
+const CHANNEL_CHANGE_WINDOW = 10 * 60 * 1000
+
 /**
  * 改绑确认请求夹具（阶段 24 M5.3）。
  *
- * `createdAt` 取锚点前 2 分钟：页面判定 `pending` 的依据是「创建后 10 分钟内」，
- * 时钟已被视觉插件固定在锚点，因此结果确定。
+ * `createdAt` 取锚点前 2 分钟、`expiresAt` 取创建后 10 分钟：页面判定 `pending` 的依据是
+ * 「创建后 10 分钟内」，时钟已被视觉插件固定在锚点，因此结果确定且与线上请求同构
+ * （真实请求写入的正是 `createdAt + 10min`，不构造页面判定之外的异常状态）。
  */
 function buildChannelChangeRequests(anchor) {
+    const createdAt = new Date(anchor.getTime() - 2 * 60 * 1000)
     return [
         {
             id: VISUAL_CHANNEL_CHANGE_REQUEST_ID,
-            createdAt: new Date(anchor.getTime() - 2 * 60 * 1000),
+            createdAt,
             userId: 'visual-user-11',
             channel: 'email',
             newValue: 'xuna.new@example.com',
@@ -257,7 +262,7 @@ function buildChannelChangeRequests(anchor) {
             source: 'admin',
             requestedBy: 'visual-user-admin',
             reason: 'HR 系统同步的新企业邮箱',
-            expiresAt: new Date(anchor.getTime() + 5 * DAY),
+            expiresAt: new Date(createdAt.getTime() + CHANNEL_CHANGE_WINDOW),
         },
     ]
 }
@@ -382,7 +387,8 @@ export function seedVisualDatabase(db, options = {}) {
              0, @requestedBy, @reason, @expiresAt, NULL, NULL, NULL, NULL)
     `)
 
-    const insertLoginEvent = db.prepare(`        INSERT INTO caomei_auth_login_event
+    const insertLoginEvent = db.prepare(`
+        INSERT INTO caomei_auth_login_event
             (id, created_at, updated_at, type, result, channel, user_id, ip, user_agent, metadata)
         VALUES
             (@id, @createdAt, @updatedAt, @type, @result, @channel, @userId, @ip, @userAgent, NULL)

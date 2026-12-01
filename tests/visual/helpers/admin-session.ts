@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test'
-import { makeSignature } from 'better-auth/crypto'
-import { visualAuthSecret, visualBaseURL } from './config'
+import { buildFixtureSessionCookie } from './auth-cookie'
 
 /**
  * 管理员视觉会话。
@@ -15,23 +14,10 @@ import { visualAuthSecret, visualBaseURL } from './config'
 /** 与 `scripts/testing/visual-fixtures.mjs` 的 `VISUAL_ADMIN_SESSION_TOKEN` 保持一致。 */
 export const VISUAL_ADMIN_SESSION_TOKEN = 'visual-admin-session-token'
 
-/** better-auth 默认 cookie 名（http baseURL 不带 `__Secure-` 前缀）。 */
-export const VISUAL_ADMIN_COOKIE_NAME = 'better-auth.session_token'
-
-let cookiePromise: Promise<{ name: string, value: string, url: string }> | undefined
-
-async function buildAdminCookie() {
-    const signature = await makeSignature(VISUAL_ADMIN_SESSION_TOKEN, visualAuthSecret)
-
-    return {
-        name: VISUAL_ADMIN_COOKIE_NAME,
-        value: `${VISUAL_ADMIN_SESSION_TOKEN}.${signature}`,
-        url: visualBaseURL,
-    }
-}
+let cookiePromise: ReturnType<typeof buildFixtureSessionCookie> | undefined
 
 /** 在导航前注入管理员会话 cookie。 */
 export async function useAdminSession(page: Page): Promise<void> {
-    cookiePromise ??= buildAdminCookie()
+    cookiePromise ??= buildFixtureSessionCookie(VISUAL_ADMIN_SESSION_TOKEN)
     await page.context().addCookies([await cookiePromise])
 }

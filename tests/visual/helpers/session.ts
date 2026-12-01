@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
-import { makeSignature } from 'better-auth/crypto'
-import { visualAuthSecret, visualBaseURL, visualSessionHeaders } from './config'
+import { useFixtureSessionCookie } from './auth-cookie'
+import { visualBaseURL, visualSessionHeaders } from './config'
 
 /**
  * 视觉层固定账号：空库每次重建，首个用例注册，后续用例登录。
@@ -39,12 +39,8 @@ export const VISUAL_FIXTURE_SESSION_TOKEN = 'visual-session-token-11'
  *
  * 用于登录后才可访问、但页面本身不读会话的页面（如 `/channel-change/[id]`）：
  * 走真实登录会在库中追加会话与 `sign_in_success` 事件，让 Admin 日志页基线随用例顺序漂移。
+ * token 与用户的对应关系由 `tests/unit/scripts/visual-fixtures.spec.ts` 守卫。
  */
 export async function useVisualFixtureSession(page: Page): Promise<void> {
-    const signature = await makeSignature(VISUAL_FIXTURE_SESSION_TOKEN, visualAuthSecret)
-    await page.context().addCookies([{
-        name: 'better-auth.session_token',
-        value: `${VISUAL_FIXTURE_SESSION_TOKEN}.${signature}`,
-        url: visualBaseURL,
-    }])
+    await useFixtureSessionCookie(page, VISUAL_FIXTURE_SESSION_TOKEN)
 }
