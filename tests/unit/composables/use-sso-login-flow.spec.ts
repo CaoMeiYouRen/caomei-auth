@@ -41,7 +41,7 @@ mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?
 })
 
 const fetchMock = vi.hoisted(() => vi.fn())
-vi.mock('#build/fetch.mjs', () => ({
+vi.mock('#build/fetch', () => ({
     $fetch: fetchMock,
 }))
 

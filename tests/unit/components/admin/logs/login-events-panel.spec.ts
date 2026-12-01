@@ -122,7 +122,7 @@ describe('LoginEventsPanel', () => {
         expect(wrapper.text()).toContain('失败')
         expect(wrapper.text()).toContain('邮箱')
         /* 阶段 20：链接经 localePath，测试环境语言为 en-US，因此带 /en-US 前缀（原先丢前缀） */
-        expect(wrapper.find('.link-stub').attributes('href')).toBe('/en-US/admin/users?userId=user-1')
+        expect(wrapper.find('a.user-link').attributes('href')).toBe('/en-US/admin/users?userId=user-1')
         expect(wrapper.find('.user-agent').attributes('title')).toBe('Mozilla/5.0 test')
     })
 

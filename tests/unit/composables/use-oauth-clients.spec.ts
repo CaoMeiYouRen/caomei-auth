@@ -32,7 +32,7 @@ mockNuxtImport('navigateTo', () => mockNavigateTo)
 mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
 
 // Mock $fetch
-vi.mock('#build/fetch.mjs', () => ({
+vi.mock('#build/fetch', () => ({
     $fetch: mockFetch,
 }))
 

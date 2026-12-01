@@ -115,8 +115,11 @@ describe('登录页', () => {
         expect(wrapper.html()).not.toContain('phonePassword')
     })
 
-    function linkTargets(wrapper: ReturnType<typeof shallowMount>): unknown[] {
-        return wrapper.findAllComponents({ name: 'NuxtLink' }).map((link) => link.props('to'))
+    function linkTargets(wrapper: ReturnType<typeof shallowMount>): string[] {
+        /* 4.7 起 `findAllComponents({ name: 'NuxtLink' })` 只命中部分调用点（2/4），
+         * 改按 DOM 读取 `to` 属性：shallowMount 下 NuxtLink 以 stub 元素渲染，
+         * 目标值仍原样落在 `to` 属性上（阶段 24 M2.2 / D107）。 */
+        return wrapper.findAll('[to]').map((node) => node.attributes('to') ?? '')
     }
 
     it.each(['zh-TW', 'en-US'] as const)('%s 下注册 / 忘记密码 / 隐私 / 条款链接保持当前语言', async (locale) => {

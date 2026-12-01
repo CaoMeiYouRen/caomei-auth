@@ -87,8 +87,8 @@ describe('AppFooter', () => {
         expect(wrapper.text()).toContain('草梅 Auth © 2025')
         expect(wrapper.text()).toContain('统一登录平台')
 
-        const links = wrapper.findAllComponents(NuxtLinkStub)
-        const linkTexts = links.map((link) => link.text())
+        /* 4.7 起部分调用点不再命中全局 NuxtLink stub，改按 DOM 断言（阶段 24 M2.2 / D107） */
+        const linkTexts = wrapper.findAll('a').map((link) => link.text())
 
         expect(linkTexts).toContain('首页')
         expect(linkTexts).toContain('隐私政策')
@@ -120,8 +120,7 @@ describe('AppFooter', () => {
             },
         })
 
-        const links = wrapper.findAllComponents(NuxtLinkStub)
-        const linkTexts = links.map((link) => link.text())
+        const linkTexts = wrapper.findAll('a').map((link) => link.text())
 
         expect(linkTexts).toContain('个人中心')
         expect(linkTexts).not.toContain('管理后台')
@@ -149,8 +148,7 @@ describe('AppFooter', () => {
             },
         })
 
-        const links = wrapper.findAllComponents(NuxtLinkStub)
-        const linkTexts = links.map((link) => link.text())
+        const linkTexts = wrapper.findAll('a').map((link) => link.text())
 
         expect(linkTexts).toContain('管理后台')
     })
@@ -175,14 +173,14 @@ describe('AppFooter', () => {
         })
     }
 
-    function footerTargets(wrapper: Awaited<ReturnType<typeof mountAdminFooter>>): unknown[] {
-        return wrapper.findAllComponents(NuxtLinkStub).map((link) => link.props('to'))
+    function footerTargets(wrapper: Awaited<ReturnType<typeof mountAdminFooter>>): string[] {
+        /* 按渲染后的 href 读取目标：stub 与真实 NuxtLink 都落在 `<a href>` 上 */
+        return wrapper.findAll('a').map((link) => link.attributes('href') ?? '')
     }
 
     it.each(['zh-TW', 'en-US'] as const)('%s 下站内链接保持当前语言，外链不变', async (locale) => {
         const { $i18n } = useNuxtApp()
         const externalTargets = footerTargets(await mountAdminFooter())
-            .map(String)
             .filter((to) => /^(?:https?:|mailto:)/u.test(to))
 
         $i18n.locale.value = locale
@@ -198,7 +196,6 @@ describe('AppFooter', () => {
             expect(targets.some((to) => String(to).includes('/zh-CN/'))).toBe(false)
 
             const localizedExternalTargets = targets
-                .map(String)
                 .filter((to) => /^(?:https?:|mailto:)/u.test(to))
             expect(localizedExternalTargets.length).toBeGreaterThanOrEqual(2)
             expect(localizedExternalTargets.sort()).toEqual(externalTargets.sort())
