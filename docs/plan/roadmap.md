@@ -1,11 +1,11 @@
 # 项目路线图 (Roadmap)
 
-本文档概述草梅 Auth 的中长期发展方向与大颗粒度阶段规划。候选条目、优先级与验收要点见 [backlog.md](./backlog.md)；进行中阶段的小条目见 [todo.md](./todo.md)；已收口阶段的索引见 [todo-archive.md](./todo-archive.md)（阶段 1–9 的权威记录见 [规划规范](../standards/planning.md) §4，摘要见 [已完成工作归档](../archive/completed-work.md)）；准入与归档规则见 [规划规范](../standards/planning.md)。
+本文档概述草梅 Auth 的中长期发展方向与大颗粒度阶段规划。候选条目、优先级与验收要点见 [backlog.md](./backlog.md)；当前阶段的小条目见 [todo.md](./todo.md)；已收口阶段的索引见 [todo-archive.md](./todo-archive.md)（阶段 1–9 的权威记录见 [规划规范](../standards/planning.md) §4，摘要见 [已完成工作归档](../archive/completed-work.md)）；准入与归档规则见 [规划规范](../standards/planning.md)。
 
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**进行中：阶段 23「依赖与 CI 供应链治理」**（2026-12-01 登记，范围与决策 D97–D105 见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)）。阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（[里程碑](./archive/roadmap-phases-22.md)、[阶段正文](./archive/todo-archive-phases-22.md)、[收口记录](../design/governance/2026-11-30-phase22-closure.md)）。
+> **当前状态**：**当前无进行中阶段。** 阶段 23「依赖与 CI 供应链治理」已于 2026-12-01 收口（[里程碑](./archive/roadmap-phases-23.md)、[阶段正文](./archive/todo-archive-phases-23.md)、[收口记录](../design/governance/2026-12-01-phase23-closure.md)）；其中 M3「Nuxt 4.7.0 升级跟进」以 PR #754 draft 阻塞，残余 3 个 spec 的断言迁移登记在 backlog §3.2。阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（[里程碑](./archive/roadmap-phases-22.md)、[阶段正文](./archive/todo-archive-phases-22.md)）。下一阶段需用户明确授权后登记。
 
 ---
 
@@ -226,18 +226,18 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
 
 > 5 大条目 / 12 小条目全部闭环；范围、决策 D89–D96 见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，交付摘要见 [阶段 22 里程碑](./archive/roadmap-phases-22.md)，收口记录见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)。
 
-## 阶段 23: 依赖与 CI 供应链治理（进行中，2026-12-01 登记）
+## 阶段 23: 依赖与 CI 供应链治理（已完成，2026-12-01 归档）
+
+> 2026-12-01 收口：6 大条目 / 15 小条目，5 条闭环、M3 阻塞（PR #754 draft）。范围、决策 D97–D105 见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)，交付摘要见 [阶段 23 里程碑](./archive/roadmap-phases-23.md) 与 [阶段正文](./archive/todo-archive-phases-23.md)，收口记录见 [阶段 23 收口记录](../design/governance/2026-12-01-phase23-closure.md)。
 
 _目标：把「Dependabot 自动合并 → master 门禁失效」的根因与同类风险一次收口——渲染环境与包版本联动、自动合并分级与失败即停、两个在途依赖 PR 的迁移结论、Actions 供应链钉定、锁文件元数据对齐。_
 
-- **M1 Playwright 版本联动与事故收口**：回退 1.65.0、镜像与包版本联动守卫、升级流程口径（M1.1 / M1.2 已作为插队修复落地）。
-- **M2 Dependabot 自动合并与分组治理**：事故链路复盘、工具链版本包改手动、失败即停与回滚口径。
-- **M3 Nuxt 4.7.0 升级跟进**：`Cannot find any path matching /api/...` 根因定位、迁移修复、PR #754 结论。
-- **M4 Vite 8.4.0 与锁文件解析对齐**：覆盖率差额归因、specifier / peer 元数据重建。
-- **M5 GitHub Actions 供应链钉定**：写权限 job 钉 SHA、升级维护与机检。
-- **M6 阶段收口**：归档、索引、roadmap 与 backlog 清理。
-
-> 6 大条目 / 15 小条目；范围、决策 D97–D105 与证据见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)。
+- **M1 Playwright 版本联动与事故收口**：已闭环——回退 1.65.0、镜像 / 包 / `playwright-core` 三件同版本守卫、升级与回滚流程口径。
+- **M2 Dependabot 自动合并与分组治理**：已闭环——视觉门禁进入合并判定、工具链与 Actions 改人工、失败即停与回滚口径。
+- **M3 Nuxt 4.7.0 升级跟进**：已阻塞——根因定位并迁移 9 个 spec，余 3 个 stub 断言转 PR #754 draft。
+- **M4 Vite 8.4.0 与锁文件解析对齐**：已闭环——覆盖率差额归因为 JSON 计数口径，锁文件补丁冲突收口。
+- **M5 GitHub Actions 供应链钉定**：已闭环——8 个写权限 workflow 钉 SHA + 机检接入 Test。
+- **M6 阶段收口**：已闭环——归档、索引、roadmap 与 backlog 清理。
 
 ## 后续方向（未授权）
 
@@ -343,7 +343,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」的根因与�
         ▼
 阶段 22（2026-11-30 收口）：依赖升级与可视化质量治理
         ▼
-阶段 23（进行中，2026-12-01 登记）：依赖与 CI 供应链治理
+阶段 23（2026-12-01 收口）：依赖与 CI 供应链治理
         │  Playwright 版本联动 → 自动合并分级 → Nuxt 4.7 跟进 → Vite 8.4 / 锁文件重建 → Actions 钉 SHA → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
