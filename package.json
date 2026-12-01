@@ -120,7 +120,7 @@
     "@intlify/eslint-plugin-vue-i18n": "4.5.1",
     "@lint-md/cli": "^2.5.1",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/test-utils": "^4.1.0",
+    "@nuxt/test-utils": "4.1.0",
     "@playwright/test": "1.65.0",
     "@types/fs-extra": "^11.0.4",
     "@types/google-libphonenumber": "^7.4.30",
