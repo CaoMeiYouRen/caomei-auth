@@ -33,15 +33,18 @@ const { default: deleteHandler } = await import('@/server/api/admin/users/[id]/t
 const { default: revokeHandler } = await import('@/server/api/admin/users/[id]/revoke-sessions.post')
 
 const event = {} as never
+/* 过期判定由服务端按 Date.now() 计算：夹具必须相对当前时间生成，写成固定日期会在到期日当天变成时炸弹 */
+const DAY = 24 * 60 * 60 * 1000
+const at = (offsetDays: number) => new Date(Date.now() + offsetDays * DAY)
 const device = {
     id: 'device-1',
     userId: 'user-1',
     identifier: 'trust-device-abc',
     userAgent: 'UA',
     ip: '203.0.113.1',
-    createdAt: new Date('2026-11-01T00:00:00.000Z'),
-    expiresAt: new Date('2026-12-01T00:00:00.000Z'),
-    lastUsedAt: new Date('2026-11-20T00:00:00.000Z'),
+    createdAt: at(-30),
+    expiresAt: at(30),
+    lastUsedAt: at(-1),
 }
 
 describe('admin trusted devices / revoke sessions', () => {
