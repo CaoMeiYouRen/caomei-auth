@@ -159,7 +159,7 @@
     "stylelint": "^18.1.0",
     "stylelint-config-cmyr": "^1.1.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vitepress": "^1.6.4",
     "vitest": "^4.1.12",
     "vue-i18n": "11.4.24",
