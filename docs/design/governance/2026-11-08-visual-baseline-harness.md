@@ -84,7 +84,7 @@ P3 / P4 路由按同一矩阵逐批扩展：每批迁移**之前**在迁移前�
 
 | 维度 | 取值 | 说明 |
 | :--- | :--- | :--- |
-| 浏览器 | Playwright 1.65.0 绑定的 chromium | 由 `package.json` 的 `@playwright/test` 版本决定，不跟随系统 Chrome；镜像 tag、`@playwright/test` 与 `playwright-core` 三者同版本，升级流程见 §4.2 |
+| 浏览器 | Playwright 1.65.1 绑定的 chromium（1255） | 由 `package.json` 的 `@playwright/test` 版本决定，不跟随系统 Chrome；镜像 tag、`@playwright/test` 与 `playwright-core` 三者同版本，升级流程见 §4.2 |
 | 视口 / DSF | 1440×900 / 390×844，核心页追加 768×1024，DSF 1 | 每个 describe 显式 `test.use` |
 | locale / 时区 | `zh-CN` / `Asia/Shanghai` | 避免文案与日期格式漂移 |
 | 主题 | `localStorage['vueuse-color-scheme']=light\|dark` | 不依赖系统 `prefers-color-scheme`；暗色额外断言 `html.dark` 生效 |

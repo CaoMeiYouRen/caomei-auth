@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import Database from 'better-sqlite3'
 import { describe, expect, it } from 'vitest'
+import { CHANNEL_CHANGE_EXPIRES_IN_MS } from '../../../server/utils/channel-change'
 import {
     seedVisualDatabase,
     VISUAL_ADMIN_EMAIL,
@@ -8,7 +9,7 @@ import {
 } from '../../../scripts/testing/visual-fixtures.mjs'
 
 /**
- * 视觉夹具的隐式契约守卫（阶段 24 复审 R1 warning）。
+ * 视觉夹具的隐式契约守卫（阶段 24 M5.3；契约说明见 tests/visual/helpers/session.ts）。
  *
  * 夹具里有三处「改名不出错、但会让基线悄悄漂移」的隐式耦合：
  * ① 管理员会话 token 必须属于管理员账号（否则 Admin 基线会渲染成未登录）；
@@ -18,7 +19,8 @@ import {
  */
 
 const anchor = new Date('2026-06-15T12:00:00+08:00')
-const WINDOW_MS = 10 * 60 * 1000
+/* 与实现共用同一个常量：改窗口时测试与夹具契约一起跟随 */
+const WINDOW_MS = CHANNEL_CHANGE_EXPIRES_IN_MS
 
 function seed() {
     const db = new Database(':memory:')

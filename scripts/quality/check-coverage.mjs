@@ -57,7 +57,6 @@ export function isExcludedFile(normalizedPath) {
     return EXCLUDED_SUFFIXES.some((suffix) => normalizedPath.endsWith(suffix))
 }
 
-
 /**
  * 全局硬下限（阶段 6 基线，2026-11-17 记录）。
  *

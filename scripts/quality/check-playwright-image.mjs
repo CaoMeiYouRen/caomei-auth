@@ -8,7 +8,7 @@ import process from 'node:process'
  * 背景：视觉基线是像素级判定，渲染环境固定为 `mcr.microsoft.com/playwright:v<版本>-noble`，
  * 浏览器修订号由 `@playwright/test` 的版本决定。本地入口 `scripts/testing/run-visual.mjs`
  * 从 `package.json` 推导镜像，CI 工作流却硬编码 tag；Dependabot 自动合并 `@playwright/test`
- * 补丁版本后，镜像仍是旧修订号，视觉门禁在 `browserType.launch` 阶段全部失败——409 条基线
+ * 补丁版本后，镜像仍是旧修订号，视觉门禁在 `browserType.launch` 阶段全部失败——415 条基线
  * 一条都没执行，门禁等于空转。PR 阶段的视觉任务当时已经失败，但自动合并规则只读 `Test`，
  * 红灯没有参与判定，问题直到合入 master 才由下一次依赖 PR 放大。
  *

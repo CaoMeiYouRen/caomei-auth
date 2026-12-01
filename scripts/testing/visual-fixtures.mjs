@@ -238,7 +238,7 @@ function buildLoginEvents(anchor) {
     })
 }
 
-/** 改绑验证码窗口：与 `server/utils/channel-change.ts` 的 `CHANNEL_CHANGE_EXPIRES_IN_MS` 一致 */
+/** 改绑验证码窗口：必须与 `server/utils/channel-change.ts` 的 `CHANNEL_CHANGE_EXPIRES_IN_MS` 保持一致（单测守卫） */
 const CHANNEL_CHANGE_WINDOW = 10 * 60 * 1000
 
 /**

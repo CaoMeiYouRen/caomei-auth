@@ -1,7 +1,7 @@
 pull_request_rules:
   - name: automatic merge for dependency bot pull requests
     conditions:
-      # 两道门禁都必须绿：Test 覆盖 lint / 类型 / 单测 / 覆盖率，Visual Regression 覆盖 409 条像素基线。
+      # 两道门禁都必须绿：Test 覆盖 lint / 类型 / 单测 / 覆盖率，Visual Regression 覆盖 415 条像素基线。
       # 2026-11-30 事故中视觉任务在 PR 阶段已经失败，旧规则只要求 Test，红灯没有参与判定（阶段 23 M2 复盘）。
       - check-success=Test
       - check-success=Visual Regression
