@@ -9,10 +9,13 @@ import process from 'node:process'
  * 浏览器修订号由 `@playwright/test` 的版本决定。本地入口 `scripts/testing/run-visual.mjs`
  * 从 `package.json` 推导镜像，CI 工作流却硬编码 tag；Dependabot 自动合并 `@playwright/test`
  * 补丁版本后，镜像仍是旧修订号，视觉门禁在 `browserType.launch` 阶段全部失败——409 条基线
- * 一条都没执行，门禁等于空转，而且 PR 阶段视觉任务被跳过，问题只在合入 master 后才暴露。
+ * 一条都没执行，门禁等于空转。PR 阶段的视觉任务当时已经失败，但自动合并规则只读 `Test`，
+ * 红灯没有参与判定，问题直到合入 master 才由下一次依赖 PR 放大。
  *
  * 口径：
  * - `@playwright/test` 必须是精确版本（不允许 `^` / `~`），否则本地与 CI 会各自解析；
+ * - 直接依赖里的 `playwright-core`（若有）必须与之一致且精确 —— 它决定 `browsers.json`
+ *   的浏览器修订号，`^` 范围会让锁文件重生成后翻到更高的补丁版本；
  * - 工作流里的 Playwright 镜像 tag 版本必须与 `@playwright/test` 完全一致；
  * - 仓库里至少引用一次该镜像，避免守卫被"删掉引用"绕过；
  * - 脚本里的镜像地址不允许硬编码版本，必须由 `package.json` 推导。
@@ -36,6 +39,19 @@ export function readPinnedPlaywrightVersion(pkg) {
         return null
     }
     return { version: specifier.replace(/^[^\d]*/, ''), specifier }
+}
+
+/**
+ * 读取直接依赖中 `playwright-core` 的 specifier（未声明时返回 null）。
+ *
+ * `playwright-core` 自带 `browsers.json`，浏览器修订号由它决定。若它被写成范围符号，
+ * 锁文件每重生成一次就可能跳到更高的补丁版本，即使 `@playwright/test` 本身没变。
+ *
+ * @param {{ devDependencies?: Record<string, string>, dependencies?: Record<string, string> }} pkg
+ * @returns {string | null}
+ */
+export function readPlaywrightCoreSpecifier(pkg) {
+    return pkg.devDependencies?.['playwright-core'] ?? pkg.dependencies?.['playwright-core'] ?? null
 }
 
 /**
@@ -69,10 +85,10 @@ export function hasHardcodedImageVersion(content) {
 /**
  * 校验镜像版本与包版本是否一致。
  *
- * @param {{ version: string | null, specifier?: string, workflows: SourceFile[], scripts?: SourceFile[] }} input
+ * @param {{ version: string | null, specifier?: string, coreSpecifier?: string | null, workflows: SourceFile[], scripts?: SourceFile[] }} input
  * @returns {string[]} 失败原因；空数组表示通过
  */
-export function evaluatePlaywrightImage({ version, specifier, workflows, scripts = [] }) {
+export function evaluatePlaywrightImage({ version, specifier, coreSpecifier = null, workflows, scripts = [] }) {
     const errors = []
 
     if (!version || !specifier) {
@@ -81,6 +97,14 @@ export function evaluatePlaywrightImage({ version, specifier, workflows, scripts
     }
     if (!EXACT_VERSION_PATTERN.test(specifier)) {
         errors.push(`@playwright/test 必须锁定精确版本（当前 ${specifier}）；范围符号会让本地与 CI 解析出不同浏览器修订号`)
+    }
+    if (coreSpecifier !== null) {
+        const coreVersion = coreSpecifier.replace(/^[^\d]*/, '')
+        if (!EXACT_VERSION_PATTERN.test(coreSpecifier)) {
+            errors.push(`playwright-core 必须锁定精确版本（当前 ${coreSpecifier}）；范围符号会在锁文件重生成后改变浏览器修订号`)
+        } else if (coreVersion !== version) {
+            errors.push(`playwright-core ${coreVersion} 与 @playwright/test ${version} 不一致；两者必须同版本，否则浏览器修订号与镜像错配`)
+        }
     }
 
     const referenced = workflows.flatMap((file) =>
@@ -130,6 +154,7 @@ function main() {
     const errors = evaluatePlaywrightImage({
         version: pinned?.version ?? null,
         specifier: pinned?.specifier,
+        coreSpecifier: readPlaywrightCoreSpecifier(pkg),
         workflows: readWorkflows(rootDir),
         scripts,
     })

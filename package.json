@@ -149,7 +149,7 @@
     "jsonc-eslint-parser": "^3.3.1",
     "lint-staged": "^17.6.2",
     "pkg-types": "^2.4.0",
-    "playwright-core": "^1.65.1",
+    "playwright-core": "1.65.0",
     "postcss": "^8.5.34",
     "sass": "^1.108.2",
     "semantic-release": "^26.0.1",

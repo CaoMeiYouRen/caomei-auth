@@ -4,6 +4,7 @@ import {
     evaluatePlaywrightImage,
     hasHardcodedImageVersion,
     readPinnedPlaywrightVersion,
+    readPlaywrightCoreSpecifier,
 } from '../../../scripts/quality/check-playwright-image.mjs'
 
 /**
@@ -36,6 +37,20 @@ describe('readPinnedPlaywrightVersion', () => {
 
     it('缺少依赖时返回 null', () => {
         expect(readPinnedPlaywrightVersion({ devDependencies: {} })).toBeNull()
+    })
+})
+
+describe('readPlaywrightCoreSpecifier', () => {
+    it('读取开发依赖中的 specifier', () => {
+        expect(readPlaywrightCoreSpecifier({ devDependencies: { 'playwright-core': '1.65.0' } })).toBe('1.65.0')
+    })
+
+    it('读取运行时依赖中的 specifier', () => {
+        expect(readPlaywrightCoreSpecifier({ dependencies: { 'playwright-core': '1.65.0' } })).toBe('1.65.0')
+    })
+
+    it('未声明时返回 null', () => {
+        expect(readPlaywrightCoreSpecifier({ devDependencies: {} })).toBeNull()
     })
 })
 
@@ -91,5 +106,23 @@ describe('evaluatePlaywrightImage', () => {
     it('脚本硬编码版本时失败', () => {
         const errors = evaluatePlaywrightImage({ ...base, scripts: [{ path: 'scripts/testing/run-visual.mjs', content: 'const image = "mcr.microsoft.com/playwright:v1.65.0-noble"' }] })
         expect(errors.some((error) => error.includes('硬编码'))).toBe(true)
+    })
+
+    it('playwright-core 与 @playwright/test 同版本时通过', () => {
+        expect(evaluatePlaywrightImage({ ...base, coreSpecifier: '1.65.0' })).toEqual([])
+    })
+
+    it('playwright-core 使用范围符号时失败', () => {
+        const errors = evaluatePlaywrightImage({ ...base, coreSpecifier: '^1.65.1' })
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toContain('playwright-core')
+        expect(errors[0]).toContain('精确版本')
+    })
+
+    it('playwright-core 精确版本与 @playwright/test 不一致时失败', () => {
+        const errors = evaluatePlaywrightImage({ ...base, coreSpecifier: '1.65.1' })
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toContain('1.65.1')
+        expect(errors[0]).toContain('1.65.0')
     })
 })
