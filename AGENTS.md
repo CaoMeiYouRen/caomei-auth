@@ -139,9 +139,9 @@ AI 代理在遇到以下情况时，**必须优先使用搜索工具获取一手
 所有 `git commit` 操作必须遵循以下约束：
 
 1. **必须使用 `conventional-committer` skill**：任何代码、文档、配置或脚本的提交都必须通过 `conventional-committer` skill 执行。禁止直接使用 `git commit -m "..."` 裸提交。
-2. **格式要求**：提交消息必须符合 Conventional Commits 规范（`type(scope): description`），且 `description` 统一使用**中文或用户使用的语言**。
+2. **格式与粒度**：提交消息格式、类型映射、单次提交与拆分、原子条目归属统一以 [Git 规范 §3.1](./docs/standards/git.md#31-提交消息格式) 为准，本节不重复定义细则。
 3. **质量前置**：提交前必须确认 `@code-auditor` Review Gate 已放行（核验 `pnpm lint`、`pnpm typecheck` 和必要的定向测试证据），质量门禁未通过时不得提交。
-4. **原子粒度**：一个提交对应一个逻辑变更，关联且仅关联 `docs/plan/todo.md` 中的一个原子条目；规划 / 治理类改动可关联 `docs/plan/backlog.md` 中的对应候选，并在提交说明中注明。
+4. **破坏性提交**：`BREAKING CHANGE:` footer 与 `!` 头部的判定、人工确认主体、留痕格式以 [Git 规范 §3.2](./docs/standards/git.md#32-破坏性提交人工审查) 为准；未完成人工确认不得提交、推送或合并。
 5. **推送约束**：默认不得执行 `git push`。仅 [§7.5 GitHub 协作与可信来源](#75-github-协作与可信来源) 授权的情形允许推送；其余情况推送必须由用户明确指示，提交完成后应告知用户"已提交到本地，等待推送确认"。
 6. **提交钩子**：提交必须通过 husky 钩子（commitlint / lint-staged），禁止使用 `--no-verify` 跳过。
 
