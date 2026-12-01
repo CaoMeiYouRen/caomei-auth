@@ -35,8 +35,8 @@
 | M4.2 | R2 Reject → R4 Pass | 状态预写「已闭环」、验收标准未在计划载体同步（R3 仅确认守卫与 M5，该口径块随收口补齐） |
 | M5.1 | R2 Reject → R3 Pass | M5 状态预写「已闭环」 |
 | M5.2 | R2 Reject → R3 Pass | 守卫 fail-open（`write-all` / 行注释 / 未声明权限漏检） |
-| M6.1 | R4 Reject → R6 待定 | RG 记录区间压缩、`.session` 未同步、`backlog.md` 残留「进行中」 |
-| M6.2 | R4 Reject → R6 待定 | 同上；M4.2 轮次标注与容量口径 |
+| M6.1 | R4 Reject → R6 Pass | RG 记录区间压缩、`.session` 未同步、`backlog.md` 残留「进行中」 |
+| M6.2 | R4 Reject → R6 Pass | 同上；M4.2 轮次标注与容量口径 |
 
 ## 3. 质量门（收口时本地全量）
 

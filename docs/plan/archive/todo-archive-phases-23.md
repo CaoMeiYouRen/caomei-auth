@@ -6,7 +6,7 @@
 - **大条目**：M1 Playwright 版本联动与事故收口（已闭环） / M2 Dependabot 自动合并与分组治理（已闭环） / M3 Nuxt 4.7.0 升级跟进（**已阻塞**，PR #754 转 draft） / M4 Vite 8.4.0 与锁文件解析对齐（已闭环） / M5 GitHub Actions 供应链钉定（已闭环） / M6 阶段收口（已闭环）
 - **提交清单**：M1 `d6bf0d2`、`374caa5`、`0acefe2`、`003bc8d`；M2 `9d4637e`、`2eecaea`、`b32cdd4`；M3 `682c253`、`d20e0e5` + PR #754 分支 `c9467de`；M4 `682c253`、`e137f7e`；M5 `a7f37ea`；插队修复 `8db28a2`（cross-spawn CVE-2026-137199）；M6 收口提交
 - **质量门**：`lint`（0 error）/ `lint:css` / `lint:md:check` / `typecheck` / `test`（240 文件 / 1806 用例）/ `test:coverage`（statements 78.23% / branches 65.29% / functions 68.95% / lines 78.44%）/ `coverage:check` / `test:visual`（409 用例）/ `build` / `migration:check-budget`（入口 CSS +1.51%，通过）/ `migration:check-imports` / `i18n:check` / `locale-paths:check` / `lint:duplicate`（445 clones）/ `ai:check` / `docs:anchors` / `planning:check` / `quality:playwright-image` / `quality:actions-pinning` / `security:alerts`（豁免 high 1、无阻断）全绿
-- **Review Gate**：M1.1 R1 Pass；M1.2 R1 Pass；M1.3 R1 Reject → R2 Pass；M2.1 R1 Reject → R2 Pass；M2.2 R1 Reject → R2 Pass；M2.3 R1 Reject → R2 Pass；M3.1 R2 Reject → R3 Pass；M3.2 R2 Reject → R3 Pass；M3.3 R2 Reject → R3 Pass；M4.1 R1 Reject → R2 Pass；M4.2 R2 Reject → R4 Pass；M5.1 R2 Reject → R3 Pass；M5.2 R2 Reject → R3 Pass；M6.1 R4 Reject → R6 待定；M6.2 R4 Reject → R6 待定
+- **Review Gate**：M1.1 R1 Pass；M1.2 R1 Pass；M1.3 R1 Reject → R2 Pass；M2.1 R1 Reject → R2 Pass；M2.2 R1 Reject → R2 Pass；M2.3 R1 Reject → R2 Pass；M3.1 R2 Reject → R3 Pass；M3.2 R2 Reject → R3 Pass；M3.3 R2 Reject → R3 Pass；M4.1 R1 Reject → R2 Pass；M4.2 R2 Reject → R4 Pass；M5.1 R2 Reject → R3 Pass；M5.2 R2 Reject → R3 Pass；M6.1 R4 Reject → R6 Pass；M6.2 R4 Reject → R6 Pass
 - **未覆盖边界**：M3.2 余 3 个 spec 的 `NuxtLink` stub 断言未迁移（PR #754 draft，backlog §3.2）；Playwright 1.65.1 / Chromium 1255 升级与 409 条基线重采延后；覆盖率统计排除 JSON 未落地（Vite 8.4 合入前必须完成）；Mergify 必备 check 名机检未做；Dependabot 对 SHA-pin 升级行为待真实 PR 验证；`AGENTS.md` §7.3 / §7.3.4 对齐仍待用户授权
 
 ---
@@ -22,7 +22,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 | M3 Nuxt 4.7.0 升级跟进 | 2/3 | 已阻塞 | `682c253`、`d20e0e5`、PR #754 `c9467de` | M3.1 R2 Reject → R3 Pass；M3.2 R2 Reject → R3 Pass；M3.3 R2 Reject → R3 Pass | 3–4 → 2 commits + 1 PR 提交 |
 | M4 Vite 8.4.0 与锁文件解析对齐 | 2/2 | 已闭环 | `682c253`、`e137f7e` | M4.1 R1 Reject → R2 Pass；M4.2 R2 Reject → R4 Pass | 2–3 → 1 文档 + 1 commit |
 | M5 GitHub Actions 供应链钉定 | 2/2 | 已闭环 | `a7f37ea` | M5.1 R2 Reject → R3 Pass；M5.2 R2 Reject → R3 Pass | 2 → 1 commit |
-| M6 阶段收口 | 2/2 | 已闭环 | 收口提交 | M6.1 R4 Reject → R6 待定；M6.2 R4 Reject → R6 待定 | 2 → 1 commit |
+| M6 阶段收口 | 2/2 | 已闭环 | 收口提交 | M6.1 R4 Reject → R6 Pass；M6.2 R4 Reject → R6 Pass | 2 → 1 commit |
 
 - **执行顺序**: M1 → M2 → M3 → M4 → M5 → M6。
 - **不做范围**: Playwright / Chromium 升级与 409 条基线重采、Nuxt 5 / Vite 9 跨 major、semantic-release / 多架构 Docker 流程改造、阶段 24 / 25 范围、`AGENTS.md` 修改（仍待授权）。
