@@ -84,7 +84,7 @@ P3 / P4 路由按同一矩阵逐批扩展：每批迁移**之前**在迁移前�
 
 | 维度 | 取值 | 说明 |
 | :--- | :--- | :--- |
-| 浏览器 | Playwright 1.65.0 绑定的 chromium | 由 `package.json` 的 `@playwright/test` 版本决定，不跟随系统 Chrome；升级时必须同步 CI 容器版本并重采基线 |
+| 浏览器 | Playwright 1.65.0 绑定的 chromium | 由 `package.json` 的 `@playwright/test` 版本决定，不跟随系统 Chrome；镜像 tag、`@playwright/test` 与 `playwright-core` 三者同版本，升级流程见 §4.2 |
 | 视口 / DSF | 1440×900 / 390×844，核心页追加 768×1024，DSF 1 | 每个 describe 显式 `test.use` |
 | locale / 时区 | `zh-CN` / `Asia/Shanghai` | 避免文案与日期格式漂移 |
 | 主题 | `localStorage['vueuse-color-scheme']=light\|dark` | 不依赖系统 `prefers-color-scheme`；暗色额外断言 `html.dark` 生效 |
@@ -105,6 +105,22 @@ P3 / P4 路由按同一矩阵逐批扩展：每批迁移**之前**在迁移前�
 - **固定时钟**：`server/plugins/visual-clock.ts` 在 `VISUAL_HARNESS=1` + `VISUAL_FIXED_NOW` 存在 + 视觉库路径同时成立时，把服务端时钟平移到锚点，并按真实速度前进（不冻结，限流 / 过期语义不变）；浏览器侧用 `page.clock.setFixedTime` 固定同一锚点。
 - **固定时钟下的对话框交互**：`setFixedTime` 冻结 `Date.now()` 后，Vue 3.5 的 invoker 会为首个触达的事件打 `_vts` 戳，后续监听器在 `_vts <= attached` 时直接返回，对话框内 Select 的鼠标 `pointerdown` 因此点不开下拉（真实时钟下正常，属测试环境假阳性）。交互态统一走 [`tests/visual/helpers/dialog.ts`](../../../tests/visual/helpers/dialog.ts) 的键盘路径：`selectDialogOption`（focus + Enter 打开再点选项）、`pressDialogButton`（focus + Enter 激活按钮）。`page.clock.install()` 不采用：实测接管定时器后 Admin 表格数据不再加载，60s 内无法达到可交互状态；它是否解除该守卫未验证。会话撤销用例只覆盖「键盘打开确认层」，不执行确认动作，避免改动共享夹具的会话数据。
 - **暗色基座**：PrimeVue `darkModeSelector` 必须为 `.dark`（`html.dark` 会生成后代选择器，暗色变量不生效）；详见 [P4-0 决策记录](./2026-11-10-p4-0-decisions.md) §5。
+
+### 4.2 Playwright 升级流程（版本联动）
+
+渲染环境只有一个事实源：`package.json` 的 `@playwright/test` 精确版本 `X.Y.Z`。CI 镜像取 `mcr.microsoft.com/playwright:vX.Y.Z-noble`，直接依赖 `playwright-core` 也必须是同一个 `X.Y.Z`。三者任一不同版本，浏览器修订号就会与镜像内的安装目录错配，视觉门禁在 `browserType.launch` 处整体失效。
+
+升级步骤（一次 PR 内完成，缺任一步都算未完成）：
+
+1. **同批改包版本**：`@playwright/test` 与 `playwright-core` 一起改成同一精确版本（不带 `^` / `~`），更新 `pnpm-lock.yaml`。只改其中一个会让锁文件里的两份 `playwright-core` 各自解析。
+2. **同批改镜像 tag**：`.github/workflows/test.yml` 的 `container.image` 改成 `vX.Y.Z-noble`；本仓库不使用 `-jammy` 等派生 tag。
+3. **容器内重采自基线**：`pnpm test:visual:update`，通过后再跑一次不带 `--update` 的 `pnpm test:visual` 作为 verify 留痕（只留 update 结果无法区分「基线正确」与「基线被写成实际渲染」）。
+4. **差异归因**：浏览器整页漂移、字体集合变化、控件时序分别登记；无法归因的整页漂移不得写进基线（判定口径见 §6）。
+5. **门禁自检**：`pnpm quality:playwright-image` 必须在 PR 阶段通过。它拒绝范围符号、拒绝 `playwright-core` 与 `@playwright/test` 版本不一致、拒绝镜像 tag 与包版本不一致、拒绝工作流完全不再引用镜像（防止「删掉引用」绕过）。
+
+**回滚方式**：`package.json`、`pnpm-lock.yaml`、镜像 tag 三件一起回退，退出后再跑一次 `pnpm test:visual`，确认退后的基线能反向校验当前渲染。只回退其中一件等于把门禁留在 `browserType.launch` 失败态。
+
+**为什么 `playwright-core` 也要精确**：`browsers.json` 由 `playwright-core` 携带，浏览器修订号随它变化。若写成 `^X.Y.Z`，它会与 `@playwright/test` 各写一份版本，锁文件里同时存在两份 `playwright-core`，哪一份被解析取决于引用路径与锁文件重生成——版本事实源不再唯一。2026-11-30 的事故里，`@playwright/test` 被 Dependabot 升到 1.65.1 时镜像 tag 仍是 `v1.65.0-noble`；PR 阶段的视觉任务确实失败了，但自动合并只读 `Test`，红灯未参与判定，master 于 21:54 首次转红后仍有依赖被叠加（[复盘](./2026-12-01-phase23-m2-dependabot-recap.md)）。
 
 ## 5. 命令与产物
 
