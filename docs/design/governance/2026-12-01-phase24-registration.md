@@ -33,7 +33,7 @@
 | PR #771（vite 8.4.0） | open；Test 失败于 `coverage:check`（77.89% < 78.01、78.09% < 78.21） | CI run 46547412098 |
 | PR #775（playwright-toolchain） | open；Test 31 秒内被 `quality:playwright-image` 拦截（镜像 1.65.0 vs 包 1.65.1） | CI run 46631868565 |
 | 覆盖率口径 | Vite 8.4 下 JSON 模块语句计数消失（−155 条，全部原本 100% 覆盖），非 JSON 源码覆盖无损 | 阶段 23 M4.1 逐文件比对 |
-| 视觉基线 | 409 条自基线（M5 补 6 条后为 415），采集于 chromium 1254（158.0.8127.18） | `tests/visual/reference-manifest.json` |
+| 视觉基线 | 409 条视觉用例（M5 补 6 条后为 415，210 张自基线），采集于 chromium 1254（158.0.8127.18） | `tests/visual/__screenshots__/`、执行记录 §7 |
 | 开放 issue | 仅 #114（交流群，非开发事项） | `gh issue list` |
 
 ## 4. 大条目索引

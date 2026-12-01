@@ -3,7 +3,7 @@ import { makeSignature } from 'better-auth/crypto'
 import { visualAuthSecret, visualBaseURL } from './config'
 
 /**
- * 视觉层固定会话 cookie（阶段 24 M5.3 / 视觉基座 §5.1「基线只能在容器内更新」）。
+ * 视觉层固定会话 cookie（口径见视觉基座 §5.1「基线只能在容器内更新」）。
  *
  * 管理员会话与普通夹具会话都走同一套 better-auth 签名规则：token 取自
  * `scripts/testing/visual-fixtures.mjs` 预置的 session 行，**不调用登录接口**，

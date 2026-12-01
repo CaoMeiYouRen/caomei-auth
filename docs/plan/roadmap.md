@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**进行中：阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」**（2026-12-01 登记，范围与决策 D106–D112 见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)）。阶段 23「依赖与 CI 供应链治理」已于 2026-12-01 收口（[里程碑](./archive/roadmap-phases-23.md)、[阶段正文](./archive/todo-archive-phases-23.md)、[收口记录](../design/governance/2026-12-01-phase23-closure.md)）；其 M3 残余项并入阶段 24 的 M2。
+> **当前状态**：**无进行中阶段**。阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-24.md)、[阶段正文](./archive/todo-archive-phases-24.md)、[收口记录](../design/governance/2026-12-02-phase24-closure.md)），其 `Test` / `Visual Regression` 需推送后复核；下一阶段需按 [规划规范](../standards/planning.md) 复评 backlog 后由用户确认登记。阶段 23「依赖与 CI 供应链治理」于 2026-12-01 收口（[里程碑](./archive/roadmap-phases-23.md)、[收口记录](../design/governance/2026-12-01-phase23-closure.md)）。
 
 ---
 
@@ -239,7 +239,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」的根因与�
 - **M5 GitHub Actions 供应链钉定**：已闭环——8 个写权限 workflow 钉 SHA + 机检接入 Test。
 - **M6 阶段收口**：已闭环——归档、索引、roadmap 与 backlog 清理。
 
-## 阶段 24: 依赖收敛、Nuxt 4.7 迁移与覆盖补位（进行中，2026-12-01 登记）
+## 阶段 24: 依赖收敛、Nuxt 4.7 迁移与覆盖补位（已闭环，2026-12-02）
 
 _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链）一次收敛，覆盖率口径改到可复算，补齐 Admin OAuth 对话框、长表单滚动区与改绑确认页三条覆盖缺口，并清掉 Mergify 机检与 `AGENTS.md` 两笔治理债。_
 
@@ -250,7 +250,7 @@ _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链�
 - **M5 测试与视觉覆盖补位**：Admin OAuth 三对话框测试、SSO 长表单滚动区、改绑确认页基线。
 - **M6 治理收尾与阶段收口**：Mergify check 名机检、`AGENTS.md` §7.3 / §7.3.4 对齐、归档收口。
 
-> 6 大条目 / 15 小条目；范围、决策 D106–D112 与证据见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)。
+> 6 大条目 / 15 小条目；范围、决策 D106–D112 与证据见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)；里程碑见 [roadmap-phases-24](./archive/roadmap-phases-24.md)，收口记录见 [2026-12-02-phase24-closure](../design/governance/2026-12-02-phase24-closure.md)。
 
 ## 后续方向（未授权）
 

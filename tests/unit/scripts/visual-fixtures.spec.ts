@@ -9,7 +9,7 @@ import {
 } from '../../../scripts/testing/visual-fixtures.mjs'
 
 /**
- * 视觉夹具的隐式契约守卫（阶段 24 M5.3；契约说明见 tests/visual/helpers/session.ts）。
+ * 视觉夹具的隐式契约守卫（契约说明见 tests/visual/helpers/session.ts）。
  *
  * 夹具里有三处「改名不出错、但会让基线悄悄漂移」的隐式耦合：
  * ① 管理员会话 token 必须属于管理员账号（否则 Admin 基线会渲染成未登录）；

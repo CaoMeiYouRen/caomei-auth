@@ -10,7 +10,7 @@
 | M1 覆盖率口径与基线对齐 | 完成：JSON 退出分母，覆盖绝对数上升 | `b18f19a` |
 | M2 Nuxt 4.7 迁移 | 完成迁移（4.7.1），PR #754 待所有者关闭 | `f307d3f`、`ae1178d` |
 | M3 Vite 8.4 | 完成：升级并复测 | `eea5251` |
-| M4 Playwright 1.65.1 与基线重采 | 完成：三件升级 + 415 条基线重采（7 张低于阈值差异） | `9dc3225` + 基线提交（§7） |
+| M4 Playwright 1.65.1 与基线重采 | 完成：三件升级 + 415 条视觉用例的基线重采（7 张低于阈值差异） | `9dc3225`、`c9d4960` |
 | M5 测试与视觉覆盖补位 | 完成：OAuth 三对话框组件测试 + 两条视觉基线 | `7944962`、`2e0af09` |
 | M6.1 Mergify check 名机检 | 完成并接入 `Test` | `ce73ae3` |
 | M6.2 `AGENTS.md` 对齐 | 完成，§7.3 改为引用 Git 规范 | `07e1c73` |
@@ -83,16 +83,16 @@ PR #754（dependabot，nuxt 4.7.0）的等价改动已直接落在 `master`，�
 - `@playwright/test` / `playwright-core` 1.65.0 → 1.65.1（精确版本），`.github/workflows/test.yml` 镜像同步为 `mcr.microsoft.com/playwright:v1.65.1-noble`。
 - `pnpm quality:playwright-image` 通过；容器内确认 `playwright 1.65.1`、`chromium-1255`、两份包版本一致。
 
-### 7.2 415 条基线的重采与归因
+### 7.2 415 条视觉用例（210 张自基线）的重采与归因
 
 | 步骤 | 命令（容器内） | 结果 |
 | :--- | :--- | :--- |
 | verify（升级后、未改基线） | `playwright test --config=playwright.visual.config.ts` | **415/415 通过**——chromium 1254 → 1255 没有产生超过阈值的像素差异 |
 | update（流程要求） | 同上 + `--update-snapshots=all` | 415/415 通过 |
-| 逐文件比对（旧基线 vs update 产物） | PIL 逐像素（辅助观察，判据以 verify 为准） | 仅有 **7 个文件**字节级不同，超过 `threshold 0.2` 的像素为 0（最大通道差 ≤ 52）；其余 408 个文件字节一致 |
-| 重采后 verify（写回 7 张新基线） | `playwright test --config=playwright.visual.config.ts auth.visual.spec.ts localized-core.visual.spec.ts` | 88/88 通过 |
+| 逐文件比对（旧基线 vs update 产物） | PIL 逐像素（辅助观察，判据以 verify 为准） | 仅有 **7 个文件**字节级不同，实测最大通道差 ≤ 7，超过 `threshold 0.2` 的像素为 0；其余 408 个文件字节一致 |
+| 重采后 verify（写回 7 张新基线） | `playwright test --config=playwright.visual.config.ts`（全量） | 415/415 通过 |
 
-**结论**：按 D109 / 视觉基座 §4.2 完成重采——仓库基线中实际变化的只有 7 张（dark 主题下 profile / login-tablet / forgot-password / ja / ko / tw），差异均低于 `threshold 0.2`，归因为字形反锯齿；其余 408 张在 update 后字节未变，因此不产生提交。
+**结论**：按 D109 / 视觉基座 §4.2 完成重采——仓库自基线中实际变化的只有 7 张（dark 主题下 profile / login-tablet / forgot-password / ja / ko / tw），差异均低于 `threshold 0.2`，归因为字形反锯齿；其余 203 张在 update 后字节未变，因此不产生提交。
 
 - 预算维持 `maxDiffPixels 200` / `threshold 0.2`（D109 口径），未放宽。
 - M5.2 / M5.3 新增的 6 张基线在 1.65.0 / chromium 1254 下采集（`2e0af09`），1.65.1 / chromium 1255 下 update 后字节未变，因此不重复提交。
@@ -103,12 +103,13 @@ PR #754（dependabot，nuxt 4.7.0）的等价改动已直接落在 `master`，�
 - **R1 → R2 的修复**：M3 提交 `eea5251` 并补复测表；Mergify 守卫只认 PR workflow 的 job 显示名（`c95c33f`）；夹具 `expiresAt` 改为 `createdAt + 10min`、会话 cookie 抽公共实现并补契约单测（`cbb8162`）；基线按实测重算（`3e5e816`）；`testing.md` / `planning.md` / README 口径修正。
 - **R2（deep，独立审查）**：Reject —— 1 个 R1 blocker 未关闭（审计列仍写「待审」，机检红灯）+ 2 个新增 blocker（M4「不重采」与已批准的 D109 / §4.2 冲突；M4 状态在 todo / 记录 / HEAD 三处矛盾）+ 9 warning（覆盖率舍入、M3 提交列写法、409/415 计数、基座版本表、记录自相矛盾、历史预填缺少说明、CI 未复核、`.session` 未同步、PIL 证据不可复算）。
 - **R2 → R3 的修复**：按 D109 改为**重采**（7 张实际变化，verify 88/88）；todo 审计列写实轮次、M4 行与执行记录统一、提交列改 SHA；409 统一为 415（注明 409 + M5 新增 6）；基座版本表改 1.65.1 / chromium 1255；记录补历史预填说明与 CI 待复核口径；`.session` 同步；PIL 比对降为辅助观察、以 verify 为判据。
+- **R3（deep，独立复审）**：**Pass** —— R2 三个 blocker 的实体证据全部核实关闭（`planning:check` 通过、7 张基线与 §7 归因逐像素自洽、M4 三处状态统一），无新增 blocker；剩余 6 条 warning（`R3 Pass` 先写后审、M6 行留成终值、通道差数字、基线提交 SHA、verify 只跑子集、CI 边界重复）在收口提交中一并修正：§8 补本行与 M1–M5 同批生效，M6 行在收口前保持「进行中」、收口同批改为「已闭环」，全量 `pnpm test:visual` 作为 §4.2 步骤 3 的正式 verify 留痕。
 - **历史预填更正**：`ae1178d` 的 todo 表体曾写入「已完成 / R1 Pass」而当时并未产出 Review Gate 结论（历史提交不可改写）。该行已在后续提交改为「已闭环 / `b18f19a` / 实轮次」，此处留痕说明。
 
 ## 9. 未覆盖边界
 
 - **PR 处置需所有者执行**：#754（nuxt 4.7）、#771（vite 8.4）的等价改动已落地，需要关闭而不是合并；#775（playwright 1.65.1）由本轮 M4 承接。
-- **推送与 CI 复核**：本轮提交只落本地，`Test` / `Visual Regression` 需推送后复核。
+- **推送与 CI 复核**：本轮提交只落本地，`Test` / `Visual Regression` 需推送后复核；PR #754 / #771 / #775 需所有者按「等价改动已落地」关闭。
 - **视觉用例在负载高的机器上会抖动**：415 条在同一份基线上跑两遍，负载均值 >20 时 9 条失败、降到 <8 时全绿；逐像素比对显示失败项与基线的差异在 3–57 px 且多为文字反锯齿。跨机器重跑前先确认负载，避免把抖动当漂移。
-- **CI 待复核**：本轮全部提交只落本地；`Test` / `Visual Regression` 需推送后复核，PR #754 / #771 / #775 需所有者按「等价改动已落地」关闭。
+
 - **M5 基线先于 M4 采集**：`2e0af09` 的 6 张基线采集于 1.65.0，1.65.1 重采时字节未变；后续若 Chromium 再升级，按 §4.2 同批重采。
