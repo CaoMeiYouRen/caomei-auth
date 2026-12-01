@@ -12,7 +12,7 @@ M1.1 / M1.2 已作为插队修复先行落地（视觉门禁整体失效，阻�
 
 - M1.3：升级流程口径写入[视觉基座 §4.2](../design/governance/2026-11-08-visual-baseline-harness.md)（测试规范只留指针），同批把 `playwright-core` 精确锁到 1.65.0 并由 `pnpm quality:playwright-image` 机检三件同版本（单测 18/18）。
 - M2.1：复盘见 [M2 记录](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md)——视觉门禁在 PR 阶段**已执行并失败**（#766、#758），Mergify 旧规则只读 `Test` 才放行；首批红点为 21:54:38 的 `ab7522d`。
-- M2.2：`.github/mergify.yml` 增加 `check-success=Visual Regression`、`-draft`、排除 `semver-major`、按依赖名与分支名双条件排除工具链包与 Actions；`dependabot.yml` 只按直接依赖关系新增 `playwright-toolchain` 分组。**真实 PR 复核未完成**，随首个依赖 PR 回填证据（含工具链 PR 被跳过、视觉红不合并）。
+- M2.2：`.github/mergify.yml` 增加 `check-success=Visual Regression`、`-draft`、排除 `semver-major`、按依赖名与分支名双条件排除工具链包与 Actions；`dependabot.yml` 只按直接依赖关系新增 `playwright-toolchain` 分组。真实 PR 复核已完成：Dependabot 工具链分组 PR #775 在 31 秒内被 `quality:playwright-image` 拦截，且未匹配自动合并规则（复盘 §8）。
 - M2.3：失败即停与回滚口径写入 [Git 规范 §7.2](../standards/git.md)，并完成一次 revert 演练（零差异 + 可逆，记录见复盘 §7）。
 - M3.1：根因 A 已定位并复现（[记录](../design/governance/2026-12-01-phase23-m3-nuxt47-rootcause.md)）：4.7 的 `$fetch` 全局按需安装让 spec 的 `#build/fetch.mjs` mock 失效，改为 `#build/fetch` 后 12/12 通过；根因 B（`mockNuxtImport` 失效）待续。
 - M4.1：覆盖率差额归因完成（[记录](../design/governance/2026-12-01-phase23-m4-vite-attribution.md)）：−155 条语句全部来自 `*.json`，非 JSON 覆盖无丢失；PR #771 为条件合入，口径改动落地前保持阻塞。

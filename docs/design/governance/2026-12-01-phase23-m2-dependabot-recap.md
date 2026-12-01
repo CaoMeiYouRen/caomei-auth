@@ -56,7 +56,7 @@
 
 | 缺口 | 处置 | 状态 |
 | :--- | :--- | :--- |
-| 视觉红灯不参与自动合并判定 | M2.2：规则补 `check-success=Visual Regression`，工具链包与 Actions 排除自动合并 | 本阶段 |
+| 视觉红灯不参与自动合并判定 | M2.2：规则补 `check-success=Visual Regression`，工具链包与 Actions 排除自动合并 | 已完成，复核见 §8 |
 | 升级后 master 变红无止损 | M2.3：失败即停与回滚口径 + 演练 | 本阶段 |
 | 包版本 / 镜像 / `playwright-core` 三方分叉 | M1.1 回退、M1.2 守卫、M1.3 三件同版本口径与 `playwright-core` 精确锁 | 已完成 |
 | 大版本依赖被自动合并 | M2.2：规则排除 `semver-major`，大版本走阶段条目或人工 | 本阶段 |
@@ -79,3 +79,15 @@
 
 结论：rebase 合并产生的单提交用 `git revert` 即可精确回到上一个绿点，不需要 `force push`，也不影响同批其它已合并的 PR（逐个 revert 时互不干扰）。演练在临时 worktree 内完成，未触碰 `master`，演练分支与目录已删除。
 
+
+## 8. 新规则的首个真实依赖 PR 复核（2026-12-01 18:56 UTC）
+
+规则合入 master 后，Dependabot 月度批次立即生成了工具链分组 PR #775（`dependabot/npm_and_yarn/playwright-toolchain-b89e51483a`，`@playwright/test` + `playwright-core` 1.65.0 → 1.65.1）：
+
+| 检查项 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| `Test` | **fail（31s）** | `Check Playwright image version` 直接失败：`test.yml 的 Playwright 镜像为 v1.65.0，与 @playwright/test 1.65.1 不一致`——「需要同步的载体缺失」在 PR 阶段即被点名 |
+| `Visual Regression` | skipping | `needs: [test]`，Test 未绿不启动（符合预期，且 `check-success` 不接受 skipped） |
+| Mergify 规则 | 未匹配 | 无 `Rule: automatic merge …` check；分支名 `playwright-toolchain-*` 命中 `head` 排除，footer 的 `dependency-name` 同时命中第二条排除 |
+
+结论：工具链包不再进入自动合并，且错配在 31 秒内被机检拦截，不再需要等 master 变红才发现。该 PR 保持人工处理（升级需同批改镜像 + 容器内重采 409 条基线，见 backlog「Playwright / Chromium 升级与视觉基线重采」）。
