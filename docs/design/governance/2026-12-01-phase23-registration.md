@@ -18,9 +18,9 @@
 | D97 | Playwright 错配处置 | 先回退 `@playwright/test` 到 **1.65.0** 恢复门禁；镜像升级与 409 条基线全量重采不在本阶段 | 1.65.1 要求 chromium 1255，CI 镜像 `v1.65.0-noble` 只有 1254；Chromium 158 → 159 的整页漂移需单独评估，不能顺手写成基线 |
 | D98 | 工具链版本联动 | 镜像 tag 由 `@playwright/test` 精确版本决定，脚本从 `package.json` 推导，工作流由 `pnpm quality:playwright-image` 机检 | 本地入口已从 `package.json` 推导，CI 硬编码是本次事故的直接原因 |
 | D99 | 自动合并分级 | 普通依赖 patch / minor 仍走 Mergify 自动合并；**工具链版本包**（`@playwright/test`、`playwright-core`、`node`、`pnpm`、GitHub Actions）转为手动合并 | 这类包的版本变更需要同步非 package.json 载体（镜像 tag、workflow、基线），自动合并无法验证 |
-| D100 | 视觉任务在 PR 阶段的位置 | 评估让 PR 阶段也执行视觉门禁（或至少执行「镜像与版本一致性」检查）；本阶段至少保证一致性检查在 PR 阶段阻断 | 事故中 PR 的 Visual Regression 为 `skipping`，Test 绿即被 Mergify 合并 |
+| D100 | 视觉任务在 PR 阶段的位置 | 评估让 PR 阶段也执行视觉门禁（或至少执行「镜像与版本一致性」检查）；本阶段至少保证一致性检查在 PR 阶段阻断 | 事故中 PR 的 Visual Regression 已执行并**失败**，但 Mergify 只读 `Test`，红灯不参与判定（见 [M2 复盘](./2026-12-01-phase23-m2-dependabot-recap.md) §6） |
 | D101 | Nuxt 4.7.0 | 先定位 11 个测试文件的 `Cannot find any path matching /api/...` 根因（`@nuxt/test-utils` / Nitro 路由注册），能一轮修复则合入，否则 PR 转 draft 并登记结论；不跨 major | 44 处 FetchError + 39 处断言失败，属于真实迁移工作量；跨 major（Nuxt 5）不在本阶段 |
-| D102 | Vite 8.4.0 | 先 rebase 到最新 master 复测，覆盖率差额按「基线滞后」或「真实覆盖缺口」归因后再决定合入 | 仅 `coverage:check` 差 0.12 点（77.89% vs 78.01%），疑为分支落后于阶段 22 的基线更新 |
+| D102 | Vite 8.4.0 | 先 rebase 到最新 master 复测，覆盖率差额按「基线滞后」或「真实覆盖缺口」归因后再决定合入 | 仅 `coverage:check` 差 0.12 点（77.89% vs 78.01%）；决策时点疑为分支落后，M4.1 复测已归因为 JSON 模块语句计数口径变化，见 [M4.1 记录](./2026-12-01-phase23-m4-vite-attribution.md) |
 | D103 | 锁文件重建 | 允许删除并重建 `pnpm-lock.yaml`，但只接受 specifier / peer 元数据变化；解析版本漂移必须逐条说明否则回退 | backlog §3.2 登记的历史漂移（`better-call`、`better-auth`、`vite`、`zod`、`postcss`、`file-type`、`mjml`） |
 | D104 | Actions 供应链 | 持有写权限的 job 统一钉 commit SHA，保留版本注释；升级由 `github-actions` 生态的 Dependabot PR 承担 | backlog §3.3 登记；可变 tag 被上游改写即可获得 `issues: write` 能力 |
 | D105 | 本阶段不做 | 不做 Playwright / Chromium 升级与基线重采、不做 Nuxt 5 / Vite 9、不改发布流程（semantic-release / 多架构 Docker）、不做阶段 24 / 25 的范围 | 保持阶段聚焦；后续阶段顺序见 §10 |
@@ -33,7 +33,7 @@
 | 失败根因 | `browserType.launch: Executable doesn't exist at /ms-playwright/chromium_headless_shell-1255/...` | 上述 run 的 Visual Regression 日志 |
 | 版本错配 | `@playwright/test` 1.65.1 要求 chromium **1255**；镜像 `v1.65.0-noble` 含 **1254** | `playwright-core@1.65.1/browsers.json` 对比 `1.65.0` |
 | 本地与 CI 分叉 | `scripts/testing/run-visual.mjs` 从 `package.json` 推导镜像；`.github/workflows/test.yml` 硬编码 `v1.65.0-noble` | 源码 |
-| 事故链路 | PR 的 Visual Regression 为 `skipping`，Test 绿 → Mergify 合并 → master 视觉任务才暴露 | `gh pr checks`、run 记录 |
+| 事故链路 | PR #766（`@playwright/test` 1.65.0 → 1.65.1）与 PR #758（vue 补丁）的 Visual Regression 在 PR 阶段均**失败**，但 Mergify 规则只要求 `Test`，红灯不参与判定 → 合并 → master 视觉任务整体失败（run 46527317584）。更正说明与时间线见 [M2 复盘](./2026-12-01-phase23-m2-dependabot-recap.md) | `gh pr checks 766`、`gh pr checks 758`、run 记录 |
 | 在途 PR #754 | Nuxt 4.6.4 → 4.7.0；11 个测试文件失败（44 处 `Cannot find any path matching /api/...` + 39 处断言失败） | run 46528991091 |
 | 在途 PR #771 | Vite 8.3.8 → 8.4.0；仅 `coverage:check` 失败（statements 77.89% < 78.01%，lines 78.09% < 78.21%） | run 46529290722 |
 | 阶段 22 之后的改动 | 8 个安全整改提交（`8addaad`–`0d0a6ba`）与 20 个 Dependabot 自动合并提交均无阶段归属 | `git log` |
