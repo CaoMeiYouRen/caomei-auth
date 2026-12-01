@@ -4,6 +4,7 @@ import {
     collectRequiredChecks,
     collectWorkflowJobs,
     evaluateMergifyChecks,
+    hasPullRequestTrigger,
 } from '../../../scripts/quality/check-mergify-checks.mjs'
 
 /**
@@ -16,6 +17,7 @@ import {
 const testWorkflow = `name: Test
 on:
   push:
+  pull_request:
 jobs:
   test:
     name: Test
@@ -133,14 +135,68 @@ describe('evaluateMergifyChecks', () => {
     })
 
     it('解析不到任何 job 时失败（fail closed）', () => {
-        const errors = evaluateMergifyChecks({ mergify, workflows: [{ path: 'a.yml', content: 'name: no jobs\n' }] })
+        const errors = evaluateMergifyChecks({ mergify, workflows: [{ path: 'a.yml', content: 'name: no jobs\non: pull_request\n' }] })
 
         expect(errors).toHaveLength(1)
-        expect(errors[0]).toContain('没有解析到任何 job')
+        expect(errors[0]).toContain('没有解析到任何 PR 触发的 job')
     })
 
-    it('按 job id 匹配也成立（显示名与 id 不同时）', () => {
-        const single = [{ path: 'a.yml', content: 'jobs:\n  visual:\n    name: Visual Regression\n' }]
-        expect(evaluateMergifyChecks({ mergify: 'conditions:\n  - check-success=visual\n', workflows: single })).toEqual([])
+    it('job 有显示名时只认显示名，不接受 job id（否则 Mergify 等不到该 check）', () => {
+        const single = [{ path: 'a.yml', content: 'on: pull_request\njobs:\n  visual:\n    name: Visual Regression\n' }]
+        const errors = evaluateMergifyChecks({ mergify: 'conditions:\n  - check-success=visual\n', workflows: single })
+
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toContain('「visual」')
+        expect(errors[0]).toContain('Visual Regression')
+    })
+
+    it('没有 name 时回落到 job id', () => {
+        const single = [{ path: 'a.yml', content: 'on: pull_request\njobs:\n  unit-test:\n    runs-on: ubuntu-latest\n' }]
+        expect(evaluateMergifyChecks({ mergify: 'conditions:\n  - check-success=unit-test\n', workflows: single })).toEqual([])
+    })
+
+    it('只在非 PR 触发的 workflow 里出现的名字不算门禁，并点明原因', () => {
+        const release = { path: '.github/workflows/release.yml', content: 'on:\n  schedule:\n    - cron: "0 0 * * *"\njobs:\n  release:\n    name: Release\n' }
+        const errors = evaluateMergifyChecks({ mergify: 'conditions:\n  - check-success=Release\n', workflows: [workflows[0]!, release] })
+
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toContain('非 PR 触发')
+        expect(errors[0]).toContain('release.yml')
+        expect(errors[0]).toContain('可用值：Test、Visual Regression')
+    })
+
+    it('全部 workflow 都不在 PR 上触发时直接失败', () => {
+        const release = [{ path: '.github/workflows/release.yml', content: 'on:\n  schedule:\n    - cron: "0 0 * * *"\njobs:\n  release:\n    name: Release\n' }]
+        const errors = evaluateMergifyChecks({ mergify: 'conditions:\n  - check-success=Release\n', workflows: release })
+
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toContain('没有解析到任何 PR 触发的 job')
+    })
+})
+
+describe('hasPullRequestTrigger', () => {
+    it('块写法识别 pull_request 与 pull_request_target', () => {
+        expect(hasPullRequestTrigger('on:\n  push:\n  pull_request:\n')).toBe(true)
+        expect(hasPullRequestTrigger('on:\n  pull_request_target:\n    types: [opened]\n')).toBe(true)
+    })
+
+    it('行内写法识别数组与单值', () => {
+        expect(hasPullRequestTrigger('on: [push, pull_request]\n')).toBe(true)
+        expect(hasPullRequestTrigger('on: pull_request\n')).toBe(true)
+        expect(hasPullRequestTrigger('on: [\'pull_request\']\n')).toBe(true)
+    })
+
+    it('只有 push / schedule / dispatch 时不算 PR 触发', () => {
+        expect(hasPullRequestTrigger('on:\n  push:\n    branches: [master]\n')).toBe(false)
+        expect(hasPullRequestTrigger('on:\n  schedule:\n    - cron: "0 0 * * *"\n  workflow_dispatch:\n')).toBe(false)
+        expect(hasPullRequestTrigger('on: [push, workflow_dispatch]\n')).toBe(false)
+    })
+
+    it('没有 on 段时不算', () => {
+        expect(hasPullRequestTrigger('jobs:\n  a:\n    runs-on: ubuntu-latest\n')).toBe(false)
+    })
+
+    it('注释掉的 pull_request 不算', () => {
+        expect(hasPullRequestTrigger('on:\n  push:\n  # pull_request:\n')).toBe(false)
     })
 })

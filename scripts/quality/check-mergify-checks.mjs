@@ -13,7 +13,10 @@ import process from 'node:process'
  * 口径（fail closed）：
  * - 只校验 `check-success` / `check-failure` / `check-neutral` 这类**具体 check 名**；
  *   `check-success~=<regex>` 是正则条件，不是具体名，跳过（由评审保证其不与 job 名脱节）；
- * - 一个 job 的可匹配名是「job id 或 job `name`」，与 GitHub 展示的 check 名一致；
+ * - 一个 job 的可匹配名是 job 的**显示名**：写了 `name:` 就用 `name`（GitHub 上报的 check 名），
+ *   没写才回落到 job id。把 id 也当成合法名会放过 `check-success=<job id>`——Mergify 永远等不到它；
+ * - 只接受 **PR 触发的 workflow**（`pull_request` / `pull_request_target`）：`Release` 这类
+ *   只在 schedule / dispatch 跑的 job 不会在 PR 上产生 check，拿它当门禁等于没有门禁；
  * - 规则里没有任何 `check-success` 条件同样失败——自动合并失去门禁，比名字写错更危险；
  * - `mergify.yml` 缺失视为失败，避免配置文件被误删后守卫静默通过。
  */
@@ -43,6 +46,46 @@ function stripComment(line) {
  */
 function unquote(value) {
     return value.trim().replace(/^["']|["']$/gu, '').trim()
+}
+
+/**
+ * 判断 workflow 是否在 PR 上触发（`on: pull_request` / `pull_request_target`）。
+ *
+ * 只认顶层 `on:` 段：行内写法（`on: [push, pull_request]`、`on: pull_request`）与块写法
+ * （`on:` 后缩进的键）都覆盖；`push` / `schedule` / `workflow_dispatch` 不算。
+ *
+ * @param {string} content
+ * @returns {boolean}
+ */
+export function hasPullRequestTrigger(content) {
+    const lines = content.split('\n').map((line) => stripComment(line))
+    let inOn = false
+
+    for (const line of lines) {
+        if (!inOn) {
+            const match = line.match(/^on:\s*(.*)$/u)
+            if (!match) {
+                continue
+            }
+            const rest = match[1].trim()
+            if (rest) {
+                return /pull_request/u.test(rest)
+            }
+            inOn = true
+            continue
+        }
+        if (!line.trim()) {
+            continue
+        }
+        const indent = line.length - line.trimStart().length
+        if (indent === 0) {
+            break
+        }
+        if (/^\s*(?:-\s*)?["']?pull_request(?:_target)?["']?:?/u.test(line)) {
+            return true
+        }
+    }
+    return false
 }
 
 /**
@@ -137,22 +180,32 @@ export function evaluateMergifyChecks({ mergify, workflows }) {
     }
 
     const available = new Map()
+    const nonPullRequest = new Map()
     for (const workflow of workflows) {
+        const isPullRequest = hasPullRequestTrigger(workflow.content)
         for (const job of collectWorkflowJobs(workflow.content)) {
-            available.set(job.name, workflow.path)
-            available.set(job.id, workflow.path)
+            if (isPullRequest) {
+                /* 只收显示名：写了 name 的 job 不会以 id 形式出现在 PR 的 check 列表里 */
+                available.set(job.name, workflow.path)
+            } else {
+                nonPullRequest.set(job.name, workflow.path)
+            }
         }
     }
     if (available.size === 0) {
-        errors.push('.github/workflows 没有解析到任何 job；无法校验 mergify 的 check 名，请检查 job 声明是否被改写')
+        errors.push('.github/workflows 没有解析到任何 PR 触发的 job；无法校验 mergify 的 check 名，请检查 job 声明与 `on:` 触发条件是否被改写')
         return errors
     }
 
     const known = [...available.keys()].sort()
     for (const check of checks) {
-        if (!available.has(check.name)) {
-            errors.push(`.github/mergify.yml:${check.line} 引用的 check 名「${check.name}」不是任何 workflow job 的 id 或 name；可用值：${known.join('、')}`)
+        if (available.has(check.name)) {
+            continue
         }
+        const hint = nonPullRequest.has(check.name)
+            ? `（该名字只出现在非 PR 触发的 workflow：${nonPullRequest.get(check.name)}，PR 上不会产生这个 check）`
+            : ''
+        errors.push(`.github/mergify.yml:${check.line} 引用的 check 名「${check.name}」不是任何 PR workflow job 的显示名${hint}；可用值：${known.join('、')}`)
     }
     return errors
 }
