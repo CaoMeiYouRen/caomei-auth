@@ -60,7 +60,7 @@ mockNuxtImport('useLocalePath', () => () => (to: string | { path: string, query?
     const query = Object.entries(to.query ?? {}).map(([key, value]) => `${key}=${String(value)}`).join('&')
     return `/en-US${to.path}${query ? `?${query}` : ''}`
 })
-vi.mock('#build/fetch.mjs', () => ({
+vi.mock('#build/fetch', () => ({
     $fetch: fetchMock,
 }))
 

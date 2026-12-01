@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 const fetchMock = vi.hoisted(() => vi.fn())
-vi.mock('#build/fetch.mjs', () => ({
+vi.mock('#build/fetch', () => ({
     $fetch: fetchMock,
 }))
 

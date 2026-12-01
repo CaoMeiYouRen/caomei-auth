@@ -42,7 +42,7 @@ const {
 
 mockNuxtImport('navigateTo', () => mockNavigateTo)
 
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 vi.mock('caomei-ui', () => ({
     useToast: () => mockUseToast,

@@ -12,7 +12,7 @@ vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-te
 
 // Mock $fetch
 const fetchMock = vi.hoisted(() => vi.fn())
-vi.mock('#build/fetch.mjs', () => ({
+vi.mock('#build/fetch', () => ({
     $fetch: fetchMock,
 }))
 
