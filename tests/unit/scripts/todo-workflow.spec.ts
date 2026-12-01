@@ -47,9 +47,10 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('.github/workflows/test.yml')).toBe(false)
     })
 
-    it('保留 issues 写权限与 actions/checkout 的版本钉定', () => {
+    it('保留 issues 写权限与 actions 的 commit SHA 钉定', () => {
         expect(workflow).toContain('issues: write')
-        expect(workflow).toContain('actions/checkout@v7')
-        expect(workflow).toContain('alstr/todo-to-issue-action@v5')
+        /* 阶段 23 M5：写权限 workflow 必须钉 40 位 SHA，并保留版本注释便于升级核对 */
+        expect(workflow).toMatch(/actions\/checkout@[0-9a-f]{40}\s+# v7/u)
+        expect(workflow).toMatch(/alstr\/todo-to-issue-action@[0-9a-f]{40}\s+# v5/u)
     })
 })

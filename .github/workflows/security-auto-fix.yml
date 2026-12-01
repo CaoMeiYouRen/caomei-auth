@@ -73,7 +73,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       # 前置校验：GH_TOKEN 是唯一能读取 Dependabot alerts 的凭据，且 fine-grained PAT 会过期。
       # 若 token 失效，dependfix 会以 401 结束并产出"0 条告警"的报告（run 40794773689），
@@ -172,7 +172,7 @@ jobs:
         #     该 input 缺省回退 github-token，会复现 run 34728973736 的 403 失败。
         # 仓库 Settings → Secrets 需配置 GH_TOKEN（fine-grained PAT：Contents: Write、
         #   Pull requests: Write、Dependabot alerts: Read）。
-        uses: dependfix/dependfix@v1.2.0
+        uses: dependfix/dependfix@6a28ad0fa07ce3fd4ac439775f33bf4970db0796  # v1.2.0
         with:
           mode: ${{ inputs.mode || (github.event_name == 'schedule' && 'report-only' || 'fix-and-pr') }}
           severity-threshold: ${{ inputs.severity-threshold || 'high' }}

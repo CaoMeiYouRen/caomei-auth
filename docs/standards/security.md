@@ -208,6 +208,16 @@ fine-grained PAT 有有效期，到期后会持续失败，轮换流程：
 2.  **锁定版本 + 锁文件**: 依赖锁定版本并提交锁文件（`pnpm-lock.yaml`）；CI / Dockerfile / 自动化脚本中的工具版本使用不可变版本（tag / SHA），禁止使用浮动标签。
 3.  **外部 skill / agent / MCP 来源核验**: 引入外部 skill、agent 或 MCP server 前，必须核对来源仓库 URL 与维护组织是否为可信主体；警惕伪装成"有用文档 / 技能"诱导信任的投毒模式（TrustFall 教训）。来源不明的资产必须登记到 [外部 Skills 准入清单](./external-skills-intake.md) 并完成来源核验后才能引用（见 [AI 资产治理规范 - 2.2](./ai-governance.md#22-外部同步或平台提供资产)）。
 
+### 5.3 GitHub Actions 供应链钉定 (Actions Pinning)
+
+持有写权限的 workflow 一旦引用可变 tag（`actions/checkout@v7`），上游改写该 tag 就等于获得 `contents: write` / `issues: write` 能力。
+
+-   **钉定口径**：**只要 workflow 授予了任何写权限**（文件级或作业级 `permissions` 含 `*: write`），文件内所有远程 `uses:` 必须钉 40 位 commit SHA，并保留版本注释（至少主版本 `# v7`，能用完整版本 `# v4.8.0` 时优先完整版本）。只读 workflow 保留 tag，不增加维护成本；`uses: ./...` 的本地可复用 workflow 不受约束。
+-   **机检**：`pnpm quality:actions-pinning`（`scripts/quality/check-actions-pinning.mjs`）在 `Test` 任务内执行；判定按文件粒度 fail closed——新增写权限 workflow 会自动进入约束，不需要改脚本白名单。
+-   **未声明 `permissions:` 的 workflow 按写权限处理**（仓库默认权限不可假设只读），守卫会要求显式声明。
+-   **升级路径**：由 Dependabot 的 `github-actions` 生态出 PR（升级 SHA 与注释），人工核对 SHA 与版本注释一致后合入；`test(migration)` 之外的批量升级走独立分支。禁止手工把 SHA 换回 tag 来「省事」。
+-   **例外登记**：确实无法钉定的 action（例如只在只读 job 中使用）不需要例外——约束只作用于写权限文件；若将来必须给写权限文件放行某个可变引用，必须在 `docs/plan/backlog.md` 登记原因与到期复核时间，并由 Review Gate 逐次批准，不得在脚本里加白名单绕过。
+
 ## 6. 终端命令与自动化安全 (CLI & Automation Security)
 
 执行任何自动化脚本或终端操作时，必须遵循以下安全准则：

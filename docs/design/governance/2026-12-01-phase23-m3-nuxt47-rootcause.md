@@ -1,7 +1,7 @@
-# 2026-12-01 阶段 23 M3.1：Nuxt 4.7.0 测试失败根因（进行中）
+# 2026-12-01 阶段 23 M3：Nuxt 4.7.0 测试失败根因与处置结论
 
 > **状态**：M3.1 完成根因定位；M3.2 部分完成（9 个 spec 已迁移）；M3.3 结论为 **PR 转 draft + backlog 登记**（2026-12-01）。
-> **PR**：#754（nuxt 4.6.4 → 4.7.0），13 个测试文件失败、44 处 `FetchError 404` + 39 处断言失败。
+> **PR**：#754（nuxt 4.6.4 → 4.7.0），13 个测试文件失败（其中 9 个随 `#build/fetch` 修复转绿）、44 处 `FetchError 404` + 39 处断言失败。
 
 ## 1. 失败面
 
@@ -10,7 +10,7 @@
 | 文件 | 症状 |
 | :--- | :--- |
 | `tests/unit/composables/admin/use-application-management.spec.ts` 等 9 个 | 真实 `$fetch` 打到测试 Nitro，404 `Cannot find any path matching /api/...`；断言 `fetchMock` 未被调用（0 次） |
-| `tests/unit/components/app-footer.spec.ts`、`tests/unit/components/admin/logs/login-events-panel.spec.ts` 等 | `mockNuxtImport('useI18n')` 未生效，渲染出的链接文案为空 / 原始键 |
+| `tests/unit/components/app-footer.spec.ts`、`tests/unit/components/admin/logs/login-events-panel.spec.ts` 等 | 断言侧的 `NuxtLink` stub 匹配不足（初判为 `mockNuxtImport` 未生效，§3 已证否）；DOM 文案与 href 实际正确 |
 
 ## 2. 根因 A：`$fetch` 的 mock 目标失效（已定位并复现）
 
@@ -20,7 +20,7 @@
   - 原样：`pnpm vitest run tests/unit/composables/admin/use-application-management.spec.ts` → 12 个用例中 10 失败，日志出现 `404 Cannot find any path matching /api/admin/oauth/applications`。
   - 仅把该 spec 的 mock 目标从 `#build/fetch.mjs` 改为 `#build/fetch` → **12/12 通过**（其余代码不动）。
 - **影响面**：`grep -rln "#build/fetch" tests` 命中 9 个 spec。
-- **修复方向（M3.2）**：两条 id 同时 mock（`#build/fetch` 与 `#build/fetch.mjs`），保证 4.6.4 与 4.7.0 都能拦截；或按 Nuxt 版本分支处理。不得改成 `experimental.globalFetch` 之类的产品侧开关来迁就测试。
+- **实际落地（M3.2）**：9 个 spec 直接改为 `vi.mock('#build/fetch')`（PR #754 `c9467de`）。未做「两条 id 同时 mock」：4.6.4 的 auto-import 同样指向 `#build/fetch`（`.nuxt/imports.d.ts` 一致），且该分支本身即 4.7 迁移；4.6.4 兼容性未在该提交上复验，属已知边界。不得改成 `experimental.globalFetch` 之类的产品侧开关来迁就测试。
 
 ## 3. 根因 B：`NuxtLink` stub 解析差异（已推翻「mockNuxtImport 失效」的初判）
 

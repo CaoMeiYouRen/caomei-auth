@@ -15,7 +15,9 @@ M1.1 / M1.2 已作为插队修复先行落地（视觉门禁整体失效，阻�
 - M2.2：`.github/mergify.yml` 增加 `check-success=Visual Regression`、`-draft`、排除 `semver-major`、按依赖名与分支名双条件排除工具链包与 Actions；`dependabot.yml` 只按直接依赖关系新增 `playwright-toolchain` 分组。真实 PR 复核已完成：Dependabot 工具链分组 PR #775 在 31 秒内被 `quality:playwright-image` 拦截，且未匹配自动合并规则（复盘 §8）。
 - M2.3：失败即停与回滚口径写入 [Git 规范 §7.2](../standards/git.md)，并完成一次 revert 演练（零差异 + 可逆，记录见复盘 §7）。
 - M3 阻断说明：M3.2 已将 9 个 spec 的 `$fetch` mock 对齐到 `#build/fetch`（PR #754 `c9467de`，失败文件 13→3），余下 3 个文件属 `NuxtLink` stub 匹配口径，PR 转 draft 并登记 backlog。
-- M3.1：根因 A 已定位并复现（[记录](../design/governance/2026-12-01-phase23-m3-nuxt47-rootcause.md)）：4.7 的 `$fetch` 全局按需安装让 spec 的 `#build/fetch.mjs` mock 失效，改为 `#build/fetch` 后 12/12 通过；根因 B（`mockNuxtImport` 失效）待续。
+- M3.1：根因已定位并复现（[记录](../design/governance/2026-12-01-phase23-m3-nuxt47-rootcause.md)）：4.7 的 `$fetch` 全局按需安装让 spec 的 `#build/fetch.mjs` mock 失效，改为 `#build/fetch` 后 12/12 通过；此前怀疑的「`mockNuxtImport` 失效」已证否，另一种差异是 `NuxtLink` stub 匹配。
+- M5：8 个授予写权限的 workflow（docker / docker-build / docker-publish / docs / release / security-auto-fix / todo / regression-weekly）51 处远程 `uses:` 全部钉 40 位 SHA 并保留版本注释；新增 `pnpm quality:actions-pinning`（文件粒度 fail closed：未声明 `permissions:`、`write-all`、块 / 行内写法、行注释均纳入判定）与 19 条单测，接入 Test 任务；显式只读的 test.yml 保持 tag。
+- M4.2（替代方案）：全量重建因 `patchedDependencies` 与 `^4.1.0` 冲突失败且会带来 5,854 行传递依赖漂移，改为「test-utils 精确锁 4.1.0 + 显式说明 3 处解析收敛」，`--frozen-lockfile` / build / test 复验通过。
 - M4.1：覆盖率差额归因完成（[记录](../design/governance/2026-12-01-phase23-m4-vite-attribution.md)）：−155 条语句全部来自 `*.json`，非 JSON 覆盖无丢失；PR #771 为条件合入，口径改动落地前保持阻塞。
 
 ---
@@ -29,8 +31,8 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 | M1 Playwright 版本联动与事故收口 | 3/3 | 已闭环 | `d6bf0d2`、`374caa5`、`0acefe2`、`003bc8d` | R1 Pass（M1.1–M1.2）／R2 Pass（M1.3） | 3 → 4 commits |
 | M2 Dependabot 自动合并与分组治理 | 3/3 | 已闭环 | `9d4637e`、`2eecaea` | R2 Pass（含 M2 复盘、规则与回滚口径） | 3–4 → 4 commits |
 | M3 Nuxt 4.7.0 升级跟进 | 2/3 | 已阻塞 | `682c253`、PR #754 `c9467de` | 待复审 | 3–4 → 1 文档 |
-| M4 Vite 8.4.0 与锁文件解析对齐 | 1/2 | 进行中 | `682c253` | 待复审 | 2–3 → 1 文档 |
-| M5 GitHub Actions 供应链钉定 | 0/2 | 未开始 | — | — | 2 → ? |
+| M4 Vite 8.4.0 与锁文件解析对齐 | 2/2 | 进行中 | `682c253`、M4.2 见本节 | R1 Reject → R2 待执行（M4.2 为替代方案） | 2–3 → 1 文档 |
+| M5 GitHub Actions 供应链钉定 | 2/2 | 进行中 | 见本节 | R1 Reject → R2 待执行（守卫 fail-open 已修） | 2 → 1 commit |
 | M6 阶段收口 | 0/2 | 未开始 | — | — | 2 → ? |
 
 - **执行顺序**: M1 → M2 → M3 → M4 → M5 → M6。

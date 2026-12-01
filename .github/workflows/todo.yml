@@ -16,9 +16,9 @@ jobs:
     timeout-minutes: 10
     runs-on: "ubuntu-latest"
     steps:
-      - uses: "actions/checkout@v7"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
       - name: "TODO to Issue"
-        uses: "alstr/todo-to-issue-action@v5"
+        uses: alstr/todo-to-issue-action@37bb7b56e58569ef273b60678048030a7f0c261a  # v5
         with:
           # action 用 re.match（从路径开头锚定），只忽略「文档性 TODO」，源码真实待办仍会开单
           # （阶段 21 M4.3 / issue #750）：

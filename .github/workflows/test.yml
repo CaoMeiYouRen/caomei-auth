@@ -27,6 +27,8 @@ jobs:
       - run: pnpm i --frozen-lockfile
       - name: Check Playwright image version
         run: pnpm run quality:playwright-image
+      - name: Check Actions supply-chain pinning
+        run: pnpm run quality:actions-pinning
       - run: pnpm run lint
       - run: pnpm run lint:css
       - run: pnpm run ai:check
