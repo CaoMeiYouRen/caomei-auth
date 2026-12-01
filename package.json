@@ -147,7 +147,7 @@
     "husky": "^9.1.7",
     "jscpd": "^5.4.3",
     "jsonc-eslint-parser": "^3.3.2",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "pkg-types": "^2.4.0",
     "playwright-core": "1.65.0",
     "postcss": "^8.5.34",
