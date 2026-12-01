@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
     evaluateGate,
+    EXCLUDED_SUFFIXES,
     GLOBAL_HARD_FLOOR,
     GLOBAL_METRICS,
+    isExcludedFile,
     loadCoverage,
     MODULE_THRESHOLDS,
     REQUIRED_IN_DENOMINATOR,
@@ -54,6 +56,24 @@ describe('scripts/quality/check-coverage', () => {
         /* 8 条语句里 5 条执行；行覆盖按「文件 + 起始行」去重后 7 行中 4 行覆盖 */
         expect(summary.global.statements).toBe(62.5)
         expect(summary.global.lines).toBe(57.14)
+    })
+
+    it('JSON 模块不进入分母（阶段 24 M1 / D106）', () => {
+        const coverage = fakeCoverage([
+            { path: '/app/pages/a.vue', statements: [1, 0], lines: [10, 11] },
+            { path: '/app/i18n/locales/zh-CN/common.json', statements: [1], lines: [1] },
+            { path: '/app/scripts/quality/coverage-baseline.json', statements: [1], lines: [1] },
+        ])
+
+        const summary = summarizeCoverage(coverage, '/app')
+
+        expect(EXCLUDED_SUFFIXES).toContain('.json')
+        expect(isExcludedFile('i18n/locales/zh-CN/common.json')).toBe(true)
+        expect(isExcludedFile('pages/a.vue')).toBe(false)
+        /* 只剩 Vue 文件的 2 条语句，JSON 的 2 条 100% 覆盖语句既不加分子也不加分母 */
+        expect(summary.files).toEqual(['pages/a.vue'])
+        expect(summary.global.statements).toBe(50)
+        expect(summary.globalCovered.statements).toBe(1)
     })
 
     const requiredFiles = Object.fromEntries(REQUIRED_IN_DENOMINATOR.map((item) => [item.path, { covered: 12, total: 20 }]))

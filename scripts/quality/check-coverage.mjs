@@ -41,6 +41,24 @@ export const REQUIRED_IN_DENOMINATOR = [
 export const TOLERANCE = 0.05
 
 /**
+ * 覆盖率分母排除的后缀（阶段 24 M1 / D106）。
+ *
+ * JSON 不承载可执行逻辑，且 Vite 8.4 起不再为 JSON 模块生成语句计数：同一套用例在
+ * 8.3.8 下为 78.23%，升到 8.4.0 后变成 77.89%，差额全部来自 135 个语言包文件（见
+ * `docs/design/governance/2026-12-01-phase23-m4-vite-attribution.md` §3）。
+ *
+ * `vitest.config.ts` 已在统计侧排除 JSON 模块；这里再按后缀过滤一次，是为了让门禁在
+ * 「配置回退」或「旧版报告未排除」时仍按同一口径判分，避免百分比随工具链版本波动。
+ */
+export const EXCLUDED_SUFFIXES = ['.json']
+
+/** 判断归一化后的相对路径是否不进入覆盖率分母 */
+export function isExcludedFile(normalizedPath) {
+    return EXCLUDED_SUFFIXES.some((suffix) => normalizedPath.endsWith(suffix))
+}
+
+
+/**
  * 全局硬下限（阶段 6 基线，2026-11-17 记录）。
  *
  * 非回归基线（`coverage-baseline.json`）会随分母扩大而更新；硬下限独立存在，
@@ -68,6 +86,9 @@ export function summarizeCoverage(coverageMap, rootDir = '') {
         const normalizedRoot = (rootDir ?? '').replaceAll('\\', '/')
         const relative = normalizedRoot && normalizedFile.startsWith(normalizedRoot) ? normalizedFile.slice(normalizedRoot.length) : normalizedFile
         const normalized = relative.replace(/^\/+/u, '')
+        if (isExcludedFile(normalized)) {
+            continue
+        }
         const statementCounts = Object.values(data.s ?? {})
         const functionCounts = Object.values(data.f ?? {})
         const branchCounts = Object.values(data.b ?? {}).flat()

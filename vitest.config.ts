@@ -28,6 +28,9 @@ export default defineVitestConfig({
                 '**/.nuxt/**',
                 '**/*.d.ts',
                 '**/*.config.ts',
+                /* JSON 不承载可执行逻辑；Vite 8.4 起 JSON 模块不再产生语句计数，
+                 * 计入分母会让工具链升级表现为「覆盖率回落」（阶段 24 M1 / D106）。 */
+                '**/*.json',
                 'tests/**',
                 'coverage/**',
                 'public/**',
