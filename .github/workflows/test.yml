@@ -25,6 +25,8 @@ jobs:
           node-version: "lts/*"
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
+      - name: Check Playwright image version
+        run: pnpm run quality:playwright-image
       - run: pnpm run lint
       - run: pnpm run lint:css
       - run: pnpm run ai:check
@@ -66,6 +68,10 @@ jobs:
   # - 自基线（tests/visual/__screenshots__）是阻断门禁；
   # - 参考态快照（tests/visual/reference）自 P5 起仅作历史证据，CI 不再执行 parity；
   #   自基线是唯一阻断视觉门禁。
+  #
+  # 镜像 tag 必须与 package.json 的 @playwright/test 精确版本一致：
+  # 浏览器修订号由包版本决定，错配会让 browserType.launch 直接失败。
+  # 该约束由 `pnpm quality:playwright-image` 在 test 任务里机检。
   # ===============================================================
   visual:
     name: Visual Regression

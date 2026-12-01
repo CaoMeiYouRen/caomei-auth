@@ -21,6 +21,7 @@
     "i18n:verify": "pnpm lint:i18n && pnpm test:i18n",
     "security:alerts": "node scripts/security/check-alerts.mjs",
     "quality:file-size": "node scripts/quality/check-file-size.mjs",
+    "quality:playwright-image": "node scripts/quality/check-playwright-image.mjs",
     "coverage:check": "node scripts/quality/check-coverage.mjs",
     "docs:anchors": "node scripts/quality/check-doc-anchors.mjs",
     "locale-paths:check": "node scripts/quality/check-locale-paths.mjs",
