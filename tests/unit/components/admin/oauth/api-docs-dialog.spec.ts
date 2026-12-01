@@ -72,7 +72,7 @@ function copyButtons(wrapper: ReturnType<typeof mountDialog>) {
 }
 
 describe('ApiDocsDialog', () => {
-    let originalBaseUrl: unknown
+    let originalBaseUrl = ''
 
     beforeEach(() => {
         toast.success.mockReset()
