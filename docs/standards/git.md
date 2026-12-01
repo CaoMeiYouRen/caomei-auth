@@ -168,8 +168,34 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 - **未通过 Mergify 自动合并的 PR**：按常规 PR 处理——审查、修复，再决定保留 / 关闭 / 合并。
 - **任何来源的 PR 都必须审查**（依赖类 PR 由 CI 门禁替代，见上）：合并前确认作者可信、CI 通过、Review Gate 放行；不可信来源的 PR 只能给出保留或关闭的结论，不得合并。
 - **可信提交者的 PR**：为合并而修正冲突或错误时，仅限简单修改（冲突解决、格式、明显的单点错误）；推送该修复必须符合 [§8](#8-推送策略) 的授权情形或经用户明确指示。涉及逻辑调整或范围变更的复杂修改必须走常规流程（独立分支 + Review Gate）。
-- **合并执行**：合并动作由用户或获授权的定时任务执行，执行前必须满足来源可信、CI 通过、Review Gate 放行三项条件；依赖类 PR 由 Mergify 按 CI 门禁合并，属已授权自动化路径，其审查由 CI 门禁替代。合并到 `master` 与推送 `master` 后果等价（触发镜像发布与部署），授权来源同 §8。Mergify 当前门槛为 `Test` job，视觉回归不参与依赖类 PR 的自动合并判定。
+- **合并执行**：合并动作由用户或获授权的定时任务执行，执行前必须满足来源可信、CI 通过、Review Gate 放行三项条件；依赖类 PR 由 Mergify 按 CI 门禁合并，属已授权自动化路径，其审查由 CI 门禁替代。合并到 `master` 与推送 `master` 后果等价（触发镜像发布与部署），授权来源同 §8。Mergify 的门槛是 `Test` 与 `Visual Regression` 双绿，且按 [§7.1](#71-依赖类-pr-的自动合并分级) 排除工具链 / Actions / 跨 major 升级。
 - **不重复评论**：先查 `gh pr view <n> --json updatedAt,commits,comments`；`updatedAt` 未变、无新提交且上一轮已评估的，不再重复 comment。
+
+### 7.1 依赖类 PR 的自动合并分级
+
+自动合并只承担「CI 能完整证明其正确性」的升级；需要同步非 `package.json` 载体的升级一律人工。
+
+| 类别 | 例子 | 自动合并 | 原因 |
+| :--- | :--- | :--- | :--- |
+| 运行时 / 开发依赖的 patch 与 minor | vue、postcss、twilio、sanitize-html | 是（`Test` + `Visual Regression` 双绿） | 变更面只在包与锁文件，门禁可完整验证 |
+| 工具链版本包 | `@playwright/test`、`playwright-core` | 否 | 版本决定浏览器修订号与镜像 tag，需同批改镜像并在容器内重采基线（测试规范的「视觉回归」条目） |
+| GitHub Actions | `actions/*`、`docker/*` | 否 | workflow 语义、权限与 SHA 钉定需人工确认（阶段 23 M5） |
+| 跨 major 升级 | nuxt、vite、typescript、better-auth、typeorm | 否（规则排除 `semver-major`） | 迁移结论由阶段条目或人工决定，机器人无权决定 |
+
+- 规则形态见 `.github/mergify.yml`：`check-success=Test`、`check-success=Visual Regression`、`-draft`、`-dependabot-update-type~=semver-major`；工具链包用 `dependabot-dependency-name` 与 `head` 双条件排除（分别对应 Dependabot 提交 footer 的依赖名与分支名两个载体，任一变格式仍有一条生效），Actions 用 `head` 前缀排除。
+- 不得把 `Visual Regression` 从条件里删掉或降为可选：它在 PR 阶段确实执行（`needs: [test]`），失败即代表基线或渲染环境被破坏。2026-11-30 的事故正是「跑了但不算数」——两个视觉红灯的依赖 PR 被合并（[复盘](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md)）。
+- 「非 `package.json` 载体缺失」在 PR 阶段由 `pnpm quality:playwright-image` 发现；新增此类载体（镜像、运行时、基线文件）时同批补机检，不靠人工记忆。
+- 分组只覆盖存在直接依赖关系的包（如 `@playwright/test` 与 `playwright-core`），其余依赖保持每包一个 PR。
+
+### 7.2 自动合并后的失败即停与回滚
+
+自动合并把「CI 绿」当作唯一证据；一旦合并后 `master` 变红，按本节止损：
+
+- **谁**：最近一次自动合并的执行者——定时任务 session 或值班维护者。定时任务在下一个巡检窗口（每日 12:00 / 18:00）处理；人工值守时由当班者处理。
+- **多久**：发现后 30 分钟内停止后续自动合并（暂停 Mergify 规则或加阻塞标签），24 小时内完成回滚或修复。期间不推送新的依赖合并。
+- **回滚到什么状态**：`git revert <合并提交>`（依赖 PR 通常为单提交，revert 即撤销该次升级），不改写历史、不 `force push`；同一批次叠加多个 PR 时按逆序逐个 revert，直到回到最后一个「`Test` + `Visual Regression` 双绿」的 `master` 提交。
+- **如何验证恢复**：推送后等该次 `master` 的 `Test` 与 `Visual Regression` 双绿，再做下一个动作；视觉类回退按[测试规范的「视觉回归」条目](../standards/testing.md#5-视觉回归)的三件同版本口径一起回退（包版本 / 锁文件 / 镜像 tag），只退一件会停在 `browserType.launch` 失败态。
+- **演练**：2026-12-01 在 `14affb2` 的临时 worktree 上完成一次「单提交 → revert → 与回滚前零差异 → revert 的 revert 可逆」演练，记录见 [阶段 23 M2 复盘 §7](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md#7-回滚演练2026-12-01)。
 
 ## 8. 推送策略
 

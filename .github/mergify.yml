@@ -1,10 +1,22 @@
 pull_request_rules:
   - name: automatic merge for dependency bot pull requests
     conditions:
+      # 两道门禁都必须绿：Test 覆盖 lint / 类型 / 单测 / 覆盖率，Visual Regression 覆盖 409 条像素基线。
+      # 2026-11-30 事故中视觉任务在 PR 阶段已经失败，旧规则只要求 Test，红灯没有参与判定（阶段 23 M2 复盘）。
       - check-success=Test
+      - check-success=Visual Regression
       # dependabot 与 dependfix 同属可信依赖机器人（dependfix 可能带 app_id 前缀）；PR 必须带 dependencies label 才会进入自动合并
       - author~=^(.+?\+)?(dependabot(|-preview)|dependfix)\[bot\]$
       - label=dependencies
+      - -draft
+      # 大版本升级不自动合并：迁移结论由阶段条目或人工决定，避免一次合入跨 major 的运行时变更
+      - -dependabot-update-type~=semver-major
+      # 工具链版本包不自动合并：版本变更需要同步镜像 tag、运行时与视觉基线等非 package.json 载体。
+      # 双保险：依赖名匹配（不依赖分支命名）+ 分支名匹配（覆盖分组 PR）。
+      - -dependabot-dependency-name~=(?:playwright-core|@playwright/test)
+      - -head~=^dependabot/npm_and_yarn/playwright
+      # GitHub Actions 升级不自动合并：workflow 语义、权限与 SHA 钉定需人工确认（阶段 23 M5 承接）
+      - -head~=^dependabot/github_actions/
     actions:
       merge:
         method: rebase

@@ -7,6 +7,16 @@ updates:
       interval: monthly
       time: "03:00"
       timezone: Asia/Shanghai
+    groups:
+      # 只把存在直接依赖关系的包放进同一分组（playwright-core 是 playwright 的精确同版本依赖）；
+      # 其余依赖保持每包一个 PR，避免把无关升级捆在一起。
+      playwright-toolchain:
+        patterns:
+          - "@playwright/test"
+          - "playwright-core"
+        update-types:
+          - patch
+          - minor
     ignore:
       # TypeORM 0.3.x 线锁定：忽略 1.0+ major 版本，防止 dependabot 自动拆分升级。
       # typeorm 1.0 是含 breaking changes 的跨级 release（0.x → 1.x，跨 7 个 minor），涉及
