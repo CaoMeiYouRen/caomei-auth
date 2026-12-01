@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**无进行中阶段。** 阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（范围与决策见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，里程碑见 [roadmap-phases-22](./archive/roadmap-phases-22.md)，阶段正文见 [todo-archive-phases-22](./archive/todo-archive-phases-22.md)，收口记录见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。下一阶段需从 [backlog](./backlog.md) 候选中选择后再登记。
+> **当前状态**：**进行中：阶段 23「依赖与 CI 供应链治理」**（2026-12-01 登记，范围与决策 D97–D105 见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)）。阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（[里程碑](./archive/roadmap-phases-22.md)、[阶段正文](./archive/todo-archive-phases-22.md)、[收口记录](../design/governance/2026-11-30-phase22-closure.md)）。
 
 ---
 
@@ -226,6 +226,19 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
 
 > 5 大条目 / 12 小条目全部闭环；范围、决策 D89–D96 见 [阶段 22 范围登记](../design/governance/2026-11-30-phase22-registration.md)，交付摘要见 [阶段 22 里程碑](./archive/roadmap-phases-22.md)，收口记录见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)。
 
+## 阶段 23: 依赖与 CI 供应链治理（进行中，2026-12-01 登记）
+
+_目标：把「Dependabot 自动合并 → master 门禁失效」的根因与同类风险一次收口——渲染环境与包版本联动、自动合并分级与失败即停、两个在途依赖 PR 的迁移结论、Actions 供应链钉定、锁文件元数据对齐。_
+
+- **M1 Playwright 版本联动与事故收口**：回退 1.65.0、镜像与包版本联动守卫、升级流程口径（M1.1 / M1.2 已作为插队修复落地）。
+- **M2 Dependabot 自动合并与分组治理**：事故链路复盘、工具链版本包改手动、失败即停与回滚口径。
+- **M3 Nuxt 4.7.0 升级跟进**：`Cannot find any path matching /api/...` 根因定位、迁移修复、PR #754 结论。
+- **M4 Vite 8.4.0 与锁文件解析对齐**：覆盖率差额归因、specifier / peer 元数据重建。
+- **M5 GitHub Actions 供应链钉定**：写权限 job 钉 SHA、升级维护与机检。
+- **M6 阶段收口**：归档、索引、roadmap 与 backlog 清理。
+
+> 6 大条目 / 15 小条目；范围、决策 D97–D105 与证据见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -329,6 +342,9 @@ _目标：把 better-auth 三包升到 1.7.29 并回归认证链路；把阈值�
 阶段 21（2026-11-30 收口）：组件库升级与工程门禁收口
         ▼
 阶段 22（2026-11-30 收口）：依赖升级与可视化质量治理
+        ▼
+阶段 23（进行中，2026-12-01 登记）：依赖与 CI 供应链治理
+        │  Playwright 版本联动 → 自动合并分级 → Nuxt 4.7 跟进 → Vite 8.4 / 锁文件重建 → Actions 钉 SHA → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │

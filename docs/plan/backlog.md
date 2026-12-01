@@ -1,13 +1,13 @@
 # 产品 backlog（待办池）
 
-> **状态**：无进行中阶段。阶段 22「依赖升级与可视化质量治理」已于 2026-11-30 收口（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
+> **状态**：进行中阶段：阶段 23「依赖与 CI 供应链治理」（2026-12-01 登记，见 [阶段 23 范围登记](../design/governance/2026-12-01-phase23-registration.md)）。阶段 22 已于 2026-11-30 收口（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。本表只保留**尚未进入阶段**的候选与未完成项汇总。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
 
 ## 0. 优先级评分视图（当前期）
 
-> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评），季度或状态变化时复评。
+> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 立项时复核，无候选升到首排），季度或状态变化时复评。
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
@@ -19,6 +19,8 @@
 | [OAuth web 客户端 http 回环](#35-移动端与认证可用性) | 2 | 1 | 延后 | 仅本地联调，native + PKCE 可用；需维护者安全取舍 |
 | [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 延后 | 589 行，尚可维护；拆分为 session / password / mfa 三段 |
 | [注册规则多实例缓存](#33-基础设施) | 2 | 1 | 延后 | 仅多实例部署受 30s TTL 影响 |
+| [Playwright / Chromium 升级与基线重采](#32-质量与测试) | 2 | 1 | 延后 | 需同步 409 条基线并逐项归因（2026-12-01 登记） |
+| [阶段外安全整改留痕](#31-安全与合规) | 2 | 1 | 延后 | 8 个整改提交无阶段登记或收口记录（2026-12-01 登记） |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -95,6 +97,7 @@
 - **管理端会话令牌改按会话 ID 撤销**（重要 2 / 紧急 1 · 延后）：管理端日志与用户会话弹窗目前会向前端下发 `sessionToken`（better-auth `listUserSessions` / `revokeUserSession` 契约）。计划改为服务端按会话 ID 查询令牌并撤销，前端不再接触 bearer 凭据；需同步日志页与用户会话弹窗。
 - **微博 `emailVerified` 语义核验**（重要 2 / 紧急 1 · 延后）：`lib/auth/generic-oauth.ts` 目前以 `!!userInfo.email` 作为 `emailVerified`。需确认微博 `users/show` 返回邮箱是否必然经过微博验证；若否，应改为 false 或显式绑定流程，避免同邮箱隐式关联。
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`。`node-forge` 已升至 1.4.3（满足 GHSA-86w9-cpqp-85rv 的 ≥1.4.1），从本条移除。
+- **阶段外安全整改留痕**（重要 2 / 紧急 1 · 延后）：2026-11-30–12-01 的 8 个安全整改提交（`8addaad`–`0d0a6ba`）只更新了 `docs/standards/security.md` 与部署文档，没有阶段登记或收口记录，审计结论与未覆盖边界无法追溯。处理方向：补一份安全整改记录（取证、决策、验证门禁、遗留项），放在 `docs/design/governance/`，不改写历史提交。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 
 ### 3.2 质量与测试
@@ -110,7 +113,7 @@
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **根路径浏览器语言重定向不识别 `zh-Hant` / `zh-HK`**：`Accept-Language: zh-Hant` / `zh-HK` 首次访问根路径时由 `@nuxtjs/i18n` 自身匹配，落到 zh-CN，与 `matchDetectedLocale` 的别名口径不一致（邮件与服务端协商已落到 zh-TW）。处理方向：接受并写入口径，或补 `zh-HK` / `zh-MO` 别名并评估自定义探测回调。
 - **Admin OAuth 对话框单元测试**（2026-11-30 阶段 22 M3 登记）：`components/admin/oauth/create-application-dialog.vue` 语句覆盖 1/91（1.1%）、`api-docs-dialog.vue` 12/57、`application-secret-dialog.vue` 8/31，三者仅被 `pages/admin/oauth/applications.vue` 静态 import 而以低覆盖进入分母，把全局摊薄 1.29 个点。处理方向：按对话框补组件测试（打开 / 校验 / 提交 / 关闭），并评估能否把 `coverage-baseline.json` 的百分比回升；不通过 `vi.mock` 切断 import 的方式回避。
-- **锁文件 specifier / peer 元数据对齐**（2026-11-30 阶段 22 M1.1 登记）：三包 `packages:` 段的 `peerDependencies` 元数据与上游 manifest 不一致：`better-call` 记为旧范围 `^1.0.18`（manifest 为 `~1.4.5`），`better-auth` 记为 `~1.7.29`（比 manifest 的 `^1.7.29` 更窄）；两者都不影响当前解析，与 registry manifest / `node_modules` 实际值（`better-auth: ^1.7.29`、`better-call: ~1.4.5`）不符；`pnpm-workspace.yaml` 的 override 已随阶段 22 M1.1 收敛为 `~1.7.29`。当前解析结果满足真实 peer 范围，`--frozen-lockfile` 与 `--fix-lockfile` 均判为 up to date，不阻塞交付；`vite` / `zod` / `postcss` / `file-type` / `mjml` 存在同类历史漂移。处理方向：在无并发分支的窗口删除并重建锁文件，比对 specifier 与 peer 元数据，确认包体 / 测试 / 安装时间无回归后单独提交。
+- **Playwright / Chromium 升级与视觉基线重采**（重要 2 / 紧急 1 · 延后）（2026-12-01 阶段 23 M1 登记）：`@playwright/test` 1.65.1 绑定 chromium 1255（159.0.8154.6），当前基线在 1.65.0 / chromium 1254（158.0.8127.18）下采集；升级需要同步 409 条基线并逐项归因，否则会把真实回归写成基线。处理方向：单独开窗口在容器内升级镜像 + 全量重采，配合阶段 22 的预算分级与允许清单确认漂移面，再决定是否升级。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
 - **Admin 对话框视觉矩阵未覆盖内部滚动区**：视觉层只截整页首屏，SSO 创建对话框（900px 宽、内部滚动）的 OIDC / SAML / 属性映射配置段落在首屏之外，M7 迁移后自基线无像素变化，只能靠定向 Playwright 验收。处理方向：在矩阵中为长表单补充「滚动到指定分段后再截图」的交互态，或明确接受并写入口径。
 - **caomei-ui FormItem 的必填语义与 label 可点击聚焦**：`CaomeiFormItem` 的 `required` 只渲染 `aria-hidden` 的 `*`，不向控件注入 `required` / `aria-required`；label 是 `<span aria-labelledby>`，点击标签不再聚焦输入框。M2 / M5 / M7 均沿用该约定，属于库级能力缺口。处理方向：向上游提能力需求（或由 FormItem 透传 `required` 语义），在上游补齐后统一评估。
@@ -127,7 +130,6 @@
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
 - **Nx / Turborepo 调研**：评估分模块构建的可行性，提升超大项目构建速度。
-- **GitHub Actions 供应链钉定**（重要 2 / 紧急 1 · 延后）（2026-11-30 巡检登记）：`.github/workflows/todo.yml` 等持有写权限的 job 使用可变 major tag（如 `alstr/todo-to-issue-action@v5`、`actions/checkout@v7`），上游改写 tag 即可获得 `issues: write` 能力。建议将持有写权限的 action 统一钉到 commit SHA，并保留真实版本号注释；需评估全仓 workflow 的升级维护成本后统一切换。
 
 ### 3.4 UI 与主题
 
@@ -165,7 +167,17 @@
 
 阶段 21 收口后，上述候选按 [规划规范](./../standards/planning.md) 重新评估；当前待办见 [todo.md](./todo.md)。
 
-**2026-11-30 收口（阶段 22）**：better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选已随阶段 22 交付并移出候选池（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。当前剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存、Admin OAuth 对话框单元测试、锁文件 peer 元数据对齐、2FA / captcha 视觉覆盖条件。
+**2026-11-30 收口（阶段 22）**：better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选已随阶段 22 交付并移出候选池（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。当前剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存、Admin OAuth 对话框单元测试、2FA / captcha 视觉覆盖条件。
+
+**2026-12-01 立项（阶段 23）**：master 视觉门禁因 Dependabot 自动合并 `@playwright/test` 1.65.1 而整体失效（镜像停在 chromium 1254），把「依赖与 CI 供应链治理」的紧急度拉到 4。用户选择方案 A 并说明「A+B+C 全做，分期推进」，据此登记**阶段 23**（依赖与 CI 供应链治理），上收两条候选：GitHub Actions 供应链钉定（§3.3）、锁文件 specifier / peer 元数据对齐（§3.2），并新增 §3.2「Playwright / Chromium 升级与基线重采」与 §3.1「阶段外安全整改留痕」两条延后候选。
+
+后续阶段顺序（未授权，只记录顺序与边界）：
+
+1. 阶段 23：依赖与 CI 供应链治理（进行中）。
+2. 阶段 24：测试与视觉覆盖补位——Admin OAuth 三对话框组件测试、长表单内部滚动区视觉、改绑确认页基线、2FA / captcha 视觉条件、覆盖率摊薄回收。
+3. 阶段 25：安全凭据与会话收敛——会话令牌按会话 ID 撤销、微博 `emailVerified` 语义核验、OAuth web http 回环部署开关、注册规则多实例缓存。
+
+阶段 24 / 25 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
 
 ---
 
