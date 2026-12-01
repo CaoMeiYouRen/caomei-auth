@@ -20,6 +20,15 @@ export const VISUAL_ADMIN_SESSION_TOKEN = 'visual-admin-session-token'
 /** 视觉服务固定管理员账号（仅用于展示与断言，登录走预置会话）。 */
 export const VISUAL_ADMIN_EMAIL = 'visual-admin@example.com'
 
+/**
+ * 改绑确认页固定请求 ID（阶段 24 M5.3）。
+ *
+ * 请求窗口只有 10 分钟（`CHANNEL_CHANGE_EXPIRES_IN_MS`），因此 `createdAt` 必须贴着锚点，
+ * 否则页面渲染的是「已过期」分支。视觉层时钟固定在锚点，窗口判定因此确定。
+ * 归属 `visual-user-11`（无任何视觉用例登录该账号），不会污染 `/security` 的改绑卡片。
+ */
+export const VISUAL_CHANNEL_CHANGE_REQUEST_ID = 'visual-channel-change-pending'
+
 const DAY = 86_400_000
 const HOUR = 3_600_000
 
@@ -229,6 +238,30 @@ function buildLoginEvents(anchor) {
     })
 }
 
+/**
+ * 改绑确认请求夹具（阶段 24 M5.3）。
+ *
+ * `createdAt` 取锚点前 2 分钟：页面判定 `pending` 的依据是「创建后 10 分钟内」，
+ * 时钟已被视觉插件固定在锚点，因此结果确定。
+ */
+function buildChannelChangeRequests(anchor) {
+    return [
+        {
+            id: VISUAL_CHANNEL_CHANGE_REQUEST_ID,
+            createdAt: new Date(anchor.getTime() - 2 * 60 * 1000),
+            userId: 'visual-user-11',
+            channel: 'email',
+            newValue: 'xuna.new@example.com',
+            codeHash: 'a'.repeat(64),
+            status: 'pending',
+            source: 'admin',
+            requestedBy: 'visual-user-admin',
+            reason: 'HR 系统同步的新企业邮箱',
+            expiresAt: new Date(anchor.getTime() + 5 * DAY),
+        },
+    ]
+}
+
 function buildSsoProviders(anchor, adminUserId) {
     const oidcConfig = {
         clientId: 'visual-oidc-client',
@@ -294,6 +327,7 @@ export function seedVisualDatabase(db, options = {}) {
     const ssoProviders = buildSsoProviders(anchor, 'visual-user-admin')
     const loginEvents = buildLoginEvents(anchor)
     const trustedDevices = buildTrustedDevices(anchor)
+    const channelChanges = buildChannelChangeRequests(anchor)
 
     const insertUser = db.prepare(`
         INSERT INTO caomei_auth_user
@@ -339,8 +373,16 @@ export function seedVisualDatabase(db, options = {}) {
             (@id, @createdAt, @createdAt, @userId, @identifier, @userAgent, @ip, @expiresAt, @lastUsedAt)
     `)
 
-    const insertLoginEvent = db.prepare(`
-        INSERT INTO caomei_auth_login_event
+    const insertChannelChange = db.prepare(`
+        INSERT INTO caomei_auth_channel_change_request
+            (id, created_at, updated_at, user_id, channel, new_value, code_hash, status, source,
+             attempts, requested_by, reason, expires_at, scheduled_at, cancelled_at, proof_factor, confirmed_at)
+        VALUES
+            (@id, @createdAt, @createdAt, @userId, @channel, @newValue, @codeHash, @status, @source,
+             0, @requestedBy, @reason, @expiresAt, NULL, NULL, NULL, NULL)
+    `)
+
+    const insertLoginEvent = db.prepare(`        INSERT INTO caomei_auth_login_event
             (id, created_at, updated_at, type, result, channel, user_id, ip, user_agent, metadata)
         VALUES
             (@id, @createdAt, @updatedAt, @type, @result, @channel, @userId, @ip, @userAgent, NULL)
@@ -415,6 +457,22 @@ export function seedVisualDatabase(db, options = {}) {
             })
         }
 
+        for (const request of channelChanges) {
+            insertChannelChange.run({
+                id: request.id,
+                createdAt: toSqliteDate(request.createdAt),
+                userId: request.userId,
+                channel: request.channel,
+                newValue: request.newValue,
+                codeHash: request.codeHash,
+                status: request.status,
+                source: request.source,
+                requestedBy: request.requestedBy,
+                reason: request.reason,
+                expiresAt: toSqliteDate(request.expiresAt),
+            })
+        }
+
         for (const client of FIXTURE_APPLICATIONS) {
             insertClient.run({
                 id: client.id,
@@ -460,5 +518,6 @@ export function seedVisualDatabase(db, options = {}) {
         applications: FIXTURE_APPLICATIONS.length,
         ssoProviders: ssoProviders.length,
         trustedDevices: trustedDevices.length,
+        channelChanges: channelChanges.length,
     }
 }

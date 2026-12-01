@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test'
-import { visualBaseURL, visualSessionHeaders } from './config'
+import { makeSignature } from 'better-auth/crypto'
+import { visualAuthSecret, visualBaseURL, visualSessionHeaders } from './config'
 
 /**
  * 视觉层固定账号：空库每次重建，首个用例注册，后续用例登录。
@@ -28,4 +29,22 @@ export async function ensureVisualUserSession(page: Page): Promise<void> {
         headers: visualSessionHeaders,
     })
     expect(signIn.ok(), '视觉账号登录失败').toBeTruthy()
+}
+
+/** 夹具普通用户会话 token（`visual-session-token-11` 属 `visual-user-11`）。 */
+export const VISUAL_FIXTURE_SESSION_TOKEN = 'visual-session-token-11'
+
+/**
+ * 预置普通用户会话：直接按 better-auth 规则给夹具会话签名，不新增 session / 登录事件行。
+ *
+ * 用于登录后才可访问、但页面本身不读会话的页面（如 `/channel-change/[id]`）：
+ * 走真实登录会在库中追加会话与 `sign_in_success` 事件，让 Admin 日志页基线随用例顺序漂移。
+ */
+export async function useVisualFixtureSession(page: Page): Promise<void> {
+    const signature = await makeSignature(VISUAL_FIXTURE_SESSION_TOKEN, visualAuthSecret)
+    await page.context().addCookies([{
+        name: 'better-auth.session_token',
+        value: `${VISUAL_FIXTURE_SESSION_TOKEN}.${signature}`,
+        url: visualBaseURL,
+    }])
 }
