@@ -43,3 +43,8 @@
 - 2FA 绑定改用 `CaomeiQRCode`：`size=200`、`margin=4`（静区从组件默认 2 提到 4）、`level=M`，直接传 otpauth URI，移除 `qrCodeUrl` 数据流。
 - 绑定区块高度由 498px 增至 529px（二维码尺寸与容器边框调整），四组基线差异 4%–12%，其余步骤文案与布局未变。
 - 迁移后 `pnpm test:visual --grep "2FA 绑定二维码基线"` 4/4 通过。
+
+## 5. M3.2 依赖清理
+
+- 移除 `qrcode`、`@types/qrcode` 直接依赖与 `utils/shared/qrcode.ts`；`pnpm why qrcode` 仅剩 caomei-ui 与 vitepress 的传递依赖。
+- 源码中不再出现 `from 'qrcode'` / `generateQRCode`；`typecheck`、`build`、`migration:check-imports`、`migration:check-budget` 均通过。
