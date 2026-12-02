@@ -72,6 +72,40 @@ export function isSafeRedirectUrl(value: string): boolean {
     }
 }
 
+/** 回环主机名：仅用于显式开启的 OAuth 开发回环开关 */
+const LOOPBACK_REDIRECT_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]'])
+
+/**
+ * 是否为纯 HTTP 回环地址（阶段 25 M3.2）。
+ *
+ * 只放行 `http://localhost[:port]` / `127.0.0.1` / `[::1]`，且拒绝带凭据的 URL；
+ * 非回环 http 地址与任何 https 地址都不由此判断放行（https 另有默认策略）。
+ */
+export function isLoopbackRedirectUrl(url: URL): boolean {
+    if (url.protocol !== 'http:') {
+        return false
+    }
+    if (url.username !== '' || url.password !== '') {
+        return false
+    }
+    return LOOPBACK_REDIRECT_HOSTNAMES.has(url.hostname.toLowerCase())
+}
+
+/**
+ * 拆分历史「逗号 / 换行 / 空白分隔」的多地址输入（阶段 25 M3.1）。
+ *
+ * 只把「逗号后紧跟 URI scheme」视为分隔符：query 内的合法逗号
+ * （如 `https://a.example/cb?ids=1,2`）必须保留在同一个地址里，
+ * 否则会被切断成两个非法地址。
+ */
+export function splitRedirectUriInput(value: string): string[] {
+    return value
+        .split(/\s+|[,，](?=\s*[a-zA-Z][a-zA-Z0-9+.-]*:)/u)
+        .map((item) => item.trim())
+        /* 只剩分隔符的 token（如 `" , ,"`）不是地址，避免空串绕过非空校验 */
+        .filter((item) => item !== '' && !/^[,，]+$/u.test(item))
+}
+
 export function validateUrl(url: string): boolean {
     return isURL(url, {
         protocols: ['http', 'https'], // 只允许 http 和 https 协议

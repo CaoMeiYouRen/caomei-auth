@@ -35,6 +35,17 @@ afterEach(() => {
 })
 
 describe('utils/env derived values', () => {
+    it('OAuth 开发回环开关默认关闭，仅显式 true 开启', async () => {
+        const defaults = await loadEnvModule()
+        expect(defaults.OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI).toBe(false)
+
+        const explicit = await loadEnvModule({ processEnv: { OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI: 'true' } })
+        expect(explicit.OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI).toBe(true)
+
+        const other = await loadEnvModule({ processEnv: { OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI: '1' } })
+        expect(other.OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI).toBe(false)
+    })
+
     it('prefers process environment variables for public auth base url', async () => {
         const envModule = await loadEnvModule({
             processEnv: {

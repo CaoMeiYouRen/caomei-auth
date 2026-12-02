@@ -23,7 +23,7 @@ import { ENABLED_LOCALE_CODES, type LocaleCode } from '@/i18n/config/locale-regi
 import { typeormAdapter } from '@/server/database/typeorm-adapter'
 import { snowflake } from '@/server/utils/snowflake'
 import { dataSource } from '@/server/database'
-import { usernameValidator, validatePhone } from '@/utils/shared/validate'
+import { usernameValidator, validatePhone, isLoopbackRedirectUrl } from '@/utils/shared/validate'
 import { sendPhoneOtp } from '@/server/utils/sms/index'
 import { isUserAdmin } from '@/server/utils/admin-role-sync'
 import { secondaryStorage } from '@/server/database/storage'
@@ -55,6 +55,7 @@ import {
     APP_NAME,
     EMAIL_REQUIRE_VERIFICATION,
     TRUSTED_PROXIES,
+    OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI,
 } from '@/utils/shared/env'
 import type { User } from '@/server/entities/user'
 import { getTempEmail, getTempName } from '@/server/utils/auth-generators'
@@ -437,6 +438,11 @@ function createAuthInstance() {
                 // 关闭后 `registration_endpoint` 不再出现在 Discovery 元数据中。
                 // 纵深防御见 server/middleware/2-auth.ts 与 utils/shared/auth-paths.ts（GHSA-2r7m-492j-p8xm）。
                 allowDynamicClientRegistration: false,
+                // 开发回环开关（阶段 25 D115）：默认关闭；开启后只放行 localhost / 127.0.0.1 的 http 回调，
+                // 其余纯 HTTP 地址仍由上游默认策略拒绝。
+                ...(OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI
+                    ? { allowInsecureRedirectUri: (url: URL) => isLoopbackRedirectUrl(url) }
+                    : {}),
                 // 纵深防御：即使 disabledPaths 被误删，客户端管理也只允许管理员操作。
                 // 上游默认在未配置该回调时放行任意登录会话（含匿名会话）。
                 clientPrivileges: ({ user }) => Boolean(user && isUserAdmin(user as { role?: string | null }, user.id)),

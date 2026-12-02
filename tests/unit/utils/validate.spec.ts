@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isSafeRedirectUrl, sanitizeHttpUrl, validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
+import { isLoopbackRedirectUrl, isSafeRedirectUrl, sanitizeHttpUrl, splitRedirectUriInput, validateEmail, validatePhone, validateUrl, validateUsername, usernameValidator, nicknameValidator } from '@/utils/shared/validate'
 
 describe('utils/validate', () => {
     describe('validateEmail', () => {
@@ -74,6 +74,50 @@ describe('utils/validate', () => {
             expect(sanitizeHttpUrl('//evil.example/logo.png')).toBeUndefined()
             expect(sanitizeHttpUrl('javascript:alert(1)')).toBeUndefined()
             expect(sanitizeHttpUrl('data:image/svg+xml,<svg/>')).toBeUndefined()
+        })
+    })
+
+    describe('isLoopbackRedirectUrl', () => {
+        it('只放行 http 回环主机', () => {
+            expect(isLoopbackRedirectUrl(new URL('http://localhost:3000/cb'))).toBe(true)
+            expect(isLoopbackRedirectUrl(new URL('http://127.0.0.1:3000/cb'))).toBe(true)
+            expect(isLoopbackRedirectUrl(new URL('http://[::1]:3000/cb'))).toBe(true)
+        })
+
+        it('拒绝非回环主机、https 与带凭据的地址', () => {
+            expect(isLoopbackRedirectUrl(new URL('http://192.168.1.50:8000/cb'))).toBe(false)
+            expect(isLoopbackRedirectUrl(new URL('https://localhost:3000/cb'))).toBe(false)
+            expect(isLoopbackRedirectUrl(new URL('http://user:pass@localhost:3000/cb'))).toBe(false)
+        })
+    })
+
+    describe('splitRedirectUriInput', () => {
+        it('保留 query 内的合法逗号', () => {
+            expect(splitRedirectUriInput('https://a.example/cb?ids=1,2')).toEqual(['https://a.example/cb?ids=1,2'])
+            expect(splitRedirectUriInput('https://a.example/cb?ids=1,2 https://b.example/cb')).toEqual([
+                'https://a.example/cb?ids=1,2',
+                'https://b.example/cb',
+            ])
+        })
+
+        it('按逗号 / 换行拆分多个地址', () => {
+            expect(splitRedirectUriInput('https://a.example/cb,https://b.example/cb')).toEqual([
+                'https://a.example/cb',
+                'https://b.example/cb',
+            ])
+            expect(splitRedirectUriInput('https://a.example/cb, https://b.example/cb')).toEqual([
+                'https://a.example/cb',
+                'https://b.example/cb',
+            ])
+            expect(splitRedirectUriInput('https://a.example/cb\nhttps://b.example/cb')).toEqual([
+                'https://a.example/cb',
+                'https://b.example/cb',
+            ])
+        })
+
+        it('空串与纯分隔符得到空列表', () => {
+            expect(splitRedirectUriInput('')).toEqual([])
+            expect(splitRedirectUriInput(' , ,\n')).toEqual([])
         })
     })
 

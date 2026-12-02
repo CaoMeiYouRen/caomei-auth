@@ -54,8 +54,10 @@ export const GENERIC_OAUTH_CONFIG: GenericOAuthConfig[] = [
                 name: userInfo.screen_name || `微博用户-${generateRandomString(8)}`,
                 // 使用大图头像地址
                 image: userInfo.avatar_large || null,
-                // 由于微博接口未返回邮箱验证状态，默认设为 false，若有 email 则假设已验证
-                emailVerified: !!userInfo.email,
+                // 微博 users/show 不返回邮箱验证标记：官方字段表（zh/en）无 email / email_verified，
+                // 邮箱来自需单独申请的高级权限，且同样不带验证状态（阶段 25 M3.3 / D116）。
+                // 「有邮箱」不等于「已验证」，因此固定 false，避免未验证邮箱触发同邮箱隐式关联。
+                emailVerified: false,
                 // 使用用户注册时间作为 createdAt
                 createdAt: new Date(userInfo.created_at),
                 // 由于微博接口未提供用户更新时间，设为当前时间

@@ -35,6 +35,13 @@ export const AUTH_SEND_IP_DAILY_LIMIT = Number(process.env.AUTH_SEND_IP_DAILY_LI
 // 应用名称
 export const APP_NAME = process.env.NUXT_PUBLIC_APP_NAME || import.meta.env.NUXT_PUBLIC_APP_NAME || '草梅Auth'
 
+/**
+ * OAuth 开发回环开关（阶段 25 D115 / M3.2）：默认关闭。
+ *
+ * 开启后仅放行 `http://localhost[:port]` / `127.0.0.1` / `[::1]` 的 web 回调，
+ * 供本地联调；纯 HTTP 会暴露授权码，生产部署必须保持关闭。
+ */
+export const OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI = process.env.OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI === 'true'
 // 是否写入日志到文件
 export const LOGFILES = process.env.LOGFILES === 'true'
 // 日志等级

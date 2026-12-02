@@ -56,7 +56,13 @@ EMAIL_PASS=your-app-password
 EMAIL_SECURE=false
 EMAIL_FROM="Your Name <your-email@gmail.com>"
 EMAIL_EXPIRES_IN=300
+
+# OAuth 本地联调（可选，默认关闭）
+# 开启后仅放行 http://localhost[:port] / 127.0.0.1 / [::1] 的 web 回调；生产必须保持 false
+OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI=false
 ```
+
+> `OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI=true` 只用于本地联调：纯 HTTP 回调会把授权码暴露给链路中的任意节点，非回环地址即使开启也会被拒绝。
 
 ### 3. 数据库初始化
 

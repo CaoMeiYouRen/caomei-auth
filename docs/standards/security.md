@@ -43,7 +43,7 @@
 -   **`trustEmailVerified` 使用前提**: 仅当用户无法自助注册 SSO 提供商（上述管理端点全部关闭）时才可开启；若重新开放注册，必须同时改为 `false`，或启用 `domainVerification` 并在 `SSOProvider` 实体中持久化 `domainVerified`（当前实体尚未包含该字段，启用前需先补列）。
 -   **OAuth 客户端仅限管理端维护**: `@better-auth/oauth-provider` 的 `/oauth2/register` 通过 `allowDynamicClientRegistration: false` 关闭（返回 `403 access_denied`）；`/oauth2/create-client`、`/oauth2/get-client`、`/oauth2/get-clients`、`/oauth2/update-client`、`/oauth2/delete-client`、`/oauth2/client/rotate-secret` 通过 `AUTH_DISABLED_PATHS`（`utils/shared/auth-disabled-paths.ts`）关闭（返回 404）。这些端点都不校验管理员身份：`create-client` 任意会话可调用，其余仅按 `userId` 做归属校验。`lib/auth.ts` 同时配置管理员 `clientPrivileges` 作为纵深防御。应用统一通过 `/api/admin/oauth/applications` 创建（GHSA-2r7m-492j-p8xm）。
 -   **PKCE 默认开启（阶段 19 D69 / D70）**: 管理端创建 / 编辑应用时可设置 `requirePKCE`，新建机密客户端缺省为 `true`（与上游 1.7 的 `requirePKCE ?? true` 一致）；公开客户端（`token_endpoint_auth_method: none`）与申请 `offline_access` 的请求由上游无条件强制 PKCE，不受该开关影响。存量客户端不回溯改写，`PUT` 只在显式传值时更新该字段；关闭 PKCE 仅用于兼容旧接入方，需在接入说明中标注风险。字段经 `oauthApplicationSchema.require_pkce`（`utils/shared/schemas.ts`）校验，视图由 `toAdminOAuthClientView` 返回 `requirePkce`。
--   **本地回环与 `allowInsecureRedirectUri`（阶段 20 D77）**: better-auth 1.7.20 拒绝 `web` 类型客户端使用 `http` 回环回调，本地联调改用 `native` + PKCE 或受信 https 域名（见 [本地 HTTPS 联调](../deployment/local-https.md)）。`allowInsecureRedirectUri` 是部署级开关，一旦随配置进入生产会让所有客户端可使用不安全回调，因此**默认关闭**；是否在开发环境启用须由维护者单独评估并记录，不在阶段内默认开启。
+-   **本地回环与 `allowInsecureRedirectUri`（阶段 20 D77 / 阶段 25 D115）**: better-auth 1.7.20 起拒绝 `web` 类型客户端使用 `http` 回环回调。阶段 25 M3.2 起由 `OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI` 显式开启，默认关闭；开启后回调只放行 `http://localhost[:port]` / `127.0.0.1` / `[::1]` 且拒绝带凭据的 URL（`isLoopbackRedirectUrl`），非回环 http 仍被上游策略拒绝。纯 HTTP 会暴露授权码，生产部署必须保持关闭；不开启时仍按 [本地 HTTPS 联调](../deployment/local-https.md) 使用 `native` + PKCE 或受信 https 域名。
 
 ### 1.2 路径鉴权与归一化 (Path-based Authorization)
 
@@ -86,7 +86,7 @@
 -   **禁止字段**: 事件与可信设备不得落密码、验证码、令牌、备份码 / 恢复码；`metadata` 只接受白名单键与标量值，读取时再过滤一次。值级脱敏覆盖邮箱与令牌形态，手机号依赖白名单键与写入方约束（自由文本尚未做值级手机号脱敏）。
 -   **保留与导出**: 登录事件默认保留 90 天（`LOGIN_EVENT_RETENTION_DAYS`，1–3650），管理端统计查询按进程内 1 小时节流惰性清理，不引入常驻调度器；不提供 CSV / JSON 导出，不做风险评分与异地告警。
 -   **D14 边界**: 启用 2FA 前的既有会话不回溯；只有主动撤销或重新登录后才按当前 2FA 策略重新校验。
--   **审计**: `trustedDevice.create` / `trustedDevice.revoke` / `session.revokeAll` 与 `twoFactor.challenge` / `twoFactor.verify` 统一走 `logger.audit`，只记录标识与结果，不记录凭据。
+-   **审计**: `trustedDevice.create` / `trustedDevice.revoke` / `session.revokeAll` / `session.revoke` 与 `twoFactor.challenge` / `twoFactor.verify` 统一走 `logger.audit`，只记录标识与结果，不记录凭据。
 
 ## 2. 数据安全 (Data Security)
 

@@ -6,7 +6,7 @@ import {
     nicknameSchema,
     passwordSchema,
 } from './validators'
-import { isSafeRedirectUrl, validateEmail, validateUrl } from './validate'
+import { isSafeRedirectUrl, splitRedirectUriInput, validateEmail, validateUrl } from './validate'
 
 // ========== 登录表单 Schemas ==========
 
@@ -161,10 +161,18 @@ const redirectUriSchema = z.string().min(1).refine(isSafeRedirectUrl, {
     message: 'validation.redirectUrlInvalid',
 })
 
-/** 兼容「逗号分隔字符串」与「字符串数组」两种历史输入 */
+/**
+ * 兼容「逗号 / 换行分隔字符串」与「字符串数组」两种历史输入。
+ *
+ * 字符串分支按 `splitRedirectUriInput` 解析：query 内的合法逗号保留，
+ * 空串解析为空列表后必须失败（阶段 25 M3.1）。
+ */
 const redirectUriValueSchema = z.union([
     z.array(redirectUriSchema),
-    z.string().refine((value) => value.split(',').map((item) => item.trim()).filter(Boolean).every((item) => isSafeRedirectUrl(item)), {
+    z.string().refine((value) => {
+        const uris = splitRedirectUriInput(value)
+        return uris.length > 0 && uris.every((item) => isSafeRedirectUrl(item))
+    }, {
         message: 'validation.redirectUrlInvalid',
     }),
 ])
