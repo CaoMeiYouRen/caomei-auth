@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**进行中：阶段 26「caomei-ui 高级组件替换与依赖收敛」**（2026-12-02 立项，[范围登记](../design/governance/2026-12-02-phase26-registration.md)）。阶段 25「安全凭据与 OAuth 边界收口」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-25.md)、[阶段正文](./archive/todo-archive-phases-25.md)、[收口记录](../design/governance/2026-12-02-phase25-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**无进行中的阶段**。阶段 26「caomei-ui 高级组件替换与依赖收敛」已于 2026-12-03 本地收口（[里程碑](./archive/roadmap-phases-26.md)、[阶段正文](./archive/todo-archive-phases-26.md)、[收口记录](../design/governance/2026-12-03-phase26-closure.md)）；阶段 25 于 2026-12-02 收口（[里程碑](./archive/roadmap-phases-25.md)、[阶段正文](./archive/todo-archive-phases-25.md)）。下一阶段需按 [规划规范](../standards/planning.md) 由用户确认登记；后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -264,7 +264,7 @@ _目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从�
 
 > 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)；里程碑见 [roadmap-phases-25](./archive/roadmap-phases-25.md)，收口记录见 [2026-12-02-phase25-closure](../design/governance/2026-12-02-phase25-closure.md)。
 
-## 阶段 26: caomei-ui 高级组件替换与依赖收敛（2026-12-02 立项，进行中）
+## 阶段 26: caomei-ui 高级组件替换与依赖收敛（已闭环，2026-12-03）
 
 _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `CaomeiQRCode`，先建可复算视觉基线，再移除 `chart.js` / `qrcode` 直接依赖并收敛包体。_
 
@@ -273,7 +273,7 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
 - **M3 二维码迁移与依赖清理**：`CaomeiQRCode` 替换、依赖与工具函数清理、扫码可用性。
 - **M4 阶段收口**：依赖守卫、文档同步、归档与收口记录。
 
-> 4 大条目 / 10 小条目；范围、决策 D120–D124 与证据见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)。
+> 4 大条目 / 10 小条目；范围、决策 D120–D124 与证据见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)；里程碑见 [roadmap-phases-26](./archive/roadmap-phases-26.md)，收口记录见 [2026-12-03-phase26-closure](../design/governance/2026-12-03-phase26-closure.md)。
 
 ## 后续方向（未授权）
 
@@ -385,7 +385,7 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
         │  覆盖率口径 → Nuxt 4.7 收尾 → Vite 8.4 → Playwright 升级与基线重采 → 覆盖补位 → 治理收口
         ▼
 阶段 25（2026-12-02 收口）：安全凭据与 OAuth 边界收口
-阶段 26（进行中，2026-12-02 登记）：caomei-ui 高级组件替换与依赖收敛
+阶段 26（2026-12-03 收口）：caomei-ui 高级组件替换与依赖收敛
         │  会话凭据 → fragment 数据卫生 → OAuth 校验与登录语义 → 依赖告警 → 整改留痕与收口
         ▼
 阶段 26（未授权）：caomei-ui 高级组件替换（图表 / 二维码，先建视觉基线）

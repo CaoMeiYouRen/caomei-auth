@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：进行中阶段：阶段 26「caomei-ui 高级组件替换与依赖收敛」（[范围登记](../design/governance/2026-12-02-phase26-registration.md)，2026-12-02 立项）。阶段 25 已于 2026-12-02 收口（[收口记录](../design/governance/2026-12-02-phase25-closure.md)）。
+> **状态**：无进行中阶段。阶段 26「caomei-ui 高级组件替换与依赖收敛」已于 2026-12-03 收口（[收口记录](../design/governance/2026-12-03-phase26-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---

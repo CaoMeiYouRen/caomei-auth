@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 26 | caomei-ui 高级组件替换与依赖收敛 | [todo-archive-phases-26.md](./archive/todo-archive-phases-26.md) | 2026-12-03 |
 | 25 | 安全凭据与 OAuth 边界收口 | [todo-archive-phases-25.md](./archive/todo-archive-phases-25.md) | 2026-12-02 |
 | 24 | 依赖收敛、Nuxt 4.7 迁移与覆盖补位 | [todo-archive-phases-24.md](./archive/todo-archive-phases-24.md) | 2026-12-02 |
 | 23 | 依赖与 CI 供应链治理 | [todo-archive-phases-23.md](./archive/todo-archive-phases-23.md) | 2026-12-01 |
