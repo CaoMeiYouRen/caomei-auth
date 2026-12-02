@@ -1,26 +1,23 @@
 # 产品 backlog（待办池）
 
-> **状态**：进行中阶段：阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」（[范围登记](../design/governance/2026-12-01-phase24-registration.md)）。阶段 23 已于 2026-12-01 收口（[收口记录](../design/governance/2026-12-01-phase23-closure.md)）。
+> **状态**：进行中阶段：阶段 25「安全凭据与 OAuth 边界收口」（[范围登记](../design/governance/2026-12-02-phase25-registration.md)，2026-12-02 立项）。阶段 24 已于 2026-12-02 收口（[收口记录](../design/governance/2026-12-02-phase24-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
 
 ## 0. 优先级评分视图（当前期）
 
-> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 立项时复核，无候选升到首排），季度或状态变化时复评。
+> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核），季度或状态变化时复评。
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
-| [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-11-30 复核） |
-| [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 `enabled=false`；需翻译与母语审校产能 |
+| [caomei-ui 高级组件替换（图表 / 二维码）](#34-ui-与主题) | 4 | 2 | 排期 | 直接依赖 `chart.js` / `qrcode` 各 1 处；替换前需先建视觉基线（用户 2026-12-02 列为后续目标） |
+| [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
+| [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui DataTable 分页 / 排序能力](#32-质量与测试) | 2 | 2 | 延后 | 上游能力缺口，页面内不做临时绕过 |
 | [caomei-ui FormItem 必填语义 / label 聚焦](#32-质量与测试) | 2 | 2 | 延后 | 库级 a11y 缺口，需上游或统一评估 |
-| [OAuth web 客户端 http 回环](#35-移动端与认证可用性) | 2 | 1 | 延后 | 仅本地联调，native + PKCE 可用；需维护者安全取舍 |
-| [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 延后 | 589 行，尚可维护；拆分为 session / password / mfa 三段 |
-| [注册规则多实例缓存](#33-基础设施) | 2 | 1 | 延后 | 仅多实例部署受 30s TTL 影响 |
-| [Playwright / Chromium 升级与基线重采](#32-质量与测试) | 2 | 1 | 已闭环 | 阶段 24 M4 已完成三件升级与基线归因（2026-12-02） |
-| [阶段外安全整改留痕](#31-安全与合规) | 2 | 1 | 延后 | 8 个整改提交无阶段登记或收口记录（2026-12-01 登记） |
+| [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 延后 | 597 行，尚可维护；拆分为 session / password / mfa 三段 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -94,19 +91,14 @@
 
 ### 3.1 安全与合规
 
-- **管理端会话令牌改按会话 ID 撤销**（重要 2 / 紧急 1 · 延后）：管理端日志与用户会话弹窗目前会向前端下发 `sessionToken`（better-auth `listUserSessions` / `revokeUserSession` 契约）。计划改为服务端按会话 ID 查询令牌并撤销，前端不再接触 bearer 凭据；需同步日志页与用户会话弹窗。
-- **微博 `emailVerified` 语义核验**（重要 2 / 紧急 1 · 延后）：`lib/auth/generic-oauth.ts` 目前以 `!!userInfo.email` 作为 `emailVerified`。需确认微博 `users/show` 返回邮箱是否必然经过微博验证；若否，应改为 false 或显式绑定流程，避免同邮箱隐式关联。
-- **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`。`node-forge` 已升至 1.4.3（满足 GHSA-86w9-cpqp-85rv 的 ≥1.4.1），从本条移除。
-- **`tar` 高危告警（CVE-2026-140252 / GHSA-25mm-r35j-6hgm）**（重要 3 / 紧急 2 · 延后）：2026-12-02 新增，`tar` 需升至 8.0.0，但唯一入口 `@vercel/nft` → `@mapbox/node-pre-gyp` 仍要求 `^7.4.0`（最新 2.0.3 与 2.0.4-pre.0 均未支持 tar 8），Dependabot 报 `security_update_not_possible`。当前以 [security-alert-exemptions.json](../../.github/security-alert-exemptions.json) 的 `no-fix` 豁免放行发布门禁（到期 2026-12-31）；上游支持后升级并删除豁免，期间每次发布复查告警状态。
-- **阶段外安全整改留痕**（重要 2 / 紧急 1 · 延后）：2026-11-30–12-01 的 8 个安全整改提交（`8addaad`–`0d0a6ba`）只更新了 `docs/standards/security.md` 与部署文档，没有阶段登记或收口记录，审计结论与未覆盖边界无法追溯。处理方向：补一份安全整改记录（取证、决策、验证门禁、遗留项），放在 `docs/design/governance/`，不改写历史提交。
-- **存量 OAuth 客户端 fragment 回调地址清理**（未评估 · 2026-12-02 登记）：`isSafeRedirectUrl` 已拒绝新增 / 编辑含 `#` 的重定向地址（RFC 6749 §3.1.2；GitHub 2027-02-01 起拒绝）。`oauth_client.redirect_uris` 中历史注册的 fragment 地址不会被自动清理，且上游授权端点对含 `#` 的请求 URI 直接判为不匹配（`invalid_redirect`），这类客户端已无法完成授权——清理属于数据卫生与避免管理端编辑被阻塞，不是在线风险收敛。需一次性盘点含 `#` 的行，清理并通知客户端迁移。
+- **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`（2026-12-02 复核仍为 3.0.3）。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
+- 2026-12-02：管理端会话令牌按会话 ID 撤销、微博 `emailVerified`、`tar` 豁免复核、terser / fast-xml-parser / node-forge 告警与阶段外安全整改留痕已上收阶段 25（见 [§4.1](#41-候选组合状态未授权)），不再作为候选保留。
 
 ### 3.2 质量与测试
 
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
-- **`redirectUriValueSchema` 逗号串分支拆分缺陷**（未评估 · 2026-12-02 登记）：字符串分支用 `split(',')` 拆分地址，会把 query 内合法的逗号切断；空串经 `.every()` 返回 `true`（当前被 `oauthApplicationSchema` 的必填 refine 挡住，无实际影响）。管理端表单走数组分支不触发，优先级低。
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
@@ -123,21 +115,27 @@
 
 ### 3.3 基础设施
 
-- **注册规则多实例缓存**：规则缓存为进程内 30 秒 TTL，多实例部署时最坏 30 秒内仍按旧规则；如需强一致，引入 Redis 共享缓存并在管理端变更时发布失效。
-
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
 - **Nx / Turborepo 调研**：评估分模块构建的可行性，提升超大项目构建速度。
 
 ### 3.4 UI 与主题
 
+- **caomei-ui 高级组件替换（图表 / 二维码）**（重要 4 / 紧急 2 · 排期）（2026-12-02 用户列为后续目标）：把直连依赖替换为 caomei-ui 的 `CaomeiChart` 与 `CaomeiQRCode`，统一主题、暗色与语言，并移除直接依赖。
+    - **现状（2026-12-02 实测 caomei-ui 1.5.0）**：`chart.js@4.6.2` 仅 `components/admin/logs/trend-chart.vue` 1 处（`pages/admin/logs.vue` 消费）；`qrcode@1.5.4` 仅 `utils/shared/qrcode.ts` → `components/security/two-factor-panel.vue` 的 TOTP 绑定二维码 1 处。受影响测试：`tests/unit/components/trend-chart.spec.ts`、`tests/unit/composables/use-security-settings*.spec.ts`（mock `generateQRCode`）。
+    - **未使用不替换**：`CaomeiRichTextEditor` 需要 `md-editor-v3@^7.1`，项目内无富文本落点（无 `v-html` / contenteditable / markdown 编辑器），不引入；同批其它高级组件按「有实际落点才替换」处理。
+    - **依赖代价**：`CaomeiChart` 以 `echarts@^6` + `vue-echarts@^8` 为可选 peer（当前均未安装，需新增并做按需引入与包体预算对比）；`CaomeiQRCode` 复用 caomei-ui 自身的 `qrcode@^1.5.4`，移除直接依赖后 `qrcode` 仍作为传递依赖存在，`@types/qrcode` 与 `utils/shared/qrcode.ts` 可删除。
+    - **前置门禁**：替换前先采集 / 补齐视觉基线——`/admin/logs` 图表（浅色 / 暗色 / 768 / 1024）与 2FA 绑定二维码对话框；替换后逐项归因，不把差异直接写成基线（自基线重采须与实现同提交）。
+    - **风险**：chart.js → ECharts 配置语义差异（轴 / 图例 / tooltip / 暗色 token 派生）；图表仅客户端渲染，SSR 首帧要保留占位与 `aria` 语义；二维码组件的纠错级别、静区与尺寸与原 `toDataURL` 不同，需比对扫码成功率与 Retina 清晰度。
+    - **估容量**：3 大条目 / 8–9 小条目（图表基线 + 迁移、二维码迁移、依赖清理与回归）。
 - **Admin 数据表移动端卡片化**（重要 2 / 紧急 1 · 延后）（2026-11-26 阶段 15 D49 延后）：当前移动端只保证侧栏收起、输入字号 ≥16px 与表格横向滚动；卡片化需要新的行 / 列映射、选择态与视觉矩阵，待评估后另立条目。
 - **Demo 模式语言切换偏移验证**：`data-preset` / GitHub 角标与右上角语言切换共存时的偏移仅在 `NUXT_PUBLIC_DEMO_MODE=true` 下可见，需在 Demo 构建中补一次视觉确认。
 
 ### 3.5 移动端与认证可用性
 
-> 2026-11-25 移动端审计（390×844 / 360×640，5 语言 × 19 页）登记；完整证据、复测现状与排期建议见 [移动端认证审计](../design/governance/2026-11-25-mobile-auth-audit.md)。769–1024 平板断点、1024 横向基线、SSO 暗色与 Admin 移动端导航可访问性已于 2026-11-28 由阶段 16 交付（见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）；下列条目为剩余候选。
-- **OAuth web 客户端 http 回环回调的部署开关**（重要 2 / 紧急 1 · 延后）：better-auth 1.7.20 不允许 web 类型客户端使用 http 回环回调，本地联调直接 `invalid_request`；native + PKCE 与生产 https 不受影响，本地联调替代路径见 [本地 HTTPS 联调](../deployment/local-https.md)。处理方向：是否在开发环境启用 `allowInsecureRedirectUri` 属部署安全取舍（D77），需维护者评估后再决定。
+> 2026-11-25 移动端审计（390×844 / 360×640，5 语言 × 19 页）登记；完整证据、复测现状与排期建议见 [移动端认证审计](../design/governance/2026-11-25-mobile-auth-audit.md)。769–1024 平板断点、1024 横向基线、SSO 暗色与 Admin 移动端导航可访问性已于 2026-11-28 由阶段 16 交付（见 [阶段 16 收口记录](../design/governance/2026-11-27-phase16-closure.md)）。
+
+暂无剩余候选：OAuth web http 回环已随阶段 25 M3.2 上收。
 
 ---
 
@@ -165,19 +163,22 @@
 
 阶段 21 收口后，上述候选按 [规划规范](./../standards/planning.md) 重新评估；当前待办见 [todo.md](./todo.md)。
 
-**2026-11-30 收口（阶段 22）**：better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选已随阶段 22 交付并移出候选池（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。当前剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存、Admin OAuth 对话框单元测试、2FA / captcha 视觉覆盖条件。
+**2026-11-30 收口（阶段 22）**：better-auth 1.7.29 三包升级、视觉漂移可感知、Admin 页面深度覆盖、视觉矩阵补位四条候选已随阶段 22 交付并移出候选池（见 [阶段 22 收口记录](../design/governance/2026-11-30-phase22-closure.md)）。当时剩余候选：`braces`（等上游 3.0.4）、i18n 10 语（需翻译 / 审校产能）、Admin 数据表卡片化（设计取舍）、OAuth web 回环（维护者安全取舍）、DataTable / FormItem 上游能力缺口、`lib/auth.ts` 拆分、多实例缓存、2FA / captcha 视觉覆盖条件；其中 OAuth web 回环与多实例缓存已随阶段 25 上收。
 
 **2026-12-01 立项（阶段 23）**：master 视觉门禁因 Dependabot 自动合并 `@playwright/test` 1.65.1 而整体失效（镜像停在 chromium 1254），把「依赖与 CI 供应链治理」的紧急度拉到 4。用户选择方案 A 并说明「A+B+C 全做，分期推进」，据此登记**阶段 23**（依赖与 CI 供应链治理），上收两条候选：GitHub Actions 供应链钉定（§3.3）、锁文件 specifier / peer 元数据对齐（§3.2），并新增 §3.2「Playwright / Chromium 升级与基线重采」与 §3.1「阶段外安全整改留痕」两条延后候选。
 
 后续阶段顺序（未授权，只记录顺序与边界）：
 
 1. 阶段 23：依赖与 CI 供应链治理（**2026-12-01 已收口**）。
-2. 阶段 24：依赖收敛、Nuxt 4.7 迁移与覆盖补位（**2026-12-01 已立项**，见 [范围登记](../design/governance/2026-12-01-phase24-registration.md)）。
-3. 阶段 25（未授权）：安全凭据与会话收敛——会话令牌按会话 ID 撤销、微博 `emailVerified` 语义核验、OAuth web http 回环部署开关、注册规则多实例缓存。
+2. 阶段 24：依赖收敛、Nuxt 4.7 迁移与覆盖补位（**2026-12-02 已收口**）。
+3. 阶段 25：安全凭据与 OAuth 边界收口（**2026-12-02 已立项**，见 [范围登记](../design/governance/2026-12-02-phase25-registration.md)）。
+4. 阶段 26（未授权）：caomei-ui 高级组件替换——图表 / 二维码，先建视觉基线再迁移（用户 2026-12-02 列为后续目标；富文本无使用落点，不替换）。
 
 **2026-12-01 立项（阶段 24）**：用户选择方案 A「依赖收敛 + 迁移收尾 + 覆盖补位」，上收 8 条候选——覆盖率统计排除 JSON、Nuxt 4.7 余 3 个 spec 的 stub 断言迁移、Playwright / Chromium 升级与基线重采、Admin OAuth 对话框单元测试、Admin 对话框内部滚动区视觉、改绑确认页视觉基线、Mergify 必备 check 名机检、`AGENTS.md` §7.3 / §7.3.4 对齐（用户同批授权）；并新增 Vite 8.4 合并与 Nuxt 4.7 rebase 收尾两条执行项。范围见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)。
 
-阶段 24 / 25 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
+**2026-12-02 立项（阶段 25）**：用户选择方案 A「安全凭据与 OAuth 边界收口」，上收 6 条候选——管理端会话令牌按会话 ID 撤销、存量 fragment 回调盘点、`redirectUriValueSchema` 逗号 / 空串缺陷、OAuth web 回环开发开关、微博 `emailVerified` 语义核验、注册规则多实例缓存，并把 terser / fast-xml-parser / node-forge / `tar` 四条依赖告警与阶段外安全整改留痕一并纳入。范围见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)。同批用户把「图表 / 二维码替换为 caomei-ui 高级组件」列为后续目标，登记为阶段 26 候选（先建视觉基线再迁移）；富文本编辑器因项目内无使用落点，用户 2026-12-02 确认不替换。
+
+阶段 26 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
 
 ---
 

@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**无进行中阶段**。阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-24.md)、[阶段正文](./archive/todo-archive-phases-24.md)、[收口记录](../design/governance/2026-12-02-phase24-closure.md)），其 `Test` / `Visual Regression` 需推送后复核；下一阶段需按 [规划规范](../standards/planning.md) 复评 backlog 后由用户确认登记。阶段 23「依赖与 CI 供应链治理」于 2026-12-01 收口（[里程碑](./archive/roadmap-phases-23.md)、[收口记录](../design/governance/2026-12-01-phase23-closure.md)）。
+> **当前状态**：**进行中：阶段 25「安全凭据与 OAuth 边界收口」**（2026-12-02 立项，[范围登记](../design/governance/2026-12-02-phase25-registration.md)）。阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-24.md)、[阶段正文](./archive/todo-archive-phases-24.md)、[收口记录](../design/governance/2026-12-02-phase24-closure.md)）。后续候选见 [backlog.md](./backlog.md)，其中 caomei-ui 高级组件替换已登记为阶段 26 候选（未授权）。
 
 ---
 
@@ -252,6 +252,18 @@ _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链�
 
 > 6 大条目 / 15 小条目；范围、决策 D106–D112 与证据见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)；里程碑见 [roadmap-phases-24](./archive/roadmap-phases-24.md)，收口记录见 [2026-12-02-phase24-closure](../design/governance/2026-12-02-phase24-closure.md)。
 
+## 阶段 25: 安全凭据与 OAuth 边界收口（2026-12-02 立项，进行中）
+
+_目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从「拒绝新增」推进到「存量可盘点、可迁移」；补齐回环开发开关与微博 `emailVerified` 两条边界判定；收敛三条可修复依赖告警；为阶段外安全整改补可追溯记录。_
+
+- **M1 管理端会话凭据收敛**：按会话 ID 撤销、移除 token 下发、撤销失效一致性验证。
+- **M2 OAuth fragment 存量数据卫生**：只读盘点脚本、管理端警示、迁移手册与通知模板。
+- **M3 OAuth 校验与登录语义**：逗号 / 空串缺陷、回环开发开关（默认关闭）、微博 `emailVerified` 核验。
+- **M4 依赖安全告警收敛**：terser / fast-xml-parser / node-forge 升级，`tar` 豁免到期复核。
+- **M5 整改留痕与阶段收口**：阶段外安全整改记录、结论同步、归档收口。
+
+> 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -283,7 +295,7 @@ _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链�
 
 ### 移动端与认证可用性
 
-- 认证移动端首屏、悬浮控件遮挡、OAuth 入口语言与个人中心操作行已上收阶段 15；剩余候选（Admin 数据表卡片化、`/sso-login` 暗色主题、OAuth web http 回环）见 backlog。
+- 认证移动端首屏、悬浮控件遮挡、OAuth 入口语言与个人中心操作行已上收阶段 15；OAuth web http 回环已上收阶段 25 M3.2；剩余候选（Admin 数据表卡片化、`/sso-login` 暗色主题）见 backlog。
 
 > 候选详情见 [backlog §3.5](./backlog.md#35-移动端与认证可用性)，阶段 15 范围见 [阶段 15 范围登记](../design/governance/2026-11-26-phase15-registration.md)。
 
@@ -358,8 +370,13 @@ _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链�
         ▼
 阶段 23（2026-12-01 收口）：依赖与 CI 供应链治理
         ▼
-阶段 24（进行中，2026-12-01 登记）：依赖收敛、Nuxt 4.7 迁移与覆盖补位
+阶段 24（2026-12-02 收口）：依赖收敛、Nuxt 4.7 迁移与覆盖补位
         │  覆盖率口径 → Nuxt 4.7 收尾 → Vite 8.4 → Playwright 升级与基线重采 → 覆盖补位 → 治理收口
+        ▼
+阶段 25（进行中，2026-12-02 登记）：安全凭据与 OAuth 边界收口
+        │  会话凭据 → fragment 数据卫生 → OAuth 校验与登录语义 → 依赖告警 → 整改留痕与收口
+        ▼
+阶段 26（未授权）：caomei-ui 高级组件替换（图表 / 二维码，先建视觉基线）
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │
