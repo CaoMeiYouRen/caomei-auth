@@ -40,14 +40,18 @@ overrides:
   postcss: ^8.5.31
   tmp: ^0.2.6
   devalue: ^6.0.3
-  fast-xml-parser: ^5.7.1
+  # 2026-12-02：GHSA-7cfw-w2rf-f3jc（CVE-2026-141469）首修 5.12.1，下限随之上移。（Dependabot 392）
+  fast-xml-parser: ^5.12.1
   nanotar: ^0.3.0
   nanoid@^3: ^3.3.18
   tar: ^7.5.18
   handlebars: ^4.7.10
   flatted: ^3.4.2
   kysely: ^0.28.17
-  node-forge: ^1.4.2
+  # 2026-12-02：GHSA-w73w-hhm4-q25p（CVE-2026-140099）首修 1.4.4，下限随之上移。（Dependabot 391）
+  node-forge: ^1.4.4
+  # 2026-12-02：GHSA-6jpm-p5cq-9q44（CVE-2026-140012）首修 5.51.3；新增下限防止回退。（Dependabot 390）
+  terser: ^5.51.4
   "@xmldom/xmldom": ^0.8.13
   picomatch@^4: ^4.0.4
   brace-expansion@^1: ^1.1.21
