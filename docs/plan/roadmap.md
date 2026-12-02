@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**进行中：阶段 25「安全凭据与 OAuth 边界收口」**（2026-12-02 立项，[范围登记](../design/governance/2026-12-02-phase25-registration.md)）。阶段 24「依赖收敛、Nuxt 4.7 迁移与覆盖补位」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-24.md)、[阶段正文](./archive/todo-archive-phases-24.md)、[收口记录](../design/governance/2026-12-02-phase24-closure.md)）。后续候选见 [backlog.md](./backlog.md)，其中 caomei-ui 高级组件替换已登记为阶段 26 候选（未授权）。
+> **当前状态**：**无进行中的阶段**。阶段 25「安全凭据与 OAuth 边界收口」已于 2026-12-02 本地收口（[里程碑](./archive/roadmap-phases-25.md)、[阶段正文](./archive/todo-archive-phases-25.md)、[收口记录](../design/governance/2026-12-02-phase25-closure.md)）；阶段 24 于同日收口（[里程碑](./archive/roadmap-phases-24.md)、[阶段正文](./archive/todo-archive-phases-24.md)）。下一阶段需按 [规划规范](../standards/planning.md) 由用户确认登记；后续候选见 [backlog.md](./backlog.md)，其中 caomei-ui 高级组件替换已登记为阶段 26 候选（未授权）。
 
 ---
 
@@ -252,7 +252,7 @@ _目标：把三条在途依赖 PR（nuxt 4.7 / vite 8.4 / playwright 工具链�
 
 > 6 大条目 / 15 小条目；范围、决策 D106–D112 与证据见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)；里程碑见 [roadmap-phases-24](./archive/roadmap-phases-24.md)，收口记录见 [2026-12-02-phase24-closure](../design/governance/2026-12-02-phase24-closure.md)。
 
-## 阶段 25: 安全凭据与 OAuth 边界收口（2026-12-02 立项，进行中）
+## 阶段 25: 安全凭据与 OAuth 边界收口（已闭环，2026-12-02）
 
 _目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从「拒绝新增」推进到「存量可盘点、可迁移」；补齐回环开发开关与微博 `emailVerified` 两条边界判定；收敛三条可修复依赖告警；为阶段外安全整改补可追溯记录。_
 
@@ -262,7 +262,7 @@ _目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从�
 - **M4 依赖安全告警收敛**：terser / fast-xml-parser / node-forge 升级，`tar` 豁免到期复核。
 - **M5 整改留痕与阶段收口**：阶段外安全整改记录、结论同步、归档收口。
 
-> 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)。
+> 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)；里程碑见 [roadmap-phases-25](./archive/roadmap-phases-25.md)，收口记录见 [2026-12-02-phase25-closure](../design/governance/2026-12-02-phase25-closure.md)。
 
 ## 后续方向（未授权）
 
@@ -373,7 +373,7 @@ _目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从�
 阶段 24（2026-12-02 收口）：依赖收敛、Nuxt 4.7 迁移与覆盖补位
         │  覆盖率口径 → Nuxt 4.7 收尾 → Vite 8.4 → Playwright 升级与基线重采 → 覆盖补位 → 治理收口
         ▼
-阶段 25（进行中，2026-12-02 登记）：安全凭据与 OAuth 边界收口
+阶段 25（2026-12-02 收口）：安全凭据与 OAuth 边界收口
         │  会话凭据 → fragment 数据卫生 → OAuth 校验与登录语义 → 依赖告警 → 整改留痕与收口
         ▼
 阶段 26（未授权）：caomei-ui 高级组件替换（图表 / 二维码，先建视觉基线）
