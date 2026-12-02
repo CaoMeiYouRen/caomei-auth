@@ -100,7 +100,7 @@
 ## 3. Web 安全防护 (Web Protection)
 
 -   **XSS 防护**: 默认使用 Vue 的模板转义。使用 `v-html` 前必须严格校验与清洗内容（可使用 `sanitize-html`）。
--   **外链与重定向协议**: 管理端可配置的 OAuth / SSO 地址（`client_uri`、`logo_uri`、`tos_uri`、`policy_uri`、`redirect_uris`、`issuer`、`metadataUrl`、SAML `entryPoint`）在服务端 Zod Schema 中必须限定 `http(s)`；历史数据输出前经 `sanitizeHttpUrl` 兜底。用户可控的 `callbackURL` 只接受站内相对路径（`resolveSafeRedirect`），禁止依赖上游 origin 校验。
+-   **外链与重定向协议**: 管理端可配置的 OAuth / SSO 地址（`client_uri`、`logo_uri`、`tos_uri`、`policy_uri`、`issuer`、`metadataUrl`、SAML `entryPoint`）在服务端 Zod Schema 中必须限定 `http(s)`。`redirect_uris` 按 `isSafeRedirectUrl` 校验：以黑名单拒绝 `javascript:` / `data:` / `vbscript:` / `file:` 等可执行或本地协议，并为 native 客户端保留 RFC 8252 的自定义 scheme（web 客户端仍应使用 `http(s)`）。**重定向地址禁止包含 `#` fragment 组件**（RFC 6749 §3.1.2；fragment 可截获授权码或令牌，GitHub 自 2027-02-01 起拒绝此类回调地址）。历史数据输出前经 `sanitizeHttpUrl` 兜底。用户可控的 `callbackURL` 只接受站内相对路径（`resolveSafeRedirect`），禁止依赖上游 origin 校验。
 -   **CSRF 防护**: 确保 API 使用 cookie 认证时带 SameSite 属性；敏感写操作按 better-auth 约定处理。
 -   **CORS 配置**: 禁止在生产环境放开 `Access-Control-Allow-Origin: *`；按 OAuth 应用配置白名单。
 -   **安全响应头**: 全站必须输出 `X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Content-Security-Policy: frame-ancestors 'none'`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy`；HTTPS 请求追加 HSTS。登录页与 OAuth 同意页不得被 iframe 嵌入。

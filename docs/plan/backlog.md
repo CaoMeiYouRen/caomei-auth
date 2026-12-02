@@ -99,12 +99,14 @@
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`。`node-forge` 已升至 1.4.3（满足 GHSA-86w9-cpqp-85rv 的 ≥1.4.1），从本条移除。
 - **`tar` 高危告警（CVE-2026-140252 / GHSA-25mm-r35j-6hgm）**（重要 3 / 紧急 2 · 延后）：2026-12-02 新增，`tar` 需升至 8.0.0，但唯一入口 `@vercel/nft` → `@mapbox/node-pre-gyp` 仍要求 `^7.4.0`（最新 2.0.3 与 2.0.4-pre.0 均未支持 tar 8），Dependabot 报 `security_update_not_possible`。当前以 [security-alert-exemptions.json](../../.github/security-alert-exemptions.json) 的 `no-fix` 豁免放行发布门禁（到期 2026-12-31）；上游支持后升级并删除豁免，期间每次发布复查告警状态。
 - **阶段外安全整改留痕**（重要 2 / 紧急 1 · 延后）：2026-11-30–12-01 的 8 个安全整改提交（`8addaad`–`0d0a6ba`）只更新了 `docs/standards/security.md` 与部署文档，没有阶段登记或收口记录，审计结论与未覆盖边界无法追溯。处理方向：补一份安全整改记录（取证、决策、验证门禁、遗留项），放在 `docs/design/governance/`，不改写历史提交。
+- **存量 OAuth 客户端 fragment 回调地址清理**（未评估 · 2026-12-02 登记）：`isSafeRedirectUrl` 已拒绝新增 / 编辑含 `#` 的重定向地址（RFC 6749 §3.1.2；GitHub 2027-02-01 起拒绝）。`oauth_client.redirect_uris` 中历史注册的 fragment 地址不会被自动清理，且上游授权端点对含 `#` 的请求 URI 直接判为不匹配（`invalid_redirect`），这类客户端已无法完成授权——清理属于数据卫生与避免管理端编辑被阻塞，不是在线风险收敛。需一次性盘点含 `#` 的行，清理并通知客户端迁移。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 
 ### 3.2 质量与测试
 
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
+- **`redirectUriValueSchema` 逗号串分支拆分缺陷**（未评估 · 2026-12-02 登记）：字符串分支用 `split(',')` 拆分地址，会把 query 内合法的逗号切断；空串经 `.every()` 返回 `true`（当前被 `oauthApplicationSchema` 的必填 refine 挡住，无实际影响）。管理端表单走数组分支不触发，优先级低。
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。

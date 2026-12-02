@@ -226,6 +226,10 @@ OAuth 应用统一由管理员在管理后台创建：
 创建后可获得 `client_id` 与 `client_secret`，后续授权流程与普通 OAuth 客户端一致。
 **`client_secret` 仅在创建时返回一次**，之后无法再次查看，请立即保存。
 
+`redirect_uris` 中的地址必须能被 `new URL` 解析、不是 `javascript:` / `data:` 等可执行协议，且**不得包含 `#` 片段**（RFC 6749 §3.1.2；GitHub 也自 2027-02-01 起拒绝带 fragment 的回调地址）。native 应用的自定义 scheme（如 `com.example.app:/callback`）可以注册。
+
+历史注册的带 `#` 地址不会被自动改写：授权端点会因 `redirect_uri` 无法匹配已注册值而拒绝（`invalid_redirect`），这类客户端实际已无法完成授权；管理员下一次编辑应用时也必须先删除该地址才能保存。建议盘点 `oauth_client.redirect_uris` 中仍含 `#` 的应用，清理数据并通知客户端改用不带 fragment 的回调地址。
+
 已通过动态客户端注册创建的历史客户端仍保留在 `oauth_client` 表中并可继续使用，本次仅关闭新增入口。
 
 > 安全说明：该端点过去只校验登录态，管理员门禁又可能被点段路径绕过（GHSA-2r7m-492j-p8xm），
