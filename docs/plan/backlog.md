@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：进行中阶段：阶段 25「安全凭据与 OAuth 边界收口」（[范围登记](../design/governance/2026-12-02-phase25-registration.md)，2026-12-02 立项）。阶段 24 已于 2026-12-02 收口（[收口记录](../design/governance/2026-12-02-phase24-closure.md)）。
+> **状态**：进行中阶段：阶段 26「caomei-ui 高级组件替换与依赖收敛」（[范围登记](../design/governance/2026-12-02-phase26-registration.md)，2026-12-02 立项）。阶段 25 已于 2026-12-02 收口（[收口记录](../design/governance/2026-12-02-phase25-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -11,7 +11,7 @@
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
-| [caomei-ui 高级组件替换（图表 / 二维码）](#34-ui-与主题) | 4 | 2 | 排期 | 直接依赖 `chart.js` / `qrcode` 各 1 处；替换前需先建视觉基线（用户 2026-12-02 列为后续目标） |
+| [caomei-ui 高级组件替换（图表 / 二维码）](#34-ui-与主题) | 4 | 2 | 已上收阶段 26 | 直接依赖 `chart.js` / `qrcode` 各 1 处；替换前需先建视觉基线（用户 2026-12-02 列为后续目标） |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
@@ -122,13 +122,7 @@
 
 ### 3.4 UI 与主题
 
-- **caomei-ui 高级组件替换（图表 / 二维码）**（重要 4 / 紧急 2 · 排期）（2026-12-02 用户列为后续目标）：把直连依赖替换为 caomei-ui 的 `CaomeiChart` 与 `CaomeiQRCode`，统一主题、暗色与语言，并移除直接依赖。
-    - **现状（2026-12-02 实测 caomei-ui 1.5.0）**：`chart.js@4.6.2` 仅 `components/admin/logs/trend-chart.vue` 1 处（`pages/admin/logs.vue` 消费）；`qrcode@1.5.4` 仅 `utils/shared/qrcode.ts` → `components/security/two-factor-panel.vue` 的 TOTP 绑定二维码 1 处。受影响测试：`tests/unit/components/trend-chart.spec.ts`、`tests/unit/composables/use-security-settings*.spec.ts`（mock `generateQRCode`）。
-    - **未使用不替换**：`CaomeiRichTextEditor` 需要 `md-editor-v3@^7.1`，项目内无富文本落点（无 `v-html` / contenteditable / markdown 编辑器），不引入；同批其它高级组件按「有实际落点才替换」处理。
-    - **依赖代价**：`CaomeiChart` 以 `echarts@^6` + `vue-echarts@^8` 为可选 peer（当前均未安装，需新增并做按需引入与包体预算对比）；`CaomeiQRCode` 复用 caomei-ui 自身的 `qrcode@^1.5.4`，移除直接依赖后 `qrcode` 仍作为传递依赖存在，`@types/qrcode` 与 `utils/shared/qrcode.ts` 可删除。
-    - **前置门禁**：替换前先采集 / 补齐视觉基线——`/admin/logs` 图表（浅色 / 暗色 / 768 / 1024）与 2FA 绑定二维码对话框；替换后逐项归因，不把差异直接写成基线（自基线重采须与实现同提交）。
-    - **风险**：chart.js → ECharts 配置语义差异（轴 / 图例 / tooltip / 暗色 token 派生）；图表仅客户端渲染，SSR 首帧要保留占位与 `aria` 语义；二维码组件的纠错级别、静区与尺寸与原 `toDataURL` 不同，需比对扫码成功率与 Retina 清晰度。
-    - **估容量**：3 大条目 / 8–9 小条目（图表基线 + 迁移、二维码迁移、依赖清理与回归）。
+- **caomei-ui 高级组件替换（图表 / 二维码）**（已上收阶段 26）：趋势图迁 `CaomeiChart`（ECharts）、2FA 绑定二维码迁 `CaomeiQRCode`、先建视觉基线再迁移；范围、取证与风险见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)，不再作为候选保留。
 - **Admin 数据表移动端卡片化**（重要 2 / 紧急 1 · 延后）（2026-11-26 阶段 15 D49 延后）：当前移动端只保证侧栏收起、输入字号 ≥16px 与表格横向滚动；卡片化需要新的行 / 列映射、选择态与视觉矩阵，待评估后另立条目。
 - **Demo 模式语言切换偏移验证**：`data-preset` / GitHub 角标与右上角语言切换共存时的偏移仅在 `NUXT_PUBLIC_DEMO_MODE=true` 下可见，需在 Demo 构建中补一次视觉确认。
 
@@ -173,11 +167,13 @@
 1. 阶段 23：依赖与 CI 供应链治理（**2026-12-01 已收口**）。
 2. 阶段 24：依赖收敛、Nuxt 4.7 迁移与覆盖补位（**2026-12-02 已收口**）。
 3. 阶段 25：安全凭据与 OAuth 边界收口（**2026-12-02 已立项**，见 [范围登记](../design/governance/2026-12-02-phase25-registration.md)）。
-4. 阶段 26（未授权）：caomei-ui 高级组件替换——图表 / 二维码，先建视觉基线再迁移（用户 2026-12-02 列为后续目标；富文本无使用落点，不替换）。
+4. 阶段 26：caomei-ui 高级组件替换——图表 / 二维码，先建视觉基线再迁移（**2026-12-02 已立项**，见 [范围登记](../design/governance/2026-12-02-phase26-registration.md)；富文本无使用落点，不替换）。
 
 **2026-12-01 立项（阶段 24）**：用户选择方案 A「依赖收敛 + 迁移收尾 + 覆盖补位」，上收 8 条候选——覆盖率统计排除 JSON、Nuxt 4.7 余 3 个 spec 的 stub 断言迁移、Playwright / Chromium 升级与基线重采、Admin OAuth 对话框单元测试、Admin 对话框内部滚动区视觉、改绑确认页视觉基线、Mergify 必备 check 名机检、`AGENTS.md` §7.3 / §7.3.4 对齐（用户同批授权）；并新增 Vite 8.4 合并与 Nuxt 4.7 rebase 收尾两条执行项。范围见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)。
 
 **2026-12-02 立项（阶段 25）**：用户选择方案 A「安全凭据与 OAuth 边界收口」，上收 6 条候选——管理端会话令牌按会话 ID 撤销、存量 fragment 回调盘点、`redirectUriValueSchema` 逗号 / 空串缺陷、OAuth web 回环开发开关、微博 `emailVerified` 语义核验、注册规则多实例缓存，并把 terser / fast-xml-parser / node-forge / `tar` 四条依赖告警与阶段外安全整改留痕一并纳入。范围见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)。同批用户把「图表 / 二维码替换为 caomei-ui 高级组件」列为后续目标，登记为阶段 26 候选（先建视觉基线再迁移）；富文本编辑器因项目内无使用落点，用户 2026-12-02 确认不替换。
+
+**2026-12-02 立项（阶段 26）**：用户选择方案 A「caomei-ui 高级组件替换（图表 / 二维码）」，上收 4/2 候选「caomei-ui 高级组件替换」——趋势图迁 `CaomeiChart`（ECharts）、2FA 绑定二维码迁 `CaomeiQRCode`、先建视觉基线再迁移、移除 `chart.js` / `qrcode` 直接依赖。范围见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)。
 
 阶段 26 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
 
