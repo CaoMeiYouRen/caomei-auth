@@ -47,6 +47,8 @@ function isDangerousAdminOperation(url: string, method: string): boolean {
         '/api/admin/revoke-user-session',
         '/api/admin/revoke-user-sessions',
         '/api/admin/impersonate-user',
+        // 阶段 25 M1.1：按会话 ID 撤销（POST /api/admin/sessions/{id}/revoke）
+        '/api/admin/sessions/',
 
         // OAuth应用管理 - 写操作
         '/api/admin/oauth/applications', // POST

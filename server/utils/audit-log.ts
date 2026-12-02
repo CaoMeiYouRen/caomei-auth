@@ -39,6 +39,7 @@ export const AUDIT_ACTIONS = [
     'twoFactor.challenge',
     'twoFactor.verify',
     'session.revokeAll',
+    'session.revoke',
     'trustedDevice.create',
     'trustedDevice.revoke',
 ] as const

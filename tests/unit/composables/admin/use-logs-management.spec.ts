@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { nextTick } from 'vue'
 import { useLogsManagement } from '@/composables/admin/use-logs-management'
-import { authClient } from '@/lib/auth-client'
 
 // Mock dependencies
 const toast = { success: vi.fn(), danger: vi.fn(), warning: vi.fn() }
@@ -16,15 +15,6 @@ vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-te
 const fetchMock = vi.hoisted(() => vi.fn())
 vi.mock('#build/fetch', () => ({
     $fetch: fetchMock,
-}))
-
-// Mock authClient
-vi.mock('@/lib/auth-client', () => ({
-    authClient: {
-        admin: {
-            revokeUserSession: vi.fn(),
-        },
-    },
 }))
 
 const emptySessionsResponse = {
@@ -111,29 +101,28 @@ describe('useLogsManagement', () => {
         expect(query).not.toHaveProperty('endDate')
     })
 
-    it('revokes session', async () => {
+    it('按会话 ID 调用撤销接口', async () => {
         const { revokeSession } = useLogsManagement()
-        const session = { sessionToken: 'token123' }
+        const session = { id: 'session-123' }
 
-        ;(authClient.admin.revokeUserSession as any).mockResolvedValue({ success: true })
-        fetchMock.mockResolvedValue(emptySessionsResponse) // For reload
+        fetchMock.mockResolvedValue(emptySessionsResponse) // 撤销与重新加载
 
         await revokeSession(session as any)
 
-        expect(authClient.admin.revokeUserSession).toHaveBeenCalledWith({
-            sessionToken: 'token123',
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/sessions/session-123/revoke', {
+            method: 'POST',
         })
         expect(toast.success).toHaveBeenCalledWith(expect.objectContaining({
             title: '撤销成功',
         }))
     })
 
-    it('better-auth 返回 error 时不得误报撤销成功', async () => {
+    it('撤销请求失败时不得误报撤销成功', async () => {
         const { revokeSession } = useLogsManagement()
 
-        ;(authClient.admin.revokeUserSession as any).mockResolvedValue({ error: { message: '无权限撤销' } })
+        fetchMock.mockRejectedValue(new Error('无权限撤销'))
 
-        await revokeSession({ sessionToken: 'token123' } as any)
+        await revokeSession({ id: 'session-123' } as any)
 
         expect(toast.danger).toHaveBeenCalledWith(expect.objectContaining({
             title: '撤销失败',
@@ -142,12 +131,12 @@ describe('useLogsManagement', () => {
         expect(toast.success).not.toHaveBeenCalled()
     })
 
-    it('撤销失败时使用 danger 语气', async () => {
+    it('撤销失败时清空 loading 并保留 danger 语气', async () => {
         const { revokeSession, revokingSessionId } = useLogsManagement()
 
-        ;(authClient.admin.revokeUserSession as any).mockRejectedValue(new Error('会话不存在'))
+        fetchMock.mockRejectedValue(new Error('会话不存在'))
 
-        await revokeSession({ sessionToken: 'token123' } as any)
+        await revokeSession({ id: 'session-123' } as any)
 
         expect(toast.danger).toHaveBeenCalledWith(expect.objectContaining({
             title: '撤销失败',

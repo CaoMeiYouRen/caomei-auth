@@ -158,7 +158,7 @@
                                 variant="ghost"
                                 tone="danger"
                                 :label="t('admin.logs.table.revoke')"
-                                :loading="revokingSession === row.sessionToken"
+                                :loading="revokingSession === row.id"
                                 @click="$emit('revoke', row)"
                             >
                                 <template #icon>

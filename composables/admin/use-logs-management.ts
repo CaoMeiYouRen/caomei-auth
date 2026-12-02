@@ -1,10 +1,9 @@
 import { ref, watch, computed, onMounted } from 'vue'
 import { useToast, type DatePickerRange } from 'caomei-ui'
 import { useDataTable, type DataTableFetchParams } from '../core/use-data-table'
-import { authClient } from '@/lib/auth-client'
 import type { AdminLogSession, AdminLogStats } from '@/types/admin'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
-import { getApiErrorMessage, throwIfAuthError } from '@/utils/shared/api-error'
+import { getApiErrorMessage } from '@/utils/shared/api-error'
 
 interface LogSessionsResponse {
     success: boolean
@@ -107,13 +106,11 @@ export function useLogsManagement() {
 
     const revokeSession = async (session: AdminLogSession) => {
         try {
-            revokingSessionId.value = session.sessionToken
+            revokingSessionId.value = session.id
 
-            const response = await authClient.admin.revokeUserSession({
-                sessionToken: session.sessionToken,
+            await $fetch(`/api/admin/sessions/${encodeURIComponent(session.id)}/revoke`, {
+                method: 'POST',
             })
-
-            throwIfAuthError(response, t('admin.logs.flow.revokeFailedDescription'))
 
             toast.success({
                 title: t('admin.logs.flow.revokeSuccessTitle'),

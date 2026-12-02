@@ -117,8 +117,11 @@ describe('Demo 会话分布', () => {
         const b = generateDemoSessions(12, { seed: 42 })
         const c = generateDemoSessions(12, { seed: 43 })
 
-        expect(a.map((item) => item.sessionToken)).toEqual(b.map((item) => item.sessionToken))
-        expect(a.map((item) => item.sessionToken)).not.toEqual(c.map((item) => item.sessionToken))
+        /* 会话令牌已不再生成（阶段 25 M1.2）：以 seeded 派生字段复核稳定性 */
+        /* userId 由 generateDemoUsers 的 secureRandom 生成，不参与 seeded 稳定性判定 */
+        const fingerprint = (sessions: typeof a) => sessions.map((item) => `${item.ipAddress}|${item.loginTime.toISOString()}|${item.provider}`)
+        expect(fingerprint(a)).toEqual(fingerprint(b))
+        expect(fingerprint(a)).not.toEqual(fingerprint(c))
     })
 
     it('登录时间向高峰时段集中', async () => {

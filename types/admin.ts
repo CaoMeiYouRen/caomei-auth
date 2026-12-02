@@ -36,6 +36,8 @@ export interface AdminOAuthApplicationRow {
     name: string
     description?: string | null
     redirectURLs?: string | null
+    /** 含 fragment 的存量回调数量（阶段 25 M2.2）：大于 0 表示该客户端无法完成授权 */
+    redirectUriFragmentCount?: number
     tokenEndpointAuthMethod?: string | null
     grantTypes?: string | null
     responseTypes?: string | null
@@ -97,9 +99,10 @@ export interface AdminOAuthClientCredentials {
     redirect_uris?: string[]
 }
 
-/** 用户会话行（`better-auth` admin `listUserSessions` 的最小字段集） */
+/** 用户会话行（`/api/admin/users/{id}/sessions` 返回的最小字段集，不含会话令牌） */
 export interface AdminUserSession {
-    token: string
+    id: string
+    ipAddress?: string | null
     userAgent?: string | null
     createdAt: string | Date
     expiresAt: string | Date
@@ -130,7 +133,6 @@ export interface AdminLogSession {
         os: string
     } | null
     provider?: string
-    sessionToken: string
 }
 
 /** 登录方式统计行 */

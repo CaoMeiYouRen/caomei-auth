@@ -81,7 +81,6 @@ export interface DemoSession {
         isMobile: boolean
     }
     provider: string
-    sessionToken: string
 }
 
 /**

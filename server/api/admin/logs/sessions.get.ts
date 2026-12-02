@@ -81,7 +81,19 @@ export default defineEventHandler(async (event) => {
             return {
                 success: true,
                 data: {
-                    sessions: paginatedSessions,
+                    /* Demo 数据同样不向前端下发会话令牌（阶段 25 M1.2） */
+                    sessions: paginatedSessions.map((session) => ({
+                        id: session.id,
+                        userId: session.userId,
+                        user: session.user,
+                        loginTime: session.loginTime,
+                        expiresAt: session.expiresAt,
+                        isActive: session.isActive,
+                        ipAddress: session.ipAddress,
+                        location: session.location,
+                        device: session.device,
+                        provider: session.provider,
+                    })),
                     pagination: {
                         page,
                         limit,
@@ -180,7 +192,6 @@ export default defineEventHandler(async (event) => {
                 location: '未知', // 可以后续集成 IP 地理位置查询
                 device: userAgent,
                 provider: 'email', // 简化处理，后续可优化
-                sessionToken: session.token,
             }
         })
 

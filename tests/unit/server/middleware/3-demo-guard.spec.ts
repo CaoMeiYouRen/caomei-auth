@@ -125,6 +125,21 @@ describe('Server Middleware: Demo Guard', () => {
             expect(mockLoggerWarn).toHaveBeenCalled()
         })
 
+        it('should block revoking a session by id in demo mode', async () => {
+            vi.doMock('@/utils/shared/env', () => ({
+                DEMO_MODE: true,
+            }))
+
+            vi.resetModules()
+            const middleware = await import('@/server/middleware/3-demo-guard')
+
+            /* 阶段 25 M1.1：管理端按会话 ID 撤销必须与批量撤销同样被 Demo 守卫拦截 */
+            const mockEvent = createMockEvent('POST', '/api/admin/sessions/session-1/revoke')
+
+            await expect(middleware.default(mockEvent)).rejects.toThrow()
+            expect(mockLoggerWarn).toHaveBeenCalled()
+        })
+
         it('should block user registration in demo mode', async () => {
             vi.doMock('@/utils/shared/env', () => ({
                 DEMO_MODE: true,

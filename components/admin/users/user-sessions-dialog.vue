@@ -26,11 +26,11 @@
                 class="user-sessions__table"
                 :data="userSessions"
                 :columns="columns"
-                row-key="token"
+                row-key="id"
                 :loading="sessionsLoading"
             >
-                <template #cell-token="{row}">
-                    <code class="user-sessions__session-id">{{ row.token.substring(0, 16) }}...</code>
+                <template #cell-sessionId="{row}">
+                    <code class="user-sessions__session-id">{{ row.id.substring(0, 16) }}...</code>
                 </template>
 
                 <template #cell-userAgent="{row}">
@@ -45,8 +45,8 @@
                         variant="secondary"
                         tone="danger"
                         size="sm"
-                        :loading="revokingSession === row.token"
-                        @click="revokeUserSession(row.token)"
+                        :loading="revokingSession === row.id"
+                        @click="revokeUserSession(row.id)"
                     >
                         {{ t('admin.users.sessions.revoke') }}
                     </CaomeiButton>
@@ -121,11 +121,10 @@
 import { ref, watch } from 'vue'
 import type { DataTableColumn } from 'caomei-ui'
 import { useConfirm, useToast } from 'caomei-ui'
-import { authClient } from '@/lib/auth-client'
 import { parseUserAgent } from '@/utils/shared/useragent'
 import { formatDevice } from '@/utils/web/device'
 import type { AdminUserProfile, AdminUserSession } from '@/types/admin'
-import { getApiErrorMessage, throwIfAuthError } from '@/utils/shared/api-error'
+import { getApiErrorMessage } from '@/utils/shared/api-error'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
 const props = defineProps<{
@@ -190,7 +189,7 @@ const revokeTrusted = async (device: { id: string }) => {
 const userSessions = ref<AdminUserSession[]>([])
 
 const columns: DataTableColumn<AdminUserSession>[] = [
-    { key: 'token', header: t('admin.users.sessions.columns.token'), width: '170px' },
+    { key: 'sessionId', header: t('admin.users.sessions.columns.token'), width: '170px' },
     { key: 'userAgent', header: t('admin.users.sessions.columns.device'), width: '160px' },
     {
         key: 'createdAt',
@@ -214,11 +213,10 @@ const loadUserSessions = async () => {
         sessionsLoading.value = true
         /* 失败时不能保留上一个用户的会话列表 */
         userSessions.value = []
-        const response = await authClient.admin.listUserSessions({
-            userId: props.user.id,
-        })
-        throwIfAuthError(response, t('admin.users.sessions.loadFailed'))
-        userSessions.value = (response.data?.sessions || []) as AdminUserSession[]
+        const response = await $fetch<{ data: { sessions: AdminUserSession[] } }>(
+            `/api/admin/users/${encodeURIComponent(props.user.id)}/sessions`,
+        )
+        userSessions.value = response.data.sessions
     } catch (error: unknown) {
         console.error('Failed to load user sessions:', error)
         toast.danger({
@@ -238,24 +236,20 @@ watch(() => props.visible, (newValue) => {
     }
 })
 
-const revokeUserSession = async (sessionToken: string) => {
+const revokeUserSession = async (sessionId: string) => {
     try {
-        revokingSession.value = sessionToken
+        revokingSession.value = sessionId
 
-        const response = await authClient.admin.revokeUserSession({
-            sessionToken,
+        await $fetch(`/api/admin/sessions/${encodeURIComponent(sessionId)}/revoke`, {
+            method: 'POST',
         })
 
-        throwIfAuthError(response, t('admin.users.sessions.revokeFailed'))
-
-        if (response.data) {
-            toast.success({
-                title: t('admin.users.sessions.revokeSuccessTitle'),
-                description: t('admin.users.sessions.revokeSuccess'),
-                duration: 3000,
-            })
-            loadUserSessions()
-        }
+        toast.success({
+            title: t('admin.users.sessions.revokeSuccessTitle'),
+            description: t('admin.users.sessions.revokeSuccess'),
+            duration: 3000,
+        })
+        loadUserSessions()
     } catch (error: unknown) {
         console.error('Failed to revoke session:', error)
         toast.danger({

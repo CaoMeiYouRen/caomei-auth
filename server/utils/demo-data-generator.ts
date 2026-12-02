@@ -331,16 +331,6 @@ export function generateDemoSessions(count: number = 100, distribution: DemoSess
         return users[Math.min(rank, users.length - 1)]!
     }
 
-    /* 会话 token 使用同一随机源，保证固定 seed 可复现 */
-    const randomToken = () => {
-        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-        let token = ''
-        for (let index = 0; index < 32; index += 1) {
-            token += alphabet[Math.floor(random() * alphabet.length)]
-        }
-        return `demo_session_${token}`
-    }
-
     /* 登录时间：60% 落在高峰时段，其余全天随机 */
     const randomLoginTime = () => {
         const daysAgo = Math.floor(random() * 30)
@@ -415,7 +405,6 @@ export function generateDemoSessions(count: number = 100, distribution: DemoSess
             location: locations[Math.floor(random() * locations.length)] || 'Unknown',
             device: deviceInfo,
             provider: providers[Math.floor(random() * providers.length)] || 'email',
-            sessionToken: randomToken(),
         })
     }
 

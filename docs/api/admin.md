@@ -208,35 +208,42 @@ GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperato
 
 ### 获取用户会话
 
+#### GET /api/admin/users/{id}/sessions
+
+管理端会话弹窗使用的用户会话列表（阶段 25 M1.2）。只返回 `session.id` 与展示字段，**不下发会话令牌**；仅包含未过期会话，最多返回最近 50 条。
+
+**路径参数:**
+
+-   `id`: 用户 ID
+
+**响应示例:**
+
+```json
+{
+    "status": true,
+    "data": {
+        "sessions": [
+            {
+                "id": "session_123",
+                "ipAddress": "203.0.113.10",
+                "userAgent": "Mozilla/5.0...",
+                "createdAt": "2024-01-01T00:00:00Z",
+                "expiresAt": "2024-02-01T00:00:00Z"
+            }
+        ]
+    }
+}
+```
+
 #### POST /auth/admin/list-user-sessions
 
-获取指定用户的所有活跃会话。
+better-auth admin 插件的原始会话列表接口，响应包含 `token`，管理端前端已不再调用；需要令牌时只应在服务端内部使用。
 
 **请求体:**
 
 ```json
 {
     "userId": "123456789"
-}
-```
-
-**响应示例:**
-
-```json
-{
-    "data": {
-        "sessions": [
-            {
-                "id": "session_123",
-                "userId": "123456789",
-                "token": "***",
-                "ipAddress": "192.168.1.100",
-                "userAgent": "Mozilla/5.0...",
-                "expiresAt": "2024-02-01T00:00:00Z",
-                "createdAt": "2024-01-01T00:00:00Z"
-            }
-        ]
-    }
 }
 ```
 
@@ -267,6 +274,36 @@ GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperato
     "userId": "123456789"
 }
 ```
+
+### 按会话 ID 撤销单个会话
+
+#### POST /api/admin/sessions/{id}/revoke
+
+管理员按会话 ID 撤销单个会话，前端无需再接触 `sessionToken`（阶段 25 M1.1）。
+
+-   服务端按 `id` 查出会话后复用 better-auth admin 插件的撤销能力，保留 cookie cache 与 secondaryStorage 失效语义；
+-   拒绝撤销调用者当前登录的会话（返回 400）；
+-   成功时写 `session.revoke` 审计，响应不含任何令牌。
+
+**路径参数:**
+
+-   `id`: 会话 ID（`session.id`）
+
+**响应示例:**
+
+```json
+{
+    "status": true
+}
+```
+
+**错误:**
+
+-   `400`: 参数非法，或目标为调用者自身会话；
+-   `401` / `403`: 未登录或非管理员；
+-   `404`: 会话不存在或已被撤销；
+-   `500`: 撤销未被 better-auth 确认。
+
 
 ## 统计和日志 API
 
@@ -326,7 +363,7 @@ GET /api/admin/logs/stats?status=active&startDate=2026-01-01T00:00:00Z&endDate=2
 
 #### GET /api/admin/logs/sessions
 
-获取详细的会话日志，支持分页和筛选。
+获取详细的会话日志，支持分页和筛选；响应不含会话令牌（阶段 25 M1.2）。
 
 **查询参数:**
 
@@ -397,6 +434,8 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 -   `limit`: 每页条数，默认为 10
 -   `search`: 按名称、描述或 clientId 模糊搜索
 -   `sortField` / `sortOrder`: 排序字段与方向
+
+> 响应中的 `redirectUriFragmentCount` 为含 `#` fragment 的存量回调数量（阶段 25 M2.2）。大于 0 表示该客户端已无法完成授权，迁移步骤见 [fragment 迁移手册](../design/governance/2026-12-02-phase25-oauth-fragment-migration.md)。
 
 **响应示例:**
 

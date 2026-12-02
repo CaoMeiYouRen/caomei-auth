@@ -50,6 +50,7 @@
 | `trustedDevice.create` | 勾选信任设备成功 | identifier |
 | `trustedDevice.revoke` | 用户或管理员吊销 | identifier、来源 |
 | `session.revokeAll` | 管理员批量撤销 | 目标用户、来源 |
+| `session.revoke` | 管理员按会话 ID 撤销 | 目标用户、会话 ID、来源 |
 
 审计走 `logger.audit` 文件通道，不落密码 / 令牌；`identifier` 不构成可直接使用的凭据。
 

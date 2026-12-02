@@ -265,6 +265,8 @@ GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperato
 
 撤销指定的用户会话。
 
+> 这是 better-auth admin 插件的原始接口，入参为 `sessionToken`，仅限服务端内部或管理员直连使用；管理端 UI 已改为 `POST /api/admin/sessions/{id}/revoke`（按会话 ID，不再下发令牌，见 [管理端 API](./admin.md#按会话-id-撤销单个会话)）。
+
 #### 请求参数
 
 ```json

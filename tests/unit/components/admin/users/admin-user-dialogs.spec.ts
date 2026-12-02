@@ -13,14 +13,11 @@ interface AuthResponse {
     error?: { message?: string } | null
 }
 
-const { toast, confirmOpen, banUser, createUser, listUserSessions, revokeUserSessions, revokeUserSession, fetchMock } = vi.hoisted(() => ({
+const { toast, confirmOpen, banUser, createUser, fetchMock } = vi.hoisted(() => ({
     toast: { success: vi.fn(), danger: vi.fn() },
     confirmOpen: vi.fn(async () => true),
     banUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     createUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
-    listUserSessions: vi.fn(async (): Promise<AuthResponse> => ({ data: { sessions: [] } })),
-    revokeUserSessions: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
-    revokeUserSession: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     fetchMock: vi.fn(),
 }))
 
@@ -38,9 +35,6 @@ vi.mock('@/lib/auth-client', () => ({
         admin: {
             banUser,
             createUser,
-            listUserSessions,
-            revokeUserSessions,
-            revokeUserSession,
         },
         useSession: () => ({ value: { data: null } }),
     },
@@ -65,7 +59,7 @@ const DialogStub = {
 
 const DataTableStub = {
     props: ['data'],
-    template: '<div><div v-for="row in data" :key="row.token"><slot name="cell-actions" :row="row" /></div></div>',
+    template: '<div><div v-for="row in data" :key="row.id"><slot name="cell-actions" :row="row" /></div></div>',
 }
 
 const mountOptions = {
@@ -99,6 +93,9 @@ describe('admin 用户对话框', () => {
         fetchMock.mockImplementation(async (url: string) => {
             if (String(url).includes('/trusted-devices')) {
                 return { data: { devices: [] } }
+            }
+            if (String(url).endsWith('/sessions')) {
+                return { status: true, data: { sessions: [] } }
             }
             return { status: true }
         })
@@ -144,7 +141,7 @@ describe('admin 用户对话框', () => {
         })
 
         await wrapper.setProps({ visible: true })
-        await vi.waitFor(() => expect(listUserSessions).toHaveBeenCalled(), { timeout: 5000 })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
         const revokeAll = findButtonByText(wrapper, '撤销所有会话')
         expect(revokeAll).toBeTruthy()
         await revokeAll!.trigger('click')
@@ -208,19 +205,29 @@ describe('admin 用户对话框', () => {
     })
 
     it('撤销单个会话失败时弹出错误提示且不误报成功', async () => {
-        listUserSessions.mockResolvedValueOnce({ data: { sessions: [{ token: 'token-1' }] } })
-        revokeUserSession.mockResolvedValueOnce({ error: { message: '会话不存在' } })
+        fetchMock.mockImplementation(async (url: string) => {
+            if (String(url).includes('/trusted-devices')) {
+                return { data: { devices: [] } }
+            }
+            if (String(url).endsWith('/sessions')) {
+                return { status: true, data: { sessions: [{ id: 'session-1', createdAt: '2026-01-01T00:00:00', expiresAt: '2026-02-01T00:00:00' }] } }
+            }
+            if (String(url).includes('/revoke')) {
+                throw new Error('会话不存在')
+            }
+            return { status: true }
+        })
         const wrapper = mount(UserSessionsDialog, {
             props: { visible: false, user },
             ...mountOptions,
         })
 
         await wrapper.setProps({ visible: true })
-        await vi.waitFor(() => expect(listUserSessions).toHaveBeenCalled(), { timeout: 5000 })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
         const revokeButton = wrapper.findAll('button').find((button) => button.text().trim() === '撤销')
         expect(revokeButton).toBeTruthy()
         await revokeButton!.trigger('click')
-        await vi.waitFor(() => expect(revokeUserSession).toHaveBeenCalledWith({ sessionToken: 'token-1' }), { timeout: 5000 })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/sessions/session-1/revoke', { method: 'POST' }), { timeout: 5000 })
 
         expect(toast.danger).toHaveBeenCalledWith(expect.objectContaining({ description: '会话不存在' }))
         expect(toast.success).not.toHaveBeenCalled()
@@ -242,7 +249,7 @@ describe('admin 用户对话框', () => {
         })
 
         await wrapper.setProps({ visible: true })
-        await vi.waitFor(() => expect(listUserSessions).toHaveBeenCalled(), { timeout: 5000 })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
         await findButtonByText(wrapper, '撤销所有会话')!.trigger('click')
         await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/revoke-sessions', { method: 'POST' }), { timeout: 5000 })
 
