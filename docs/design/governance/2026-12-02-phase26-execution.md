@@ -48,3 +48,8 @@
 
 - 移除 `qrcode`、`@types/qrcode` 直接依赖与 `utils/shared/qrcode.ts`；`pnpm why qrcode` 仅剩 caomei-ui 与 vitepress 的传递依赖。
 - 源码中不再出现 `from 'qrcode'` / `generateQRCode`；`typecheck`、`build`、`migration:check-imports`、`migration:check-budget` 均通过。
+
+## 6. M3.3 扫码可用性
+
+- 用 `jsqr` + `pngjs` 直接解码视觉基线 `two-factor-qr-light-desktop.png` 与 `two-factor-qr-dark-tablet.png`，识别结果与固定 otpauth URI 完全一致。
+- 二维码参数：`size=200`、`margin=4`、`level=M`；两个主题下均可解码，证明迁移没有退化为不可扫的图形。
