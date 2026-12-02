@@ -203,18 +203,6 @@
             "tracking": "docs/plan/backlog.md#31-安全与合规",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
-        },
-        {
-            "source": "dependabot",
-            "alertNumber": 401,
-            "ghsaId": "GHSA-ph3c-p786-j4rp",
-            "package": "tar",
-            "path": "pnpm-lock.yaml",
-            "category": "hard-fix",
-            "reason": "CVE-2026-140242：已升级 tar 至 7.5.24（该告警首修版本即 7.5.24），但 GitHub 依赖图重算存在延迟，推送后短时间内告警仍为 open；本条目仅用于等待平台重算期间的过渡放行。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
-            "expiresAt": "2026-12-03",
-            "note": "临时条目：确认该告警转为 fixed 后必须立即删除，不得长期保留。"
         }
     ]
 }
