@@ -50,6 +50,29 @@ for (const theme of THEMES) {
             await waitForVisualStable(page)
             await page.waitForTimeout(200)
 
+            /* 迁移后兜底：画布必须有实际图形（蓝色折线与文字），避免「空图通过像素比对」 */
+            const painted = await chart.locator('canvas').evaluate((canvas) => {
+                const context = (canvas as HTMLCanvasElement).getContext('2d')
+                if (!context) {
+                    return { colored: 0, blue: 0 }
+                }
+                const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+                let colored = 0
+                let blue = 0
+                for (let index = 0; index < data.length; index += 4) {
+                    const [r, g, b, a] = [data[index]!, data[index + 1]!, data[index + 2]!, data[index + 3]!]
+                    if (a > 0 && !(r > 250 && g > 250 && b > 250)) {
+                        colored += 1
+                        if (b > r + 20 && b > g + 10) {
+                            blue += 1
+                        }
+                    }
+                }
+                return { colored, blue }
+            })
+            expect(painted.colored).toBeGreaterThan(1000)
+            expect(painted.blue).toBeGreaterThan(200)
+
             await expect(chart).toHaveScreenshot(`admin-trend-chart-${theme}-${viewport.name}.png`)
         })
     }

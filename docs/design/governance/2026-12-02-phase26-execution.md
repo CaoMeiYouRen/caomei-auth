@@ -24,3 +24,16 @@
 - 入口 JS 仅 +67 B；ECharts + zrender 位于懒加载 chunk（`hNCF8pPq.js` ≈ 250548 B），未进主入口。
 - `chart.js` 直接依赖已移除；`grep -rn "chart.js"` 在源码与 `.output` 中均无引用。
 - `pnpm build` 与 `pnpm migration:check-budget` 均通过。
+
+## 3. M2.4 图表视觉回归归因
+
+| 基线 | 迁移后首次比对差异 | 归因 |
+| :--- | :--- | :--- |
+| `admin-trend-chart-light-desktop` | 4917 px（约 2%） | chart.js → ECharts 的网格 / 轴标签 / 字体度量差异；数据点与折线形态一致 |
+| `admin-trend-chart-light-tablet` | 4917 px（约 2%） | 同上 |
+| `admin-trend-chart-dark-desktop` | 5729 px（约 1%） | 同上 |
+| `admin-trend-chart-dark-tablet` | 4897 px（约 2%） | 同上 |
+
+- 迁移由 D120 明确为内核替换，上述差异属设计确认范围，已按 D122 重采；逐张检查未发现布局破损。
+- 用例新增画布非空兜底：`colored > 1000` 且蓝色像素 `blue > 200`，防止「空图通过像素比对」。
+- 重采后 `pnpm test:visual --grep "趋势图基线"` 4/4 通过。
