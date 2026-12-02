@@ -119,8 +119,8 @@ describe('utils/validate', () => {
             expect(splitRedirectUriInput('https://a.example/cb?ids=1, 2')).toEqual(['https://a.example/cb?ids=1, 2'])
         })
 
-        it('去掉地址两侧残留的分隔符', () => {
-            expect(splitRedirectUriInput('https://a.example/cb,')).toEqual(['https://a.example/cb'])
+        it('分隔符位置只影响切分，不静默改写地址本体', () => {
+            expect(splitRedirectUriInput('https://a.example/cb,')).toEqual(['https://a.example/cb,'])
             expect(splitRedirectUriInput(',https://a.example/cb')).toEqual(['https://a.example/cb'])
         })
 

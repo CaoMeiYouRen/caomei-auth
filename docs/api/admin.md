@@ -450,7 +450,7 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
             "clientId": "client_123",
             "name": "我的应用",
             "description": "应用描述",
-            "redirectURLs": "https://myapp.com/callback",
+            "redirectURLs": ["https://myapp.com/callback"],
             "scope": "openid profile email",
             "disabled": false,
             "createdAt": "2024-01-01T00:00:00Z",

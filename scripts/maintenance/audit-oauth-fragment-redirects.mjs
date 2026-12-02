@@ -6,8 +6,8 @@ import Database from 'better-sqlite3'
 /**
  * OAuth 重定向地址 fragment 存量盘点（阶段 25 M2.1 / D114）。
  *
- * 只读脚本：`--dry-run` 仅为兼容旧调用而保留（恒只读、无写分支）。按原始字符串含 `#` 判定，
- * 不按字符串包含 `#`，避免把 query 中的编码内容误判为 fragment。
+ * 只读脚本：`--dry-run` 仅为兼容旧调用而保留（恒只读、无写分支）。按原始字符串是否含 `#` 判定
+ * （与上游一致，含尾随 `#` 的空 fragment）；`%23` 这类编码内容不算。
  * 支持 SQLite / MySQL / PostgreSQL，方言由 `DATABASE_TYPE` 选择，
  * 与 `scripts/maintenance/prune-login-events.mjs` 同一模式。
  *

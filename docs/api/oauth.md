@@ -256,7 +256,7 @@ OAuth 应用统一由管理员在管理后台创建：
             "clientId": "client_123",
             "name": "我的应用",
             "description": "应用描述",
-            "redirectURLs": "https://myapp.com/callback",
+            "redirectURLs": ["https://myapp.com/callback"],
             "clientUri": "https://myapp.com",
             "logoUri": "https://myapp.com/logo.png",
             "scope": "openid profile email",

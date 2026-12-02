@@ -44,7 +44,7 @@ describe('OAuth fragment 重定向地址盘点脚本', () => {
         expect(() => buildSelectSql('bad table')).toThrow('Invalid table name')
     })
 
-    it('只按解析后的 hash 判定 fragment，query 中的编码不算', () => {
+    it('按原始字符串含 # 判定 fragment，尾随 # 与编码内容分别处理', () => {
         expect(classifyRedirectUri('https://a.example/cb#token')).toBe('fragment')
         expect(classifyRedirectUri('https://a.example/cb#')).toBe('fragment')
         expect(classifyRedirectUri('https://a.example/cb?x=1#frag')).toBe('fragment')

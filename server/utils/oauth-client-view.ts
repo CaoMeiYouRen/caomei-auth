@@ -38,8 +38,8 @@ export const hashClientSecret = (secret: string) => createHash('sha256').update(
  * 与上游 `validateClientRedirectUri` 同口径：原始字符串含 `#` 即拒绝（含尾随 `#` 的空 fragment），
  * `%23` 这类编码内容不算。这些地址在授权端点会被判 `invalid_redirect`，管理端需要能识别。
  */
-export function countFragmentRedirectUris(uris?: string[] | null): number {
-    return (uris ?? []).filter((uri) => uri.includes('#')).length
+export function countFragmentRedirectUris(uris?: string[] | string | null): number {
+    return toRedirectUriList(uris).filter((uri) => uri.includes('#')).length
 }
 
 /**
