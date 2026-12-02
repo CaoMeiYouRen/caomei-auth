@@ -160,6 +160,27 @@ describe('server/api/admin/oauth/applications/index.post', () => {
         expect(mockSave).not.toHaveBeenCalled()
     })
 
+    it('should reject redirect URIs containing a fragment', async () => {
+        const bodyWithFragment = {
+            client_name: 'Test App',
+            redirect_uris: ['https://example.com/callback#token'],
+            token_endpoint_auth_method: 'client_secret_basic',
+            grant_types: ['authorization_code'],
+            response_types: ['code'],
+            type: 'web',
+        }
+
+        const { readBody } = await import('h3')
+        vi.mocked(readBody).mockResolvedValue(bodyWithFragment)
+
+        const result = await indexHandler(event) as any
+
+        expect(result.status).toBe(400)
+        expect(result.success).toBe(false)
+        expect(result.message).toContain('重定向URL格式无效')
+        expect(mockSave).not.toHaveBeenCalled()
+    })
+
     it('should handle database errors', async () => {
         const validBody = {
             client_name: 'Test App',

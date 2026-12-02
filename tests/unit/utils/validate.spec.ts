@@ -90,6 +90,18 @@ describe('utils/validate', () => {
             expect(isSafeRedirectUrl('file:///etc/passwd')).toBe(false)
             expect(isSafeRedirectUrl('not-a-url')).toBe(false)
         })
+
+        it('rejects redirect URIs containing a fragment', () => {
+            expect(isSafeRedirectUrl('https://example.com/callback#token')).toBe(false)
+            expect(isSafeRedirectUrl('com.example.app:/callback#token')).toBe(false)
+            // 空 fragment（只有 `#`）同样属于 fragment 组件，`new URL().hash` 会返回空串
+            expect(isSafeRedirectUrl('https://example.com/callback#')).toBe(false)
+        })
+
+        it('still accepts query components and encoded hash characters', () => {
+            expect(isSafeRedirectUrl('https://example.com/callback?state=abc&scope=openid%20profile')).toBe(true)
+            expect(isSafeRedirectUrl('https://example.com/callback%23section')).toBe(true)
+        })
     })
 
     describe('validateUsername & usernameValidator', () => {

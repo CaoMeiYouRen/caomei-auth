@@ -54,8 +54,16 @@ const UNSAFE_REDIRECT_PROTOCOLS = new Set(['javascript:', 'data:', 'vbscript:', 
  *
  * 与 `validateUrl` 的区别：允许 native 应用的自定义 scheme（RFC 8252），
  * 但必须能被 `new URL` 解析，且不是 `javascript:` / `data:` 等可执行协议。
+ *
+ * 另外拒绝任何含 `#` 的地址：RFC 6749 §3.1.2 要求重定向端点 URI 不得包含
+ * fragment 组件，fragment 可被用来截获授权码或令牌；GitHub 也自 2027-02-01 起
+ * 拒绝注册与使用带 fragment 的回调地址。这里按原始字符串判断，因为
+ * `new URL().hash` 对空 fragment（`https://x/cb#`）返回空串，会漏放行。
  */
 export function isSafeRedirectUrl(value: string): boolean {
+    if (value.includes('#')) {
+        return false
+    }
     try {
         const parsed = new URL(value)
         return Boolean(parsed.protocol) && !UNSAFE_REDIRECT_PROTOCOLS.has(parsed.protocol)
