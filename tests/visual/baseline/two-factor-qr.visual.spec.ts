@@ -3,7 +3,7 @@ import { applyTheme, waitForVisualStable, type VisualTheme } from '../helpers/vi
 import { ensureVisualUserSession, VISUAL_USER_ACCOUNT } from '../helpers/session'
 
 /**
- * 2FA 绑定二维码迁移前基线（阶段 26 M1.2）。
+ * 2FA 绑定二维码视觉基线（阶段 26 M1.2 采集，M3.1 迁移后重采）。
  *
  * 不真的启用 2FA：拦截 `/api/security/two-factor/enable` 返回固定 otpauth URI，
  * 让二维码内容可复算，同时避免在视觉库留下已启用 2FA 的账号。

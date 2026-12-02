@@ -100,12 +100,15 @@
             </ol>
 
             <div v-if="totpUri" class="mb-4 qr-code">
-                <CaomeiQRCode
-                    :value="totpUri"
-                    :size="200"
-                    :margin="4"
-                    :label="t('security.twoFactor.qrAlt')"
-                />
+                <div class="qr-code__card">
+                    <CaomeiQRCode
+                        :value="totpUri"
+                        :size="200"
+                        :margin="4"
+                        level="M"
+                        :label="t('security.twoFactor.qrAlt')"
+                    />
+                </div>
             </div>
 
             <div class="mb-4 verification-input">
@@ -300,7 +303,8 @@ defineEmits<{
         display: flex;
         justify-content: center;
 
-        :deep(.caomei-qrcode) {
+        &__card {
+            display: flex;
             padding: 1rem;
             background: $background-light;
             border: 1px solid $border-color;
@@ -364,7 +368,7 @@ defineEmits<{
             color: #{$dark-secondary-light} !important;
         }
 
-        .qr-code :deep(.caomei-qrcode) {
+        .qr-code__card {
             background: #{$dark-background-light} !important;
             border-color: #{$dark-border-color} !important;
         }
