@@ -20,7 +20,7 @@
             "package": "tar",
             "category": "no-fix",
             "reason": "tar 的唯一入口是 @vercel/nft -> @mapbox/node-pre-gyp（仅构建期文件追踪使用，运行时不解析外部归档）；上游 @mapbox/node-pre-gyp 最新版（2.0.3，含 2.0.4-pre.0）仍声明 tar ^7.4.0，无支持 tar 8 的版本，Dependabot 也报 security_update_not_possible。强制 override 到 tar 8.0.0 会破坏其调用链（tar 8 的 extract 为 async 且要求经 options.input 传入数据源，node-pre-gyp 的 dataStream.pipe(tar.extract(...)) 会抛 TypeError），因此等上游支持后再升级。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "CVE-2026-140252 / GHSA-25mm-r35j-6hgm：UnpackSync 在任一失败条目后无法完成同步解包。项目只在构建期下载并解包官方 registry 产物，不接受用户可控归档；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -32,7 +32,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140251：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -44,7 +44,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140250：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -56,7 +56,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140249：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -68,7 +68,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140248：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -80,7 +80,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140247：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -92,7 +92,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140246：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -104,7 +104,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140245：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -116,7 +116,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140244：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -128,7 +128,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140241：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -140,7 +140,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140240：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -152,7 +152,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140239：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -164,7 +164,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140238：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -176,7 +176,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140236：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -188,7 +188,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140235：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         },
@@ -200,7 +200,7 @@
             "path": "pnpm-lock.yaml",
             "category": "no-fix",
             "reason": "CVE-2026-140234：修复版本为 tar 8.x，唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
-            "tracking": "docs/plan/backlog.md#31-安全与合规",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "与 alert #388 同源（tar 8 不可达）；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         }
