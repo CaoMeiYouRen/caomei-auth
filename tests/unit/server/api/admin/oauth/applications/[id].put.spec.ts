@@ -147,7 +147,7 @@ describe('server/api/admin/oauth/applications/[id].put', () => {
         expect(result.status).toBe(200)
         expect(result.success).toBe(true)
         expect(result.data.name).toBe('Updated App')
-        expect(result.data.redirectURLs).toBe('https://example.com/callback')
+        expect(result.data.redirectURLs).toEqual(['https://example.com/callback'])
         expect(mockSave).toHaveBeenCalled()
     })
 
@@ -170,6 +170,23 @@ describe('server/api/admin/oauth/applications/[id].put', () => {
         const result = await updateHandler(event) as any
         expect(mockApp.requirePKCE).toBe(true)
         expect(result.data.requirePkce).toBe(true)
+    })
+
+    it('历史字符串 redirectURLs 也能写入且不丢 query 逗号', async () => {
+        const { readBody } = await import('h3')
+        vi.mocked(readBody).mockResolvedValue({
+            client_name: 'Legacy String App',
+            redirectURLs: 'https://a.example.com/cb?ids=1,2, https://b.example.com/cb',
+        })
+        const mockApp: { id: string, name: string, redirectUris?: string[] } = { id: 'app-123', name: 'Legacy String App' }
+        mockFindOne.mockResolvedValue(mockApp)
+        mockSave.mockResolvedValue(mockApp)
+
+        const result = await updateHandler(event) as any
+
+        expect(result.status).toBe(200)
+        expect(mockApp.redirectUris).toEqual(['https://a.example.com/cb?ids=1,2', 'https://b.example.com/cb'])
+        expect(result.data.redirectURLs).toEqual(['https://a.example.com/cb?ids=1,2', 'https://b.example.com/cb'])
     })
 
     it('should handle database errors', async () => {

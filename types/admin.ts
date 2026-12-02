@@ -35,7 +35,7 @@ export interface AdminOAuthApplicationRow {
     clientId: string
     name: string
     description?: string | null
-    redirectURLs?: string | null
+    redirectURLs?: string[] | null
     /** 含 fragment 的存量回调数量（阶段 25 M2.2）：大于 0 表示该客户端无法完成授权 */
     redirectUriFragmentCount?: number
     tokenEndpointAuthMethod?: string | null

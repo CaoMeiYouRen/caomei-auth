@@ -63,7 +63,8 @@ export default defineEventHandler(async (event) => {
         applyOAuthClientInput(application, {
             name: validatedData.client_name,
             description: validatedData.description,
-            redirectURLs: validatedData.redirect_uris && Array.isArray(validatedData.redirect_uris) ? validatedData.redirect_uris.join(',') : undefined,
+            /* 数组与历史字符串两种形态都交给 normalizeRedirectUris，避免裸 split 切断 query 逗号 */
+            redirectURLs: validatedData.redirect_uris ?? validatedData.redirectURLs,
             clientUri: validatedData.client_uri,
             logoUri: validatedData.logo_uri,
             scope: validatedData.scope,

@@ -4,7 +4,7 @@ import { OAuthClient } from '@/server/entities/oauth-client'
 import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import { generateClientSecret } from '@/server/utils/auth-generators'
-import { hashClientSecret } from '@/server/utils/oauth-client-view'
+import { hashClientSecret, normalizeRedirectUris } from '@/server/utils/oauth-client-view'
 import { snowflake } from '@/server/utils/snowflake'
 import logger from '@/server/utils/logger'
 import { oauthApplicationSchema } from '@/utils/shared/schemas'
@@ -57,16 +57,9 @@ export default defineEventHandler(async (event) => {
             require_pkce,
         } = validatedData
 
-        // 使用新字段或向后兼容的旧字段
+        // 使用新字段或向后兼容的旧字段；字符串分支按重定向地址规则解析（保留 query 内逗号）
         const appName = client_name || name
-        const appRedirectURIs = redirect_uris || (typeof redirectURLs === 'string' ? redirectURLs.split(',') : redirectURLs)
-
-        let normalizedRedirectURIs: string[] = []
-        if (Array.isArray(appRedirectURIs)) {
-            normalizedRedirectURIs = appRedirectURIs
-        } else if (typeof appRedirectURIs === 'string') {
-            normalizedRedirectURIs = [appRedirectURIs]
-        }
+        const normalizedRedirectURIs = normalizeRedirectUris(redirect_uris ?? redirectURLs) ?? []
 
         // 验证重定向URI格式
         for (const uri of normalizedRedirectURIs) {

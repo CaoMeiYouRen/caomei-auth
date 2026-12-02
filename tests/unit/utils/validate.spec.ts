@@ -115,6 +115,15 @@ describe('utils/validate', () => {
             ])
         })
 
+        it('逗号后跟空白但非 scheme 时不拆断 query', () => {
+            expect(splitRedirectUriInput('https://a.example/cb?ids=1, 2')).toEqual(['https://a.example/cb?ids=1, 2'])
+        })
+
+        it('去掉地址两侧残留的分隔符', () => {
+            expect(splitRedirectUriInput('https://a.example/cb,')).toEqual(['https://a.example/cb'])
+            expect(splitRedirectUriInput(',https://a.example/cb')).toEqual(['https://a.example/cb'])
+        })
+
         it('空串与纯分隔符得到空列表', () => {
             expect(splitRedirectUriInput('')).toEqual([])
             expect(splitRedirectUriInput(' , ,\n')).toEqual([])

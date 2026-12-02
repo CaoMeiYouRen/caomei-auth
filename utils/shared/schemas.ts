@@ -168,7 +168,7 @@ const redirectUriSchema = z.string().min(1).refine(isSafeRedirectUrl, {
  * 空串解析为空列表后必须失败（阶段 25 M3.1）。
  */
 const redirectUriValueSchema = z.union([
-    z.array(redirectUriSchema),
+    z.array(redirectUriSchema).min(1, 'validation.redirectUrlRequired'),
     z.string().refine((value) => {
         const uris = splitRedirectUriInput(value)
         return uris.length > 0 && uris.every((item) => isSafeRedirectUrl(item))

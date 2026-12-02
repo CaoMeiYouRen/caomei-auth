@@ -23,13 +23,13 @@ describe('toAdminOAuthClientView fragment 警示', () => {
         } as unknown as OAuthClient
     }
 
-    it('只按解析后的 hash 计数', () => {
+    it('按原始字符串含 # 计数（与上游一致，含尾随 #）', () => {
         expect(countFragmentRedirectUris([
             'https://a.example/cb#token',
+            'https://a.example/cb#',
             'https://a.example/cb?next=%23hash',
             'https://a.example/cb',
-            'not a url',
-        ])).toBe(1)
+        ])).toBe(2)
         expect(countFragmentRedirectUris(null)).toBe(0)
         expect(countFragmentRedirectUris()).toBe(0)
     })
@@ -38,6 +38,6 @@ describe('toAdminOAuthClientView fragment 警示', () => {
         const view = toAdminOAuthClientView(createClient(['https://a.example/cb#x', 'https://b.example/cb']))
 
         expect(view.redirectUriFragmentCount).toBe(1)
-        expect(view.redirectURLs).toBe('https://a.example/cb#x,https://b.example/cb')
+        expect(view.redirectURLs).toEqual(['https://a.example/cb#x', 'https://b.example/cb'])
     })
 })

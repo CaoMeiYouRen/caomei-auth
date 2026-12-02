@@ -29,7 +29,7 @@
 
 - **来源**：微博开放平台 `users/show` 官方字段表（[中文](https://open.weibo.com/wiki/2/users/show)、[英文](https://open.weibo.com/wiki/2/users/show/en)）均未列出 `email` / `email_verified`；邮箱属于 [API 索引](https://open.weibo.com/wiki/API) 中「授权之后获取用户的联系邮箱」的独立能力，需单独申请高级权限，且该能力同样不提供验证状态。
 - **结论**：`emailVerified` 固定为 `false`，不再用 `!!userInfo.email` 推断「已验证」；微博返回邮箱时仍写入邮箱，仅验证标记为未验证。
-- **影响面**：同邮箱隐式关联（`accountLinking`）不会再因微博未验证邮箱而被自动触发；已有微博账号不受影响（字段只在登录时写入）。
+- **影响面**：同邮箱隐式关联（`accountLinking`）不会再因微博未验证邮箱而被自动触发；已有微博账号不受影响（`emailVerified` 在账号关联时只升不降，本次不会把存量已验证账号降级）。
 
 ## 3. 现状取证（2026-12-02）
 
@@ -83,7 +83,7 @@ M1 → M2 → M3 → M4 → M5。
 | :--- | :--- |
 | 移除 token 下发后，管理端无法再撤销会话 | 先落服务端按 ID 撤销接口，再用同一套 API 替换两处前端调用；保留按用户批量撤销入口 |
 | better-auth 会话缓存导致「已撤销仍可用」 | M1.3 覆盖 cookie cache 与 secondaryStorage 两条路径，用集成测试断言撤销后 `/api/auth/get-session` 失效 |
-| fragment 盘点误伤正常 URL（query 内含 `#` 的编码） | 只按 URL 解析后的 `hash` 非空判定，不按字符串包含 `#`；脚本先 `--dry-run` 输出待处理清单 |
+| fragment 盘点误伤正常 URL（query 内含 `#` 的编码） | 只按原始字符串是否含 `#` 判定（与上游一致），不按字符串包含 `#`；脚本先 `--dry-run` 输出待处理清单 |
 | 逗号拆分修复改变已有多地址语义 | 只把字符串分支改为「按空白 / 换行 / 逗号分隔且保留 URL 内逗号」的解析器，并补 query 逗号用例；数组分支不动 |
 | 回环开关被误用于生产 | 开关只接受回环 host，配置项命名带 `DEV` 语义并写入 `.env.example` 注释；生产配置守卫拒绝非回环 |
 | 依赖升级引入构建差异 | 每条依赖单独提交并跑 `build` + 定向单测；`tar` 保持豁免直到上游支持 |

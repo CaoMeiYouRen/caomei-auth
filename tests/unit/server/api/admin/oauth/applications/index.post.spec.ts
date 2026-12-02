@@ -122,6 +122,35 @@ describe('server/api/admin/oauth/applications/index.post', () => {
         expect(saved.requirePKCE).toBe(false)
     })
 
+    it('query 内逗号在落库与响应中保持完整', async () => {
+        const { readBody } = await import('h3')
+        vi.mocked(readBody).mockResolvedValue({
+            client_name: 'Query Comma App',
+            redirect_uris: ['https://a.example.com/cb?ids=1,2'],
+        })
+        mockSave.mockResolvedValue({ id: 'app-123' })
+
+        const result = await indexHandler(event) as any
+
+        const saved = mockSave.mock.calls[0]![0] as { redirectUris?: string[] }
+        expect(saved.redirectUris).toEqual(['https://a.example.com/cb?ids=1,2'])
+        expect(result.data.redirect_uris).toEqual(['https://a.example.com/cb?ids=1,2'])
+    })
+
+    it('历史字符串形态同样按重定向地址规则解析', async () => {
+        const { readBody } = await import('h3')
+        vi.mocked(readBody).mockResolvedValue({
+            client_name: 'Legacy String App',
+            redirectURLs: 'https://a.example.com/cb?ids=1,2, https://b.example.com/cb',
+        })
+        mockSave.mockResolvedValue({ id: 'app-123' })
+
+        await indexHandler(event)
+
+        const saved = mockSave.mock.calls[0]![0] as { redirectUris?: string[] }
+        expect(saved.redirectUris).toEqual(['https://a.example.com/cb?ids=1,2', 'https://b.example.com/cb'])
+    })
+
     it('should handle validation errors', async () => {
         const invalidBody = {
             // Missing required fields

@@ -7,14 +7,18 @@ import { describe, expect, it } from 'vitest'
  */
 describe('OAuth 开发回环开关', () => {
     const authSource = fs.readFileSync(path.join(process.cwd(), 'lib/auth.ts'), 'utf8')
+    const policySource = fs.readFileSync(path.join(process.cwd(), 'lib/auth/oauth-redirect-policy.ts'), 'utf8')
 
-    it('lib/auth.ts 用显式开关守卫 allowInsecureRedirectUri', () => {
-        expect(authSource).toMatch(/OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI\s*\n?\s*\?\s*\{\s*allowInsecureRedirectUri/u)
-        expect(authSource).not.toMatch(/allowInsecureRedirectUri:\s*\(\s*\)\s*=>\s*true/u)
+    it('开关由显式 env 守卫，默认返回空配置', () => {
+        expect(policySource).toMatch(/OAUTH_DEV_ALLOW_INSECURE_REDIRECT_URI\s*\n?\s*\?\s*\{\s*allowInsecureRedirectUri/u)
+        expect(policySource).toMatch(/\}\s*:\s*\{\}/u)
+        expect(policySource).not.toMatch(/allowInsecureRedirectUri:\s*\(\s*\)\s*=>\s*true/u)
     })
 
     it('只接线回环判定，不放行任意 http 地址', () => {
-        expect(authSource).toMatch(/allowInsecureRedirectUri:\s*\(url:\s*URL\)\s*=>\s*isLoopbackRedirectUrl\(url\)/u)
-        expect(authSource).toMatch(/import\s*\{\s*[^}]*isLoopbackRedirectUrl[^}]*\}\s*from\s*'@\/utils\/shared\/validate'/u)
+        expect(policySource).toMatch(/allowInsecureRedirectUri:\s*\(url:\s*URL\)\s*=>\s*isLoopbackRedirectUrl\(url\)/u)
+        expect(policySource).toMatch(/import\s*\{\s*isLoopbackRedirectUrl\s*\}\s*from\s*'@\/utils\/shared\/validate'/u)
+        expect(authSource).toMatch(/import\s*\{\s*insecureRedirectPolicy\s*\}\s*from\s*'\.\/auth\/oauth-redirect-policy'/u)
+        expect(authSource).toMatch(/\.\.\.insecureRedirectPolicy,/u)
     })
 })

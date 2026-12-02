@@ -46,6 +46,7 @@ describe('OAuth fragment 重定向地址盘点脚本', () => {
 
     it('只按解析后的 hash 判定 fragment，query 中的编码不算', () => {
         expect(classifyRedirectUri('https://a.example/cb#token')).toBe('fragment')
+        expect(classifyRedirectUri('https://a.example/cb#')).toBe('fragment')
         expect(classifyRedirectUri('https://a.example/cb?x=1#frag')).toBe('fragment')
         expect(classifyRedirectUri('https://a.example/cb?next=%23hash')).toBe('ok')
         expect(classifyRedirectUri('https://a.example/cb?x=1,2')).toBe('ok')

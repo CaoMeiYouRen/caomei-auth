@@ -120,7 +120,7 @@ const existingApplication = {
     id: 'app-1',
     name: '既有应用',
     description: '说明',
-    redirectURLs: 'https://a.example.com/cb,https://b.example.com/cb',
+    redirectURLs: ['https://a.example.com/cb', 'https://b.example.com/cb'],
     clientUri: 'https://a.example.com',
     scope: 'openid profile',
     contacts: 'dev@example.com',
@@ -199,7 +199,7 @@ describe('CreateApplicationDialog', () => {
         const nameInput = wrapper.findAllComponents(InputStub).find((input) => input.props('id') === 'client_name')
         expect(nameInput?.props('modelValue')).toBe('既有应用')
         const redirectInput = wrapper.findAllComponents(InputStub).find((input) => input.props('id') === 'redirectURLs')
-        expect(redirectInput?.props('modelValue')).toBe('https://a.example.com/cb,https://b.example.com/cb')
+        expect(redirectInput?.props('modelValue')).toBe('https://a.example.com/cb, https://b.example.com/cb')
         expect(wrapper.find('.checkbox-stub').text()).toBe('要求 PKCE 校验')
 
         await wrapper.find('form').trigger('submit')

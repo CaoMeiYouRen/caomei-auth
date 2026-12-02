@@ -1,7 +1,27 @@
 import { createHash } from 'node:crypto'
 import type { OAuthClient } from '@/server/entities/oauth-client'
+import { splitRedirectUriInput } from '@/utils/shared/validate'
 
 const splitToList = (value?: string | null) => (value ? value.split(',').filter(Boolean) : [])
+
+/** 兼容历史文本与数组两种形态；文本按重定向地址规则解析（保留 query 内逗号） */
+export function toRedirectUriList(value?: string[] | string | null): string[] {
+    if (!value) {
+        return []
+    }
+    if (Array.isArray(value)) {
+        return value.map((item) => item.trim()).filter(Boolean)
+    }
+    return splitRedirectUriInput(value)
+}
+
+/**
+ * 统一写入入口：`undefined` 表示「不更新」，其余形态都规整成数组。
+ * POST / PUT / 视图回显共用，避免裸 `split(',')` 切断 query 内逗号（阶段 25 RG-B01）。
+ */
+export function normalizeRedirectUris(value?: string[] | string | null): string[] | undefined {
+    return value === undefined ? undefined : toRedirectUriList(value)
+}
 
 const splitToScopes = (value?: string | null) => (value ? value.split(/[\s,]+/).filter(Boolean) : [])
 
@@ -15,17 +35,11 @@ export const hashClientSecret = (secret: string) => createHash('sha256').update(
 /**
  * 统计含 fragment 的重定向地址数量（阶段 25 M2.2）。
  *
- * 只按 URL 解析后的 `hash` 判定，不按字符串包含 `#`：query 中的编码内容不算。
- * 这些地址在上游授权端点会被判 `invalid_redirect`，管理端需要能识别。
+ * 与上游 `validateClientRedirectUri` 同口径：原始字符串含 `#` 即拒绝（含尾随 `#` 的空 fragment），
+ * `%23` 这类编码内容不算。这些地址在授权端点会被判 `invalid_redirect`，管理端需要能识别。
  */
 export function countFragmentRedirectUris(uris?: string[] | null): number {
-    return (uris ?? []).filter((uri) => {
-        try {
-            return Boolean(new URL(uri).hash)
-        } catch {
-            return false
-        }
-    }).length
+    return (uris ?? []).filter((uri) => uri.includes('#')).length
 }
 
 /**
@@ -38,7 +52,7 @@ export function toAdminOAuthClientView(client: OAuthClient) {
         clientId: client.clientId,
         name: client.name,
         description: client.description,
-        redirectURLs: (client.redirectUris ?? []).join(','),
+        redirectURLs: toRedirectUriList(client.redirectUris as string[] | string | null),
         redirectUriFragmentCount: countFragmentRedirectUris(client.redirectUris),
         tokenEndpointAuthMethod: client.tokenEndpointAuthMethod,
         grantTypes: (client.grantTypes ?? []).join(','),
@@ -70,7 +84,7 @@ export function toAdminOAuthClientView(client: OAuthClient) {
 export function applyOAuthClientInput(client: OAuthClient, input: {
     name?: string
     description?: string
-    redirectURLs?: string
+    redirectURLs?: string[] | string | null
     tokenEndpointAuthMethod?: string
     grantTypes?: string
     responseTypes?: string
@@ -97,7 +111,7 @@ export function applyOAuthClientInput(client: OAuthClient, input: {
         client.description = input.description
     }
     if (input.redirectURLs !== undefined) {
-        client.redirectUris = splitToList(input.redirectURLs)
+        client.redirectUris = normalizeRedirectUris(input.redirectURLs) ?? []
     }
     if (input.tokenEndpointAuthMethod !== undefined) {
         client.tokenEndpointAuthMethod = input.tokenEndpointAuthMethod

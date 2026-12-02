@@ -9,7 +9,7 @@
 只读脚本（阶段 25 M2.1）：
 
 ```bash
-# 默认 dry-run，按 URL 解析后的 hash 判定
+# 默认 dry-run，按原始字符串是否含 # 判定（与上游一致）
 node scripts/maintenance/audit-oauth-fragment-redirects.mjs --dry-run
 
 # 输出 JSON，便于存档与复算
@@ -35,7 +35,7 @@ DATABASE_TYPE=postgres DATABASE_URL=postgresql://... node scripts/maintenance/au
 批量场景可直接改库，但必须先核对告知模板与备份：
 
 - `redirect_uris` 是 JSON 数组文本（如 `["https://a/cb#x","https://b/cb"]`）。
-- 只删除解析后 `hash` 非空的元素，保留其余地址与顺序。
+- 只删除原始字符串含 `#` 的元素（含尾随 `#`），保留其余地址与顺序。
 - 修改后 `updated_at` 需要同步为新时间，避免审计口径漂移。
 
 SQLite 示例（先 `SELECT` 核对再 `UPDATE`）：

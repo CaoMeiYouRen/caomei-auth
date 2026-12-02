@@ -6,7 +6,7 @@ import Database from 'better-sqlite3'
 /**
  * OAuth 重定向地址 fragment 存量盘点（阶段 25 M2.1 / D114）。
  *
- * 只读脚本：默认 `--dry-run`，永不做写入。按 URL 解析后的 `hash` 非空判定，
+ * 只读脚本：`--dry-run` 仅为兼容旧调用而保留（恒只读、无写分支）。按原始字符串含 `#` 判定，
  * 不按字符串包含 `#`，避免把 query 中的编码内容误判为 fragment。
  * 支持 SQLite / MySQL / PostgreSQL，方言由 `DATABASE_TYPE` 选择，
  * 与 `scripts/maintenance/prune-login-events.mjs` 同一模式。
@@ -69,14 +69,17 @@ export function parseRedirectUris(value) {
     }
 }
 
-/** 只按解析后的 hash 判定；非法 URL 单独归入 invalid，不算 fragment 命中 */
+/**
+ * 与上游 `validateClientRedirectUri` 同口径：原始字符串含 `#` 即 fragment（含尾随 `#`），
+ * `%23` 这类编码不算。非法 URL 单独归入 invalid，不算 fragment 命中。
+ */
 export function classifyRedirectUri(uri) {
     try {
-        const parsed = new URL(uri)
-        return parsed.hash ? 'fragment' : 'ok'
+        new URL(uri)
     } catch {
         return 'invalid'
     }
+    return uri.includes('#') ? 'fragment' : 'ok'
 }
 
 /**
@@ -181,7 +184,7 @@ export async function auditOauthFragmentRedirectsWithClient(client, options = {}
 function printHelp(output = process.stdout) {
     output.write(`Usage: node scripts/maintenance/${SCRIPT_NAME}.mjs [options]
 
-  --dry-run            Only report candidates (default, no writes)
+  --dry-run            Accepted for compatibility; the script is always read-only
   --json               Print findings as JSON
   --database=<path>    SQLite database path (default DATABASE_PATH; SQLite only)
 

@@ -100,8 +100,9 @@ export function isLoopbackRedirectUrl(url: URL): boolean {
  */
 export function splitRedirectUriInput(value: string): string[] {
     return value
-        .split(/\s+|[,，](?=\s*[a-zA-Z][a-zA-Z0-9+.-]*:)/u)
-        .map((item) => item.trim())
+        /* 只在「分隔符后紧跟 URI scheme」时切开：query 内的逗号 / 空白（如 `?ids=1, 2`）保留 */
+        .split(/\s*[,，]\s*(?=[a-zA-Z][a-zA-Z0-9+.-]*:)|\s+(?=[a-zA-Z][a-zA-Z0-9+.-]*:)/u)
+        .map((item) => item.trim().replace(/^[,，]+|[,，]+$/gu, '').trim())
         /* 只剩分隔符的 token（如 `" , ,"`）不是地址，避免空串绕过非空校验 */
         .filter((item) => item !== '' && !/^[,，]+$/u.test(item))
 }

@@ -170,6 +170,7 @@ import { useValidationMessage } from '@/composables/utils/use-validation-message
 import { oauthApplicationFormSchema } from '@/utils/shared/schemas'
 import type { AdminOAuthApplicationRow, AdminOAuthClientCredentials } from '@/types/admin'
 import { getApiErrorMessage } from '@/utils/shared/api-error'
+import { splitRedirectUriInput } from '@/utils/shared/validate'
 
 const props = defineProps<{
     visible: boolean
@@ -236,7 +237,7 @@ watch(() => props.application, (app) => {
         formData.value = {
             client_name: app.name || '',
             description: app.description || '',
-            redirect_uris: app.redirectURLs ? app.redirectURLs.split(',') : [],
+            redirect_uris: Array.isArray(app.redirectURLs) ? [...app.redirectURLs] : [],
             client_uri: app.clientUri || '',
             logo_uri: app.logoUri || '',
             scope: app.scope || 'openid profile email',
@@ -256,7 +257,7 @@ watch(() => props.application, (app) => {
             /* 存量客户端可能是 false，编辑时按实际值回显 */
             require_pkce: app.requirePkce ?? true,
         }
-        redirectUrlsInput.value = formData.value.redirect_uris.join(',')
+        redirectUrlsInput.value = formData.value.redirect_uris.join(', ')
         contactsInput.value = formData.value.contacts.join(',')
     } else {
         resetForm()
@@ -294,11 +295,8 @@ function resetForm() {
 }
 
 function updateRedirectUris() {
-    const urls = redirectUrlsInput.value
-        .split(',')
-        .map((url) => url.trim())
-        .filter((url) => url)
-    formData.value.redirect_uris = urls
+    /* 与校验 / 落库同一解析器：query 内的逗号保留，只在「逗号 / 空白 + scheme」处分隔 */
+    formData.value.redirect_uris = splitRedirectUriInput(redirectUrlsInput.value)
 }
 
 function updateContacts() {
