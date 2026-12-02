@@ -44,7 +44,8 @@ overrides:
   fast-xml-parser: ^5.12.1
   nanotar: ^0.3.0
   nanoid@^3: ^3.3.18
-  tar: ^7.5.18
+  # 2026-12-02：GHSA-ph3c-p786-j4rp（CVE-2026-140242）首修 7.5.24；7.x 上限受 @mapbox/node-pre-gyp 约束。（Dependabot 401）
+  tar: ^7.5.24
   handlebars: ^4.7.10
   flatted: ^3.4.2
   kysely: ^0.28.17
