@@ -278,7 +278,8 @@ export const oauthApplicationFormSchema = z.object({
     description: z.string().optional(),
     redirect_uris: z.array(z.string().min(1, 'validation.redirectUrlRequired'))
         .min(1, 'validation.atLeastOneRedirectUrl')
-        .refine((urls) => urls.every((url) => validateUrl(url)), {
+        /* 与服务端 `redirectUriSchema` 同源：放行 native 自定义 scheme，拒绝含 `#` 的 fragment */
+        .refine((urls) => urls.every((url) => isSafeRedirectUrl(url)), {
             message: 'validation.redirectUrlInvalid',
         }),
     client_uri: z.string().optional().refine((val) => !val || validateUrl(val), {
