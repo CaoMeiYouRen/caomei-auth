@@ -21,6 +21,8 @@ function decodeSnapshot(name: string) {
 describe('2FA 绑定二维码可扫性', () => {
     it.each([
         'two-factor-qr-light-desktop.png',
+        'two-factor-qr-light-tablet.png',
+        'two-factor-qr-dark-desktop.png',
         'two-factor-qr-dark-tablet.png',
     ])('%s 可解码为固定 otpauth URI', (name) => {
         const result = decodeSnapshot(name)

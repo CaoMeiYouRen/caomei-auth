@@ -42,6 +42,7 @@
     -   文件系统: `fs-extra`
     -   电话校验: `google-libphonenumber`
     -   日志记录: 内部 `logger` 模块
+-   **组件库**: caomei-ui。图表统一用 `CaomeiChart`（ECharts 内核），二维码统一用 `CaomeiQRCode`；禁止重新引入 `chart.js` / `qrcode` 直接依赖或直连对应包（阶段 26，守卫见 `tests/unit/scripts/chart-dependencies-contract.spec.ts`）。
 -   **数据库**: TypeORM。支持多种数据库（PostgreSQL, MySQL, SQLite）。
 -   **校验框架**: **Zod**。
     -   统一使用 Zod 进行 Schema 驱动开发。

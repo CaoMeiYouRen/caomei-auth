@@ -53,3 +53,10 @@
 
 - 用 `jsqr` + `pngjs` 直接解码视觉基线 `two-factor-qr-light-desktop.png` 与 `two-factor-qr-dark-tablet.png`，识别结果与固定 otpauth URI 完全一致。
 - 二维码参数：`size=200`、`margin=4`、`level=M`；两个主题下均可解码，证明迁移没有退化为不可扫的图形。
+
+## 7. R1 复审修复后的重采
+
+- 图表：`grid.bottom` 提升后「日期」轴标题恢复可见，并补回纵向网格线；四张趋势图基线在修复后重采，R1 指出的「轴标题丢失被重采掩盖」已关闭。
+- 二维码：padding / 边框移到外层卡片，200px 内容不再溢出；四张基线重采，R1 指出的「边框被盖住 / 右偏」已关闭。
+- 可扫性升级为全部四张基线解码 + DPR=2 实时截图解码，固定 otpauth URI 一致，位图 ≥400px。
+- 守卫升级为全仓源码扫描（14 目录）+ devDependencies + 工具函数删除断言，防止回退。
