@@ -9,10 +9,14 @@ import { describe, expect, it } from 'vitest'
  * 禁止重新引入 chart.js / qrcode 直接依赖，也禁止在源码里直连对应包。
  */
 const SCAN_ROOTS = ['components', 'composables', 'pages', 'layouts', 'plugins', 'middleware', 'server', 'utils', 'lib', 'scripts']
+const SCAN_FILES = ['app.vue']
 const SOURCE_EXTENSIONS = new Set(['.ts', '.vue', '.mjs', '.js'])
 const FORBIDDEN_IMPORTS = [
     /from\s+['"]chart\.js(\/auto)?['"]/u,
+    /import\s+['"]chart\.js(\/auto)?['"]/u,
+    /import\(\s*['"]chart\.js(\/auto)?['"]\s*\)/u,
     /from\s+['"]qrcode['"]/u,
+    /import\(\s*['"]qrcode['"]\s*\)/u,
     /require\(\s*['"]qrcode['"]\s*\)/u,
     /require\(\s*['"]chart\.js(\/auto)?['"]\s*\)/u,
 ]
@@ -53,6 +57,12 @@ describe('图表与二维码依赖契约', () => {
 
     it('源码中不直连 chart.js / qrcode', () => {
         const violations: string[] = []
+        for (const file of SCAN_FILES) {
+            const full = join(process.cwd(), file)
+            if (existsSync(full) && FORBIDDEN_IMPORTS.some((pattern) => pattern.test(readSource(file)))) {
+                violations.push(file)
+            }
+        }
         for (const root of SCAN_ROOTS) {
             const directory = join(process.cwd(), root)
             if (!existsSync(directory)) {

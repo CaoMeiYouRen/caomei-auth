@@ -30,7 +30,7 @@
 | 二维码现状 | `utils/shared/qrcode.ts` 的 `QRCode.toDataURL` 仅被 `composables/use-security-settings.ts:104` 调用；2FA 面板以 `<img>` 展示 | `grep generateQRCode` |
 | 依赖 | `chart.js ^4.6.2`、`qrcode ^1.5.4` 为直接依赖，`@types/qrcode ^1.5.6` 为 devDependency；`echarts` / `vue-echarts` 未安装 | `package.json` / `pnpm-lock.yaml` 4471 行附近 |
 | 视觉覆盖 | Admin 矩阵含 `/admin/logs` 页面截图（浅 / 暗、桌面 / 平板），但趋势数据受 DB 夹具影响，图表区域不是稳定可复算的图形基线；2FA 绑定二维码无视觉基线 | `tests/visual/helpers/admin-matrix.ts`、backlog §3.2 |
-| 包体基线 | 入口 CSS 399733 B（预算 +10%），入口 JS 634742 B；ECharts 预期落在 Admin 懒加载 chunk | `migration:check-budget` 2026-12-02 实测 |
+| 包体基线 | `migration:check-budget` 的 2026-11-08 基线为入口 CSS 399733 B（预算 +10%），阶段 25 收口时入口 CSS 已为 419840 B（+5.03%）、入口 JS 634742 B；ECharts 预期落在 Admin 懒加载 chunk | `migration:check-budget` 2026-12-02 实测 |
 | 质量基线 | `master e81d2e1`：Test / Visual Regression / Docker / VitePress / TODO to Issue 全绿 | `gh run list` |
 
 ## 4. 大条目索引
