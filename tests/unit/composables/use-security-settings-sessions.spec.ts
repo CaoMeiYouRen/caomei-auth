@@ -8,7 +8,6 @@ import { useSecuritySettings } from '@/composables/use-security-settings'
 const {
     mockUseToast,
     mockAuthClient,
-    mockGenerateQRCode,
     mockGetBrowser,
     mockGetOs,
     mockNavigateTo,
@@ -33,7 +32,6 @@ const {
         revokeOtherSessions: vi.fn(),
         revokeSessions: vi.fn(),
     },
-    mockGenerateQRCode: vi.fn(),
     mockGetBrowser: vi.fn(),
     mockGetOs: vi.fn(),
     mockNavigateTo: vi.fn(),
@@ -52,10 +50,6 @@ vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-te
 
 vi.mock('@/lib/auth-client', () => ({
     authClient: mockAuthClient,
-}))
-
-vi.mock('@/utils/shared/qrcode', () => ({
-    generateQRCode: mockGenerateQRCode,
 }))
 
 vi.mock('@/utils/shared/useragent', () => ({

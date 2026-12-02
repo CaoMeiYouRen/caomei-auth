@@ -8,7 +8,6 @@ import { useSecuritySettings } from '@/composables/use-security-settings'
 const {
     mockUseToast,
     mockAuthClient,
-    mockGenerateQRCode,
     mockGetBrowser,
     mockGetOs,
     mockNavigateTo,
@@ -33,7 +32,6 @@ const {
         revokeOtherSessions: vi.fn(),
         revokeSessions: vi.fn(),
     },
-    mockGenerateQRCode: vi.fn(),
     mockGetBrowser: vi.fn(),
     mockGetOs: vi.fn(),
     mockNavigateTo: vi.fn(),
@@ -52,10 +50,6 @@ vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-te
 
 vi.mock('@/lib/auth-client', () => ({
     authClient: mockAuthClient,
-}))
-
-vi.mock('@/utils/shared/qrcode', () => ({
-    generateQRCode: mockGenerateQRCode,
 }))
 
 vi.mock('@/utils/shared/useragent', () => ({
@@ -135,7 +129,7 @@ describe('useSecuritySettings', () => {
         })
 
         it('should enable 2FA successfully', async () => {
-            const { onPasswordConfirm, password, passwordDialogMode, showTotpSetup, totpUri, qrCodeUrl, backupCodes } = useSecuritySettings()
+            const { onPasswordConfirm, password, passwordDialogMode, showTotpSetup, totpUri, backupCodes } = useSecuritySettings()
 
             password.value = 'password123'
             passwordDialogMode.value = 'enable'
@@ -146,8 +140,6 @@ describe('useSecuritySettings', () => {
                 backupCodes: ['code1', 'code2'],
             })
 
-            mockGenerateQRCode.mockResolvedValue('data:image/png;base64,...')
-
             await onPasswordConfirm()
 
             expect(mockFetch).toHaveBeenCalledWith('/api/security/two-factor/enable', {
@@ -155,7 +147,6 @@ describe('useSecuritySettings', () => {
                 body: { password: 'password123', method: 'totp' },
             })
             expect(totpUri.value).toBe('otpauth://totp/test')
-            expect(qrCodeUrl.value).toBe('data:image/png;base64,...')
             expect(backupCodes.value).toEqual(['code1', 'code2'])
             expect(showTotpSetup.value).toBe(true)
             expect(mockUseToast.info).toHaveBeenCalled()
@@ -275,12 +266,11 @@ describe('useSecuritySettings', () => {
         })
 
         it('should clear all state on finish setup', () => {
-            const { password, verificationCode, totpUri, qrCodeUrl, backupCodes, showBackupCodes, finishSetup } = useSecuritySettings()
+            const { password, verificationCode, totpUri, backupCodes, showBackupCodes, finishSetup } = useSecuritySettings()
 
             password.value = 'test-password'
             verificationCode.value = '123456'
             totpUri.value = 'otpauth://totp/test'
-            qrCodeUrl.value = 'data:image/png;base64,...'
             backupCodes.value = ['code1', 'code2']
             showBackupCodes.value = true
 
@@ -289,7 +279,6 @@ describe('useSecuritySettings', () => {
             expect(password.value).toBe('')
             expect(verificationCode.value).toBe('')
             expect(totpUri.value).toBe('')
-            expect(qrCodeUrl.value).toBe('')
             expect(backupCodes.value).toEqual([])
             expect(showBackupCodes.value).toBe(false)
         })

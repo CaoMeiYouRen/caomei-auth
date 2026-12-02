@@ -99,8 +99,13 @@
                 <li>{{ t('security.twoFactor.step3') }}</li>
             </ol>
 
-            <div v-if="qrCodeUrl" class="mb-4 qr-code">
-                <img :src="qrCodeUrl" :alt="t('security.twoFactor.qrAlt')">
+            <div v-if="totpUri" class="mb-4 qr-code">
+                <CaomeiQRCode
+                    :value="totpUri"
+                    :size="200"
+                    :margin="4"
+                    :label="t('security.twoFactor.qrAlt')"
+                />
             </div>
 
             <div class="mb-4 verification-input">
@@ -216,7 +221,7 @@ defineProps<{
     userSession: any
     showTotpSetup: boolean
     showBackupCodes: boolean
-    qrCodeUrl: string
+    totpUri: string
     verificationCode: string
     backupCodes: string[]
     password: string
@@ -295,12 +300,11 @@ defineEmits<{
         display: flex;
         justify-content: center;
 
-        img {
-            max-width: 200px;
-            border: 1px solid $border-color;
-            border-radius: 8px;
+        :deep(.caomei-qrcode) {
             padding: 1rem;
             background: $background-light;
+            border: 1px solid $border-color;
+            border-radius: 8px;
         }
     }
 
@@ -360,9 +364,9 @@ defineEmits<{
             color: #{$dark-secondary-light} !important;
         }
 
-        .qr-code img {
-            border-color: #{$dark-border-color} !important;
+        .qr-code :deep(.caomei-qrcode) {
             background: #{$dark-background-light} !important;
+            border-color: #{$dark-border-color} !important;
         }
     }
 

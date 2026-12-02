@@ -51,7 +51,7 @@
                     :user-session="security.userSession"
                     :show-totp-setup="security.showTotpSetup"
                     :show-backup-codes="security.showBackupCodes"
-                    :qr-code-url="security.qrCodeUrl"
+                    :totp-uri="security.totpUri"
                     :backup-codes="security.backupCodes"
                     :password-dialog-mode="security.passwordDialogMode"
                     @enable="security.enable2FA"

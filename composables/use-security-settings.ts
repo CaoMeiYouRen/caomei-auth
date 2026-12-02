@@ -2,7 +2,6 @@ import { ref, computed, onMounted, type Ref } from 'vue'
 import { useToast } from 'caomei-ui'
 import type { Prettify } from 'better-auth'
 import { authClient } from '@/lib/auth-client'
-import { generateQRCode } from '@/utils/shared/qrcode'
 import { getBrowser, getOs } from '@/utils/shared/useragent'
 import { formatDateLocale } from '@/utils/shared/date'
 import { useUserTimezone } from '@/composables/use-user-timezone'
@@ -30,7 +29,6 @@ export function useSecuritySettings() {
     const showTotpSetup = ref(false)
     const showBackupCodes = ref(false)
     const totpUri = ref('')
-    const qrCodeUrl = ref('')
     const verificationCode = ref('')
     const backupCodes = ref<string[]>([])
     const password = ref('')
@@ -101,7 +99,6 @@ export function useSecuritySettings() {
             }
 
             totpUri.value = data.totpURI
-            qrCodeUrl.value = await generateQRCode(data.totpURI)
             backupCodes.value = data.backupCodes
 
             showTotpSetup.value = true
@@ -235,7 +232,6 @@ export function useSecuritySettings() {
         password.value = ''
         verificationCode.value = ''
         totpUri.value = ''
-        qrCodeUrl.value = ''
         backupCodes.value = []
     }
 
@@ -342,7 +338,6 @@ export function useSecuritySettings() {
         showTotpSetup,
         showBackupCodes,
         totpUri,
-        qrCodeUrl,
         verificationCode,
         backupCodes,
         password,
