@@ -11,7 +11,8 @@
                 class="chart-canvas"
                 :option="option"
                 height="400px"
-                :label="t('admin.logs.trend.title')"
+                role="img"
+                aria-labelledby="trend-chart-title"
             />
             <div
                 v-else
@@ -129,7 +130,11 @@ onMounted(async () => {
     onMediaChange = (event) => {
         reduceMotion.value = event.matches
     }
-    mediaQuery.addEventListener?.('change', onMediaChange)
+    if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', onMediaChange)
+    } else {
+        mediaQuery.addListener?.(onMediaChange)
+    }
     refreshTokens()
 
     try {
@@ -142,7 +147,12 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
     if (mediaQuery && onMediaChange) {
-        mediaQuery.removeEventListener?.('change', onMediaChange)
+        if (typeof mediaQuery.removeEventListener === 'function') {
+            mediaQuery.removeEventListener('change', onMediaChange)
+        } else {
+            /* 旧 Safari（< 14）只有 addListener / removeListener */
+            mediaQuery.removeListener?.(onMediaChange)
+        }
     }
 })
 </script>

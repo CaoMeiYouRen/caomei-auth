@@ -8,7 +8,13 @@
 let registration: Promise<void> | null = null
 
 export function ensureTrendChartRuntime(): Promise<void> {
-    registration ??= registerTrendChartRuntime()
+    if (!registration) {
+        registration = registerTrendChartRuntime().catch((error) => {
+            /* 失败不缓存：下次挂载可重试，避免一次网络 / chunk 抖动让页面永久空置 */
+            registration = null
+            throw error
+        })
+    }
     return registration
 }
 

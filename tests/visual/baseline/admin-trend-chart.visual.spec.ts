@@ -3,7 +3,7 @@ import { applyTheme, waitForVisualStable, type VisualTheme } from '../helpers/vi
 import { useAdminSession } from '../helpers/admin-session'
 
 /**
- * 趋势图迁移前基线（阶段 26 M1.1）。
+ * 趋势图视觉基线（阶段 26 M1.1 采集，M2.4 迁移后重采）。
  *
  * 图表数据来自 `/api/admin/logs/stats`，直接截页面会受登录事件夹具与「当天」口径影响；
  * 这里在浏览器侧把 `trend` 替换为固定序列，再截 `.trend-chart` 元素，保证可复算。
@@ -50,28 +50,30 @@ for (const theme of THEMES) {
             await waitForVisualStable(page)
             await page.waitForTimeout(200)
 
-            /* 迁移后兜底：画布必须有实际图形（蓝色折线与文字），避免「空图通过像素比对」 */
+            /* 迁移后兜底：画布必须有实际图形与系列色像素，避免「空图 / 只有网格」按像素比对通过 */
             const painted = await chart.locator('canvas').evaluate((canvas) => {
-                const context = (canvas as HTMLCanvasElement).getContext('2d')
+                const element = canvas as HTMLCanvasElement
+                const context = element.getContext('2d')
                 if (!context) {
                     return { colored: 0, blue: 0 }
                 }
-                const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+                const { data } = context.getImageData(0, 0, element.width, element.height)
                 let colored = 0
-                let blue = 0
+                let series = 0
                 for (let index = 0; index < data.length; index += 4) {
                     const [r, g, b, a] = [data[index]!, data[index + 1]!, data[index + 2]!, data[index + 3]!]
                     if (a > 0 && !(r > 250 && g > 250 && b > 250)) {
                         colored += 1
-                        if (b > r + 20 && b > g + 10) {
-                            blue += 1
+                        /* 系列色 #4285f4 附近才算数据图形，轴标签 #718096 不命中 */
+                        if (Math.abs(r - 66) < 40 && Math.abs(g - 133) < 40 && Math.abs(b - 244) < 30) {
+                            series += 1
                         }
                     }
                 }
-                return { colored, blue }
+                return { colored, series }
             })
             expect(painted.colored).toBeGreaterThan(1000)
-            expect(painted.blue).toBeGreaterThan(200)
+            expect(painted.series).toBeGreaterThan(200)
 
             await expect(chart).toHaveScreenshot(`admin-trend-chart-${theme}-${viewport.name}.png`)
         })

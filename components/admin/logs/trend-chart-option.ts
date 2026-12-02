@@ -45,7 +45,8 @@ export function buildTrendChartOption(input: TrendChartOptionInput): ChartOption
             left: 8,
             right: 16,
             top: 48,
-            bottom: 8,
+            /* 给 x 轴刻度 + `nameGap` 标题留空间；bottom 过小会把「日期」裁出画布 */
+            bottom: 48,
             containLabel: true,
         },
         legend: {
@@ -88,7 +89,7 @@ export function buildTrendChartOption(input: TrendChartOptionInput): ChartOption
             data: labels,
             name: t('admin.logs.trend.axisDate'),
             nameLocation: 'middle',
-            nameGap: 28,
+            nameGap: 24,
             nameTextStyle: {
                 color: tokens.text,
                 fontSize: 12,
@@ -102,7 +103,11 @@ export function buildTrendChartOption(input: TrendChartOptionInput): ChartOption
             axisLine: {
                 lineStyle: { color: tokens.grid },
             },
-            splitLine: { show: false },
+            /* 与迁移前的 chart.js 网格保持一致：x 轴也画纵向网格线 */
+            splitLine: {
+                show: true,
+                lineStyle: { color: tokens.grid },
+            },
         },
         yAxis: {
             type: 'value',

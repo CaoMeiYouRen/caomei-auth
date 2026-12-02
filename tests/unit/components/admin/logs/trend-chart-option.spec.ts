@@ -28,7 +28,29 @@ const translate = (key: string, params?: Record<string, unknown>) => {
         : template
 }
 
-function build(overrides: Partial<Parameters<typeof buildTrendChartOption>[0]> = {}) {
+interface OptionLike {
+    animation: boolean
+    animationDuration: number
+    color: string[]
+    legend: { data: string[] }
+    tooltip: { formatter: (params: unknown) => string }
+    xAxis: { data: string[], name: string, axisLabel: { color: string } }
+    yAxis: {
+        name: string
+        axisLabel: { formatter: (value: number) => string }
+        splitLine: { lineStyle: { color: string } }
+    }
+    series: Array<{
+        data: number[]
+        name: string
+        type: string
+        lineStyle: { color: string }
+        itemStyle: { borderColor: string }
+        areaStyle: { color: string }
+    }>
+}
+
+function build(overrides: Partial<Parameters<typeof buildTrendChartOption>[0]> = {}): OptionLike {
     return buildTrendChartOption({
         labels: ['2026-06-01', '2026-06-02'],
         data: [3, 5],
@@ -36,7 +58,7 @@ function build(overrides: Partial<Parameters<typeof buildTrendChartOption>[0]> =
         translate,
         reduceMotion: false,
         ...overrides,
-    }) as Record<string, any>
+    }) as OptionLike
 }
 
 describe('buildTrendChartOption', () => {
@@ -44,9 +66,9 @@ describe('buildTrendChartOption', () => {
         const option = build()
 
         expect(option.xAxis.data).toEqual(['2026-06-01', '2026-06-02'])
-        expect(option.series[0].data).toEqual([3, 5])
-        expect(option.series[0].name).toBe('登录次数')
-        expect(option.series[0].type).toBe('line')
+        expect(option.series[0]!.data).toEqual([3, 5])
+        expect(option.series[0]!.name).toBe('登录次数')
+        expect(option.series[0]!.type).toBe('line')
     })
 
     it('轴名与图例文案走 i18n', () => {
@@ -83,9 +105,9 @@ describe('buildTrendChartOption', () => {
         const option = build()
 
         expect(option.color).toEqual([TOKENS.series])
-        expect(option.series[0].lineStyle.color).toBe(TOKENS.series)
-        expect(option.series[0].itemStyle.borderColor).toBe(TOKENS.seriesDark)
-        expect(option.series[0].areaStyle.color).toBe(TOKENS.seriesFill)
+        expect(option.series[0]!.lineStyle.color).toBe(TOKENS.series)
+        expect(option.series[0]!.itemStyle.borderColor).toBe(TOKENS.seriesDark)
+        expect(option.series[0]!.areaStyle.color).toBe(TOKENS.seriesFill)
         expect(option.xAxis.axisLabel.color).toBe(TOKENS.muted)
         expect(option.yAxis.splitLine.lineStyle.color).toBe(TOKENS.grid)
     })
@@ -94,6 +116,6 @@ describe('buildTrendChartOption', () => {
         const option = build({ labels: [], data: [] })
 
         expect(option.xAxis.data).toEqual([])
-        expect(option.series[0].data).toEqual([])
+        expect(option.series[0]!.data).toEqual([])
     })
 })
