@@ -12,6 +12,17 @@
             "tracking": "docs/design/governance/2026-11-05-codeql-20-review.md",
             "expiresAt": "2027-05-31",
             "note": "上游 1.7.14 已支持自定义 storeClientSecret hash，但改用慢哈希会使存量哈希对应的 client 认证失效（无法从哈希回填明文），故不迁移；若未来支持强制重签 client secret，再重新评估。"
+        },
+        {
+            "source": "dependabot",
+            "alertNumber": 388,
+            "ghsaId": "GHSA-25mm-r35j-6hgm",
+            "package": "tar",
+            "category": "no-fix",
+            "reason": "tar 的唯一入口是 @vercel/nft -> @mapbox/node-pre-gyp（仅构建期文件追踪使用，运行时不解析外部归档）；上游 @mapbox/node-pre-gyp 最新版（2.0.3，含 2.0.4-pre.0）仍声明 tar ^7.4.0，无支持 tar 8 的版本，Dependabot 也报 security_update_not_possible。强制 override 到 tar 8.0.0 会破坏其 CJS 调用链（tar 8 为 ESM 且 API 变更），因此等上游支持后再升级。",
+            "tracking": "docs/plan/backlog.md#31-安全与合规（上游未修复依赖告警跟进）",
+            "expiresAt": "2026-12-31",
+            "note": "CVE-2026-140252 / GHSA-25mm-r35j-6hgm：UnpackSync 在任一失败条目后无法完成同步解包。项目只在构建期下载并解包官方 registry 产物，不接受用户可控归档；到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         }
     ]
 }
