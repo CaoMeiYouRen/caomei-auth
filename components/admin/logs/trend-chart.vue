@@ -6,24 +6,31 @@
             </h2>
         </div>
         <div class="chart-container">
-            <canvas
-                ref="canvasRef"
+            <CaomeiChart
+                v-if="ready"
                 class="chart-canvas"
-                role="img"
-                aria-labelledby="trend-chart-title"
+                :option="option"
+                height="400px"
+                :label="t('admin.logs.trend.title')"
+            />
+            <div
+                v-else
+                class="chart-canvas chart-placeholder"
+                aria-hidden="true"
             />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import dayjs from 'dayjs'
-import Chart, { type ChartConfiguration } from 'chart.js/auto'
 import { useAppTheme } from '@/composables/use-app-theme'
 import { formatDate } from '@/utils/shared/date'
 import { useDemoMode } from '@/composables/use-demo-mode'
 import type { AdminLogTrendPoint } from '@/types/admin'
+import { buildTrendChartOption, type TrendChartTokens } from './trend-chart-option'
+import { ensureTrendChartRuntime } from './trend-chart-runtime'
 
 const props = defineProps<{
     trendData: AdminLogTrendPoint[]
@@ -32,10 +39,14 @@ const props = defineProps<{
 const { t, locale } = useI18n()
 const { isDark } = useAppTheme()
 const { isDemoMode } = useDemoMode()
-const canvasRef = ref<HTMLCanvasElement | null>(null)
-let chart: Chart | null = null
+
+/** ECharts 内核按需注册完成前不挂载图表，避免空容器先渲染一帧 */
+const ready = ref(false)
+const reduceMotion = ref(false)
 /** Demo 示例数据只生成一次，主题切换 / 重绘不换曲线 */
 let demoSeries: { labels: string[], data: number[] } | null = null
+let mediaQuery: MediaQueryList | null = null
+let onMediaChange: ((event: MediaQueryListEvent) => void) | null = null
 
 /** 读取 Admin 语义 token；SSR / 未挂载时回退到浅色值 */
 function readToken(name: string, fallback: string) {
@@ -44,6 +55,19 @@ function readToken(name: string, fallback: string) {
     }
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
 }
+
+function readTokens(): TrendChartTokens {
+    return {
+        text: readToken('--admin-text', isDark.value ? '#ffffff' : '#2d3748'),
+        muted: readToken('--admin-muted', isDark.value ? '#a1a1aa' : '#718096'),
+        grid: readToken('--admin-border', isDark.value ? '#374151' : '#e2e8f0'),
+        series: readToken('--color-blue', '#4285f4'),
+        seriesDark: readToken('--color-blue-dark', '#2563eb'),
+        seriesFill: readToken('--color-blue-light-alpha', 'rgba(66, 133, 244, 0.1)'),
+    }
+}
+
+const tokens = ref<TrendChartTokens>(readTokens())
 
 function prefersReducedMotion() {
     return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -74,145 +98,52 @@ function buildLabelsAndData() {
     }
 }
 
-function buildConfig(): ChartConfiguration<'line'> {
-    const textColor = readToken('--admin-text', isDark.value ? '#ffffff' : '#2d3748')
-    const mutedColor = readToken('--admin-muted', isDark.value ? '#a1a1aa' : '#718096')
-    const gridColor = readToken('--admin-border', isDark.value ? '#374151' : '#e2e8f0')
-    const seriesColor = readToken('--color-blue', '#4285f4')
-    const seriesColorDark = readToken('--color-blue-dark', '#2563eb')
-    const seriesColorLight = readToken('--color-blue-light', '#60a5fa')
-    const seriesFill = readToken('--color-blue-light-alpha', 'rgba(66, 133, 244, 0.1)')
+const option = computed(() => {
     const { labels, data } = buildLabelsAndData()
-    const reduceMotion = prefersReducedMotion()
-
-    return {
-        type: 'line' as const,
-        data: {
-            labels,
-            datasets: [
-                {
-                    label: t('admin.logs.trend.series'),
-                    data,
-                    fill: true,
-                    borderColor: seriesColor,
-                    backgroundColor: seriesFill,
-                    tension: 0.4,
-                    pointBackgroundColor: seriesColor,
-                    pointBorderColor: seriesColorDark,
-                    pointHoverBackgroundColor: seriesColorLight,
-                    pointHoverBorderColor: seriesColorDark,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                },
-            ],
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    display: true,
-                    position: 'top' as const,
-                    labels: {
-                        color: textColor,
-                        usePointStyle: true,
-                        padding: 20,
-                        font: { size: 12, weight: 500 as const },
-                    },
-                },
-                tooltip: {
-                    backgroundColor: 'rgba(45, 55, 72, 0.9)',
-                    titleColor: '#ffffff',
-                    bodyColor: '#ffffff',
-                    borderColor: gridColor,
-                    borderWidth: 1,
-                    cornerRadius: 8,
-                    displayColors: true,
-                    padding: 12,
-                    titleFont: { size: 13, weight: 600 as const },
-                    bodyFont: { size: 12 },
-                    callbacks: {
-                        // `label` 是 Chart.js 约定的回调名，不是 i18n 文案
-                        title: (context) => t('admin.logs.trend.tooltipDate', { date: context[0]?.label ?? '' }),
-                        label: (context) => t('admin.logs.trend.tooltipValue', { count: context.parsed.y }),
-                    },
-                },
-            },
-            interaction: {
-                intersect: false,
-                mode: 'index' as const,
-            },
-            scales: {
-                x: {
-                    display: true,
-                    title: {
-                        display: true,
-                        text: t('admin.logs.trend.axisDate'),
-                        color: textColor,
-                        font: { size: 12, weight: 500 as const },
-                    },
-                    ticks: {
-                        color: mutedColor,
-                        font: { size: 11 },
-                        maxTicksLimit: 10,
-                    },
-                    grid: { color: gridColor },
-                },
-                y: {
-                    display: true,
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: t('admin.logs.trend.axisCount'),
-                        color: textColor,
-                        font: { size: 12, weight: 500 as const },
-                    },
-                    ticks: {
-                        color: mutedColor,
-                        font: { size: 11 },
-                        callback(value: string | number) {
-                            return Number.isInteger(Number(value)) ? String(value) : ''
-                        },
-                    },
-                    grid: { color: gridColor },
-                },
-            },
-            elements: {
-                line: { borderWidth: 2 },
-                point: { borderWidth: 2 },
-            },
-            animation: reduceMotion ? false : { duration: 800, easing: 'easeInOutQuart' as const },
-        },
-    }
-}
-
-function renderChart() {
-    if (!canvasRef.value) {
-        return
-    }
-    chart?.destroy()
-    chart = new Chart(canvasRef.value, buildConfig())
-}
-
-onMounted(renderChart)
-
-watch(() => props.trendData, renderChart, { deep: true })
-
-/* 主题切换后重算 token 颜色（暗色 / 浅色 token 在根元素上切换） */
-watch(isDark, () => {
-    nextTick(renderChart)
+    return buildTrendChartOption({
+        labels,
+        data,
+        tokens: tokens.value,
+        translate: t,
+        reduceMotion: reduceMotion.value,
+    })
 })
 
-/* 语言切换后重算图例、坐标轴与 tooltip 文案 */
+function refreshTokens() {
+    tokens.value = readTokens()
+}
+
+/* 主题切换后重算 token 颜色（暗色 / 浅色 token 在根元素上切换，需等 DOM 类名落定） */
+watch(isDark, () => {
+    nextTick(refreshTokens)
+})
+
+/* 语言切换后重算 Demo 标签与轴 / 图例文案 */
 watch(locale, () => {
-    /* Demo 示例序列按语言生成，语言切换后需重算标签，否则 x 轴仍是旧语言 */
     demoSeries = null
-    nextTick(renderChart)
+})
+
+onMounted(async () => {
+    reduceMotion.value = prefersReducedMotion()
+    mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    onMediaChange = (event) => {
+        reduceMotion.value = event.matches
+    }
+    mediaQuery.addEventListener?.('change', onMediaChange)
+    refreshTokens()
+
+    try {
+        await ensureTrendChartRuntime()
+        ready.value = true
+    } catch (error) {
+        console.error('Failed to load trend chart runtime:', error)
+    }
 })
 
 onBeforeUnmount(() => {
-    chart?.destroy()
-    chart = null
+    if (mediaQuery && onMediaChange) {
+        mediaQuery.removeEventListener?.('change', onMediaChange)
+    }
 })
 </script>
 
@@ -243,12 +174,14 @@ onBeforeUnmount(() => {
     background: var(--admin-surface);
 
     .chart-canvas {
-        display: block;
         width: 100%;
-        height: 400px;
         padding: 1rem;
         background: var(--admin-surface);
         border-radius: 8px;
+    }
+
+    .chart-placeholder {
+        height: 400px;
     }
 }
 </style>

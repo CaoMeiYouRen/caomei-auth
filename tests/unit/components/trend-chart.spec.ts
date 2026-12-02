@@ -1,4 +1,4 @@
-import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
@@ -8,16 +8,10 @@ import { useI18nText } from '@/tests/mocks/i18n-text'
 const localeRef = ref('zh-CN')
 mockNuxtImport('useI18n', () => () => ({ t: useI18nText(), locale: localeRef }))
 
-/* Chart.js 只在浏览器里渲染 canvas，单测替换构造器并记录配置对象 */
-const chartMock = vi.hoisted(() => {
-    const destroy = vi.fn()
-    const ctor = vi.fn(function (this: { destroy: () => void }) {
-        this.destroy = destroy
-    })
-    return { ctor, destroy }
-})
-
-vi.mock('chart.js/auto', () => ({ default: chartMock.ctor }))
+const runtime = vi.hoisted(() => ({ ensure: vi.fn(() => Promise.resolve()) }))
+vi.mock('@/components/admin/logs/trend-chart-runtime', () => ({
+    ensureTrendChartRuntime: runtime.ensure,
+}))
 
 const isDark = ref(false)
 vi.mock('@/composables/use-app-theme', () => ({
@@ -29,23 +23,41 @@ vi.mock('@/composables/use-demo-mode', () => ({
     useDemoMode: () => ({ isDemoMode }),
 }))
 
-interface ChartConfig {
-    data: { labels: string[], datasets: Array<{ data: number[] }> }
-    options: { animation: unknown }
+interface ChartOption {
+    animation: boolean
+    xAxis: { data: string[] }
+    series: Array<{ data: number[] }>
 }
 
-const lastConfig = () => (chartMock.ctor.mock.calls as unknown as Array<[HTMLCanvasElement, ChartConfig]>).at(-1)?.[1] as ChartConfig
+const ChartStub = {
+    name: 'CaomeiChart',
+    props: ['option', 'height', 'label'],
+    template: '<div class="chart-stub" />',
+}
+
+function lastOption(wrapper: ReturnType<typeof mount>): ChartOption {
+    const chart = wrapper.findComponent(ChartStub)
+    return chart.props('option') as ChartOption
+}
 
 enableAutoUnmount(afterEach)
 
 function mountChart(trendData: Array<{ date: string, count: number }> = []) {
-    return mount(TrendChart, { props: { trendData } })
+    return mount(TrendChart, {
+        props: { trendData },
+        global: { stubs: { CaomeiChart: ChartStub } },
+    })
+}
+
+async function mountReady(trendData: Array<{ date: string, count: number }> = []) {
+    const wrapper = mountChart(trendData)
+    await flushPromises()
+    return wrapper
 }
 
 describe('TrendChart', () => {
     beforeEach(() => {
-        chartMock.ctor.mockClear()
-        chartMock.destroy.mockClear()
+        runtime.ensure.mockClear()
         isDark.value = false
         isDemoMode.value = false
         localeRef.value = 'zh-CN'
@@ -57,74 +69,83 @@ describe('TrendChart', () => {
         })))
     })
 
-    it('maps trend data to labels and counts', () => {
-        mountChart([
+    it('maps trend data to labels and counts', async () => {
+        const wrapper = await mountReady([
             { date: '2026-06-01', count: 3 },
             { date: '2026-06-02', count: 5 },
         ])
 
-        expect(chartMock.ctor).toHaveBeenCalledTimes(1)
-        expect(lastConfig().data.labels).toEqual(['2026-06-01', '2026-06-02'])
-        expect(lastConfig().data.datasets[0]?.data).toEqual([3, 5])
+        expect(runtime.ensure).toHaveBeenCalledTimes(1)
+        expect(lastOption(wrapper).xAxis.data).toEqual(['2026-06-01', '2026-06-02'])
+        expect(lastOption(wrapper).series[0]?.data).toEqual([3, 5])
     })
 
-    it('renders empty labels outside demo mode', () => {
-        mountChart([])
+    it('renders empty labels outside demo mode', async () => {
+        const wrapper = await mountReady([])
 
-        expect(lastConfig().data.labels).toEqual([])
-        expect(lastConfig().data.datasets[0]?.data).toEqual([])
+        expect(lastOption(wrapper).xAxis.data).toEqual([])
+        expect(lastOption(wrapper).series[0]?.data).toEqual([])
     })
 
     it('generates a stable 7-point demo series and reuses it on theme change', async () => {
         isDemoMode.value = true
-        mountChart([])
+        const wrapper = await mountReady([])
 
-        const labels = lastConfig().data.labels
-        const data = lastConfig().data.datasets[0]?.data
+        const labels = lastOption(wrapper).xAxis.data
+        const data = lastOption(wrapper).series[0]?.data
         expect(labels).toHaveLength(7)
         expect(data).toHaveLength(7)
 
         isDark.value = true
         await nextTick()
         await nextTick()
+        await flushPromises()
 
-        expect(chartMock.ctor).toHaveBeenCalledTimes(2)
-        expect(lastConfig().data.labels).toEqual(labels)
-        expect(lastConfig().data.datasets[0]?.data).toEqual(data)
-    })
-
-    it('rebuilds the chart when the theme changes', async () => {
-        mountChart([{ date: '2026-06-01', count: 1 }])
-
-        isDark.value = true
-        await nextTick()
-        await nextTick()
-
-        expect(chartMock.ctor).toHaveBeenCalledTimes(2)
-        expect(chartMock.destroy).toHaveBeenCalled()
+        expect(lastOption(wrapper).xAxis.data).toEqual(labels)
+        expect(lastOption(wrapper).series[0]?.data).toEqual(data)
     })
 
     it('rebuilds demo labels in the active locale', async () => {
         isDemoMode.value = true
-        mountChart([])
+        const wrapper = await mountReady([])
 
-        const zhLabels = lastConfig().data.labels
+        const zhLabels = lastOption(wrapper).xAxis.data
         expect(zhLabels[0]).toMatch(/月/u)
 
         localeRef.value = 'en-US'
         await nextTick()
-        await nextTick()
+        await flushPromises()
 
-        const enLabels = lastConfig().data.labels
+        const enLabels = lastOption(wrapper).xAxis.data
         expect(enLabels[0]).toMatch(/^[A-Z][a-z]{2} \d{1,2}$/u)
-        expect(chartMock.ctor).toHaveBeenCalledTimes(2)
     })
 
-    it('destroys the chart instance on unmount', () => {
+    it('disables animation when reduced motion is preferred', async () => {
+        vi.stubGlobal('matchMedia', vi.fn(() => ({
+            matches: true,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        })))
+
+        const wrapper = await mountReady([{ date: '2026-06-01', count: 1 }])
+
+        expect(lastOption(wrapper).animation).toBe(false)
+    })
+
+    it('keeps a placeholder until the runtime is registered', () => {
         const wrapper = mountChart([{ date: '2026-06-01', count: 1 }])
 
-        wrapper.unmount()
+        expect(wrapper.find('.chart-stub').exists()).toBe(false)
+        expect(wrapper.find('.chart-placeholder').exists()).toBe(true)
+    })
 
-        expect(chartMock.destroy).toHaveBeenCalledTimes(1)
+    it('does not mount the chart when the runtime fails to load', async () => {
+        runtime.ensure.mockRejectedValueOnce(new Error('boom'))
+        vi.spyOn(console, 'error').mockReturnValue(undefined)
+
+        const wrapper = await mountReady([{ date: '2026-06-01', count: 1 }])
+
+        expect(wrapper.find('.chart-stub').exists()).toBe(false)
+        expect(wrapper.find('.chart-placeholder').exists()).toBe(true)
     })
 })
