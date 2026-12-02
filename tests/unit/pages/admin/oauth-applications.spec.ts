@@ -84,7 +84,9 @@ const DataTableStub = defineComponent({
     emits: ['page', 'sort', 'update:rows'],
     template: `
         <div class="data-table-stub">
-            <div v-for="row in data" :key="row.id" class="stub-row">{{ row.name }}</div>
+            <div v-for="row in data" :key="row.id" class="stub-row">
+                <slot name="cell-name" :row="row">{{ row.name }}</slot>
+            </div>
         </div>
     `,
 })
@@ -120,6 +122,19 @@ describe('Admin OAuth 应用页交互', () => {
 
         expect(wrapper.text()).toContain('视觉测试应用')
         expect(wrapper.text()).toContain('第二应用')
+    })
+
+    it('含 fragment 回调的应用展示警示标记', async () => {
+        holder.applications.value = [
+            { id: 'c1', name: '待迁移应用', clientId: 'client-1', redirectUriFragmentCount: 2, createdAt: '2026-01-01' },
+            { id: 'c2', name: '正常应用', clientId: 'client-2', redirectUriFragmentCount: 0, createdAt: '2026-01-02' },
+        ]
+        const wrapper = mountPage()
+        await flushPromises()
+
+        const warnings = wrapper.findAll('.application-fragment-warning')
+        expect(warnings).toHaveLength(1)
+        expect(warnings[0]!.text()).toContain('2')
     })
 
     it('分页事件换算为 0 基页码并透传每页条数', async () => {

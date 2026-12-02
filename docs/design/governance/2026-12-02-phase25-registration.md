@@ -25,6 +25,12 @@
 | D118 | 依赖告警 | terser ≥5.51.3、fast-xml-parser ≥5.12.1、node-forge ≥1.4.4 直接升级；`tar` 仍被 `@mapbox/node-pre-gyp` 的 `^7.4.0` 阻塞，按豁免到期前复核处理 | 2026-12-02 复核 npm 最新版分别为 5.51.4 / 5.12.1 / 1.4.4；三条均可直接修复，不写新豁免 |
 | D119 | 本阶段不做 | 不做 Admin 数据表卡片化、i18n 10 语、`lib/auth.ts` 拆分、2FA / captcha 视觉、caomei-ui 高级组件替换 | 保持 5 大条目 / 14 小条目容量；组件替换登记为阶段 26 候选 |
 
+### 2.1 M3.3 微博 `emailVerified` 核验结论（2026-12-02）
+
+- **来源**：微博开放平台 `users/show` 官方字段表（[中文](https://open.weibo.com/wiki/2/users/show)、[英文](https://open.weibo.com/wiki/2/users/show/en)）均未列出 `email` / `email_verified`；邮箱属于 [API 索引](https://open.weibo.com/wiki/API) 中「授权之后获取用户的联系邮箱」的独立能力，需单独申请高级权限，且该能力同样不提供验证状态。
+- **结论**：`emailVerified` 固定为 `false`，不再用 `!!userInfo.email` 推断「已验证」；微博返回邮箱时仍写入邮箱，仅验证标记为未验证。
+- **影响面**：同邮箱隐式关联（`accountLinking`）不会再因微博未验证邮箱而被自动触发；已有微博账号不受影响（字段只在登录时写入）。
+
 ## 3. 现状取证（2026-12-02）
 
 | 项 | 事实 | 证据 |
@@ -60,7 +66,7 @@
 
 M1 → M2 → M3 → M4 → M5。
 
-- M2.1 只读脚本可与 M1 并行，但 M2.2 依赖 M2.1 的盘点结果。
+- M2.1 只读脚本可与 M1 并行，但 M2.2 依赖 M2.1 的盘点结果；迁移步骤见 [fragment 迁移手册](./2026-12-02-phase25-oauth-fragment-migration.md)。
 - M3.3 的核验结论决定是否动 `generic-oauth.ts`；若微博确实提供验证标记，按标记取值；否则改为 `false` 并记录影响面。
 - M4 与 M5.1 可与 M2 / M3 并行；M5.3 收口依赖全部结论。
 

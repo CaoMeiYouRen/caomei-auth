@@ -115,6 +115,7 @@ describe('server/api/admin/oauth/applications/index.get', () => {
                     name: 'App 1',
                     description: 'Desc 1',
                     redirectURLs: 'http://localhost',
+                    redirectUriFragmentCount: 0,
                     tokenEndpointAuthMethod: 'client_secret_basic',
                     grantTypes: 'authorization_code',
                     responseTypes: 'code',

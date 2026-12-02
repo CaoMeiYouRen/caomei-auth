@@ -118,6 +118,16 @@
                                     v-if="row.description"
                                     class="application-description"
                                 >{{ row.description }}</small>
+                                <CaomeiTag
+                                    v-if="row.redirectUriFragmentCount"
+                                    tone="warning"
+                                    variant="soft"
+                                    size="sm"
+                                    class="application-fragment-warning"
+                                >
+                                    <i class="mdi mdi-alert" aria-hidden="true" />
+                                    {{ t('admin.oauth.page.fragmentWarning', {count: row.redirectUriFragmentCount}) }}
+                                </CaomeiTag>
                             </div>
                         </div>
                     </template>
@@ -435,6 +445,11 @@ function onTableSort(event: DataTableSortEvent) {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        .application-fragment-warning {
+            margin-top: 0.25rem;
+            align-self: flex-start;
         }
     }
 }

@@ -13,6 +13,22 @@ const splitToScopes = (value?: string | null) => (value ? value.split(/[\s,]+/).
 export const hashClientSecret = (secret: string) => createHash('sha256').update(secret).digest('base64url')
 
 /**
+ * 统计含 fragment 的重定向地址数量（阶段 25 M2.2）。
+ *
+ * 只按 URL 解析后的 `hash` 判定，不按字符串包含 `#`：query 中的编码内容不算。
+ * 这些地址在上游授权端点会被判 `invalid_redirect`，管理端需要能识别。
+ */
+export function countFragmentRedirectUris(uris?: string[] | null): number {
+    return (uris ?? []).filter((uri) => {
+        try {
+            return Boolean(new URL(uri).hash)
+        } catch {
+            return false
+        }
+    }).length
+}
+
+/**
  * 将 `oauth_client` 实体转换为管理端沿用 1.6 字段命名的视图，
  * 避免前端管理页面因 1.7 字段重命名而整体改写。
  */
@@ -23,6 +39,7 @@ export function toAdminOAuthClientView(client: OAuthClient) {
         name: client.name,
         description: client.description,
         redirectURLs: (client.redirectUris ?? []).join(','),
+        redirectUriFragmentCount: countFragmentRedirectUris(client.redirectUris),
         tokenEndpointAuthMethod: client.tokenEndpointAuthMethod,
         grantTypes: (client.grantTypes ?? []).join(','),
         responseTypes: (client.responseTypes ?? []).join(','),

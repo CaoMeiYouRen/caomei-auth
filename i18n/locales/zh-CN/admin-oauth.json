@@ -7,6 +7,7 @@
                 "noticeLabel": "注意：",
                 "noticeText": "当前 OIDC 实现基于 Better Auth，仅支持标准 OpenID Connect 核心功能。",
                 "noticeText2": "不支持隐式流程、密码流程、客户端流程等非标准模式。",
+                "fragmentWarning": "含 {count} 个带 fragment 的回调地址，已无法完成授权，请按迁移手册处理",
                 "apiDocs": "API 文档",
                 "create": "创建应用",
                 "searchPlaceholder": "搜索应用（名称、描述、Client ID）",

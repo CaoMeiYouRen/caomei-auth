@@ -7,6 +7,7 @@
                 "noticeLabel": "TODO: Note: ",
                 "noticeText": "TODO: The current OIDC implementation is based on Better Auth and supports only the OpenID Connect core features.",
                 "noticeText2": "TODO: Implicit, password and client credential flows are not supported.",
+                "fragmentWarning": "TODO: {count} redirect URI(s) contain a fragment and can no longer complete authorization; follow the migration guide",
                 "apiDocs": "TODO: API docs",
                 "create": "TODO: Create application",
                 "searchPlaceholder": "TODO: Search applications (name, description, client ID)",
