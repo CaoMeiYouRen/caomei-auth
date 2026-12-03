@@ -152,6 +152,9 @@
                 "activeSessions": "{name} のアクティブセッション",
                 "revokeAll": "すべてのセッションを取り消す",
                 "revoke": "取り消す",
+                "currentSessionHint": "現在のログインセッションのため取り消せません",
+                "truncatedNotice": "最新のアクティブセッション {count} 件のみ表示しています",
+                "viewAllSessions": "すべてのセッションログを表示",
                 "empty": "このユーザーには現在アクティブなセッションがありません",
                 "columns": {
                     "token": "セッション ID",

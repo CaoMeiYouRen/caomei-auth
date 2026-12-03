@@ -13,12 +13,13 @@ interface AuthResponse {
     error?: { message?: string } | null
 }
 
-const { toast, confirmOpen, banUser, createUser, fetchMock } = vi.hoisted(() => ({
+const { toast, confirmOpen, banUser, createUser, fetchMock, sessionState } = vi.hoisted(() => ({
     toast: { success: vi.fn(), danger: vi.fn() },
     confirmOpen: vi.fn(async () => true),
     banUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     createUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     fetchMock: vi.fn(),
+    sessionState: { value: { data: null as null | { session: { id: string } } } },
 }))
 
 vi.mock('caomei-ui', async (importOriginal) => {
@@ -36,7 +37,7 @@ vi.mock('@/lib/auth-client', () => ({
             banUser,
             createUser,
         },
-        useSession: () => ({ value: { data: null } }),
+        useSession: () => sessionState,
     },
 }))
 
@@ -89,6 +90,7 @@ function findButtonByText(wrapper: ReturnType<typeof mount>, text: string) {
 
 describe('admin 用户对话框', () => {
     beforeEach(() => {
+        sessionState.value = { data: null }
         fetchMock.mockReset()
         fetchMock.mockImplementation(async (url: string) => {
             if (String(url).includes('/trusted-devices')) {
@@ -202,6 +204,40 @@ describe('admin 用户对话框', () => {
         expect(toast.danger).toHaveBeenCalledWith(expect.objectContaining({ description: '邮箱已被占用' }))
         expect(toast.success).not.toHaveBeenCalled()
         expect(wrapper.emitted('created')).toBeUndefined()
+    })
+
+    it('当前登录会话的撤销按钮禁用并展示说明', async () => {
+        sessionState.value = { data: { session: { id: 'session-self' } } }
+        fetchMock.mockImplementation(async (url: string) => {
+            if (String(url).includes('/trusted-devices')) {
+                return { data: { devices: [] } }
+            }
+            if (String(url).endsWith('/sessions')) {
+                return {
+                    status: true,
+                    data: {
+                        sessions: [
+                            { id: 'session-self', createdAt: '2026-01-01T00:00:00', expiresAt: '2026-02-01T00:00:00' },
+                            { id: 'session-other', createdAt: '2026-01-02T00:00:00', expiresAt: '2026-02-02T00:00:00' },
+                        ],
+                    },
+                }
+            }
+            return { status: true }
+        })
+        const wrapper = mount(UserSessionsDialog, {
+            props: { visible: false, user },
+            ...mountOptions,
+        })
+
+        await wrapper.setProps({ visible: true })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
+
+        const revokeButtons = wrapper.findAll('button').filter((button) => button.text().trim() === '撤销')
+        expect(revokeButtons).toHaveLength(2)
+        expect(revokeButtons[0]!.attributes('disabled')).toBeDefined()
+        expect(revokeButtons[1]!.attributes('disabled')).toBeUndefined()
+        expect(wrapper.text()).toContain('当前登录会话，无法撤销')
     })
 
     it('撤销单个会话失败时弹出错误提示且不误报成功', async () => {

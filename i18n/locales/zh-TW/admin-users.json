@@ -152,6 +152,9 @@
                 "activeSessions": "{name} 的活躍工作階段",
                 "revokeAll": "撤銷所有工作階段",
                 "revoke": "撤銷",
+                "currentSessionHint": "目前登入的會話，無法撤銷",
+                "truncatedNotice": "僅顯示最近 {count} 筆使用中會話",
+                "viewAllSessions": "查看全部會話日誌",
                 "empty": "該使用者目前沒有活躍工作階段",
                 "columns": {
                     "token": "工作階段 ID",

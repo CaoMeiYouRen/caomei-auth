@@ -41,15 +41,24 @@
                 </template>
 
                 <template #cell-actions="{row}">
-                    <CaomeiButton
-                        variant="secondary"
-                        tone="danger"
-                        size="sm"
-                        :loading="revokingSession === row.id"
-                        @click="revokeUserSession(row.id)"
-                    >
-                        {{ t('admin.users.sessions.revoke') }}
-                    </CaomeiButton>
+                    <div class="user-sessions__actions">
+                        <CaomeiButton
+                            variant="secondary"
+                            tone="danger"
+                            size="sm"
+                            :loading="revokingSession === row.id"
+                            :disabled="isCurrentSession(row.id)"
+                            @click="revokeUserSession(row.id)"
+                        >
+                            {{ t('admin.users.sessions.revoke') }}
+                        </CaomeiButton>
+                        <small
+                            v-if="isCurrentSession(row.id)"
+                            class="user-sessions__current-hint"
+                        >
+                            {{ t('admin.users.sessions.currentSessionHint') }}
+                        </small>
+                    </div>
                 </template>
 
                 <template #empty>
@@ -118,9 +127,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import type { DataTableColumn } from 'caomei-ui'
 import { useConfirm, useToast } from 'caomei-ui'
+import { authClient } from '@/lib/auth-client'
 import { parseUserAgent } from '@/utils/shared/useragent'
 import { formatDevice } from '@/utils/web/device'
 import type { AdminUserProfile, AdminUserSession } from '@/types/admin'
@@ -140,6 +150,14 @@ const { t } = useI18n()
 const { formatDateTimeShort } = useLocaleDate()
 const toast = useToast()
 const confirm = useConfirm()
+
+/* 当前登录会话：多标签页下以客户端 useSession 的会话 ID 为准，服务端仍以 409 兜底 */
+const sessionState = authClient.useSession()
+const currentSessionId = computed(() => sessionState.value?.data?.session?.id ?? '')
+
+function isCurrentSession(sessionId: string) {
+    return Boolean(currentSessionId.value) && sessionId === currentSessionId.value
+}
 
 const sessionsLoading = ref(false)
 const revokeAllLoading = ref(false)
@@ -346,6 +364,19 @@ const revokeAllUserSessions = async () => {
     &__empty {
         padding: 2rem;
         color: var(--admin-muted);
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-end;
+    }
+
+    &__current-hint {
+        color: var(--admin-muted);
+        font-size: 0.75rem;
+        line-height: 1.2;
     }
 }
 

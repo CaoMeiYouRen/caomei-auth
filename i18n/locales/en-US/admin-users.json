@@ -152,6 +152,9 @@
                 "activeSessions": "Active sessions for {name}",
                 "revokeAll": "Revoke all sessions",
                 "revoke": "Revoke",
+                "currentSessionHint": "This is your current session and cannot be revoked",
+                "truncatedNotice": "Showing the latest {count} active sessions only",
+                "viewAllSessions": "View all session logs",
                 "empty": "This user has no active sessions",
                 "columns": {
                     "token": "Session ID",

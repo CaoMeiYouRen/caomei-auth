@@ -152,6 +152,9 @@
                 "activeSessions": "{name}의 활성 세션",
                 "revokeAll": "모든 세션 취소",
                 "revoke": "취소",
+                "currentSessionHint": "현재 로그인 세션이므로 취소할 수 없습니다",
+                "truncatedNotice": "최근 활성 세션 {count}개만 표시합니다",
+                "viewAllSessions": "전체 세션 로그 보기",
                 "empty": "이 사용자에게 현재 활성 세션이 없습니다",
                 "columns": {
                     "token": "세션 ID",
