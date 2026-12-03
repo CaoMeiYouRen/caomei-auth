@@ -111,7 +111,7 @@
 - **caomei-ui FormItem 必填 / label 语义**（2026-12-03 上游确认，文档已收口）：必填语义与 label 点击聚焦为上游有意取舍——`CaomeiFormItem` 的 `required` 只渲染视觉必填标记（`aria-hidden` 的 `*`），不向控件注入 `required` / `aria-required`；label 走 `aria-labelledby`，点击标签不聚焦输入框。
     - **消费口径**：必填由字段族显式绑定 `required` / `aria-required`；需要点击 label 聚焦时用 `FloatLabel` 或自绘 `<label :for>`；表单校验仍归 `useForm` + Zod，`FormItem` 只负责布局与 aria 关联。
     - **上游候选（未裁定，需用户确认后另行登记）**：FormItem 统一注入必填语义、label 点击聚焦增强。
-- **2FA / captcha 视觉覆盖**（阶段 27 M3.3 覆盖 2FA 绑定 / 备份码 / 验证码错误；captcha 启用态仍受 provider 限制）：阶段 22 M4.2 已交付「复制提示 Toast」基线（`tests/visual/baseline/interaction-states-1024.visual.spec.ts`）与登录校验错误态；剩余验证码启用态、提交中 / 提交成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
+- **2FA / captcha 视觉覆盖**（阶段 27 M3.3 覆盖 2FA 绑定 / 备份码 / 验证码错误；captcha 启用态仍受 provider 限制）：阶段 22 M4.2 已交付「复制提示 Toast」基线（`tests/visual/baseline/interaction-states-1024.visual.spec.ts`）与登录校验错误态；阶段 27 新增 `two-factor-dialogs.visual.spec.ts`（浅 / 暗 × 桌面 / 平板，备份码与验证码错误）。剩余 captcha 启用态、提交中 / 提交成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
 - **API 参考文档同步**（已上收阶段 27 M3.2）：`/api/admin/sso/providers` 系列补录，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 - **`lib/auth.ts` 能力拆分**（已上收阶段 27 M1）：按底座 / 钩子 / 插件 / OAuth / SSO 分文件，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
