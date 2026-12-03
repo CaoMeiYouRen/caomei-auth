@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { visualFixedNow } from '../helpers/config'
-import { applyTheme, dynamicMask, waitForVisualStable, type VisualTheme } from '../helpers/visual'
+import { applyTheme, waitForVisualStable, type VisualTheme } from '../helpers/visual'
 import { ensureVisualUserSession, VISUAL_USER_ACCOUNT } from '../helpers/session'
 
 /**
@@ -122,9 +122,9 @@ for (const theme of THEMES) {
             await expect(toast).toBeVisible()
             await waitForVisualStable(page)
 
-            await expect(page).toHaveScreenshot(`two-factor-verify-error-${theme}-${viewport.name}.png`, {
-                mask: dynamicMask(page),
-            })
+            /* 整页截图会带入会话列表等随套件顺序变化的区域；分别锁定 2FA 表单与错误 Toast */
+            await expect(setup).toHaveScreenshot(`two-factor-verify-error-${theme}-${viewport.name}.png`)
+            await expect(toast).toHaveScreenshot(`two-factor-verify-error-toast-${theme}-${viewport.name}.png`)
         })
     }
 }
