@@ -88,6 +88,7 @@ const DataTableStub = defineComponent({
     name: 'CaomeiDataTable',
     props: {
         data: { type: Array, default: () => [] },
+        columns: { type: Array, default: () => [] },
         selection: { type: Array, default: () => [] },
     },
     emits: ['update:selection', 'page', 'sort', 'update:rows'],
@@ -165,6 +166,26 @@ describe('Admin 用户页交互', () => {
         expect(state.sort).toHaveBeenNthCalledWith(1, { sortField: 'createdAt', sortOrder: 1 })
         expect(state.sort).toHaveBeenNthCalledWith(2, { sortField: 'createdAt', sortOrder: -1 })
         expect(state.sort).toHaveBeenCalledTimes(2)
+    })
+
+    it('可排序列使用受控常量 accessor，当前页不会被客户端二次排序', async () => {
+        const wrapper = mountPage()
+        await flushPromises()
+
+        const columns = wrapper.findComponent(DataTableStub).props('columns') as Array<{
+            key: string
+            sortable?: boolean
+            accessor?: (row: Row) => unknown
+        }>
+        const sortableColumns = columns.filter((column) => column.sortable)
+        expect(sortableColumns.length).toBeGreaterThan(0)
+
+        for (const column of sortableColumns) {
+            expect(column.accessor, `${column.key} 缺少受控 accessor`).toBeTypeOf('function')
+            const first = column.accessor!({ id: 'u1', name: '甲', email: 'a@example.com', role: 'user', banned: false, createdAt: '2026-01-01' })
+            const second = column.accessor!({ id: 'u2', name: '乙', email: 'b@example.com', role: 'admin', banned: true, createdAt: '2025-01-01' })
+            expect(first, `${column.key} accessor 仍按字段排序`).toBe(second)
+        }
     })
 
     it('有选中行时才出现批量操作入口', async () => {

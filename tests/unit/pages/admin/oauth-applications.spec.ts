@@ -158,6 +158,26 @@ describe('Admin OAuth 应用页交互', () => {
         expect(spies.onSort).toHaveBeenCalledWith({ sortField: 'name', sortOrder: 1 })
     })
 
+    it('可排序列使用受控常量 accessor，当前页不会被客户端二次排序', async () => {
+        const wrapper = mountPage()
+        await flushPromises()
+
+        const columns = wrapper.findComponent(DataTableStub).props('columns') as Array<{
+            key: string
+            sortable?: boolean
+            accessor?: (row: Record<string, unknown>) => unknown
+        }>
+        const sortableColumns = columns.filter((column) => column.sortable)
+        expect(sortableColumns.length).toBeGreaterThan(0)
+
+        for (const column of sortableColumns) {
+            expect(column.accessor, `${column.key} 缺少受控 accessor`).toBeTypeOf('function')
+            const first = column.accessor!({ id: 'c1', name: '视觉测试应用', createdAt: '2026-01-01', disabled: false })
+            const second = column.accessor!({ id: 'c2', name: '第二应用', createdAt: '2025-01-01', disabled: true })
+            expect(first, `${column.key} accessor 仍按字段排序`).toBe(second)
+        }
+    })
+
     it('每页条数变更转发给 composable', async () => {
         const wrapper = mountPage()
         await flushPromises()

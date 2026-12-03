@@ -43,7 +43,7 @@
     -   电话校验: `google-libphonenumber`
     -   日志记录: 内部 `logger` 模块
 -   **组件库**: caomei-ui。图表统一用 `CaomeiChart`（ECharts 内核），二维码统一用 `CaomeiQRCode`；禁止重新引入 `chart.js` / `qrcode` 直接依赖或直连对应包（阶段 26，守卫见 `tests/unit/scripts/chart-dependencies-contract.spec.ts`）。
-    - **DataTable**: 分页与排序均已提供（含受控 / `lazy` 服务端分页）。服务端排序必须受控 `sortField` / `sortOrder`，在 `@sort` 后由父级重取；组件没有 `manualSorting` 开关，不得在页面内做客户端二次排序。`lazy` 配 `totalRecords`；首 / 末页按钮需显式开启 `showEdges`。
+    - **DataTable**: 分页与排序均已提供（含受控 / `lazy` 服务端分页）。服务端排序必须受控 `sortField` / `sortOrder`，在 `@sort` 后由父级重取；组件没有 `manualSorting` 开关，不得在页面内做客户端二次排序。可排序列的 `accessor` 必须使用 `controlledSortAccessor`（常量）让客户端排序成为 no-op，展示内容交给 `#cell-*` 插槽或列的 `cell`；`lazy` 配 `totalRecords`；首 / 末页按钮需显式开启 `showEdges`。
     - **FormItem**: `required` 只渲染视觉必填标记，不注入 `required` / `aria-required`；label 走 `aria-labelledby`，点击标签不聚焦输入框。消费方需按字段绑定 `required` / `aria-required`，需要点击聚焦时用 `FloatLabel` 或自绘 `<label :for>`；校验仍归 `useForm` + Zod。
     - **上游候选**: `manualSorting` 透传、FormItem 必填 / label 增强等上游能力诉求，先登记 backlog 并由用户裁定后再提 issue，不在项目内做临时绕过（见 [backlog §3.2](../plan/backlog.md#32-质量与测试)）。
 -   **数据库**: TypeORM。支持多种数据库（PostgreSQL, MySQL, SQLite）。
