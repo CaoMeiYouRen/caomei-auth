@@ -270,7 +270,7 @@ OAuth 应用统一由管理员在管理后台创建：
 
 ### 获取应用详情
 
-#### GET /api/oauth/client/{client_id}
+#### GET /api/oauth/client/\{client_id\}
 
 获取指定应用的公开信息（不包含敏感信息）。
 
