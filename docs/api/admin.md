@@ -655,7 +655,7 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 }
 ```
 
-#### GET /api/admin/sso/providers/{id}
+#### GET /api/admin/sso/providers/\{id\}
 
 获取单个提供商详情，字段与列表项一致并包含 `user` 关系（完整用户实体）；敏感值同样打码。
 
@@ -753,7 +753,7 @@ SAML 示例：
 -   `400`: 参数校验失败或缺少对应 `type` 的配置；
 -   `409`: `providerId` 已存在。
 
-#### PUT /api/admin/sso/providers/{id}
+#### PUT /api/admin/sso/providers/\{id\}
 
 更新提供商。请求体为创建字段的部分集合（`type` / `providerId` 不支持修改），仅传入需要变更的字段；`oidcConfig` / `samlConfig` / `additionalConfig` 会序列化为 JSON 字符串保存。
 
@@ -787,7 +787,7 @@ SAML 示例：
 -   `400`: `id` 缺失或参数校验失败；
 -   `404`: 提供商不存在。
 
-#### DELETE /api/admin/sso/providers/{id}
+#### DELETE /api/admin/sso/providers/\{id\}
 
 删除提供商。删除不会级联清理 `account` 表中已建立的账号链接；需要彻底清理时按 [SSO 配置排查](#sso-配置排查) 的流程处理。
 
