@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段。** 阶段 27「认证内核拆分与管理端体验收口」已于 2026-12-04 收口并推送（[里程碑](./archive/roadmap-phases-27.md)、[阶段正文](./archive/todo-archive-phases-27.md)、[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。阶段 26 已于 2026-12-03 收口。后续候选见 [backlog.md](./backlog.md)；下一阶段须经需求评估与用户明确决策后登记。
+> **当前状态**：**进行中：阶段 28「认证安全与质量收尾」**（2026-12-04 经用户选择方案 A 立项，[范围登记](../design/governance/2026-12-04-phase28-registration.md)）。阶段 27 已于 2026-12-04 收口并推送（[里程碑](./archive/roadmap-phases-27.md)、[阶段正文](./archive/todo-archive-phases-27.md)、[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -279,6 +279,18 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
 
 > 4 大条目 / 13 小条目全部交付；范围、决策 D125–D131 与证据见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)，里程碑与未覆盖边界见 [roadmap-phases-27](./archive/roadmap-phases-27.md)，阶段正文见 [todo-archive-phases-27](./archive/todo-archive-phases-27.md)，收口记录见 [2026-12-04-phase27-closure](../design/governance/2026-12-04-phase27-closure.md)。
 
+## 阶段 28: 认证安全与质量收尾（2026-12-04 立项，进行中）
+
+_目标：关闭阶段 27 复审留下的 SSO 凭据回显、会话安全边界、DataTable 排序列守卫与社交 scope 配置缺口。_
+
+- **M1 SSO 凭据响应脱敏**：列表 / 详情 / 创建 / 更新统一 sanitize，四入口打码。
+- **M2 会话安全边界**：自身全部撤销 409、截断跳转带 userId、多标签页回归。
+- **M3 DataTable 排序质量收口**：sortable 列 cell / 插槽守卫、`manualSorting` 候选裁定。
+- **M4 社交登录 scope 配置契约**：单复数取证、配置修正或现状固定。
+- **M5 阶段收口**：全量门禁、CI、归档与收口记录。
+
+> 5 大条目 / 11 小条目；范围、决策 D132–D137 与证据见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -396,6 +408,9 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
         ▼
 阶段 27（2026-12-04 收口）：认证内核拆分与管理端体验收口
         │  认证内核拆分 → 会话列表收尾 → 体验与文档 → DataTable 排序口径
+        ▼
+阶段 28（2026-12-04 立项，进行中）：认证安全与质量收尾
+        │  SSO 脱敏 → 会话安全边界 → DataTable 守卫 → 社交 scope → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │

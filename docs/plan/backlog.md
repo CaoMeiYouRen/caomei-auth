@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：当前无进行中阶段。阶段 27「认证内核拆分与管理端体验收口」已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)），阶段 26 已于 2026-12-03 收口。
+> **状态**：进行中阶段：阶段 28「认证安全与质量收尾」（[范围登记](../design/governance/2026-12-04-phase28-registration.md)，2026-12-04 立项）。阶段 27 已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -100,7 +100,7 @@
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
-- **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 延后）：消费方已用 `controlledSortAccessor` 消除当前页二次排序；如需关闭客户端排序本身，仍需上游透传 `manualSorting`，待用户裁定后再提 issue。
+- **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 延后）：消费方已用 `controlledSortAccessor` 消除当前页二次排序；阶段 28 M3 将明确裁定口径，是否向上游提 issue 仍待用户确认。
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
@@ -174,6 +174,8 @@
 **2026-12-03 立项（阶段 27）**：用户选择方案 A「认证内核拆分与管理端体验收口」，上收 6 条候选——`lib/auth.ts` 拆分、管理端会话列表收尾（4 项）、根路径 `zh-Hant` / `zh-HK` 语言别名、`/api/admin/sso/providers` API 文档、2FA 弹窗视觉覆盖（captcha 启用态保留）、DataTable 服务端排序口径（同日追加 M4）。范围见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 
 阶段 27 收口后，后续候选需按 [规划规范](../standards/planning.md) 重新评估双轴分数与当时证据（Backlog 优先、不自动升级）。
+
+**2026-12-04 立项（阶段 28）**：用户选择方案 A「认证安全与质量收尾」，上收 SSO 响应脱敏、会话自身全部撤销 409 与截断跳转、DataTable sortable 列守卫与 `manualSorting` 裁定、社交登录 scope 单复数取证与配置契约；范围见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)。
 
 ---
 
