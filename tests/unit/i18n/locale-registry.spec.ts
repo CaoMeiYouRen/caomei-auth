@@ -75,15 +75,21 @@ describe('i18n/config/locale-registry', () => {
         expect(matchDetectedLocale('ko')).toBe('ko-KR')
         /* 已登记但未启用的语言按“不支持”处理 */
         expect(matchDetectedLocale('es-ES')).toBeUndefined()
-        /* zh-TW 启用后，繁体（含 zh-Hant 别名）协商到 zh-TW */
+        /* zh-TW 启用后，繁体（含 zh-Hant / 港澳别名）协商到 zh-TW */
         expect(matchDetectedLocale('zh-TW')).toBe('zh-TW')
         expect(matchDetectedLocale('zh-Hant')).toBe('zh-TW')
+        expect(matchDetectedLocale('zh-HK')).toBe('zh-TW')
+        expect(matchDetectedLocale('zh-MO')).toBe('zh-TW')
+        expect(matchDetectedLocale('zh-hk')).toBe('zh-TW')
+        expect(matchDetectedLocale('zh-Hant-HK')).toBe('zh-TW')
         expect(matchDetectedLocale('')).toBeUndefined()
     })
 
     it('only matches enabled locales and falls back for disabled ones', () => {
         expect(normalizeDetectedLocale('ja-JP')).toBe('ja-JP')
         expect(normalizeDetectedLocale('zh-Hant')).toBe('zh-TW')
+        expect(normalizeDetectedLocale('zh-HK')).toBe('zh-TW')
+        expect(normalizeDetectedLocale('zh-MO')).toBe('zh-TW')
         expect(normalizeDetectedLocale('ko-KR')).toBe('ko-KR')
         /* 未启用语言回退默认语言 */
         expect(normalizeDetectedLocale('es-ES')).toBe(DEFAULT_LOCALE)

@@ -219,6 +219,9 @@ const AUTH_LOCALE_ALIASES: Record<string, LocaleCode> = {
     zh: 'zh-CN',
     'zh-CN': 'zh-CN',
     'zh-Hant': 'zh-TW',
+    /* 港澳繁体与 zh-Hant 同源，根路径协商统一落到已启用的 zh-TW */
+    'zh-HK': 'zh-TW',
+    'zh-MO': 'zh-TW',
     'zh-TW': 'zh-TW',
     en: 'en-US',
     'en-US': 'en-US',
@@ -239,9 +242,28 @@ const AUTH_LOCALE_ALIASES: Record<string, LocaleCode> = {
     default: DEFAULT_LOCALE,
 }
 
-/** 认证层别名查表：用 `hasOwn` 过滤 `toString` / `constructor` 这类原型链键。 */
+/**
+ * 认证层别名查表：大小写不敏感，避免 `zh-hk` / `ZH-HANT` 落到错误的 `zh` 分支；
+ * 使用显式 Map 而不是对象下标，天然过滤 `toString` / `constructor` 这类原型链键。
+ */
+const AUTH_LOCALE_ALIAS_LOOKUP = new Map(
+    Object.entries(AUTH_LOCALE_ALIASES).map(([key, value]) => [key.toLowerCase(), value]),
+)
+
 function matchAuthLocaleAlias(input: string): LocaleCode | undefined {
-    return Object.hasOwn(AUTH_LOCALE_ALIASES, input) ? AUTH_LOCALE_ALIASES[input] : undefined
+    return AUTH_LOCALE_ALIAS_LOOKUP.get(input.toLowerCase())
+}
+
+/** 从最长的 BCP 47 前缀开始匹配别名（`zh-Hant-HK` → `zh-Hant`）。 */
+function matchAuthLocaleAliasByPrefix(raw: string): LocaleCode | undefined {
+    const segments = raw.split('-')
+    for (let length = segments.length; length >= 1; length -= 1) {
+        const alias = matchAuthLocaleAlias(segments.slice(0, length).join('-'))
+        if (alias) {
+            return alias
+        }
+    }
+    return undefined
 }
 
 /**
@@ -266,7 +288,7 @@ export function matchDetectedLocale(input?: string | null): LocaleCode | undefin
         return exact.code
     }
 
-    const aliased = matchAuthLocaleAlias(raw) ?? matchAuthLocaleAlias(raw.split('-')[0] ?? '')
+    const aliased = matchAuthLocaleAliasByPrefix(raw)
     if (aliased && isEnabledLocaleCode(aliased)) {
         return aliased
     }
