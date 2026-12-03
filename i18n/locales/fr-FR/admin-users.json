@@ -153,7 +153,7 @@
                 "revokeAll": "TODO: Revoke all sessions",
                 "revoke": "TODO: Revoke",
                 "currentSessionHint": "TODO: Current session cannot be revoked",
-                "truncatedNotice": "TODO: Showing latest {count} active sessions only",
+                "truncatedNotice": "TODO: Showing the latest {shown} active sessions (of {total})",
                 "viewAllSessions": "TODO: View all session logs",
                 "empty": "TODO: This user has no active sessions",
                 "columns": {

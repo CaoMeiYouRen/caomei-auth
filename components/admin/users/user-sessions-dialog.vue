@@ -27,7 +27,7 @@
                 class="user-sessions__truncated"
                 role="status"
             >
-                <span>{{ t('admin.users.sessions.truncatedNotice', {count: sessionsTotal}) }}</span>
+                <span>{{ t('admin.users.sessions.truncatedNotice', {shown: sessionsLimit, total: sessionsTotal}) }}</span>
                 <NuxtLink
                     class="user-sessions__logs-link"
                     :to="localePath('/admin/logs')"
@@ -222,6 +222,7 @@ const revokeTrusted = async (device: { id: string }) => {
 const userSessions = ref<AdminUserSession[]>([])
 const sessionsTotal = ref(0)
 const sessionsTruncated = ref(false)
+const sessionsLimit = ref(50)
 
 const columns: DataTableColumn<AdminUserSession>[] = [
     { key: 'sessionId', header: t('admin.users.sessions.columns.token'), width: '170px' },
@@ -250,12 +251,14 @@ const loadUserSessions = async () => {
         userSessions.value = []
         sessionsTotal.value = 0
         sessionsTruncated.value = false
-        const response = await $fetch<{ data: { sessions: AdminUserSession[], total?: number, truncated?: boolean } }>(
+        sessionsLimit.value = 50
+        const response = await $fetch<{ data: { sessions: AdminUserSession[], total?: number, truncated?: boolean, limit?: number } }>(
             `/api/admin/users/${encodeURIComponent(props.user.id)}/sessions`,
         )
         userSessions.value = response.data.sessions
         sessionsTotal.value = response.data.total ?? response.data.sessions.length
         sessionsTruncated.value = response.data.truncated ?? false
+        sessionsLimit.value = response.data.limit ?? response.data.sessions.length
     } catch (error: unknown) {
         console.error('Failed to load user sessions:', error)
         toast.danger({

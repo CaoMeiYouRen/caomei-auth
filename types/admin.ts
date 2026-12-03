@@ -102,10 +102,19 @@ export interface AdminOAuthClientCredentials {
 /** 用户会话行（`/api/admin/users/{id}/sessions` 返回的最小字段集，不含会话令牌） */
 export interface AdminUserSession {
     id: string
+    userId?: string
     ipAddress?: string | null
     userAgent?: string | null
     createdAt: string | Date
+    loginTime?: string | Date
     expiresAt: string | Date
+    isActive?: boolean
+    location?: string
+    device?: {
+        browser: string
+        os: string
+    } | null
+    provider?: string
 }
 
 /**

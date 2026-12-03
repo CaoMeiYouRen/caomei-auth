@@ -267,7 +267,7 @@ describe('admin 用户对话框', () => {
         await wrapper.setProps({ visible: true })
         await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
 
-        expect(wrapper.text()).toContain('仅显示最近 120 条活跃会话')
+        expect(wrapper.text()).toContain('仅显示最近 50 条活跃会话，共 120 条')
         expect(wrapper.find('a[href$="/admin/logs"]').exists()).toBe(true)
     })
 

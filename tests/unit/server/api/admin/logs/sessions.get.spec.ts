@@ -113,7 +113,14 @@ describe('server/api/admin/logs/sessions.get', () => {
             const result = await handler(event as any)
 
             expect(result.success).toBe(true)
-            expect(result.data.sessions).toEqual(mockSessions)
+            expect(result.data.sessions).toHaveLength(1)
+            expect(result.data.sessions[0]).toMatchObject({
+                id: 'session-1',
+                userId: 'user-1',
+                loginTime: mockSessions[0]!.loginTime,
+                isActive: true,
+                ipAddress: '127.0.0.1',
+            })
             expect(result.data.pagination.total).toBe(1)
         })
 

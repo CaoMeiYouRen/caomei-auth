@@ -153,7 +153,7 @@
                 "revokeAll": "Revoke all sessions",
                 "revoke": "Revoke",
                 "currentSessionHint": "This is your current session and cannot be revoked",
-                "truncatedNotice": "Showing the latest {count} active sessions only",
+                "truncatedNotice": "Showing the latest {shown} active sessions (of {total})",
                 "viewAllSessions": "View all session logs",
                 "empty": "This user has no active sessions",
                 "columns": {

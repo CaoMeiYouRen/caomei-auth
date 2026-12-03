@@ -81,19 +81,8 @@ export default defineEventHandler(async (event) => {
             return {
                 success: true,
                 data: {
-                    /* Demo 数据同样不向前端下发会话令牌（阶段 25 M1.2） */
-                    sessions: paginatedSessions.map((session) => ({
-                        id: session.id,
-                        userId: session.userId,
-                        user: session.user,
-                        loginTime: session.loginTime,
-                        expiresAt: session.expiresAt,
-                        isActive: session.isActive,
-                        ipAddress: session.ipAddress,
-                        location: session.location,
-                        device: session.device,
-                        provider: session.provider,
-                    })),
+                    /* Demo 数据同样不向前端下发会话令牌，并复用共享序列化（阶段 25 M1.2 / 27 M2.3） */
+                    sessions: paginatedSessions.map(toAdminSessionView),
                     pagination: {
                         page,
                         limit,

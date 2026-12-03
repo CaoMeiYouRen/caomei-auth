@@ -153,7 +153,7 @@
                 "revokeAll": "撤销所有会话",
                 "revoke": "撤销",
                 "currentSessionHint": "当前登录会话，无法撤销",
-                "truncatedNotice": "仅显示最近 {count} 条活跃会话",
+                "truncatedNotice": "仅显示最近 {shown} 条活跃会话，共 {total} 条",
                 "viewAllSessions": "查看全部会话日志",
                 "empty": "该用户当前没有活跃会话",
                 "columns": {
