@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：进行中阶段：阶段 27「认证内核拆分与管理端体验收口」（[范围登记](../design/governance/2026-12-03-phase27-registration.md)，2026-12-03 立项）。阶段 26 已于 2026-12-03 收口（[收口记录](../design/governance/2026-12-03-phase26-closure.md)）。
+> **状态**：当前无进行中阶段。阶段 27「认证内核拆分与管理端体验收口」已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)），阶段 26 已于 2026-12-03 收口。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -11,13 +11,10 @@
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
-| [caomei-ui 高级组件替换（图表 / 二维码）](#34-ui-与主题) | 4 | 2 | 已上收阶段 26 | 直接依赖 `chart.js` / `qrcode` 各 1 处；替换前需先建视觉基线（用户 2026-12-02 列为后续目标） |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
-| [caomei-ui DataTable 服务端排序口径](#32-质量与测试) | 2 | 1 | 阶段 27 M4 已落地 | 消费方受控排序改用中性 accessor，客户端二次排序已消除；`manualSorting` 透传仍为上游候选 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
-| [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 阶段 27 M1 已落地 | 已拆为 `lib/auth/*` 模块，主文件 42 行；插件顺序与配置值保持不变 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -94,7 +91,7 @@
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`（2026-12-02 复核仍为 3.0.3）。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 - 2026-12-02：管理端会话令牌按会话 ID 撤销、微博 `emailVerified`、`tar` 豁免复核、terser / fast-xml-parser / node-forge 告警与阶段外安全整改留痕已上收阶段 25（见 [§4.1](#41-候选组合状态未授权)），不再作为候选保留。
-- **管理端会话列表收尾**（已上收阶段 27）：自身会话按钮禁用、自撤销 409、共享序列化与截断提示，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)，不再作为候选保留。
+- 2026-12-04：阶段 27 的管理端会话列表收尾、`lib/auth.ts` 拆分、根路径语言别名与 SSO providers API 文档已随阶段 27 交付并移出候选池（见 [阶段 27 收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 
 ### 3.2 质量与测试
 
@@ -103,17 +100,14 @@
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
-- **caomei-ui DataTable 服务端排序口径**（阶段 27 M4 已落地）：消费方三页受控排序改用 `controlledSortAccessor`，当前页不再被客户端二次排序；契约测试见 `tests/unit/pages/admin/`。`manualSorting` 透传仍为上游候选，待用户裁定。
+- **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 延后）：消费方已用 `controlledSortAccessor` 消除当前页二次排序；如需关闭客户端排序本身，仍需上游透传 `manualSorting`，待用户裁定后再提 issue。
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
-- **根路径语言别名**（已上收阶段 27 M3.1）：`zh-Hant` / `zh-HK` / `zh-MO` 统一落到 zh-TW，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
 - **caomei-ui FormItem 必填 / label 语义**（2026-12-03 上游确认，文档已收口）：必填语义与 label 点击聚焦为上游有意取舍——`CaomeiFormItem` 的 `required` 只渲染视觉必填标记（`aria-hidden` 的 `*`），不向控件注入 `required` / `aria-required`；label 走 `aria-labelledby`，点击标签不聚焦输入框。
     - **消费口径**：必填由字段族显式绑定 `required` / `aria-required`；需要点击 label 聚焦时用 `FloatLabel` 或自绘 `<label :for>`；表单校验仍归 `useForm` + Zod，`FormItem` 只负责布局与 aria 关联。
     - **上游候选（未裁定，需用户确认后另行登记）**：FormItem 统一注入必填语义、label 点击聚焦增强。
-- **2FA / captcha 视觉覆盖**（阶段 27 M3.3 覆盖 2FA 绑定 / 备份码 / 验证码错误；captcha 启用态仍受 provider 限制）：阶段 22 M4.2 已交付「复制提示 Toast」基线（`tests/visual/baseline/interaction-states-1024.visual.spec.ts`）与登录校验错误态；阶段 27 新增 `two-factor-dialogs.visual.spec.ts`（浅 / 暗 × 桌面 / 平板，备份码与验证码错误）。剩余 captcha 启用态、提交中 / 提交成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
-- **API 参考文档同步**（已上收阶段 27 M3.2）：`/api/admin/sso/providers` 系列补录，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
-- **`lib/auth.ts` 能力拆分**（已上收阶段 27 M1）：按底座 / 钩子 / 插件 / OAuth / SSO 分文件，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
+- **captcha 启用态与提交中 / 成功 Toast 视觉**（重要 2 / 紧急 1 · 延后）：2FA 绑定 / 备份码 / 验证码错误已由阶段 27 `two-factor-dialogs.visual.spec.ts` 覆盖；剩余 captcha 启用态、提交中 / 成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
 ### 3.3 基础设施
@@ -124,7 +118,6 @@
 
 ### 3.4 UI 与主题
 
-- **caomei-ui 高级组件替换（图表 / 二维码）**（已上收阶段 26）：趋势图迁 `CaomeiChart`（ECharts）、2FA 绑定二维码迁 `CaomeiQRCode`、先建视觉基线再迁移；范围、取证与风险见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)，不再作为候选保留。
 - **Admin 数据表移动端卡片化**（重要 2 / 紧急 1 · 延后）（2026-11-26 阶段 15 D49 延后）：当前移动端只保证侧栏收起、输入字号 ≥16px 与表格横向滚动；卡片化需要新的行 / 列映射、选择态与视觉矩阵，待评估后另立条目。
 - **Demo 模式语言切换偏移验证**：`data-preset` / GitHub 角标与右上角语言切换共存时的偏移仅在 `NUXT_PUBLIC_DEMO_MODE=true` 下可见，需在 Demo 构建中补一次视觉确认。
 
@@ -168,8 +161,9 @@
 
 1. 阶段 23：依赖与 CI 供应链治理（**2026-12-01 已收口**）。
 2. 阶段 24：依赖收敛、Nuxt 4.7 迁移与覆盖补位（**2026-12-02 已收口**）。
-3. 阶段 25：安全凭据与 OAuth 边界收口（**2026-12-02 已立项**，见 [范围登记](../design/governance/2026-12-02-phase25-registration.md)）。
-4. 阶段 26：caomei-ui 高级组件替换——图表 / 二维码，先建视觉基线再迁移（**2026-12-02 已立项**，见 [范围登记](../design/governance/2026-12-02-phase26-registration.md)；富文本无使用落点，不替换）。
+3. 阶段 25：安全凭据与 OAuth 边界收口（**2026-12-02 已收口**，见 [收口记录](../design/governance/2026-12-02-phase25-closure.md)）。
+4. 阶段 26：caomei-ui 高级组件替换——图表 / 二维码，先建视觉基线再迁移（**2026-12-03 已收口**，见 [收口记录](../design/governance/2026-12-03-phase26-closure.md)；富文本无使用落点，不替换）。
+5. 阶段 27：认证内核拆分与管理端体验收口（**2026-12-04 已收口**，见 [收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 
 **2026-12-01 立项（阶段 24）**：用户选择方案 A「依赖收敛 + 迁移收尾 + 覆盖补位」，上收 8 条候选——覆盖率统计排除 JSON、Nuxt 4.7 余 3 个 spec 的 stub 断言迁移、Playwright / Chromium 升级与基线重采、Admin OAuth 对话框单元测试、Admin 对话框内部滚动区视觉、改绑确认页视觉基线、Mergify 必备 check 名机检、`AGENTS.md` §7.3 / §7.3.4 对齐（用户同批授权）；并新增 Vite 8.4 合并与 Nuxt 4.7 rebase 收尾两条执行项。范围见 [阶段 24 范围登记](../design/governance/2026-12-01-phase24-registration.md)。
 
@@ -179,9 +173,7 @@
 
 **2026-12-03 立项（阶段 27）**：用户选择方案 A「认证内核拆分与管理端体验收口」，上收 6 条候选——`lib/auth.ts` 拆分、管理端会话列表收尾（4 项）、根路径 `zh-Hant` / `zh-HK` 语言别名、`/api/admin/sso/providers` API 文档、2FA 弹窗视觉覆盖（captcha 启用态保留）、DataTable 服务端排序口径（同日追加 M4）。范围见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 
-5. 阶段 27：认证内核拆分与管理端体验收口（**2026-12-03 已立项**，见 [范围登记](../design/governance/2026-12-03-phase27-registration.md)）。
-
-阶段 26 进入前需重新评估双轴分数与当时证据（Backlog 优先、不自动升级，见 [规划规范](../standards/planning.md) §3）。
+阶段 27 收口后，后续候选需按 [规划规范](../standards/planning.md) 重新评估双轴分数与当时证据（Backlog 优先、不自动升级）。
 
 ---
 
