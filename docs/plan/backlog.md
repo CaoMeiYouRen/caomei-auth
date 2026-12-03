@@ -15,7 +15,7 @@
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
-| [caomei-ui DataTable 服务端排序口径](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 分页与 lazy 服务端分页已提供；纯服务端排序需受控 `sortField` / `sortOrder` + 父级重取，`manualSorting` 透传属上游候选 |
+| [caomei-ui DataTable 服务端排序口径](#32-质量与测试) | 2 | 1 | 已上收阶段 27 M4 | 分页与 lazy 服务端分页已提供；消费方受控排序与二次排序取证进入阶段 27，`manualSorting` 透传仍为上游候选 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 延后 | 597 行，尚可维护；拆分为 session / password / mfa 三段 |
 
@@ -103,9 +103,7 @@
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
-- **caomei-ui DataTable 服务端排序口径**（2026-12-03 上游确认，文档已收口）：分页与排序均已提供（含受控 / `lazy` 服务端分页）；服务端排序需由消费方受控 `sortField` / `sortOrder` 并在 `@sort` 后由父级重取，组件没有 `manualSorting` 开关。当前 `/admin/users`、`/admin/oauth/applications`、`/admin/sso/providers` 均按受控模式接入，空排序事件保持忽略。
-    - **消费口径**：`lazy` + `totalRecords` 走服务端分页；排序一律写回 `sortField` / `sortOrder` 后重新请求，不在页面内做客户端二次排序；首 / 末页按钮需显式开启 `showEdges`。
-    - **上游候选（未裁定，需用户确认后另行登记）**：`manualSorting` 透传（纯服务端排序语义）、受控排序可清除。不由项目侧在页面内临时绕过。
+- **caomei-ui DataTable 服务端排序口径**（已上收阶段 27 M4）：消费方受控排序取证与契约测试见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)；`manualSorting` 透传仍为上游候选，待用户裁定。
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **根路径语言别名**（已上收阶段 27 M3.1）：`zh-Hant` / `zh-HK` / `zh-MO` 统一落到 zh-TW，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
@@ -179,7 +177,7 @@
 
 **2026-12-02 立项（阶段 26）**：用户选择方案 A「caomei-ui 高级组件替换（图表 / 二维码）」，上收 4/2 候选「caomei-ui 高级组件替换」——趋势图迁 `CaomeiChart`（ECharts）、2FA 绑定二维码迁 `CaomeiQRCode`、先建视觉基线再迁移、移除 `chart.js` / `qrcode` 直接依赖。范围见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)。
 
-**2026-12-03 立项（阶段 27）**：用户选择方案 A「认证内核拆分与管理端体验收口」，上收 5 条候选——`lib/auth.ts` 拆分、管理端会话列表收尾（4 项）、根路径 `zh-Hant` / `zh-HK` 语言别名、`/api/admin/sso/providers` API 文档、2FA 弹窗视觉覆盖（captcha 启用态保留）。范围见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
+**2026-12-03 立项（阶段 27）**：用户选择方案 A「认证内核拆分与管理端体验收口」，上收 6 条候选——`lib/auth.ts` 拆分、管理端会话列表收尾（4 项）、根路径 `zh-Hant` / `zh-HK` 语言别名、`/api/admin/sso/providers` API 文档、2FA 弹窗视觉覆盖（captcha 启用态保留）、DataTable 服务端排序口径（同日追加 M4）。范围见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 
 5. 阶段 27：认证内核拆分与管理端体验收口（**2026-12-03 已立项**，见 [范围登记](../design/governance/2026-12-03-phase27-registration.md)）。
 
