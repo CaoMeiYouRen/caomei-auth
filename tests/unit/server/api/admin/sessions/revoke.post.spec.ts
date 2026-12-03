@@ -97,14 +97,14 @@ describe('server/api/admin/sessions/[id]/revoke.post', () => {
         expect(mockRepo.findOne).not.toHaveBeenCalled()
     })
 
-    it('拒绝撤销调用者自身会话', async () => {
+    it('拒绝撤销调用者自身会话并返回 409 冲突', async () => {
         vi.mocked(getValidatedRouterParams).mockResolvedValue({
             success: true,
             data: { id: 'admin-session' },
         } as any)
 
         await expect(handler(createEvent())).rejects.toMatchObject({
-            statusCode: 400,
+            statusCode: 409,
             message: '不能撤销当前登录的会话',
         })
         expect(mockRepo.findOne).not.toHaveBeenCalled()

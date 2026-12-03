@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
 
     const sessionId = params.data.id
     if (sessionId === admin.data.session.session.id) {
-        throw await createLocalizedError(event, { statusCode: 400, key: 'errors.admin.cannotRevokeSelf' })
+        throw await createLocalizedError(event, { statusCode: 409, key: 'errors.admin.cannotRevokeSelf' })
     }
 
     const session = await dataSource.getRepository(Session).findOne({
