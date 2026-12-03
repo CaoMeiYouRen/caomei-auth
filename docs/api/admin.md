@@ -210,11 +210,18 @@ GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperato
 
 #### GET /api/admin/users/{id}/sessions
 
-管理端会话弹窗使用的用户会话列表（阶段 25 M1.2）。只返回 `session.id` 与展示字段，**不下发会话令牌**；仅包含未过期会话，最多返回最近 50 条。
+管理端会话弹窗使用的用户会话列表（阶段 25 M1.2 / 阶段 27 M2.3）。只返回 `session.id` 与展示字段，**不下发会话令牌**；仅包含未过期会话，最多返回最近 50 条。
 
 **路径参数:**
 
 -   `id`: 用户 ID
+
+**响应字段:**
+
+-   `sessions`: 最近 50 条未过期会话，字段由 `toAdminSessionView` 统一序列化；
+-   `total`: 该用户当前未过期会话总数；
+-   `truncated`: 是否因 50 条上限被截断；
+-   `limit`: 当前返回上限（固定 50，便于前端提示文案复用）。
 
 **响应示例:**
 
@@ -225,12 +232,21 @@ GET /api/auth/admin/list-users?limit=20&offset=0&searchField=email&searchOperato
         "sessions": [
             {
                 "id": "session_123",
+                "userId": "123456789",
                 "ipAddress": "203.0.113.10",
                 "userAgent": "Mozilla/5.0...",
                 "createdAt": "2024-01-01T00:00:00Z",
-                "expiresAt": "2024-02-01T00:00:00Z"
+                "loginTime": "2024-01-01T00:00:00Z",
+                "expiresAt": "2024-02-01T00:00:00Z",
+                "isActive": true,
+                "location": "",
+                "device": { "browser": "Chrome 140.0.0.0", "os": "Windows 10.0.0" },
+                "provider": "email"
             }
-        ]
+        ],
+        "total": 120,
+        "truncated": true,
+        "limit": 50
     }
 }
 ```

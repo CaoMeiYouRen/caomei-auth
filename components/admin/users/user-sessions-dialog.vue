@@ -22,6 +22,20 @@
                 </CaomeiButton>
             </div>
 
+            <div
+                v-if="sessionsTruncated"
+                class="user-sessions__truncated"
+                role="status"
+            >
+                <span>{{ t('admin.users.sessions.truncatedNotice', {count: sessionsTotal}) }}</span>
+                <NuxtLink
+                    class="user-sessions__logs-link"
+                    :to="localePath('/admin/logs')"
+                >
+                    {{ t('admin.users.sessions.viewAllSessions') }}
+                </NuxtLink>
+            </div>
+
             <CaomeiDataTable
                 class="user-sessions__table"
                 :data="userSessions"
@@ -147,6 +161,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { formatDateTimeShort } = useLocaleDate()
 const toast = useToast()
 const confirm = useConfirm()
@@ -205,6 +220,8 @@ const revokeTrusted = async (device: { id: string }) => {
     }
 }
 const userSessions = ref<AdminUserSession[]>([])
+const sessionsTotal = ref(0)
+const sessionsTruncated = ref(false)
 
 const columns: DataTableColumn<AdminUserSession>[] = [
     { key: 'sessionId', header: t('admin.users.sessions.columns.token'), width: '170px' },
@@ -231,10 +248,14 @@ const loadUserSessions = async () => {
         sessionsLoading.value = true
         /* 失败时不能保留上一个用户的会话列表 */
         userSessions.value = []
-        const response = await $fetch<{ data: { sessions: AdminUserSession[] } }>(
+        sessionsTotal.value = 0
+        sessionsTruncated.value = false
+        const response = await $fetch<{ data: { sessions: AdminUserSession[], total?: number, truncated?: boolean } }>(
             `/api/admin/users/${encodeURIComponent(props.user.id)}/sessions`,
         )
         userSessions.value = response.data.sessions
+        sessionsTotal.value = response.data.total ?? response.data.sessions.length
+        sessionsTruncated.value = response.data.truncated ?? false
     } catch (error: unknown) {
         console.error('Failed to load user sessions:', error)
         toast.danger({
@@ -364,6 +385,24 @@ const revokeAllUserSessions = async () => {
     &__empty {
         padding: 2rem;
         color: var(--admin-muted);
+    }
+
+    &__truncated {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        color: var(--admin-muted);
+        font-size: 0.875rem;
+    }
+
+    &__logs-link {
+        color: $primary;
+        text-decoration: underline;
     }
 
     &__actions {

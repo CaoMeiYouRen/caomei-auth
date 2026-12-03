@@ -70,6 +70,7 @@ const mountOptions = {
             BaseDialogV2: DialogStub,
             CaomeiButton: ButtonStub,
             CaomeiDataTable: DataTableStub,
+            NuxtLink: { props: ['to'], template: '<a :href="to"><slot /></a>' },
         },
     },
 }
@@ -238,6 +239,36 @@ describe('admin 用户对话框', () => {
         expect(revokeButtons[0]!.attributes('disabled')).toBeDefined()
         expect(revokeButtons[1]!.attributes('disabled')).toBeUndefined()
         expect(wrapper.text()).toContain('当前登录会话，无法撤销')
+    })
+
+    it('会话超过上限时展示截断提示并链接日志页', async () => {
+        fetchMock.mockImplementation(async (url: string) => {
+            if (String(url).includes('/trusted-devices')) {
+                return { data: { devices: [] } }
+            }
+            if (String(url).endsWith('/sessions')) {
+                return {
+                    status: true,
+                    data: {
+                        sessions: [{ id: 'session-1', createdAt: '2026-01-01T00:00:00', expiresAt: '2026-02-01T00:00:00' }],
+                        total: 120,
+                        truncated: true,
+                        limit: 50,
+                    },
+                }
+            }
+            return { status: true }
+        })
+        const wrapper = mount(UserSessionsDialog, {
+            props: { visible: false, user },
+            ...mountOptions,
+        })
+
+        await wrapper.setProps({ visible: true })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
+
+        expect(wrapper.text()).toContain('仅显示最近 120 条活跃会话')
+        expect(wrapper.find('a[href$="/admin/logs"]').exists()).toBe(true)
     })
 
     it('撤销单个会话失败时弹出错误提示且不误报成功', async () => {
