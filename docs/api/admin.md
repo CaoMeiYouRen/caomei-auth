@@ -407,29 +407,29 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
         "sessions": [
             {
                 "id": "session_123",
+                "userId": "123456789",
                 "user": {
                     "id": "123456789",
                     "name": "用户名",
-                    "email": "user@example.com"
+                    "email": "user@example.com",
+                    "image": null
                 },
                 "ipAddress": "192.168.1.100",
                 "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "browser": "Chrome",
-                "os": "Windows",
-                "device": "Desktop",
-                "country": "中国",
-                "city": "北京",
-                "status": "active",
-                "lastActiveAt": "2024-01-01T12:00:00Z",
+                "createdAt": "2024-01-01T00:00:00Z",
+                "loginTime": "2024-01-01T00:00:00Z",
                 "expiresAt": "2024-02-01T00:00:00Z",
-                "createdAt": "2024-01-01T00:00:00Z"
+                "isActive": true,
+                "location": "",
+                "device": { "browser": "Chrome 140.0.0.0", "os": "Windows 10.0.0" },
+                "provider": "email"
             }
         ],
         "pagination": {
             "page": 1,
             "limit": 20,
             "total": 500,
-            "pages": 25
+            "totalPages": 25
         }
     }
 }
@@ -605,7 +605,7 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 
 #### GET /api/admin/sso/providers
 
-获取 SSO 提供商分页列表。响应中的 `clientSecret`、`oidcConfig.clientSecret` 与 `samlConfig.signingKey` 已打码为 `***`。
+获取 SSO 提供商分页列表。响应中的 `clientSecret`、`oidcConfig.clientSecret` 与 `samlConfig.signingKey` 已打码为 `***`；`user` 关系为完整用户实体（含角色、手机号等管理端可见字段），示例只截取常用字段。
 
 **查询参数:**
 
@@ -657,7 +657,7 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 
 #### GET /api/admin/sso/providers/{id}
 
-获取单个提供商详情，字段与列表项一致并包含 `user` 关系；敏感值同样打码。
+获取单个提供商详情，字段与列表项一致并包含 `user` 关系（完整用户实体）；敏感值同样打码。
 
 **路径参数:**
 
