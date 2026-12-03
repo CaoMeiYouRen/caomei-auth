@@ -116,4 +116,25 @@ jobs:
         run: curl -X GET -L --user ${{ secrets.JENKINS_TOKEN }} "${{ secrets.JENKINS_URL }}/buildWithParameters?token=${{ secrets.JENKINS_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
       - name: Deploy Demo to Jenkins
         if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
-        run: curl -X GET -L --user ${{ secrets.JENKINS_DEMO_TOKEN }} "${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=${{ env.REPO }}:${{ env.TAG }}"
+        # Demo 与主站统一使用阿里云镜像：Jenkins 构建机在国内，Docker Hub 拉取易超时。
+        # Jenkins 只负责接收构建请求，容器是否真正可用由下一步 Verify 校验。
+        run: |
+          curl --fail-with-body --retry 3 --retry-delay 5 -sS -X GET -L \
+            --user ${{ secrets.JENKINS_DEMO_TOKEN }} \
+            "${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
+      - name: Verify demo deployment
+        if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
+        # Jenkins 部署是异步的，这里轮询 demo 健康检查，避免“部署成功但站点 502”静默通过。
+        run: |
+          for attempt in $(seq 1 60); do
+            code=$(curl -sS -o /dev/null -m 10 -w '%{http_code}' "https://auth-demo.cmyr.dev/api/auth/ok?t=$(date +%s%N)" || true)
+            if [ "$code" = "200" ]; then
+              echo "Demo is healthy after ${attempt} attempt(s)"
+              exit 0
+            fi
+            echo "attempt ${attempt}/60: HTTP ${code}, retrying in 10s"
+            sleep 10
+          done
+          echo "::error::Demo did not recover within 10 minutes"
+          curl -sS -i -m 10 "https://auth-demo.cmyr.dev/api/auth/ok" || true
+          exit 1
