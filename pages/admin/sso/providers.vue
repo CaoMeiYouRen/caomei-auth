@@ -236,6 +236,7 @@ import { usePageMeta } from '@/composables/utils/use-page-meta'
 import { useSsoProviders } from '@/composables/admin/use-sso-providers'
 import type { AdminSsoProviderRow } from '@/types/admin'
 import { useLocaleDate } from '@/composables/use-locale-date'
+import { controlledSortAccessor } from '@/utils/web/data-table-sort'
 
 const { formatDateTimeShort } = useLocaleDate()
 
@@ -297,8 +298,8 @@ const statusOptions = computed(() => [
 const columns = computed<DataTableColumn<AdminSsoProviderRow>[]>(() => [
     { key: 'name', header: t('admin.sso.page.columns.name') },
     { key: 'type', header: t('admin.sso.page.columns.type'), width: '120px' },
-    { key: 'enabled', header: t('admin.sso.page.columns.status'), sortable: true, width: '100px' },
-    { key: 'createdAt', header: t('admin.sso.page.columns.createdAt'), sortable: true, width: '180px' },
+    { key: 'enabled', header: t('admin.sso.page.columns.status'), sortable: true, width: '100px', accessor: controlledSortAccessor },
+    { key: 'createdAt', header: t('admin.sso.page.columns.createdAt'), sortable: true, width: '180px', accessor: controlledSortAccessor },
     { key: 'actions', header: t('admin.sso.page.columns.actions'), width: '200px', align: 'right', frozen: 'right' },
 ])
 

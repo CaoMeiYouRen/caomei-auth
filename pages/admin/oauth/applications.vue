@@ -255,6 +255,7 @@ import ApplicationSecretDialog from '@/components/admin/oauth/application-secret
 import ApiDocsDialog from '@/components/admin/oauth/api-docs-dialog.vue'
 import type { AdminOAuthApplicationRow } from '@/types/admin'
 import { toPageState, toSortState } from '@/utils/web/data-table-selection'
+import { controlledSortAccessor } from '@/utils/web/data-table-sort'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
 const { formatDateTimeShort } = useLocaleDate()
@@ -296,16 +297,18 @@ usePageMeta('admin.oauth.page.title', 'admin.oauth.page.subtitle')
 
 /* 操作列只通过 `#cell-actions` 插槽渲染；`createdAt` 用 accessor 统一格式化 */
 const columns: DataTableColumn<AdminOAuthApplicationRow>[] = [
-    { key: 'name', header: t('admin.oauth.page.columns.name'), sortable: true },
+    { key: 'name', header: t('admin.oauth.page.columns.name'), sortable: true, accessor: controlledSortAccessor },
     { key: 'clientId', header: 'Client ID', width: '220px' },
     { key: 'scope', header: t('admin.oauth.page.columns.scope'), width: '220px' },
-    { key: 'disabled', header: t('admin.oauth.page.columns.status'), sortable: true, width: '100px' },
+    { key: 'disabled', header: t('admin.oauth.page.columns.status'), sortable: true, width: '100px', accessor: controlledSortAccessor },
     {
         key: 'createdAt',
         header: t('admin.oauth.page.columns.createdAt'),
         sortable: true,
         width: '180px',
-        accessor: (row) => formatDateTimeShort(row.createdAt),
+        /* 受控排序下 accessor 只用于让客户端排序成为 no-op，展示仍走格式化值 */
+        accessor: controlledSortAccessor,
+        cell: ({ row }) => formatDateTimeShort(row.createdAt),
     },
     { key: 'actions', header: t('admin.oauth.page.columns.actions'), width: '160px', align: 'right', frozen: 'right' },
 ]

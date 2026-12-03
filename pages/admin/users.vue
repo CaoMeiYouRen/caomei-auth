@@ -276,6 +276,7 @@ import UserSessionsDialog from '@/components/admin/users/user-sessions-dialog.vu
 import UserDetailDialog from '@/components/admin/users/user-detail-dialog.vue'
 import type { AdminUserRow as AdminUser } from '@/types/admin'
 import { mergePageSelection, toPageState, toSortState } from '@/utils/web/data-table-selection'
+import { controlledSortAccessor } from '@/utils/web/data-table-sort'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
 
 definePageMeta({
@@ -331,15 +332,17 @@ const { t } = useI18n()
 usePageMeta('admin.users.page.title', 'admin.users.page.subtitle')
 
 const columns: DataTableColumn<AdminUser>[] = [
-    { key: 'name', header: t('admin.users.page.columns.user'), sortable: true },
-    { key: 'role', header: t('admin.users.page.columns.role'), sortable: true, width: '120px' },
-    { key: 'banned', header: t('admin.users.page.columns.status'), sortable: true, width: '100px' },
+    { key: 'name', header: t('admin.users.page.columns.user'), sortable: true, accessor: controlledSortAccessor },
+    { key: 'role', header: t('admin.users.page.columns.role'), sortable: true, width: '120px', accessor: controlledSortAccessor },
+    { key: 'banned', header: t('admin.users.page.columns.status'), sortable: true, width: '100px', accessor: controlledSortAccessor },
     {
         key: 'createdAt',
         header: t('admin.users.page.columns.registeredAt'),
         sortable: true,
         width: '160px',
-        accessor: (row) => formatDate(row.createdAt),
+        /* 受控排序下 accessor 只用于让客户端排序成为 no-op，展示仍走格式化值 */
+        accessor: controlledSortAccessor,
+        cell: ({ row }) => formatDate(row.createdAt),
     },
     { key: 'actions', header: t('admin.users.page.columns.actions'), width: '180px', align: 'right', frozen: 'right' },
 ]
