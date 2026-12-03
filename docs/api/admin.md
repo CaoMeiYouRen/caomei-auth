@@ -599,6 +599,212 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 }
 ```
 
+### SSO 提供商管理 API
+
+> 上游 `/api/auth/sso/register` 等自助端点已通过 `disabledPaths` 关闭，提供商只能由管理员通过本组接口维护。全部端点要求管理员会话，未登录返回 `401`，非管理员返回 `403`。
+
+#### GET /api/admin/sso/providers
+
+获取 SSO 提供商分页列表。响应中的 `clientSecret`、`oidcConfig.clientSecret` 与 `samlConfig.signingKey` 已打码为 `***`。
+
+**查询参数:**
+
+-   `page`: 页码，0 基，默认 `0`
+-   `limit`: 每页条数，默认 `10`
+-   `search`: 按 `name` / `providerId` / `domain` / `issuer` 模糊匹配
+-   `type`: `oidc` 或 `saml`
+-   `enabled`: `true` 或 `false`
+-   `sortField`: 排序字段，默认 `createdAt`
+-   `sortOrder`: `ASC` / `DESC`（大小写均可），默认 `DESC`
+
+**响应示例:**
+
+```json
+{
+    "success": true,
+    "data": [
+        {
+            "id": "123456789",
+            "type": "oidc",
+            "providerId": "corp-idp",
+            "name": "Corp IdP",
+            "description": "企业统一登录",
+            "issuer": "https://idp.example.com",
+            "domain": "example.com",
+            "organizationId": "",
+            "enabled": true,
+            "userId": "987654321",
+            "metadataUrl": "",
+            "clientId": "client-id",
+            "clientSecret": "***",
+            "redirectUri": "https://auth.example.com/api/auth/sso/callback/corp-idp",
+            "scopes": "openid,profile,email",
+            "oidcConfig": "{\"clientId\":\"client-id\",\"clientSecret\":\"***\"}",
+            "samlConfig": null,
+            "additionalConfig": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "user": {
+                "id": "987654321",
+                "name": "管理员",
+                "email": "admin@example.com"
+            }
+        }
+    ],
+    "total": 1
+}
+```
+
+#### GET /api/admin/sso/providers/{id}
+
+获取单个提供商详情，字段与列表项一致并包含 `user` 关系；敏感值同样打码。
+
+**路径参数:**
+
+-   `id`: 提供商记录 ID（不是 `providerId`）
+
+**响应示例:**
+
+```json
+{
+    "success": true,
+    "data": {
+        "id": "123456789",
+        "providerId": "corp-idp",
+        "type": "oidc",
+        "enabled": true,
+        "clientSecret": "***",
+        "oidcConfig": "{\"clientId\":\"client-id\",\"clientSecret\":\"***\"}"
+    }
+}
+```
+
+**错误:**
+
+-   `400`: `id` 缺失或非法；
+-   `404`: 提供商不存在。
+
+#### POST /api/admin/sso/providers
+
+创建 SSO 提供商。`type` 为 `oidc` 时必须提供 `oidcConfig`，为 `saml` 时必须提供 `samlConfig`；`providerId` 重复时返回 `409`。
+
+**请求体:**
+
+```json
+{
+    "type": "oidc",
+    "providerId": "corp-idp",
+    "name": "Corp IdP",
+    "description": "企业统一登录",
+    "issuer": "https://idp.example.com",
+    "domain": "example.com",
+    "organizationId": "",
+    "enabled": true,
+    "clientId": "client-id",
+    "clientSecret": "client-secret",
+    "redirectUri": "https://auth.example.com/api/auth/sso/callback/corp-idp",
+    "scopes": ["openid", "profile", "email"],
+    "oidcConfig": {
+        "clientId": "client-id",
+        "clientSecret": "client-secret",
+        "authorizationUrl": "https://idp.example.com/authorize",
+        "tokenUrl": "https://idp.example.com/token",
+        "userInfoUrl": "https://idp.example.com/userinfo"
+    }
+}
+```
+
+SAML 示例：
+
+```json
+{
+    "type": "saml",
+    "providerId": "corp-saml",
+    "name": "Corp SAML",
+    "issuer": "https://idp.example.com",
+    "domain": "example.com",
+    "samlConfig": {
+        "entryPoint": "https://idp.example.com/sso",
+        "cert": "-----BEGIN CERTIFICATE-----...",
+        "issuer": "caomei-auth"
+    }
+}
+```
+
+**响应示例:**
+
+```json
+{
+    "success": true,
+    "data": {
+        "id": "123456789",
+        "providerId": "corp-idp",
+        "type": "oidc",
+        "enabled": true
+    },
+    "message": "SSO 提供商创建成功"
+}
+```
+
+> 创建 / 更新响应直接返回保存后的实体，可能与列表 / 详情不同（未打码）；调用方不应在日志或前端持久化 `clientSecret`。
+
+**错误:**
+
+-   `400`: 参数校验失败或缺少对应 `type` 的配置；
+-   `409`: `providerId` 已存在。
+
+#### PUT /api/admin/sso/providers/{id}
+
+更新提供商。请求体为创建字段的部分集合（`type` / `providerId` 不支持修改），仅传入需要变更的字段；`oidcConfig` / `samlConfig` / `additionalConfig` 会序列化为 JSON 字符串保存。
+
+**请求体示例:**
+
+```json
+{
+    "name": "Corp IdP (Renamed)",
+    "enabled": false,
+    "scopes": ["openid", "profile"]
+}
+```
+
+**响应示例:**
+
+```json
+{
+    "success": true,
+    "data": {
+        "id": "123456789",
+        "providerId": "corp-idp",
+        "name": "Corp IdP (Renamed)",
+        "enabled": false
+    },
+    "message": "SSO 提供商更新成功"
+}
+```
+
+**错误:**
+
+-   `400`: `id` 缺失或参数校验失败；
+-   `404`: 提供商不存在。
+
+#### DELETE /api/admin/sso/providers/{id}
+
+删除提供商。删除不会级联清理 `account` 表中已建立的账号链接；需要彻底清理时按 [SSO 配置排查](#sso-配置排查) 的流程处理。
+
+**响应示例:**
+
+```json
+{
+    "success": true,
+    "message": "SSO 提供商删除成功"
+}
+```
+
+**错误:**
+
+-   `400`: `id` 缺失或非法；
+-   `404`: 提供商不存在。
+
 ### SSO 配置排查
 
 #### GET /api/admin/sso/audit
