@@ -237,6 +237,7 @@ import { useSsoProviders } from '@/composables/admin/use-sso-providers'
 import type { AdminSsoProviderRow } from '@/types/admin'
 import { useLocaleDate } from '@/composables/use-locale-date'
 import { controlledSortAccessor } from '@/utils/web/data-table-sort'
+import { toSortState } from '@/utils/web/data-table-selection'
 
 const { formatDateTimeShort } = useLocaleDate()
 
@@ -394,12 +395,12 @@ function onTablePage(event: DataTablePageEvent) {
     onPage({ page: event.first / event.rows, rows: event.rows })
 }
 
-/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1 */
+/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1，空排序由 `toSortState` 忽略 */
 function onTableSort(event: DataTableSortEvent) {
-    if (!event.sortField || !event.sortOrder) {
-        return
+    const sort = toSortState(event)
+    if (sort) {
+        onSort(sort)
     }
-    onSort({ sortField: event.sortField, sortOrder: event.sortOrder === 'asc' ? 1 : -1 })
 }
 </script>
 

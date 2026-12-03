@@ -34,14 +34,9 @@ describe('Admin 列表页受控排序静态契约', () => {
         expect(accessorCount).toBe(sortableCount + 1)
     })
 
-    it.each(PAGES)('%s 空排序事件被忽略', (file) => {
+    it.each(PAGES)('%s 空排序事件由 toSortState 忽略', (file) => {
         const source = readPage(file)
-
-        if (source.includes('toSortState')) {
-            expect(source).toMatch(/const sort = toSortState\(event\)\s*\n\s*if \(sort\)/u)
-            return
-        }
-        /* SSO 页直接判断字段与方向 */
-        expect(source).toMatch(/if \(!event\.sortField \|\| !event\.sortOrder\) \{\s*\n\s*return\s*\n\s*\}/u)
+        expect(source).toMatch(/import \{[^}]*\btoSortState\b[^}]*\} from '@\/utils\/web\/data-table-selection'/u)
+        expect(source).toMatch(/const sort = toSortState\(event\)\s*\n\s*if \(sort\)/u)
     })
 })
