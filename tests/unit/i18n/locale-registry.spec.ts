@@ -82,6 +82,7 @@ describe('i18n/config/locale-registry', () => {
         expect(matchDetectedLocale('zh-MO')).toBe('zh-TW')
         expect(matchDetectedLocale('zh-hk')).toBe('zh-TW')
         expect(matchDetectedLocale('zh-Hant-HK')).toBe('zh-TW')
+        expect(matchDetectedLocale('ZH-HANT')).toBe('zh-TW')
         expect(matchDetectedLocale('')).toBeUndefined()
     })
 

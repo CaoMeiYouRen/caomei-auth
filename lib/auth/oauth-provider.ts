@@ -1,4 +1,5 @@
 import { oauthProvider } from '@better-auth/oauth-provider'
+import { jwt } from 'better-auth/plugins'
 import { insecureRedirectPolicy } from './oauth-redirect-policy'
 import { isUserAdmin } from '@/server/utils/admin-role-sync'
 import { AUTH_BASE_URL } from '@/utils/shared/env'
@@ -73,4 +74,4 @@ export const jwtPluginOptions = {
             crv: 'Ed25519' as const,
         },
     },
-}
+} satisfies Parameters<typeof jwt>[0]

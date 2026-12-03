@@ -1,4 +1,5 @@
 import { ms } from 'ms'
+import type { BetterAuthOptions } from 'better-auth'
 import { z } from 'zod'
 import { createLazyDataSource } from '@/server/utils/lazy-data-source'
 import { ENABLED_LOCALE_CODES, type LocaleCode } from '@/i18n/config/locale-registry'
@@ -35,6 +36,9 @@ import { isValidTimeZone } from '@/utils/shared/timezone'
 import { auditEmailChangeRequested, auditPasswordReset } from '@/server/utils/audit-hooks'
 import { clearPasswordResetRequirement } from '@/server/utils/recovery-guards'
 import { AUTH_DISABLED_PATHS } from '@/utils/shared/auth-disabled-paths'
+
+const FACEBOOK_LEGACY_SCOPES = ['email', 'public_profile', ...FACEBOOK_SCOPES]
+const TWITTER_LEGACY_SCOPES = ['user.email', 'users.read']
 
 /**
  * better-auth 底座配置（阶段 27 M1.1）。
@@ -182,7 +186,9 @@ export const baseAuthOptions = {
         facebook: { // 支持 Facebook 登录
             clientId: FACEBOOK_CLIENT_ID!,
             clientSecret: FACEBOOK_CLIENT_SECRET!,
-            scopes: ['email', 'public_profile', ...FACEBOOK_SCOPES],
+            /* better-auth 的 FacebookOptions 使用单数 scope；`scopes` 为历史字段，运行时忽略。
+             * 用展开保持拆分前的对象形态，避免本次重构改变配置。 */
+            ...{ scopes: FACEBOOK_LEGACY_SCOPES },
             fields: ['id', 'name', 'email', 'picture', ...FACEBOOK_FIELDS],
             configId: FACEBOOK_CONFIG_ID,
         },
@@ -194,7 +200,7 @@ export const baseAuthOptions = {
         twitter: { // 支持 Twitter 登录
             clientId: TWITTER_CLIENT_ID!,
             clientSecret: TWITTER_CLIENT_SECRET!,
-            scopes: ['user.email', 'users.read'], // users.email 用于获取邮箱，users.read 用于获取基本用户信息
+            ...{ scopes: TWITTER_LEGACY_SCOPES }, // users.email 用于获取邮箱，users.read 用于获取基本用户信息
         },
     },
     session: {
@@ -209,4 +215,4 @@ export const baseAuthOptions = {
         storeSessionInDatabase: true, // 当提供辅助存储时，是否在数据库中存储会话
         preserveSessionInDatabase: false, // 当从辅助存储中删除时，是否保留数据库中的会话记录
     },
-}
+} satisfies BetterAuthOptions

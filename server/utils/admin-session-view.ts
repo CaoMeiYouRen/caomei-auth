@@ -60,7 +60,17 @@ export function toAdminSessionView(session: AdminSessionViewSource): AdminSessio
     return {
         id: session.id,
         ...(session.userId ? { userId: session.userId } : {}),
-        ...(session.user ? { user: session.user } : {}),
+        /* 只下发列表展示所需的用户字段，避免把 User 实体的手机号 / 角色 / 封禁信息带出 */
+        ...(session.user
+            ? {
+                user: {
+                    id: session.user.id,
+                    name: session.user.name ?? null,
+                    email: session.user.email,
+                    image: session.user.image ?? null,
+                },
+            }
+            : {}),
         ipAddress: session.ipAddress ?? null,
         userAgent: session.userAgent ?? null,
         createdAt,

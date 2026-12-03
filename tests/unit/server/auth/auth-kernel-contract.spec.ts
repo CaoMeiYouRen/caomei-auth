@@ -51,6 +51,25 @@ describe('认证内核拆分契约', () => {
         expect(positions).toEqual([...positions].sort((a, b) => a - b))
     })
 
+    it('限流、会话与密码策略等安全配置保持拆分前的值', () => {
+        const base = readSource('lib/auth/base-options.ts')
+
+        /* 登录 / 管理端点限流 */
+        expect(base).toMatch(/'\/sign-in\/\*':\s*\{\s*window:\s*60,\s*max:\s*3\s*\}/u)
+        expect(base).toMatch(/'\/admin\/\*':\s*\{\s*window:\s*60,\s*max:\s*10\s*\}/u)
+        /* 会话有效期与刷新窗口 */
+        expect(base).toMatch(/expiresIn:\s*ms\('30d'\)\s*\/\s*1000/u)
+        expect(base).toMatch(/updateAge:\s*ms\('1d'\)\s*\/\s*1000/u)
+        expect(base).toMatch(/freshAge:\s*ms\('1d'\)\s*\/\s*1000/u)
+        /* 密码重置撤销全部会话与邮箱验证开关 */
+        expect(base).toMatch(/revokeSessionsOnPasswordReset:\s*true/u)
+        expect(base).toMatch(/requireEmailVerification:\s*EMAIL_REQUIRE_VERIFICATION/u)
+        /* 社交登录提供商清单不因拆分丢失 */
+        for (const provider of ['github', 'google', 'microsoft', 'discord', 'facebook', 'apple', 'twitter']) {
+            expect(base, `缺少社交登录提供商 ${provider}`).toMatch(new RegExp(`^\\s*${provider}:\\s*\\{`, 'mu'))
+        }
+    })
+
     it('钩子与底座关键配置保持接线', () => {
         const hooks = readSource('lib/auth/hooks.ts')
         const base = readSource('lib/auth/base-options.ts')
