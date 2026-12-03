@@ -15,8 +15,8 @@
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
-| [caomei-ui DataTable 分页 / 排序能力](#32-质量与测试) | 2 | 2 | 延后 | 上游能力缺口，页面内不做临时绕过 |
-| [caomei-ui FormItem 必填语义 / label 聚焦](#32-质量与测试) | 2 | 2 | 延后 | 库级 a11y 缺口，需上游或统一评估 |
+| [caomei-ui DataTable 服务端排序口径](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 分页与 lazy 服务端分页已提供；纯服务端排序需受控 `sortField` / `sortOrder` + 父级重取，`manualSorting` 透传属上游候选 |
+| [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [`lib/auth.ts` 能力拆分](#32-质量与测试) | 2 | 1 | 延后 | 597 行，尚可维护；拆分为 session / password / mfa 三段 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
@@ -103,12 +103,16 @@
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
-- **caomei-ui DataTable 分页 / 排序能力补齐**：1.2.0 的 `CaomeiDataTable` 未透出 `CaomeiPaginator` 的 `showEdges`（迁移后首 / 末页按钮消失），且 `lazy` 只映射 `manualPagination`、未关闭客户端排序（未透出 `manualSorting`，当前页数据会被二次排序）。影响 `/admin/users`（M2）、`/admin/oauth/applications`（M4）与 `/admin/sso/providers`（M6）；`CaomeiDataTable` 的受控排序也不支持清除（空排序事件被忽略）。处理方向：向上游提能力需求，或明确接受并写入口径；不在页面内做临时绕过。
+- **caomei-ui DataTable 服务端排序口径**（2026-12-03 上游确认，文档已收口）：分页与排序均已提供（含受控 / `lazy` 服务端分页）；服务端排序需由消费方受控 `sortField` / `sortOrder` 并在 `@sort` 后由父级重取，组件没有 `manualSorting` 开关。当前 `/admin/users`、`/admin/oauth/applications`、`/admin/sso/providers` 均按受控模式接入，空排序事件保持忽略。
+    - **消费口径**：`lazy` + `totalRecords` 走服务端分页；排序一律写回 `sortField` / `sortOrder` 后重新请求，不在页面内做客户端二次排序；首 / 末页按钮需显式开启 `showEdges`。
+    - **上游候选（未裁定，需用户确认后另行登记）**：`manualSorting` 透传（纯服务端排序语义）、受控排序可清除。不由项目侧在页面内临时绕过。
 - **国际化 10 语内容扩展**（重要 2 / 紧急 1 · 延后）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 仅登记在 Registry 且 `enabled=false`；阶段 20 ② 已补齐 5 语的占位骨架（18 模块 / 键与默认语言同构 / 值带 `TODO:` 前缀），剩余为翻译、母语审校与逐语言启用，后续按 5 语批次复用同一翻译 / 校验流程。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR 本阶段为机器翻译 draft + `ui-ready`（不索引）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **根路径语言别名**（已上收阶段 27 M3.1）：`zh-Hant` / `zh-HK` / `zh-MO` 统一落到 zh-TW，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
-- **caomei-ui FormItem 的必填语义与 label 可点击聚焦**：`CaomeiFormItem` 的 `required` 只渲染 `aria-hidden` 的 `*`，不向控件注入 `required` / `aria-required`；label 是 `<span aria-labelledby>`，点击标签不再聚焦输入框。M2 / M5 / M7 均沿用该约定，属于库级能力缺口。处理方向：向上游提能力需求（或由 FormItem 透传 `required` 语义），在上游补齐后统一评估。
+- **caomei-ui FormItem 必填 / label 语义**（2026-12-03 上游确认，文档已收口）：必填语义与 label 点击聚焦为上游有意取舍——`CaomeiFormItem` 的 `required` 只渲染视觉必填标记（`aria-hidden` 的 `*`），不向控件注入 `required` / `aria-required`；label 走 `aria-labelledby`，点击标签不聚焦输入框。
+    - **消费口径**：必填由字段族显式绑定 `required` / `aria-required`；需要点击 label 聚焦时用 `FloatLabel` 或自绘 `<label :for>`；表单校验仍归 `useForm` + Zod，`FormItem` 只负责布局与 aria 关联。
+    - **上游候选（未裁定，需用户确认后另行登记）**：FormItem 统一注入必填语义、label 点击聚焦增强。
 - **2FA / captcha 视觉覆盖**（阶段 27 M3.3 覆盖 2FA 绑定 / 备份码 / 验证码错误；captcha 启用态仍受 provider 限制）：阶段 22 M4.2 已交付「复制提示 Toast」基线（`tests/visual/baseline/interaction-states-1024.visual.spec.ts`）与登录校验错误态；剩余验证码启用态、提交中 / 提交成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
 - **API 参考文档同步**（已上收阶段 27 M3.2）：`/api/admin/sso/providers` 系列补录，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
 - **`lib/auth.ts` 能力拆分**（已上收阶段 27 M1）：按底座 / 钩子 / 插件 / OAuth / SSO 分文件，见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。

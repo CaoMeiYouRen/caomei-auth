@@ -19,7 +19,7 @@ _目标：把 `lib/auth.ts` 拆成可维护的装配模块并保持行为不变�
 | M3 体验与文档补位 | 0/3 | 未开始 | — | — | 3 → — |
 
 - **执行顺序**：M1 → M2 → M3；M2.1 与 M2.2 可同批，M2.3 为 M2.1 的响应契约，M3.3 复用阶段 26 的视觉拦截方案。
-- **不做范围**：Admin 数据表移动端卡片化、i18n 10 语、caomei-ui FormItem / DataTable 上游能力、`braces` 升级、多租户 / SDK（见 [阶段 27 登记](../design/governance/2026-12-03-phase27-registration.md) §7）。
+- **不做范围**：Admin 数据表移动端卡片化、i18n 10 语、caomei-ui 上游候选（DataTable `manualSorting` / FormItem 必填增强，待裁定）、`braces` 升级、多租户 / SDK（见 [阶段 27 登记](../design/governance/2026-12-03-phase27-registration.md) §7）。
 
 ### M1 认证内核拆分
 

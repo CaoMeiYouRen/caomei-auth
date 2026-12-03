@@ -19,7 +19,7 @@
 | D127 | 会话列表序列化 | 抽 `server/utils/admin-session-view.ts`，日志页与用户会话弹窗共用；列表返回 `total` 与 `truncated` | 两处字段已出现漂移风险；超过 50 条时给明确提示，不引入分页组件 |
 | D128 | 语言别名 | 根路径探测与 `matchDetectedLocale` 都识别 `zh-Hant` / `zh-HK` / `zh-MO` → `zh-TW`；不改 i18n Registry 的启用语言 | 与服务端 `server/utils/locale.ts`、邮件协商口径对齐；只补别名，不新增语言 |
 | D129 | 2FA 弹窗视觉覆盖 | 用 `/api/security/two-factor/*` 请求拦截构造固定状态，覆盖绑定二维码、备份码、验证码错误三类；captcha 启用态仍受 provider 限制，登记 backlog | 阶段 26 已验证拦截方案可行，不需要真实 2FA 账号 |
-| D130 | 本阶段不做 | Admin 数据表移动端卡片化、i18n 10 语、caomei-ui FormItem / DataTable 上游能力、`braces` 依赖升级、多租户 / SDK | 保持 3 大条目 / 11 小条目容量；相关候选留在 backlog |
+| D130 | 本阶段不做 | Admin 数据表移动端卡片化、i18n 10 语、caomei-ui 上游候选（DataTable `manualSorting` / FormItem 必填增强，待裁定）、`braces` 依赖升级、多租户 / SDK | 保持 3 大条目 / 11 小条目容量；上游候选留在 backlog |
 
 ## 3. 现状取证（2026-12-03）
 
