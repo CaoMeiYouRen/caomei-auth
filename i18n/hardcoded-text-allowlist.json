@@ -4,7 +4,6 @@
     "files": {
         "composables/use-captcha.ts": 4,
         "layouts/admin.vue": 1,
-        "server/api/admin/logs/sessions.get.ts": 2,
         "server/api/admin/oauth/applications/index.post.ts": 2,
         "server/api/admin/sso/providers/index.post.ts": 1,
         "server/api/file/upload.post.ts": 3,

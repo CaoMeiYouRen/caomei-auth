@@ -3,7 +3,7 @@ import dayjs from 'dayjs'
 import { dataSource } from '@/server/database'
 import { Session } from '@/server/entities/session'
 import { checkAdmin } from '@/server/utils/check-admin'
-import { parseUserAgent } from '@/utils/shared/useragent'
+import { toAdminSessionView } from '@/server/utils/admin-session-view'
 import { isDemoMode, generateDemoSessions } from '@/server/utils/demo-data-generator'
 import logger from '@/server/utils/logger'
 import { validateQuery } from '@/server/utils/validation'
@@ -171,29 +171,8 @@ export default defineEventHandler(async (event) => {
             .take(limit)
             .getMany()
 
-        // 处理会话数据
-        const sessionLogs = sessions.map((session) => {
-            const userAgent = parseUserAgent(session.userAgent || '')
-            const isActive = dayjs(session.expiresAt).isAfter(dayjs())
-
-            return {
-                id: session.id,
-                userId: session.userId,
-                user: {
-                    id: session.user.id,
-                    name: session.user.name,
-                    email: session.user.email,
-                    image: session.user.image,
-                },
-                loginTime: session.createdAt,
-                expiresAt: session.expiresAt,
-                isActive,
-                ipAddress: session.ipAddress,
-                location: '未知', // 可以后续集成 IP 地理位置查询
-                device: userAgent,
-                provider: 'email', // 简化处理，后续可优化
-            }
-        })
+        // 处理会话数据：与用户会话弹窗共用同一序列化入口（阶段 27 M2.3）
+        const sessionLogs = sessions.map(toAdminSessionView)
 
         return {
             success: true,
