@@ -243,12 +243,13 @@ describe('better-auth 1.7.29 定向回归', () => {
     })
 
     describe('生产配置不变量（静态守卫）', () => {
-        it('lib/auth.ts 不显式关闭 origin 校验，且 trustedOrigins 只取 AUTH_BASE_URL', async () => {
+        it('底座配置不显式关闭 origin 校验，且 trustedOrigins 只取 AUTH_BASE_URL', async () => {
         /* 本套件自建 auth 实例：跨域匿名登录的断言只覆盖「better-auth 行为」。
          * 生产配置若被改成 disableOriginCheck: true 或放宽 trustedOrigins，行为用例仍会全绿，
-         * 因此这里对配置文件做静态断言（与 sso 契约测试同风格，零运行时依赖）。 */
+         * 因此这里对配置文件做静态断言（与 sso 契约测试同风格，零运行时依赖）。
+         * 阶段 27 M1 起底座配置在 lib/auth/base-options.ts。 */
             const { readFile } = await import('node:fs/promises')
-            const source = await readFile(new URL('../../../../lib/auth.ts', import.meta.url), 'utf8')
+            const source = await readFile(new URL('../../../../lib/auth/base-options.ts', import.meta.url), 'utf8')
 
             expect(source).not.toMatch(/disableOriginCheck\s*:\s*true/u)
             expect(source).toMatch(/trustedOrigins\s*:\s*\[\s*AUTH_BASE_URL\s*\]/u)

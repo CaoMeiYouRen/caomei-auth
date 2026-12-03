@@ -144,15 +144,15 @@ describe('OAuth 客户端自助管理端点禁用契约', () => {
 })
 
 describe('配置契约', () => {
-    it('lib/auth.ts 仍接线 allowDynamicClientRegistration: false 与管理员 clientPrivileges', () => {
-        const source = fs.readFileSync(path.join(process.cwd(), 'lib/auth.ts'), 'utf8')
+    it('OAuth Provider 配置仍接线 allowDynamicClientRegistration: false 与管理员 clientPrivileges', () => {
+        const source = fs.readFileSync(path.join(process.cwd(), 'lib/auth/oauth-provider.ts'), 'utf8')
         expect(source).toMatch(/allowDynamicClientRegistration:\s*false/)
         expect(source).not.toMatch(/allowDynamicClientRegistration:\s*true/)
         expect(source).toMatch(/clientPrivileges:\s*\(\{\s*user\s*\}\)/)
     })
 
-    it('lib/auth.ts 使用合并后的 AUTH_DISABLED_PATHS', () => {
-        const source = fs.readFileSync(path.join(process.cwd(), 'lib/auth.ts'), 'utf8')
+    it('底座配置使用合并后的 AUTH_DISABLED_PATHS', () => {
+        const source = fs.readFileSync(path.join(process.cwd(), 'lib/auth/base-options.ts'), 'utf8')
         expect(source).toMatch(/from '@\/utils\/shared\/auth-disabled-paths'/)
         expect(source).toMatch(/disabledPaths:\s*AUTH_DISABLED_PATHS/)
     })

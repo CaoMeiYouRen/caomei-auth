@@ -142,8 +142,13 @@ describe('SSO 管理端点禁用契约', () => {
         expect(new URL(context.baseURL).pathname).toBe(AUTH_BASE_PATH)
     })
 
-    it('lib/auth.ts 仍接线 disabledPaths 与 providersLimit: 0', () => {
-        const source = fs.readFileSync(path.join(repoRoot, 'lib/auth.ts'), 'utf8')
+    it('认证装配仍接线 disabledPaths 与 providersLimit: 0', () => {
+        /* 阶段 27 M1：底座配置与 SSO 插件配置分别落在 base-options / sso 模块 */
+        const source = [
+            'lib/auth.ts',
+            'lib/auth/base-options.ts',
+            'lib/auth/sso.ts',
+        ].map((file) => fs.readFileSync(path.join(repoRoot, file), 'utf8')).join('\n')
         expect(source).toMatch(/disabledPaths:\s*AUTH_DISABLED_PATHS/)
         expect(source).toMatch(/providersLimit:\s*0\b/)
     })
