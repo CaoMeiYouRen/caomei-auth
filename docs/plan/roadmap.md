@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**无进行中的阶段**。阶段 26「caomei-ui 高级组件替换与依赖收敛」已于 2026-12-03 本地收口（[里程碑](./archive/roadmap-phases-26.md)、[阶段正文](./archive/todo-archive-phases-26.md)、[收口记录](../design/governance/2026-12-03-phase26-closure.md)）；阶段 25 于 2026-12-02 收口（[里程碑](./archive/roadmap-phases-25.md)、[阶段正文](./archive/todo-archive-phases-25.md)）。下一阶段需按 [规划规范](../standards/planning.md) 由用户确认登记；后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**进行中：阶段 27「认证内核拆分与管理端体验收口」**（2026-12-03 立项，[范围登记](../design/governance/2026-12-03-phase27-registration.md)）。阶段 26「caomei-ui 高级组件替换与依赖收敛」已于 2026-12-03 收口并推送（[里程碑](./archive/roadmap-phases-26.md)、[阶段正文](./archive/todo-archive-phases-26.md)、[收口记录](../design/governance/2026-12-03-phase26-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -275,6 +275,16 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
 
 > 4 大条目 / 10 小条目；范围、决策 D120–D124 与证据见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)；里程碑见 [roadmap-phases-26](./archive/roadmap-phases-26.md)，收口记录见 [2026-12-03-phase26-closure](../design/governance/2026-12-03-phase26-closure.md)。
 
+## 阶段 27: 认证内核拆分与管理端体验收口（2026-12-03 立项，进行中）
+
+_目标：把 `lib/auth.ts` 拆成可维护的装配模块并保持行为不变，收尾管理端会话列表 4 项遗留，补齐语言别名、SSO API 文档与 2FA 弹窗视觉覆盖。_
+
+- **M1 认证内核拆分**：底座配置、钩子、插件装配、OAuth/SSO 配置分文件，主文件只保留装配。
+- **M2 管理端会话列表收尾**：自身会话禁用、409、共享序列化、截断提示。
+- **M3 体验与文档补位**：根路径语言别名、SSO providers API 文档、2FA 弹窗视觉。
+
+> 3 大条目 / 11 小条目；范围、决策 D125–D130 与证据见 [阶段 27 范围登记](../design/governance/2026-12-03-phase27-registration.md)。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -386,6 +396,7 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
         ▼
 阶段 25（2026-12-02 收口）：安全凭据与 OAuth 边界收口
 阶段 26（2026-12-03 收口）：caomei-ui 高级组件替换与依赖收敛
+阶段 27（进行中，2026-12-03 登记）：认证内核拆分与管理端体验收口
         │  会话凭据 → fragment 数据卫生 → OAuth 校验与登录语义 → 依赖告警 → 整改留痕与收口
         ▼
 阶段 26（未授权）：caomei-ui 高级组件替换（图表 / 二维码，先建视觉基线）
