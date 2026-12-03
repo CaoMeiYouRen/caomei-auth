@@ -277,6 +277,7 @@ import UserDetailDialog from '@/components/admin/users/user-detail-dialog.vue'
 import type { AdminUserRow as AdminUser } from '@/types/admin'
 import { mergePageSelection, toPageState, toSortState } from '@/utils/web/data-table-selection'
 import { controlledSortAccessor } from '@/utils/web/data-table-sort'
+import { dataTableCellText } from '@/utils/web/data-table-cell'
 import { usePageMeta } from '@/composables/utils/use-page-meta'
 
 definePageMeta({
@@ -342,7 +343,7 @@ const columns: DataTableColumn<AdminUser>[] = [
         width: '160px',
         /* 受控排序下 accessor 只用于让客户端排序成为 no-op，展示仍走格式化值 */
         accessor: controlledSortAccessor,
-        cell: ({ row }) => formatDate(row.createdAt),
+        cell: ({ row }) => dataTableCellText(formatDate(row.createdAt), '160px'),
     },
     { key: 'actions', header: t('admin.users.page.columns.actions'), width: '180px', align: 'right', frozen: 'right' },
 ]

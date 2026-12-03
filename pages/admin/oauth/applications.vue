@@ -256,6 +256,7 @@ import ApiDocsDialog from '@/components/admin/oauth/api-docs-dialog.vue'
 import type { AdminOAuthApplicationRow } from '@/types/admin'
 import { toPageState, toSortState } from '@/utils/web/data-table-selection'
 import { controlledSortAccessor } from '@/utils/web/data-table-sort'
+import { dataTableCellText } from '@/utils/web/data-table-cell'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
 const { formatDateTimeShort } = useLocaleDate()
@@ -308,7 +309,7 @@ const columns: DataTableColumn<AdminOAuthApplicationRow>[] = [
         width: '180px',
         /* 受控排序下 accessor 只用于让客户端排序成为 no-op，展示仍走格式化值 */
         accessor: controlledSortAccessor,
-        cell: ({ row }) => formatDateTimeShort(row.createdAt),
+        cell: ({ row }) => dataTableCellText(formatDateTimeShort(row.createdAt), '180px'),
     },
     { key: 'actions', header: t('admin.oauth.page.columns.actions'), width: '160px', align: 'right', frozen: 'right' },
 ]
