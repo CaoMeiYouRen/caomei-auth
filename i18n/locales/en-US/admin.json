@@ -18,6 +18,7 @@
                 "deny": "Deny list"
             },
             "valuePlaceholder": "example.com or .edu.cn / +86",
+            "valueRequired": "Please enter a match value",
             "notePlaceholder": "Optional",
             "add": "Add rule",
             "delete": "Delete",

@@ -18,6 +18,7 @@
                 "deny": "黑名单"
             },
             "valuePlaceholder": "example.com 或 .edu.cn / +86",
+            "valueRequired": "请填写匹配值",
             "notePlaceholder": "可选",
             "add": "新增规则",
             "delete": "删除",

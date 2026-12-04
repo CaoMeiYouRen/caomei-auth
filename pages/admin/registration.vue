@@ -41,6 +41,9 @@
                 v-model="draft.value"
                 :label="t('admin.registration.value')"
                 :placeholder="t('admin.registration.valuePlaceholder')"
+                :invalid="valueInvalid"
+                @update:model-value="valueInvalid = false"
+                @enter="createRule"
             />
             <CaomeiInput
                 v-model="draft.note"
@@ -124,6 +127,8 @@ const rules = ref<RegistrationRuleRow[]>([])
 const loading = ref(false)
 const saving = ref(false)
 const draft = reactive({ type: 'email-domain' as RegistrationRuleRow['type'], mode: 'deny' as RegistrationRuleRow['mode'], value: '', note: '' })
+/** 匹配值为空时给出可见错误，而不是静默返回（用户反馈「点新增无响应」） */
+const valueInvalid = ref(false)
 
 const typeOptions = computed(() => [
     { label: t('admin.registration.typeOptions.email'), value: 'email-domain' },
@@ -155,6 +160,8 @@ const loadRules = async () => {
 
 const createRule = async () => {
     if (!draft.value.trim()) {
+        valueInvalid.value = true
+        toast.danger({ title: t('admin.registration.valueRequired'), duration: 3000 })
         return
     }
     try {

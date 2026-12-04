@@ -18,6 +18,7 @@
                 "deny": "차단 목록"
             },
             "valuePlaceholder": "example.com 또는 .edu.cn / +86",
+            "valueRequired": "일치 값을 입력해 주세요",
             "notePlaceholder": "선택 사항",
             "add": "규칙 추가",
             "delete": "삭제",

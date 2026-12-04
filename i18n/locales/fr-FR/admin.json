@@ -18,6 +18,7 @@
                 "deny": "TODO: Deny list"
             },
             "valuePlaceholder": "TODO: example.com or .edu.cn / +86",
+            "valueRequired": "TODO: Please enter a match value",
             "notePlaceholder": "TODO: Optional",
             "add": "TODO: Add rule",
             "delete": "TODO: Delete",

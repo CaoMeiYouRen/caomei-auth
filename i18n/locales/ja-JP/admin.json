@@ -18,6 +18,7 @@
                 "deny": "拒否リスト"
             },
             "valuePlaceholder": "example.com または .edu.cn / +86",
+            "valueRequired": "一致する値を入力してください",
             "notePlaceholder": "任意",
             "add": "ルールを追加",
             "delete": "削除",
