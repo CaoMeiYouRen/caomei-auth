@@ -45,6 +45,7 @@
             "paramsInvalid": "Invalid parameters",
             "sessionNotFound": "Session not found or already revoked",
             "cannotRevokeSelf": "You cannot revoke the session you are currently signed in with",
+            "cannotRevokeOwnSessions": "You cannot revoke all of your own sessions; use the personal security page instead",
             "sessionRevokeFailed": "Failed to revoke the session, please try again later",
             "logsStatsFailed": "Failed to load login statistics",
             "logsSessionsFailed": "Failed to load login logs",

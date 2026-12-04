@@ -151,6 +151,7 @@
                 "title": "ユーザーセッション",
                 "activeSessions": "{name} のアクティブセッション",
                 "revokeAll": "すべてのセッションを取り消す",
+                "revokeAllSelfHint": "ここでは自分自身のすべてのセッションを取り消せません。個人のセキュリティページから操作してください",
                 "revoke": "取り消す",
                 "currentSessionHint": "現在のログインセッションのため取り消せません",
                 "truncatedNotice": "最新のアクティブセッション {shown} 件のみ表示しています（全 {total} 件）",

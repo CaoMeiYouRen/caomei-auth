@@ -45,6 +45,7 @@
             "paramsInvalid": "参数校验失败",
             "sessionNotFound": "会话不存在或已被撤销",
             "cannotRevokeSelf": "不能撤销当前登录的会话",
+            "cannotRevokeOwnSessions": "不能撤销自己的全部会话，请前往个人安全页操作",
             "sessionRevokeFailed": "撤销会话失败，请稍后重试",
             "logsStatsFailed": "获取登录统计失败",
             "logsSessionsFailed": "获取登录日志失败",

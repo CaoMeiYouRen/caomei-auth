@@ -151,6 +151,7 @@
                 "title": "User sessions",
                 "activeSessions": "Active sessions for {name}",
                 "revokeAll": "Revoke all sessions",
+                "revokeAllSelfHint": "You cannot revoke all of your own sessions here; use the personal security page",
                 "revoke": "Revoke",
                 "currentSessionHint": "This is your current session and cannot be revoked",
                 "truncatedNotice": "Showing the latest {shown} active sessions (of {total})",

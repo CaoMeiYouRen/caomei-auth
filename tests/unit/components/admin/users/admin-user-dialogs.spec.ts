@@ -19,7 +19,7 @@ const { toast, confirmOpen, banUser, createUser, fetchMock, sessionState } = vi.
     banUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     createUser: vi.fn(async (): Promise<AuthResponse> => ({ data: {} })),
     fetchMock: vi.fn(),
-    sessionState: { value: { data: null as null | { session: { id: string } } } },
+    sessionState: { value: { data: null as null | { session: { id: string }, user?: { id: string } } } },
 }))
 
 vi.mock('caomei-ui', async (importOriginal) => {
@@ -269,6 +269,41 @@ describe('admin 用户对话框', () => {
 
         expect(wrapper.text()).toContain('仅显示最近 50 条活跃会话，共 120 条')
         expect(wrapper.find('a[href$="/admin/logs"]').exists()).toBe(true)
+    })
+
+    it('目标为当前登录用户时禁用「撤销所有会话」并说明（阶段 28 M2.1）', async () => {
+        sessionState.value = { data: { session: { id: 'session-self' }, user: { id: 'user-1' } } }
+        const wrapper = mount(UserSessionsDialog, {
+            props: { visible: false, user },
+            ...mountOptions,
+        })
+
+        await wrapper.setProps({ visible: true })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
+
+        const revokeAll = findButtonByText(wrapper, '撤销所有会话')
+        expect(revokeAll!.attributes('disabled')).toBeDefined()
+        expect(wrapper.text()).toContain('不能在此撤销自己的全部会话')
+
+        await revokeAll!.trigger('click')
+        await wrapper.vm.$nextTick()
+        expect(confirmOpen).not.toHaveBeenCalled()
+        expect(fetchMock).not.toHaveBeenCalledWith('/api/admin/users/user-1/revoke-sessions', { method: 'POST' })
+    })
+
+    it('其他用户的「撤销所有会话」不受当前用户限制影响', async () => {
+        sessionState.value = { data: { session: { id: 'session-self' }, user: { id: 'admin-1' } } }
+        const wrapper = mount(UserSessionsDialog, {
+            props: { visible: false, user },
+            ...mountOptions,
+        })
+
+        await wrapper.setProps({ visible: true })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
+
+        const revokeAll = findButtonByText(wrapper, '撤销所有会话')
+        expect(revokeAll!.attributes('disabled')).toBeUndefined()
+        expect(wrapper.text()).not.toContain('不能在此撤销自己的全部会话')
     })
 
     it('撤销单个会话失败时弹出错误提示且不误报成功', async () => {

@@ -151,6 +151,7 @@
                 "title": "사용자 세션",
                 "activeSessions": "{name}의 활성 세션",
                 "revokeAll": "모든 세션 취소",
+                "revokeAllSelfHint": "여기에서는 자신의 모든 세션을 철회할 수 없습니다. 개인 보안 페이지에서 진행해 주세요",
                 "revoke": "취소",
                 "currentSessionHint": "현재 로그인 세션이므로 취소할 수 없습니다",
                 "truncatedNotice": "최근 활성 세션 {shown}개만 표시합니다 (전체 {total}개)",

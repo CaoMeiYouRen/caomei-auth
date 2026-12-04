@@ -45,6 +45,7 @@
             "paramsInvalid": "パラメータの検証に失敗しました",
             "sessionNotFound": "セッションが存在しないか、すでに取り消されています",
             "cannotRevokeSelf": "現在ログイン中のセッションは取り消せません",
+            "cannotRevokeOwnSessions": "自分自身のすべてのセッションは取り消せません。個人のセキュリティページから操作してください",
             "sessionRevokeFailed": "セッションの取り消しに失敗しました。しばらくしてから再試行してください",
             "logsStatsFailed": "ログイン統計の取得に失敗しました",
             "logsSessionsFailed": "ログインログの取得に失敗しました",

@@ -11,15 +11,24 @@
                 <h4 class="user-sessions__title">
                     {{ t('admin.users.sessions.activeSessions', {name: user.name || user.email}) }}
                 </h4>
-                <CaomeiButton
-                    variant="secondary"
-                    tone="danger"
-                    size="sm"
-                    :loading="revokeAllLoading"
-                    @click="revokeAllUserSessions"
-                >
-                    {{ t('admin.users.sessions.revokeAll') }}
-                </CaomeiButton>
+                <div class="user-sessions__revoke-all">
+                    <CaomeiButton
+                        variant="secondary"
+                        tone="danger"
+                        size="sm"
+                        :loading="revokeAllLoading"
+                        :disabled="isCurrentUser"
+                        @click="revokeAllUserSessions"
+                    >
+                        {{ t('admin.users.sessions.revokeAll') }}
+                    </CaomeiButton>
+                    <small
+                        v-if="isCurrentUser"
+                        class="user-sessions__current-hint"
+                    >
+                        {{ t('admin.users.sessions.revokeAllSelfHint') }}
+                    </small>
+                </div>
             </div>
 
             <div
@@ -169,10 +178,14 @@ const confirm = useConfirm()
 /* 当前登录会话：多标签页下以客户端 useSession 的会话 ID 为准，服务端仍以 409 兜底 */
 const sessionState = authClient.useSession()
 const currentSessionId = computed(() => sessionState.value?.data?.session?.id ?? '')
+const currentUserId = computed(() => sessionState.value?.data?.user?.id ?? '')
 
 function isCurrentSession(sessionId: string) {
     return Boolean(currentSessionId.value) && sessionId === currentSessionId.value
 }
+
+/* 目标用户即当前登录用户时禁用「撤销所有会话」，与服务端 409 双保险（阶段 28 M2.1） */
+const isCurrentUser = computed(() => Boolean(props.user) && Boolean(currentUserId.value) && props.user?.id === currentUserId.value)
 
 const sessionsLoading = ref(false)
 const revokeAllLoading = ref(false)
@@ -307,6 +320,8 @@ const revokeUserSession = async (sessionId: string) => {
 const revokeAllUserSessions = async () => {
     const targetUser = props.user
     if (!targetUser) return
+    /* 与服务端 409 对齐：自身全部撤销会把自己踢下线（阶段 28 M2.1） */
+    if (isCurrentUser.value) return
 
     const confirmed = await confirm.open({
         title: t('admin.users.sessions.confirmTitle'),
@@ -409,6 +424,13 @@ const revokeAllUserSessions = async () => {
     }
 
     &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-end;
+    }
+
+    &__revoke-all {
         display: flex;
         flex-direction: column;
         gap: 0.25rem;

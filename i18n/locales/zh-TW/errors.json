@@ -45,6 +45,7 @@
             "paramsInvalid": "參數驗證失敗",
             "sessionNotFound": "工作階段不存在或已被撤銷",
             "cannotRevokeSelf": "不能撤銷目前登入的工作階段",
+            "cannotRevokeOwnSessions": "不能撤銷自己的全部工作階段，請前往個人安全頁操作",
             "sessionRevokeFailed": "撤銷工作階段失敗，請稍後再試",
             "logsStatsFailed": "取得登入統計失敗",
             "logsSessionsFailed": "取得登入日誌失敗",

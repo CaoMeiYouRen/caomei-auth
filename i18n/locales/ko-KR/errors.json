@@ -45,6 +45,7 @@
             "paramsInvalid": "파라미터 검증에 실패했습니다",
             "sessionNotFound": "세션이 없거나 이미 철회되었습니다",
             "cannotRevokeSelf": "현재 로그인한 세션은 철회할 수 없습니다",
+            "cannotRevokeOwnSessions": "자신의 모든 세션은 여기에서 철회할 수 없습니다. 개인 보안 페이지에서 진행해 주세요",
             "sessionRevokeFailed": "세션 철회에 실패했습니다. 잠시 후 다시 시도해 주세요",
             "logsStatsFailed": "로그인 통계를 가져오지 못했습니다",
             "logsSessionsFailed": "로그인 로그를 가져오지 못했습니다",

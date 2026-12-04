@@ -151,6 +151,7 @@
                 "title": "用户会话",
                 "activeSessions": "{name} 的活跃会话",
                 "revokeAll": "撤销所有会话",
+                "revokeAllSelfHint": "不能在此撤销自己的全部会话，请前往个人安全页操作",
                 "revoke": "撤销",
                 "currentSessionHint": "当前登录会话，无法撤销",
                 "truncatedNotice": "仅显示最近 {shown} 条活跃会话，共 {total} 条",

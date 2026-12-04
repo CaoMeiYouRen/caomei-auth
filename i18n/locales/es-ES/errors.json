@@ -45,6 +45,7 @@
             "paramsInvalid": "TODO: Invalid parameters",
             "sessionNotFound": "TODO: Session not found or already revoked",
             "cannotRevokeSelf": "TODO: You cannot revoke the session you are currently signed in with",
+            "cannotRevokeOwnSessions": "TODO: You cannot revoke all of your own sessions; use the personal security page instead",
             "sessionRevokeFailed": "TODO: Failed to revoke the session, please try again later",
             "logsStatsFailed": "TODO: Failed to load login statistics",
             "logsSessionsFailed": "TODO: Failed to load login logs",

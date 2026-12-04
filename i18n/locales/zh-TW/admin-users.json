@@ -151,6 +151,7 @@
                 "title": "使用者工作階段",
                 "activeSessions": "{name} 的活躍工作階段",
                 "revokeAll": "撤銷所有工作階段",
+                "revokeAllSelfHint": "不能在此撤銷自己的全部工作階段，請前往個人安全頁操作",
                 "revoke": "撤銷",
                 "currentSessionHint": "目前登入的會話，無法撤銷",
                 "truncatedNotice": "僅顯示最近 {shown} 筆使用中會話，共 {total} 筆",
