@@ -21,7 +21,8 @@ const ADMIN_BORDER: Record<VisualTheme, string> = {
     dark: 'rgb(55, 65, 81)',
 }
 
-const PRIMARY = 'rgb(230, 57, 70)'
+/* 阶段 29：文字承载主色 $primary-text（#d12f3a），保证白字 / 浅底 ≥ 4.5:1 */
+const PRIMARY = 'rgb(209, 47, 58)'
 
 /** 把任意合法颜色写法（hex / rgb / 命名色）经浏览器解析为 rgb 三元组 */
 async function resolveCssColor(page: Page, value: string): Promise<[number, number, number]> {
@@ -125,7 +126,7 @@ for (const theme of ['light', 'dark'] as const) {
 
             /* 根节点就是按钮本体（与 scoped 规则落点一致，避免退化为「库 token 恰好等值」的假绿） */
             expect(style.tagName).toBe('BUTTON')
-            expectSameColor(style.backgroundColor, PRIMARY, '主按钮背景不再是品牌红')
+            expectSameColor(style.backgroundColor, PRIMARY, '主按钮背景不再是文字承载主色')
             expectSameColor(style.color, 'rgb(255, 255, 255)', '主按钮文字颜色应为白色')
             expect(parseFloatConversion(style.minHeight)).toBeGreaterThanOrEqual(44)
             expect(parseFloatConversion(style.borderTopWidth)).toBe(0)

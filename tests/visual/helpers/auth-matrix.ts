@@ -74,7 +74,7 @@ const ROUTES: readonly VisualRoute[] = [
         slug: 'register',
         tablet: true,
         submitLabel: '注册',
-        errorAnchor: '请输入有效的邮箱地址',
+        errorAnchor: '请输入昵称',
         tabs: [['手机号', 'phone']],
     },
     {
