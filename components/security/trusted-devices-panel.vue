@@ -1,8 +1,8 @@
 <template>
     <div class="security-section trusted-devices">
-        <h3 class="section-title">
+        <h2 class="section-title">
             {{ t('security.trustedDevices.title') }}
-        </h3>
+        </h2>
         <p class="section-desc">
             {{ t('security.trustedDevices.desc') }}
         </p>
@@ -224,7 +224,7 @@ onMounted(load)
         min-width: 12rem;
 
         > i {
-            font-size: 1.5rem;
+            font-size: $font-size-2xl;
             color: var(--color-primary);
         }
     }
@@ -236,7 +236,7 @@ onMounted(load)
 
     &__ip {
         color: var(--admin-muted);
-        font-size: 0.85rem;
+        font-size: $font-size-sm;
     }
 
     &__meta {
@@ -247,7 +247,7 @@ onMounted(load)
 
         dt {
             color: var(--admin-muted);
-            font-size: 0.75rem;
+            font-size: $font-size-xs;
         }
 
         dd {
@@ -256,7 +256,7 @@ onMounted(load)
             align-items: center;
             margin: 0;
             color: var(--admin-text);
-            font-size: 0.85rem;
+            font-size: $font-size-sm;
         }
     }
 }

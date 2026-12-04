@@ -16,7 +16,7 @@
     padding: 0.75rem 1rem;
     border-radius: 8px;
     transition: border-color 0.2s, box-shadow 0.2s;
-    font-size: 1rem;
+    font-size: $font-size-base;
 
     // overflow: hidden;
     line-height: 1.5;
@@ -109,7 +109,7 @@
 .code-btn {
     min-width: 110px;
     padding: 0.75rem;
-    font-size: 0.95rem;
+    font-size: $font-size-base;
 }
 
 .btn {
@@ -117,7 +117,7 @@
     padding: 0.75rem 0;
     border-radius: 8px;
     font-weight: 500;
-    font-size: 1rem;
+    font-size: $font-size-base;
     text-align: center;
 }
 
@@ -138,7 +138,7 @@
 .error-message {
     color: $error;
 
-    // font-size: 0.875rem;
+    // font-size: $font-size-sm;
     margin-top: 0.25rem;
     display: block;
 }
@@ -159,7 +159,7 @@
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s;
-    font-size: 1rem;
+    font-size: $font-size-base;
 }
 
 /*
@@ -208,9 +208,9 @@
     /* 字号档位：md 档在组件元素上就地声明 height 引用，故覆盖其引用源 */
     --caomei-font-size-md: 1rem;
     --caomei-form-item-gap: 0.5rem;
-    --caomei-form-item-label-font-size: 1rem;
-    --caomei-form-item-message-font-size: 1rem;
-    --caomei-checkbox-font-size: 1rem;
+    --caomei-form-item-label-font-size: #{$font-size-base};
+    --caomei-form-item-message-font-size: #{$font-size-base};
+    --caomei-checkbox-font-size: #{$font-size-base};
 
     /* 旧标签行高为 normal（16px × normal ≈ 18.4px），组件默认 1.4 会撑高每个字段 */
     .caomei-form-item .caomei-form-item__label {

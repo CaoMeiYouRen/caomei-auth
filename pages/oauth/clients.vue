@@ -59,9 +59,9 @@
                             <i v-else class="mdi mdi-application" />
                         </div>
                         <div class="app-info">
-                            <h3 class="app-name">
+                            <h2 class="app-name">
                                 {{ app.application.name }}
-                            </h3>
+                            </h2>
                             <p v-if="app.application.description" class="app-description">
                                 {{ app.application.description }}
                             </p>
@@ -135,7 +135,7 @@
             <div v-else class="empty-state">
                 <div class="empty-content">
                     <i class="empty-icon mdi mdi-key-variant" />
-                    <h3>{{ t('oauth.clients.emptyTitle') }}</h3>
+                    <h2>{{ t('oauth.clients.emptyTitle') }}</h2>
                     <p>{{ t('oauth.clients.emptyDescription') }}</p>
                     <CaomeiButton
                         variant="secondary"
@@ -228,7 +228,7 @@ const {
 <style lang="scss" scoped>
 
 .oauth-clients-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--admin-bg);
 
     .container {
@@ -254,7 +254,7 @@ const {
                 margin-bottom: 0.5rem;
                 color: var(--admin-text);
                 font-weight: 600;
-                font-size: 2rem;
+                font-size: $font-size-3xl;
 
                 i {
                     color: var(--color-primary);
@@ -263,7 +263,7 @@ const {
 
             .page-description {
                 color: var(--admin-muted);
-                font-size: 1.1rem;
+                font-size: $font-size-lg;
             }
         }
 
@@ -287,12 +287,12 @@ const {
             .loading-icon {
                 margin-bottom: 1rem;
                 color: var(--color-primary);
-                font-size: 3rem;
+                font-size: $font-size-5xl;
             }
 
             p {
                 color: var(--admin-muted);
-                font-size: 1.1rem;
+                font-size: $font-size-lg;
             }
         }
     }
@@ -309,7 +309,7 @@ const {
         border: 1px solid var(--admin-border);
         border-radius: 1rem;
         box-shadow: var(--admin-shadow);
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease, fill 0.2s ease;
 
         &:hover {
             box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
@@ -340,7 +340,7 @@ const {
 
                 i {
                     color: var(--admin-muted);
-                    font-size: 2rem;
+                    font-size: $font-size-3xl;
                 }
             }
 
@@ -352,7 +352,7 @@ const {
                     margin-bottom: 0.5rem;
                     color: var(--admin-text);
                     font-weight: 600;
-                    font-size: 1.25rem;
+                    font-size: $font-size-xl;
                 }
 
                 .app-description {
@@ -360,7 +360,7 @@ const {
                     margin-bottom: 0.5rem;
                     overflow: hidden;
                     color: var(--admin-muted);
-                    font-size: 0.9rem;
+                    font-size: $font-size-sm;
                     line-height: 1.4;
                     line-clamp: 2;
                     -webkit-box-orient: vertical;
@@ -371,7 +371,7 @@ const {
                     gap: 0.25rem;
                     align-items: center;
                     color: var(--color-primary);
-                    font-size: 0.85rem;
+                    font-size: $font-size-sm;
                     text-decoration: none;
 
                     &:hover {
@@ -379,7 +379,7 @@ const {
                     }
 
                     i {
-                        font-size: 0.85rem;
+                        font-size: $font-size-sm;
                     }
                 }
             }
@@ -399,12 +399,12 @@ const {
                     display: block;
                     margin-bottom: 0.5rem;
                     color: var(--admin-text);
-                    font-size: 0.9rem;
+                    font-size: $font-size-sm;
                 }
 
                 >span {
                     color: var(--admin-muted);
-                    font-size: 0.9rem;
+                    font-size: $font-size-sm;
                 }
 
                 .scopes-list {
@@ -416,14 +416,14 @@ const {
                         padding: 0.25rem 0.5rem;
                         color: var(--color-primary);
                         font-weight: 500;
-                        font-size: 0.8rem;
+                        font-size: $font-size-xs;
                         background: var(--admin-primary-soft);
                         border-radius: 0.375rem;
                     }
 
                     .no-scopes {
                         color: var(--admin-muted);
-                        font-size: 0.85rem;
+                        font-size: $font-size-sm;
                         font-style: italic;
                     }
                 }
@@ -457,14 +457,14 @@ const {
             .empty-icon {
                 margin-bottom: 1.5rem;
                 color: var(--admin-muted);
-                font-size: 4rem;
+                font-size: $font-size-6xl;
                 opacity: 0.6;
             }
 
-            h3 {
+            h2 {
                 margin-bottom: 1rem;
                 color: var(--admin-text);
-                font-size: 1.5rem;
+                font-size: $font-size-2xl;
             }
 
             p {
@@ -488,7 +488,7 @@ const {
             li {
                 margin-bottom: 0.25rem;
                 color: var(--admin-muted);
-                font-size: 0.9rem;
+                font-size: $font-size-sm;
             }
         }
     }
@@ -512,7 +512,7 @@ const {
 
                 .app-info {
                     .app-name {
-                        font-size: 1.1rem;
+                        font-size: $font-size-lg;
                     }
                 }
             }
@@ -531,7 +531,7 @@ const {
         .page-header {
             .header-content {
                 .page-title {
-                    font-size: 1.5rem;
+                    font-size: $font-size-2xl;
                 }
             }
 

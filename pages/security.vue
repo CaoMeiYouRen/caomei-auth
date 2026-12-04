@@ -24,9 +24,9 @@
                         {{ t('security.page.oauthClients') }}
                     </CaomeiButton>
                 </div>
-                <h2 class="auth-title">
+                <h1 class="auth-title">
                     {{ t('security.page.title') }}
-                </h2>
+                </h1>
                 <p class="auth-subtitle">
                     {{ t('security.page.subtitle') }}
                 </p>
@@ -110,7 +110,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-container {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
     flex-direction: column-reverse;
     background: $background;
 
@@ -129,7 +129,7 @@ const security = reactive(useSecuritySettings())
 
     @media (width >= 768px) {
         width: 100%;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 }
 
@@ -144,7 +144,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-title {
     color: $secondary;
-    font-size: 2rem;
+    font-size: $font-size-3xl;
     font-weight: 600;
     margin-bottom: 1rem;
     text-align: center;
@@ -179,7 +179,7 @@ const security = reactive(useSecuritySettings())
     }
 
     .auth-title {
-        font-size: 1.3rem;
+        font-size: $font-size-xl;
     }
 
     .auth-card.security-card {
@@ -216,7 +216,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-container {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
     flex-direction: column-reverse;
     background: $background;
 
@@ -235,7 +235,7 @@ const security = reactive(useSecuritySettings())
 
     @media (width >= 768px) {
         width: 100%;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 }
 
@@ -250,7 +250,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-title {
     color: $secondary;
-    font-size: 2rem;
+    font-size: $font-size-3xl;
     font-weight: 600;
     margin-bottom: 1rem;
     text-align: center;
@@ -263,7 +263,7 @@ const security = reactive(useSecuritySettings())
 }
 
 .section-title {
-    font-size: 1.18rem;
+    font-size: $font-size-lg;
     color: $primary-dark;
     font-weight: 600;
     margin-bottom: 0.7rem;
@@ -271,7 +271,7 @@ const security = reactive(useSecuritySettings())
 
 .section-desc {
     color: $secondary-light;
-    font-size: 1rem;
+    font-size: $font-size-base;
     margin-bottom: 1rem;
 }
 
@@ -292,7 +292,7 @@ const security = reactive(useSecuritySettings())
 }
 
 .status {
-    font-size: 0.95rem;
+    font-size: $font-size-base;
 
     &.success {
         color: #43a047;
@@ -318,7 +318,7 @@ const security = reactive(useSecuritySettings())
         align-items: center;
         gap: 1.2rem;
         padding: 0.3rem 0;
-        font-size: 1rem;
+        font-size: $font-size-base;
     }
 
     .device-list-header {
@@ -368,7 +368,7 @@ const security = reactive(useSecuritySettings())
     }
 
     .auth-title {
-        font-size: 1.3rem;
+        font-size: $font-size-xl;
     }
 
     .auth-card.security-card {
@@ -391,7 +391,7 @@ const security = reactive(useSecuritySettings())
         align-items: center;
         gap: 1.2rem;
         padding: 0.3rem 0;
-        font-size: 1rem;
+        font-size: $font-size-base;
     }
 
     .device-list-header {
@@ -436,7 +436,7 @@ const security = reactive(useSecuritySettings())
 .totp-setup {
     .setup-title {
         color: $secondary;
-        font-size: 1.18rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 
@@ -473,7 +473,7 @@ const security = reactive(useSecuritySettings())
 .backup-codes {
     .backup-title {
         color: $secondary;
-        font-size: 1.18rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 

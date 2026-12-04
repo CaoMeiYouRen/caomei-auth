@@ -373,7 +373,7 @@ const revokeAllUserSessions = async () => {
     &__title {
         margin: 0;
         color: $primary-text;
-        font-size: 1rem;
+        font-size: $font-size-base;
     }
 
     /* 表格表面改用 Admin 语义 token，暗色下与弹窗保持一致 */
@@ -389,7 +389,7 @@ const revokeAllUserSessions = async () => {
         border-radius: 4px;
         padding: 0.25rem 0.5rem;
         font-family: 'Courier New', monospace;
-        font-size: 0.8rem;
+        font-size: $font-size-xs;
     }
 
     &__device {
@@ -417,7 +417,7 @@ const revokeAllUserSessions = async () => {
         border: 1px solid var(--admin-border);
         border-radius: 8px;
         color: var(--admin-muted);
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
     }
 
     &__logs-link {
@@ -441,7 +441,7 @@ const revokeAllUserSessions = async () => {
 
     &__current-hint {
         color: var(--admin-muted);
-        font-size: 0.75rem;
+        font-size: $font-size-xs;
         line-height: 1.2;
     }
 }

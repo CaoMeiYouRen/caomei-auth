@@ -192,7 +192,7 @@ const legalKeypath = computed(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 100dvh;
     padding: 2rem;
     background-color: var(--admin-bg);
 
@@ -227,19 +227,19 @@ const legalKeypath = computed(() => {
     .loading-icon {
         margin-bottom: 1rem;
         color: var(--color-primary-text);
-        font-size: 3rem;
+        font-size: $font-size-5xl;
     }
 
     .error-icon {
         margin-bottom: 1rem;
         color: var(--red-500);
-        font-size: 3rem;
+        font-size: $font-size-5xl;
     }
 
     .error-content h2 {
         margin-bottom: 1rem;
         color: var(--admin-text);
-        font-size: 1.5rem;
+        font-size: $font-size-2xl;
     }
 
     .error-content p {
@@ -256,7 +256,7 @@ const legalKeypath = computed(() => {
             margin-bottom: 0.5rem;
             color: var(--admin-text);
             font-weight: 600;
-            font-size: 1.5rem;
+            font-size: $font-size-2xl;
         }
 
         .consent-subtitle {
@@ -289,13 +289,13 @@ const legalKeypath = computed(() => {
             h3 {
                 margin-bottom: 0.75rem;
                 color: var(--admin-text);
-                font-size: 1rem;
+                font-size: $font-size-base;
             }
 
             .info-item {
                 margin-bottom: 0.5rem;
                 color: var(--admin-muted);
-                font-size: 0.9rem;
+                font-size: $font-size-sm;
 
                 &:last-child {
                     margin-bottom: 0;
@@ -319,7 +319,7 @@ const legalKeypath = computed(() => {
         .scopes-list {
             h3 {
                 margin-bottom: 1rem;
-                font-size: 1rem;
+                font-size: $font-size-base;
             }
 
             .trusted-client-badge {
@@ -329,13 +329,13 @@ const legalKeypath = computed(() => {
                 margin-bottom: 1rem;
                 padding: 0.5rem 0.75rem;
                 color: #166534; // 深绿色文字
-                font-size: 0.9rem;
+                font-size: $font-size-sm;
                 background: #f0fdf4; // 浅绿色背景
                 border: 1px solid #bbf7d0; // 绿色边框
                 border-radius: 0.5rem;
 
                 i {
-                    font-size: 1.1rem;
+                    font-size: $font-size-lg;
                 }
             }
 
@@ -380,7 +380,7 @@ const legalKeypath = computed(() => {
         .legal-text {
             margin: 0;
             color: var(--admin-muted);
-            font-size: 0.9rem;
+            font-size: $font-size-sm;
             line-height: 1.5;
             text-align: center;
 
@@ -434,7 +434,7 @@ const legalKeypath = computed(() => {
             pre {
                 margin-top: 0.75rem;
                 color: var(--admin-muted);
-                font-size: 0.8rem;
+                font-size: $font-size-xs;
                 white-space: pre-wrap;
                 word-break: break-all;
             }
@@ -454,7 +454,7 @@ const legalKeypath = computed(() => {
 
             .legal-info {
                 .legal-text {
-                    font-size: 0.85rem;
+                    font-size: $font-size-sm;
                     text-align: left;
                 }
             }

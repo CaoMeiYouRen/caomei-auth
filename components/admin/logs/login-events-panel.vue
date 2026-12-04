@@ -306,7 +306,7 @@ function onTableSort(event: DataTableSortEvent) {
 }
 
 .section-title {
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: var(--admin-text);
     margin: 0;
@@ -315,11 +315,11 @@ function onTableSort(event: DataTableSortEvent) {
 .section-description {
     margin: 0.35rem 0 0;
     color: var(--admin-muted);
-    font-size: 0.9rem;
+    font-size: $font-size-sm;
 }
 
 .events-title {
-    font-size: 1rem;
+    font-size: $font-size-base;
     font-weight: 600;
     color: var(--admin-text);
     white-space: nowrap;

@@ -1,8 +1,8 @@
 <template>
     <div class="security-section">
-        <h3 class="section-title">
+        <h2 class="section-title">
             {{ t('security.sessions.title') }}
-        </h3>
+        </h2>
         <p class="section-desc">
             {{ t('security.sessions.desc') }}
         </p>
@@ -70,6 +70,7 @@
         <div class="security-actions">
             <BaseTooltip :content="t('security.sessions.revokeOthersTip')">
                 <CaomeiButton
+                    wrap
                     class="btn"
                     @click="$emit('revokeOtherSessions')"
                 >
@@ -81,6 +82,7 @@
             </BaseTooltip>
             <BaseTooltip :content="t('security.sessions.revokeAllTip')">
                 <CaomeiButton
+                    wrap
                     class="btn"
                     @click="$emit('revokeAllSessions')"
                 >
@@ -178,7 +180,7 @@ defineEmits<{
 
 <style scoped lang="scss">
 .section-title {
-    font-size: 1.18rem;
+    font-size: $font-size-lg;
     color: $primary-dark;
     font-weight: 600;
     margin-bottom: 0.7rem;
@@ -186,7 +188,7 @@ defineEmits<{
 
 .section-desc {
     color: $secondary-light;
-    font-size: 1rem;
+    font-size: $font-size-base;
     margin-bottom: 1rem;
 }
 
@@ -204,7 +206,7 @@ defineEmits<{
         align-items: center;
         gap: 1.2rem;
         padding: 0.3rem 0;
-        font-size: 1rem;
+        font-size: $font-size-base;
     }
 
     .device-list-header {
@@ -238,12 +240,16 @@ defineEmits<{
 
 .security-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1rem;
     justify-content: flex-end;
 
     .btn {
-        max-width: 180px;
+        /* 长文案语言下允许按钮按内容展开；不使用固定 max-width，避免 en-US 截断 */
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
     }
 }
 

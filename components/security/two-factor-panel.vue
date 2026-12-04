@@ -1,8 +1,8 @@
 <template>
     <div class="security-section">
-        <h3 class="section-title">
+        <h2 class="section-title">
             {{ t('security.twoFactor.title') }}
-        </h3>
+        </h2>
         <p class="section-desc">
             {{ t('security.twoFactor.desc') }}
         </p>
@@ -14,6 +14,7 @@
             </CaomeiMessage>
             <div class="security-actions">
                 <CaomeiButton
+                    wrap
                     class="btn btn-primary"
                     @click="$emit('enable')"
                 >
@@ -45,6 +46,7 @@
                     {{ t('security.twoFactor.backupRegenerate') }}
                 </CaomeiButton>
                 <CaomeiButton
+                    wrap
                     class="btn btn-danger"
                     tone="danger"
                     @click="$emit('disable')"
@@ -90,9 +92,9 @@
 
         <!-- 设置双因素验证器 -->
         <div v-if="showTotpSetup" class="totp-setup">
-            <h4 class="mb-3 setup-title">
+            <h3 class="mb-3 setup-title">
                 {{ t('security.twoFactor.setupTitle') }}
-            </h4>
+            </h3>
             <ol class="mb-4 setup-steps">
                 <li>{{ t('security.twoFactor.step1') }}</li>
                 <li>{{ t('security.twoFactor.step2') }}</li>
@@ -133,9 +135,9 @@
 
         <!-- 备份恢复码 -->
         <div v-if="showBackupCodes" class="backup-codes">
-            <h4 class="backup-title mb-3">
+            <h3 class="backup-title mb-3">
                 {{ t('security.twoFactor.backupTitle') }}
-            </h4>
+            </h3>
             <CaomeiMessage tone="primary">
                 <span>{{ t('security.twoFactor.backupDesc') }}</span>
             </CaomeiMessage>
@@ -254,7 +256,7 @@ defineEmits<{
 
 <style scoped lang="scss">
 .section-title {
-    font-size: 1.18rem;
+    font-size: $font-size-lg;
     color: $primary-dark;
     font-weight: 600;
     margin-bottom: 0.7rem;
@@ -262,7 +264,7 @@ defineEmits<{
 
 .section-desc {
     color: $secondary-light;
-    font-size: 1rem;
+    font-size: $font-size-base;
     margin-bottom: 1rem;
 }
 
@@ -272,12 +274,16 @@ defineEmits<{
 
 .security-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1rem;
     justify-content: flex-end;
 
     .btn {
-        max-width: 180px;
+        /* 长文案语言下允许按钮按内容展开；不使用固定 max-width，避免 en-US 截断 */
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
     }
 }
 
@@ -285,7 +291,7 @@ defineEmits<{
 .totp-setup {
     .setup-title {
         color: $secondary;
-        font-size: 1.18rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 
@@ -322,7 +328,7 @@ defineEmits<{
 .backup-codes {
     .backup-title {
         color: $secondary;
-        font-size: 1.18rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 

@@ -232,7 +232,7 @@ async function copyToClipboard(text: string) {
             gap: 0.5rem;
             align-items: center;
             margin: 0 0 1rem;
-            font-size: 1.1rem;
+            font-size: $font-size-lg;
         }
 
         ul {
@@ -296,7 +296,7 @@ async function copyToClipboard(text: string) {
 
     code {
         font-family: monospace;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         color: #e2e8f0;
     }
 

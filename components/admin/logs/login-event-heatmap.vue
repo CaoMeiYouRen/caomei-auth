@@ -173,7 +173,7 @@ function cellStyle(value: number, forLegend = false): CSSProperties {
 
 .heatmap-title {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: $font-size-lg;
     font-weight: 600;
     color: var(--admin-text);
 }
@@ -181,7 +181,7 @@ function cellStyle(value: number, forLegend = false): CSSProperties {
 .heatmap-description {
     margin: 0.25rem 0 0;
     color: var(--admin-muted);
-    font-size: 0.85rem;
+    font-size: $font-size-sm;
 }
 
 .heatmap-tabs {
@@ -193,7 +193,7 @@ function cellStyle(value: number, forLegend = false): CSSProperties {
 .heatmap-state {
     margin: 0.5rem 0;
     color: var(--admin-muted);
-    font-size: 0.9rem;
+    font-size: $font-size-sm;
 }
 
 .heatmap-error {
@@ -234,7 +234,7 @@ function cellStyle(value: number, forLegend = false): CSSProperties {
     flex: 0 0 8.5rem;
     overflow: hidden;
     color: var(--admin-muted);
-    font-size: 0.8rem;
+    font-size: $font-size-xs;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -254,7 +254,7 @@ function cellStyle(value: number, forLegend = false): CSSProperties {
     align-items: center;
     margin-top: 0.75rem;
     color: var(--admin-muted);
-    font-size: 0.8rem;
+    font-size: $font-size-xs;
 }
 
 .heatmap-legend {

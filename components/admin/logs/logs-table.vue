@@ -283,7 +283,7 @@ function onTableSort(event: DataTableSortEvent) {
 }
 
 .section-title {
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: var(--admin-text);
     margin: 0;
@@ -347,7 +347,7 @@ function onTableSort(event: DataTableSortEvent) {
     padding: 1.5rem 2rem 1rem;
 
     .table-title {
-        font-size: 1.1rem;
+        font-size: $font-size-lg;
         font-weight: 600;
         color: var(--admin-text);
     }
@@ -371,7 +371,7 @@ function onTableSort(event: DataTableSortEvent) {
     }
 
     .user-email {
-        font-size: 0.85rem;
+        font-size: $font-size-sm;
         color: var(--admin-muted);
         line-height: 1.2;
     }
@@ -384,12 +384,12 @@ function onTableSort(event: DataTableSortEvent) {
 
     i {
         color: var(--admin-muted);
-        font-size: 1.1rem;
+        font-size: $font-size-lg;
     }
 
     span {
         color: var(--admin-text);
-        font-size: 0.9rem;
+        font-size: $font-size-sm;
     }
 }
 

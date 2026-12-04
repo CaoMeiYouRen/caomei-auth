@@ -69,7 +69,7 @@ defineProps<{
 
 .section-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: var(--color-primary);
 }
@@ -97,13 +97,13 @@ defineProps<{
 
     .period-label {
         margin-bottom: 0.75rem;
-        font-size: 0.9rem;
+        font-size: $font-size-sm;
         font-weight: 500;
         color: var(--admin-muted);
     }
 
     .period-value {
-        font-size: 1.75rem;
+        font-size: $font-size-3xl;
         font-weight: 700;
         line-height: 1;
         color: var(--color-blue);

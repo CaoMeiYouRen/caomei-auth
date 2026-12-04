@@ -101,14 +101,14 @@ watch(localModel, (newVal) => {
     &__title {
         margin: 0 0 1rem;
         color: var(--color-primary);
-        font-size: 1.125rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 
     &__description {
         margin: 0 0 1rem;
         color: var(--admin-muted);
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
     }
 
     &__fields {

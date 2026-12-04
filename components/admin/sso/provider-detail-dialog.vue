@@ -210,7 +210,7 @@ async function copyToClipboard(text: string) {
     &__heading {
         margin: 0 0 1rem;
         color: var(--color-primary);
-        font-size: 1.125rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 
@@ -228,7 +228,7 @@ async function copyToClipboard(text: string) {
 
     &__label {
         color: var(--admin-muted);
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         font-weight: 500;
     }
 
@@ -236,7 +236,7 @@ async function copyToClipboard(text: string) {
         padding: 0.25rem 0.5rem;
         border-radius: 4px;
         background: var(--admin-surface-muted);
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         word-break: break-all;
     }
 

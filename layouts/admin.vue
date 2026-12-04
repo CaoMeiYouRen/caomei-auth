@@ -269,7 +269,7 @@ const toggleSidebar = () => {
 
 .admin-layout {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--admin-bg);
 }
 
@@ -281,7 +281,7 @@ const toggleSidebar = () => {
     display: flex;
     flex-direction: column;
     width: 280px;
-    height: 100vh;
+    height: 100dvh;
     background: var(--admin-surface);
     border-right: 1px solid var(--admin-border);
     box-shadow: 2px 0 8px rgb(0 0 0 / 0.1);
@@ -349,14 +349,14 @@ const toggleSidebar = () => {
     align-items: center;
     padding: 1.5rem;
     border-bottom: 1px solid var(--admin-border);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease, fill 0.3s ease;
 
     .logo {
         flex-shrink: 0;
         width: 40px;
         height: 40px;
         border-radius: 8px;
-        transition: all 0.3s ease;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease, fill 0.3s ease;
     }
 
     .app-name {
@@ -364,7 +364,7 @@ const toggleSidebar = () => {
         overflow: hidden;
         color: $primary-text;
         font-weight: 700;
-        font-size: 1.2rem;
+        font-size: $font-size-xl;
         white-space: nowrap;
         transition: opacity 0.3s ease;
     }
@@ -378,7 +378,7 @@ const toggleSidebar = () => {
         border: none;
         border-radius: 6px;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease, fill 0.2s ease;
 
         &:hover {
             color: $primary-text;
@@ -386,7 +386,7 @@ const toggleSidebar = () => {
         }
 
         i {
-            font-size: 1.2rem;
+            font-size: $font-size-xl;
         }
 
         /* 收起态图标由 `.sidebar-collapsed-appearance` 翻转，默认显示「收起」图标 */
@@ -415,7 +415,7 @@ const toggleSidebar = () => {
     padding: 0 1.5rem;
     color: var(--admin-muted);
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: $font-size-sm;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
@@ -430,7 +430,7 @@ const toggleSidebar = () => {
     color: var(--admin-text);
     text-decoration: none;
     border-radius: 8px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease, fill 0.2s ease;
 
     &:hover {
         color: $primary-dark;
@@ -467,14 +467,14 @@ const toggleSidebar = () => {
         small {
             margin-left: auto;
             color: var(--admin-muted);
-            font-size: 0.75rem;
+            font-size: $font-size-xs;
         }
     }
 
     i {
         flex-shrink: 0;
         min-width: 1.25rem;
-        font-size: 1.25rem;
+        font-size: $font-size-xl;
     }
 
     .nav-label {
@@ -492,14 +492,14 @@ const toggleSidebar = () => {
 
     .external-icon {
         margin-left: auto;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         opacity: 0.7;
     }
 }
 
 .admin-main {
     flex: 1;
-    min-height: 100vh;
+    min-height: 100dvh;
     margin-left: 280px;
     transition: margin-left 0.3s ease;
 
@@ -541,13 +541,13 @@ const toggleSidebar = () => {
 
     /* iOS 聚焦 <16px 输入会整页放大；桌面保持 14px */
     .admin-main :deep(.caomei-field) {
-        --caomei-field-font-size: 16px;
+        --caomei-field-font-size: #{$font-size-base};
     }
 
     .admin-main :deep(input),
     .admin-main :deep(select),
     .admin-main :deep(textarea) {
-        font-size: 16px;
+        font-size: $font-size-base;
     }
 }
 

@@ -1,8 +1,8 @@
 <template>
     <div class="recovery-codes security-section">
-        <h3 class="section-title">
+        <h2 class="section-title">
             {{ t('security.recoveryCodes.title') }}
-        </h3>
+        </h2>
         <p class="section-desc">
             {{ t('security.recoveryCodes.desc') }}
         </p>
@@ -14,6 +14,7 @@
 
         <div class="security-actions">
             <CaomeiButton
+                wrap
                 class="btn"
                 variant="secondary"
                 :disabled="loading"
@@ -57,6 +58,7 @@
                     {{ t('security.recoveryCodes.cancel') }}
                 </CaomeiButton>
                 <CaomeiButton
+                    wrap
                     class="btn btn-primary"
                     :disabled="submitting || (twoFactorEnabled && (!factorCode || !factor))"
                     @click="generate"
@@ -102,6 +104,7 @@
                     {{ t('security.recoveryCodes.download') }}
                 </CaomeiButton>
                 <CaomeiButton
+                    wrap
                     class="btn btn-primary"
                     @click="closeCodesDialog"
                 >
@@ -236,12 +239,16 @@ onMounted(loadStatus)
 /* 动作区与双因素 / 会话面板一致：右对齐、按钮最宽 180px（`.btn` 全局是 100% 宽） */
 .security-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1rem;
     justify-content: flex-end;
 
     .btn {
-        max-width: 180px;
+        /* 长文案语言下允许按钮按内容展开；不使用固定 max-width，避免 en-US 截断 */
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
     }
 }
 

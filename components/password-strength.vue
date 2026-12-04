@@ -145,7 +145,7 @@ const errorMessage = computed(() => {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.875rem;
+    font-size: $font-size-sm;
 }
 
 .strength-text {
@@ -155,7 +155,7 @@ const errorMessage = computed(() => {
 
 .strength-score {
     color: #6b7280;
-    font-size: 0.75rem;
+    font-size: $font-size-xs;
 }
 
 .strength-requirements {
@@ -163,13 +163,13 @@ const errorMessage = computed(() => {
 
     .error-text {
         color: $error;
-        font-size: 0.8rem;
+        font-size: $font-size-xs;
         line-height: 1.4;
     }
 
     .success-text {
         color: #22c55e;
-        font-size: 0.8rem;
+        font-size: $font-size-xs;
         font-weight: 500;
     }
 }

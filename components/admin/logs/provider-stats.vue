@@ -89,7 +89,7 @@ const columns = computed<DataTableColumn<AdminLogProviderStat>[]>(() => [
 
 .section-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: var(--color-primary);
 }
@@ -101,7 +101,7 @@ const columns = computed<DataTableColumn<AdminLogProviderStat>[]>(() => [
     font-weight: 500;
 
     i {
-        font-size: 1.25rem;
+        font-size: $font-size-xl;
     }
 }
 

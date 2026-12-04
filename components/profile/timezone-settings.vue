@@ -85,13 +85,13 @@ const onSelect = async (value: string | number | null | undefined) => {
 
     &__title {
         margin: 0 0 0.25rem;
-        font-size: 1rem;
+        font-size: $font-size-base;
         font-weight: 600;
     }
 
     &__description {
         margin: 0 0 0.75rem;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         color: var(--text-muted, #6b7280);
     }
 

@@ -244,7 +244,7 @@ onMounted(() => {
 
     &__label {
         color: $secondary-light;
-        font-size: 0.85rem;
+        font-size: $font-size-sm;
     }
 }
 

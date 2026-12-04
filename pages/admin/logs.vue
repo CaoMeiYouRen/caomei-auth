@@ -97,7 +97,7 @@ const {
 
 <style lang="scss" scoped>
 .admin-logs {
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--admin-bg);
     padding: 2rem;
 }

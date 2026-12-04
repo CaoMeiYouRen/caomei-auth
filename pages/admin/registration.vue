@@ -217,14 +217,14 @@ onMounted(loadRules)
 
     &__title {
         margin: 0;
-        font-size: 1.5rem;
+        font-size: $font-size-2xl;
     }
 
     &__subtitle,
     &__hint {
         margin: 0.25rem 0 0;
         color: var(--text-muted, #6b7280);
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
     }
 
     &__form {
@@ -244,7 +244,7 @@ onMounted(loadRules)
     &__table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
 
         th,
         td {

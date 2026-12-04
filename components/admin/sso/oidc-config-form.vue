@@ -134,7 +134,7 @@ function updateScopesInput(value: string) {
     &__title {
         margin: 0 0 1rem;
         color: var(--color-primary);
-        font-size: 1.125rem;
+        font-size: $font-size-lg;
         font-weight: 600;
     }
 

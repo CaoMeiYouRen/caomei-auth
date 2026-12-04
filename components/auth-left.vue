@@ -52,7 +52,7 @@ defineProps({
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
 
         .auth-logo img {
             width: 25%;
@@ -65,7 +65,7 @@ defineProps({
     margin-bottom: 0.7rem;
     color: $secondary;
     font-weight: 700;
-    font-size: 2.3rem;
+    font-size: $font-size-4xl;
     letter-spacing: 1px;
 
     @include dark-mode {
@@ -76,7 +76,7 @@ defineProps({
 .auth-subtitle {
     margin-bottom: 2rem;
     color: $secondary-light;
-    font-size: 1.15rem;
+    font-size: $font-size-lg;
     line-height: 1.5;
     opacity: 0.92;
 }

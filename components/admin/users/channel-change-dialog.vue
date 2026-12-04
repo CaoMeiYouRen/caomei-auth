@@ -143,7 +143,7 @@ const submit = async () => {
     &__tip {
         margin: 0;
         color: var(--admin-text-secondary, var(--admin-text));
-        font-size: 0.9rem;
+        font-size: $font-size-sm;
     }
 
     &__footer {

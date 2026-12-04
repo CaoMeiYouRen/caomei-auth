@@ -129,7 +129,7 @@ const {
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: $background;
 
     @media (width >= 768px) {
@@ -147,7 +147,7 @@ const {
         padding-bottom: 2px;
         color: $secondary-light;
         font-weight: 500;
-        font-size: 1.1rem;
+        font-size: $font-size-lg;
         text-decoration: none;
         border-bottom: 1px dashed rgba($background-light, 0.3);
         transition: color 0.2s;
@@ -158,7 +158,7 @@ const {
         }
 
         i {
-            font-size: 1.3rem;
+            font-size: $font-size-xl;
         }
     }
 
@@ -198,7 +198,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 }
 
@@ -218,7 +218,7 @@ const {
     margin-bottom: 2rem;
     color: $secondary;
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     letter-spacing: 0.5px;
 }
 
@@ -235,7 +235,7 @@ const {
     width: 100%;
     margin: 2rem 0 1rem;
     color: $secondary-light;
-    font-size: 0.98rem;
+    font-size: $font-size-base;
 
     &::before,
     &::after {

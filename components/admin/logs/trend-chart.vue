@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
 
 .section-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: $font-size-2xl;
     font-weight: 600;
     color: var(--color-primary);
 }

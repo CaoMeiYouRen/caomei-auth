@@ -572,7 +572,7 @@ const handleUnbanUser = async () => {
     &__section-title {
         color: $primary-text;
         margin: 0;
-        font-size: 1.2rem;
+        font-size: $font-size-xl;
     }
 
     &__grid {
@@ -590,7 +590,7 @@ const handleUnbanUser = async () => {
         label {
             font-weight: 600;
             color: var(--admin-muted);
-            font-size: 0.9rem;
+            font-size: $font-size-sm;
         }
 
         span {

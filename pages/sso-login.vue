@@ -15,7 +15,7 @@
             <div class="sso-methods">
                 <!-- 通过邮箱域名登录 -->
                 <div class="sso-method">
-                    <h3>{{ t('sso.emailHeading') }}</h3>
+                    <h2>{{ t('sso.emailHeading') }}</h2>
                     <p class="text-muted">
                         {{ t('sso.emailDescription') }}
                     </p>
@@ -34,6 +34,7 @@
                         </div>
                         <CaomeiButton
                             type="submit"
+                            wrap
                             class="sso-button"
                             :loading="emailForm.loading"
                         >
@@ -47,7 +48,7 @@
 
                 <!-- 通过域名登录 -->
                 <div class="sso-method">
-                    <h3>{{ t('sso.domainHeading') }}</h3>
+                    <h2>{{ t('sso.domainHeading') }}</h2>
                     <p class="text-muted">
                         {{ t('sso.domainDescription') }}
                     </p>
@@ -65,6 +66,7 @@
                         </div>
                         <CaomeiButton
                             type="submit"
+                            wrap
                             class="sso-button"
                             :loading="domainForm.loading"
                         >
@@ -78,7 +80,7 @@
 
                 <!-- 通过组织登录 -->
                 <div class="sso-method">
-                    <h3>{{ t('sso.orgHeading') }}</h3>
+                    <h2>{{ t('sso.orgHeading') }}</h2>
                     <p class="text-muted">
                         {{ t('sso.orgDescription') }}
                     </p>
@@ -96,6 +98,7 @@
                         </div>
                         <CaomeiButton
                             type="submit"
+                            wrap
                             class="sso-button"
                             :loading="orgForm.loading"
                         >
@@ -109,7 +112,7 @@
 
                 <!-- 通过 Provider ID 登录 -->
                 <div class="sso-method">
-                    <h3>{{ t('sso.providerHeading') }}</h3>
+                    <h2>{{ t('sso.providerHeading') }}</h2>
                     <p class="text-muted">
                         {{ t('sso.providerDescription') }}
                     </p>
@@ -127,6 +130,7 @@
                         </div>
                         <CaomeiButton
                             type="submit"
+                            wrap
                             class="sso-button"
                             :loading="providerForm.loading"
                         >
@@ -141,7 +145,7 @@
 
             <!-- 已配置的 SSO 提供商列表 -->
             <div v-if="availableProviders.length > 0" class="available-providers">
-                <h3>{{ t('sso.availableHeading') }}</h3>
+                <h2>{{ t('sso.availableHeading') }}</h2>
                 <div class="providers-grid">
                     <div
                         v-for="provider in availableProviders"
@@ -156,9 +160,9 @@
                             >
                                 {{ provider.type?.toUpperCase() || 'OIDC' }}
                             </CaomeiTag>
-                            <h4 class="provider-name">
+                            <h3 class="provider-name">
                                 {{ provider.name || provider.providerId }}
-                            </h4>
+                            </h3>
                             <p class="provider-domain">
                                 <i class="mdi mdi-domain" />
                                 {{ provider.domain }}
@@ -227,7 +231,7 @@ const {
 <style lang="scss" scoped>
 
 .sso-login {
-    min-height: 100vh;
+    min-height: 100dvh;
     background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     padding: 2rem;
 }
@@ -242,14 +246,14 @@ const {
     margin-bottom: 3rem;
 
     .sso-title {
-        font-size: 2.5rem;
+        font-size: $font-size-4xl;
         font-weight: 700;
         color: $primary-text;
         margin: 0 0 1rem;
     }
 
     .sso-subtitle {
-        font-size: 1.125rem;
+        font-size: $font-size-lg;
         color: $secondary-light;
         margin: 0;
     }
@@ -268,10 +272,10 @@ const {
     border-radius: 12px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
 
-    h3 {
+    h2 {
         color: $primary-text;
         margin: 0 0 1rem;
-        font-size: 1.25rem;
+        font-size: $font-size-xl;
         font-weight: 600;
     }
 
@@ -304,10 +308,10 @@ const {
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
     margin-bottom: 2rem;
 
-    h3 {
+    h2 {
         color: $primary-text;
         margin: 0 0 1.5rem;
-        font-size: 1.25rem;
+        font-size: $font-size-xl;
         font-weight: 600;
     }
 }
@@ -323,7 +327,7 @@ const {
     border-radius: 8px;
     padding: 1.5rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease, fill 0.2s ease;
     background: $background;
 
     &:hover {
@@ -340,7 +344,7 @@ const {
         }
 
         .provider-name {
-            font-size: 1.125rem;
+            font-size: $font-size-lg;
             font-weight: 600;
             color: $secondary;
             margin: 0 0 0.5rem;
@@ -351,7 +355,7 @@ const {
             display: flex;
             align-items: center;
             gap: 0.25rem;
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
             color: $secondary-light;
             margin-bottom: 0.25rem;
 
@@ -405,11 +409,11 @@ const {
 
     .sso-header {
         .sso-title {
-            font-size: 2rem;
+            font-size: $font-size-3xl;
         }
 
         .sso-subtitle {
-            font-size: 1rem;
+            font-size: $font-size-base;
         }
     }
 

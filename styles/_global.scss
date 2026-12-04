@@ -19,6 +19,18 @@ body {
     line-height: 1.6;
 }
 
+/* 尊重系统减少动效设置：关闭非必要过渡与动画 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 .social-btn {
     .icon-discord-simple {
         padding-top: 2px;

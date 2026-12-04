@@ -159,7 +159,7 @@ async function onFileSelect(event: Event) {
         }
 
         .mdi {
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
             line-height: 1;
         }
     }

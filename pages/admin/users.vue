@@ -395,7 +395,7 @@ function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
 
     .header-content {
         .users-title {
-            font-size: 1.5rem;
+            font-size: $font-size-2xl;
             font-weight: 600;
             color: var(--admin-text);
             margin: 0 0 0.5rem;
@@ -404,7 +404,7 @@ function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
         .users-subtitle {
             color: var(--admin-muted);
             margin: 0;
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
         }
     }
 }
@@ -459,7 +459,7 @@ function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
         .sort-info {
             font-weight: normal;
             color: var(--admin-muted);
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
         }
     }
 }
@@ -480,12 +480,12 @@ function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
         .user-name {
             font-weight: 500;
             color: var(--admin-text);
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
         }
 
         .user-email {
             color: var(--admin-muted);
-            font-size: 0.75rem;
+            font-size: $font-size-xs;
         }
     }
 }
@@ -506,7 +506,7 @@ function onSelectionChange(selection: AdminUser | AdminUser[] | null) {
     gap: 1rem;
 
     i {
-        font-size: 3rem;
+        font-size: $font-size-5xl;
         color: var(--admin-border);
     }
 

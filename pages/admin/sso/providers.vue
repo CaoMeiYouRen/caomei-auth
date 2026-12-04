@@ -426,7 +426,7 @@ function onTableSort(event: DataTableSortEvent) {
 
     .header-content {
         .sso-title {
-            font-size: 1.5rem;
+            font-size: $font-size-2xl;
             font-weight: 600;
             color: var(--admin-text);
             margin: 0 0 0.5rem;
@@ -435,14 +435,14 @@ function onTableSort(event: DataTableSortEvent) {
         .sso-subtitle {
             color: var(--admin-muted);
             margin: 0 0 0.5rem;
-            font-size: 0.875rem;
+            font-size: $font-size-sm;
         }
 
         .text-muted {
             display: block;
             max-width: 600px;
             color: var(--admin-muted);
-            font-size: 0.75rem;
+            font-size: $font-size-xs;
         }
     }
 
@@ -509,7 +509,7 @@ function onTableSort(event: DataTableSortEvent) {
 
     .provider-description {
         color: var(--admin-muted);
-        font-size: 0.75rem;
+        font-size: $font-size-xs;
     }
 
     .provider-meta {
@@ -524,7 +524,7 @@ function onTableSort(event: DataTableSortEvent) {
         display: flex;
         gap: 0.25rem;
         align-items: center;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         color: var(--admin-muted);
     }
 }

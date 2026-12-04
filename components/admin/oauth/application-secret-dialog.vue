@@ -125,13 +125,13 @@ async function copyToClipboard(text?: string) {
 
     &__icon {
         margin-bottom: 1rem;
-        font-size: 4rem;
+        font-size: $font-size-6xl;
         color: var(--caomei-color-success);
     }
 
     &__message {
         margin-bottom: 2rem;
-        font-size: 1.2rem;
+        font-size: $font-size-xl;
         font-weight: 600;
         color: var(--admin-text);
     }
@@ -166,7 +166,7 @@ async function copyToClipboard(text?: string) {
     &__label {
         display: block;
         margin-bottom: 0.5rem;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         color: var(--admin-muted);
     }
 

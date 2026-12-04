@@ -382,7 +382,7 @@ const {
         min-height: var(--caomei-control-height-md);
         padding-block: 0.5rem;
         padding-inline: 0.5rem;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         line-height: 1.2;
     }
 }
@@ -391,14 +391,14 @@ const {
 @media (width <= 320px) {
     .login-btn .caomei-button {
         padding: 0.5rem;
-        font-size: 0.75rem;
+        font-size: $font-size-xs;
     }
 }
 
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: $background;
 
     @media (width >= 768px) {
@@ -422,7 +422,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
 
         .auth-logo img {
             width: 25%;
@@ -440,7 +440,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 }
 
@@ -469,7 +469,7 @@ const {
     margin-bottom: 1rem;
     color: $secondary;
     font-weight: 600;
-    font-size: 2rem;
+    font-size: $font-size-3xl;
 }
 
 .auth-subtitle {
@@ -544,7 +544,7 @@ const {
 .agreement-notice {
     margin-top: 0.75rem;
     color: $secondary-light;
-    font-size: 0.875rem;
+    font-size: $font-size-sm;
     line-height: 1.5;
     text-align: center;
 }

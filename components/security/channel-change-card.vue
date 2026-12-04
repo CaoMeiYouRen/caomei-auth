@@ -1,8 +1,8 @@
 <template>
     <div class="channel-change security-section">
-        <h3 class="section-title">
+        <h2 class="section-title">
             {{ t('security.channelChange.title') }}
-        </h3>
+        </h2>
         <p class="section-desc">
             {{ t('security.channelChange.desc') }}
         </p>

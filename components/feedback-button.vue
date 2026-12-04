@@ -65,7 +65,7 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
     text-decoration: none;
     cursor: pointer;
     box-shadow: 0 4px 12px rgb(230 57 70 / 0.3);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease, fill 0.3s ease;
     font-weight: 500;
 
     &:hover {
@@ -82,12 +82,12 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
     }
 
     i {
-        font-size: 1.125rem;
+        font-size: $font-size-lg;
         flex-shrink: 0;
     }
 
     .feedback-text {
-        font-size: 14px;
+        font-size: $font-size-sm;
         white-space: nowrap;
     }
 }

@@ -78,7 +78,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: $background;
 
     @media (width >= 768px) {
@@ -99,7 +99,7 @@ usePageMeta('static.about.title', 'static.about.intro')
     margin-bottom: 1.2rem;
     color: $primary-text;
     font-weight: 700;
-    font-size: 2rem;
+    font-size: $font-size-3xl;
     letter-spacing: 1px;
     text-align: center;
 }
@@ -116,11 +116,11 @@ usePageMeta('static.about.title', 'static.about.intro')
     padding: 0.6rem 1.2rem;
     color: white;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: $font-size-base;
     text-decoration: none;
     background-color: $primary-text;
     border-radius: 8px;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease, fill 0.3s ease;
 
     &:hover {
         background-color: $primary-dark;
@@ -129,14 +129,14 @@ usePageMeta('static.about.title', 'static.about.intro')
     }
 
     i {
-        font-size: 1.1rem;
+        font-size: $font-size-lg;
     }
 }
 
 .auth-subtitle {
     margin-bottom: 2rem;
     color: $secondary-light;
-    font-size: 1.15rem;
+    font-size: $font-size-lg;
     text-align: center;
 }
 
@@ -147,7 +147,7 @@ usePageMeta('static.about.title', 'static.about.intro')
         margin-bottom: 0.7rem;
         color: $primary-dark;
         font-weight: 600;
-        font-size: 1.18rem;
+        font-size: $font-size-lg;
     }
 
     ul {
@@ -161,7 +161,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 
     p {
         color: $secondary-light;
-        font-size: 1rem;
+        font-size: $font-size-base;
         line-height: 1.7;
     }
 
@@ -178,7 +178,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 
 .auth-author {
     color: $secondary-light;
-    font-size: 0.98rem;
+    font-size: $font-size-base;
     text-align: right;
 
     a {
@@ -198,7 +198,7 @@ usePageMeta('static.about.title', 'static.about.intro')
     }
 
     .auth-title {
-        font-size: 1.3rem;
+        font-size: $font-size-xl;
     }
 }
 

@@ -229,7 +229,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
 
         .auth-logo img {
             width: 25%;
@@ -247,7 +247,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 }
 
@@ -264,7 +264,7 @@ const {
     margin-bottom: 1rem;
     color: $secondary;
     font-weight: 600;
-    font-size: 2rem;
+    font-size: $font-size-3xl;
 }
 
 .auth-subtitle {

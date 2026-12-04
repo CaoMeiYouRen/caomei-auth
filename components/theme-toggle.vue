@@ -69,7 +69,7 @@ const iconClass = computed(() => (effectiveDark.value ? 'mdi-weather-night' : 'm
         border: none;
         border-radius: 50%;
         box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
-        transition: all 0.3s ease;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease, fill 0.3s ease;
     }
 
     &:hover .caomei-button {
@@ -83,7 +83,7 @@ const iconClass = computed(() => (effectiveDark.value ? 'mdi-weather-night' : 'm
     }
 
     i {
-        font-size: 1.25rem;
+        font-size: $font-size-xl;
     }
 }
 

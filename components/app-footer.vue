@@ -155,7 +155,7 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
     background: $background-light;
     border-top: 1px solid $secondary-bg;
     padding: 1.2rem 0 0.5rem;
-    font-size: 0.98rem;
+    font-size: $font-size-base;
 
     @media (width <= 767px) {
         display: none;
@@ -189,6 +189,11 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
         gap: 1.2rem;
 
         .app-footer__link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            min-height: 24px;
             color: $secondary-light;
             transition: color 0.2s;
 
@@ -197,7 +202,7 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
             }
 
             i {
-                font-size: 1.4rem;
+                font-size: $font-size-2xl;
             }
         }
     }
@@ -220,6 +225,9 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
             margin-top: 0.2rem;
 
             .app-footer__bottom-link {
+                display: inline-flex;
+                align-items: center;
+                min-height: 24px;
                 color: $secondary-light;
                 text-decoration: none;
 

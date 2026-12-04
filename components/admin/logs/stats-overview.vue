@@ -95,7 +95,7 @@ defineProps<{
         justify-content: center;
         width: 4rem;
         height: 4rem;
-        font-size: 1.75rem;
+        font-size: $font-size-3xl;
         color: var(--color-blue);
         background: color-mix(in srgb, var(--color-blue) 14%, transparent);
         border-radius: 12px;
@@ -107,14 +107,14 @@ defineProps<{
 
     .stat-value {
         margin-bottom: 0.25rem;
-        font-size: 2rem;
+        font-size: $font-size-3xl;
         font-weight: 700;
         line-height: 1;
         color: var(--admin-text);
     }
 
     .stat-label {
-        font-size: 0.95rem;
+        font-size: $font-size-base;
         font-weight: 500;
         color: var(--admin-muted);
     }

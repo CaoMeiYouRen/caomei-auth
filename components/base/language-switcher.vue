@@ -131,7 +131,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     background: var(--admin-surface);
     color: var(--admin-text);
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
-    font-size: 0.875rem;
+    font-size: $font-size-sm;
     font-weight: 500;
     line-height: 1;
     cursor: pointer;
@@ -150,7 +150,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .language-switcher__icon {
-    font-size: 1.125rem;
+    font-size: $font-size-lg;
     color: var(--color-primary);
 }
 
@@ -159,7 +159,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .language-switcher__chevron {
-    font-size: 1rem;
+    font-size: $font-size-base;
     opacity: 0.6;
     transition: transform 0.2s ease;
 
@@ -194,7 +194,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     border-radius: 8px;
     background: transparent;
     color: var(--admin-text);
-    font-size: 0.875rem;
+    font-size: $font-size-sm;
     text-align: left;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -215,7 +215,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .language-switcher__option-check {
-    font-size: 1rem;
+    font-size: $font-size-base;
 }
 
 .language-switcher--compact {

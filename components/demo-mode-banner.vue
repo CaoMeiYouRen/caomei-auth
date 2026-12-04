@@ -93,7 +93,7 @@ const finalDocUrl = computed(() => {
 
 .banner-icon {
     flex-shrink: 0;
-    font-size: 1.25rem;
+    font-size: $font-size-xl;
     color: #b08800;
 }
 
@@ -105,11 +105,11 @@ const finalDocUrl = computed(() => {
 
     strong {
         font-weight: 600;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
     }
 
     span {
-        font-size: 0.8rem;
+        font-size: $font-size-xs;
         opacity: 0.9;
     }
 }
@@ -122,7 +122,7 @@ const finalDocUrl = computed(() => {
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease, fill 0.2s ease;
 
     &:hover {
         color: #b08800;
@@ -130,7 +130,7 @@ const finalDocUrl = computed(() => {
     }
 
     i {
-        font-size: 1rem;
+        font-size: $font-size-base;
     }
 }
 
@@ -142,7 +142,7 @@ const finalDocUrl = computed(() => {
 
     .banner-text {
         span {
-            font-size: 0.75rem;
+            font-size: $font-size-xs;
         }
     }
 }

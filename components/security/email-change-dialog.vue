@@ -160,7 +160,7 @@ async function submit(): Promise<void> {
 
     &__hint {
         margin-top: 0.25rem;
-        font-size: 0.875rem;
+        font-size: $font-size-sm;
         color: #d97706;
     }
 }

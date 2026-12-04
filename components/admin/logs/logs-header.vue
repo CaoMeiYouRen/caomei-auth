@@ -54,7 +54,7 @@ defineEmits<{
 
 .header-content {
     .logs-title {
-        font-size: 2rem;
+        font-size: $font-size-3xl;
         font-weight: 700;
         color: var(--color-primary);
         margin: 0 0 0.5rem;
@@ -63,7 +63,7 @@ defineEmits<{
     .logs-subtitle {
         color: var(--admin-muted);
         margin: 0;
-        font-size: 1.1rem;
+        font-size: $font-size-lg;
     }
 }
 
