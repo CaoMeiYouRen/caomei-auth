@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 29「UI 设计审计修复」进行中（2026-12-05 立项，[范围登记](../design/governance/2026-12-05-phase29-registration.md)）。阶段 28「认证安全与质量收尾」已于 2026-12-04 收口并推送（[归档](../plan/archive/todo-archive-phases-28.md)、[收口记录](../design/governance/2026-12-04-phase28-closure.md)）；阶段 27 已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
+> **状态**：无进行中阶段。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。阶段 28「认证安全与质量收尾」已于 2026-12-04 收口并推送（[归档](../plan/archive/todo-archive-phases-28.md)、[收口记录](../design/governance/2026-12-04-phase28-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -128,7 +128,7 @@
 
 ### 3.4 UI 与主题
 
-> **2026-12-04 UI 设计审计 → 2026-12-05 已上收阶段 29**：审计结论为 `Reject`，9 条 blocker / 18 条 warning 作为阶段 29 必修项，7 条 suggest 留在本节。证据、覆盖矩阵与修复顺序见 [UI 设计质量审计](../design/governance/2026-12-04-ui-design-audit.md)，阶段范围见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)。
+> **2026-12-04 UI 设计审计 → 2026-12-05 阶段 29 已收口**：9 条 blocker / 18 条 warning 全部关闭，7 条 suggest 留在本节。证据与修复映射见 [UI 设计质量审计](../design/governance/2026-12-04-ui-design-audit.md)，阶段范围见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)，收口记录见 [2026-12-05-phase29-closure](../design/governance/2026-12-05-phase29-closure.md)。
 
 - **S01 标点与排版细节**（重要 2 / 紧急 1 · 延后）：统一 `…`、中文引号与数字/单位不换行空格。
 - **S02 嵌套边框收敛**（重要 2 / 紧急 1 · 延后）：卡片与表格优先用间距/背景分组，减少三层以上嵌套边框。
