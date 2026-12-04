@@ -126,7 +126,7 @@
 | W03（管理台卡片描述 12px → 14px） | 已修复 | `73abb80` |
 | 新增聚焦工具单测 | 已补 | `44ad0b8` |
 | Review Gate R1 → R2（暗色对比度 / 安全分组标题 / scope tag / 主题交叉 / 100vh 回退） | 已闭环 | `c3e0adb`、`6b7a8ad`、`fb4f705` |
-| 视觉基线 | 434/434 通过 | `24dc3ac`、`73abb80`、`6b7a8ad` |
+| 视觉基线 | 434 主矩阵通过 + 2 条 token 断言定向通过 | `24dc3ac`、`73abb80`、`6b7a8ad` |
 | 7 条 suggest | 已登记 backlog §3.4 | `4dc1cfb` |
 
 收口结论与提交清单见 [阶段 29 收口记录](./2026-12-05-phase29-closure.md)。未覆盖边界保持不变：RTL、de-DE/ru-RU（draft 未启用）、200% 缩放、真实读屏器、Firefox/WebKit、真机触控。

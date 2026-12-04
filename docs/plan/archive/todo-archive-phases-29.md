@@ -5,7 +5,7 @@
 - **阶段**：阶段 29「UI 设计审计修复」/ 2026-12-05 经用户明确授权立项 → 2026-12-05 收口
 - **大条目**：M1 主题与排版 token（已闭环）/ M2 表单语义与交互（已闭环）/ M3 长文案与响应式（已闭环）/ M4 标题、字号与动效（已闭环）/ M5 阶段收口（已闭环）
 - **提交清单**：M1 `2a54076`、`b1e70a6`、`7c9a9d5`、`5084402`；M2 `b5710f3`、`fb77b8b`、`fb4f705`；M3 `1c957c2`、`73abb80`；M4 `1c957c2`、`c3e0adb`；Review Gate 修复 `c3e0adb`、`6b7a8ad`、`fb4f705`；审计 / 规划 / 技能 `10709e2`、`4dc1cfb`、`5acc947`、`44f05da`；单测 `44ad0b8`；视觉基线 `24dc3ac`、`73abb80`、`6b7a8ad`；M5 收口提交。
-- **质量门**：typecheck / test（267 文件 / 1975 用例）/ test:coverage + coverage:check / lint / lint:css / lint:duplicate / i18n:check / quality:file-size / docs:anchors / planning:check / ai:check 通过；容器内视觉 434/434。
+- **质量门**：typecheck / test（267 文件 / 1976 用例）/ test:coverage + coverage:check / lint / lint:css / lint:duplicate / i18n:check / quality:file-size / docs:anchors / planning:check / ai:check 通过；容器内视觉 434 条主矩阵全量通过；新增 2 条 token 断言定向通过（合计 436）。
 - **Review Gate**：R1 Reject（RG-B01 暗色对比度回归 + RG-W01–W10）→ R2 Pass；R2 的 RG-W03R / RG-B01R / RG-W09R 在 `fb4f705` 与收口提交中收口。
 - **未覆盖边界**：RTL、de-DE / ru-RU（draft 未启用）、200% 缩放、真实读屏器、Firefox / WebKit、真机触控；demo 模式暗色无视觉基线，外链按 WCAG 公式与渐变位置核验。
 - **不做 / 后续**：7 条 audit suggest 留在 [backlog §3.4](../../plan/backlog.md#34-ui-与主题)。

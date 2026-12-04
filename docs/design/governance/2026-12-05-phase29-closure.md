@@ -22,8 +22,8 @@
 
 ## 3. 质量门
 
-- 本地：`typecheck` / `test`（267 文件 / 1975 用例）/ `test:coverage` + `coverage:check` / `lint` / `lint:css` / `lint:duplicate` / `i18n:check` / `quality:file-size` / `docs:anchors` / `planning:check` / `ai:check` 全部通过。
-- 视觉：容器内 `434/434` 通过（新增显式 light/dark × 系统偏好两条断言）；两轮重采覆盖主题 token、暗色对比度、安全页分组标题与 404 / 100dvh 变化。
+- 本地：`typecheck` / `test`（267 文件 / 1976 用例）/ `test:coverage` + `coverage:check` / `lint` / `lint:css` / `lint:duplicate` / `i18n:check` / `quality:file-size` / `docs:anchors` / `planning:check` / `ai:check` 全部通过。
+- 视觉：容器内 434 条主矩阵全量通过；新增 2 条 token 断言定向通过（合计 436）；两轮重采覆盖主题 token、暗色对比度、安全页分组标题与 404 / 100dvh 变化。
 - 新增单测：`focus-first-invalid` / `use-focus-first-invalid` / `focus-form-label` 共 11 条。
 
 ## 4. Review Gate 轮次
