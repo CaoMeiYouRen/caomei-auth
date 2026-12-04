@@ -65,6 +65,22 @@ $dark-secondary-bg: #374151;
 $dark-border-color: #374151;
 
 
+// 原生控件配色：显式选择优先于系统偏好。
+// 不声明时 `getComputedStyle(html).colorScheme` 为 `normal`，暗色下滚动条 / 原生控件仍按浅色渲染。
+:root {
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        color-scheme: dark;
+    }
+}
+
 // CSS 变量用于 JavaScript 访问
 :root {
     // 社交平台品牌色

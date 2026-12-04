@@ -3,14 +3,17 @@
 
 // 暗色模式媒体查询混合宏
 // 统一通过这个混合宏判断暗色模式：支持系统偏好 (@media) 和手动在 HTML 上添加 class (html.dark)
+// 显式选择优先于系统偏好：`html.light` 存在时，系统暗色分支不得覆盖组件样式。
 @mixin dark-mode {
     // 当 html 上存在 .dark 类时生效（例如 useDark 将在 <html> 上添加 class）
     html.dark {
         @content;
     }
 
-    // 系统偏好：prefers-color-scheme
+    // 系统偏好：prefers-color-scheme；排除显式 light
     @media (prefers-color-scheme: dark) {
-        @content;
+        :root:not(.light) {
+            @content;
+        }
     }
 }
