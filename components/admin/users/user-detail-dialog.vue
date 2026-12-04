@@ -576,6 +576,11 @@ const handleUnbanUser = async () => {
         font-size: 1.2rem;
     }
 
+    /* 无编辑按钮的区块标题直接接字段，需要与带 header 的区块保持同样的标题—内容间距 */
+    &__section > &__section-title {
+        margin-bottom: 1rem;
+    }
+
     &__grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
