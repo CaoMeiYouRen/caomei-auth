@@ -4,7 +4,7 @@
             {{ t('profile.header.title') }}
         </h2>
     </div>
-    <div class="profile-header-actions">
+    <CaomeiButtonGroup class="profile-header-actions">
         <BaseTooltip :content="privacyMode ? t('profile.header.privacyDisableTip') : t('profile.header.privacyEnableTip')">
             <CaomeiButton
                 :variant="privacyMode ? 'secondary' : 'primary'"
@@ -50,7 +50,7 @@
                 {{ t('profile.header.logout') }}
             </CaomeiButton>
         </BaseTooltip>
-    </div>
+    </CaomeiButtonGroup>
     <p class="auth-subtitle">
         {{ t('profile.header.subtitle') }}
     </p>
@@ -80,16 +80,9 @@ function togglePrivacyMode() {
 }
 
 .profile-header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    /* 四个入口共用一组拼接按钮；窄容器下由组内横向滚动兜底（库内 ≤1024 已有规则） */
+    max-width: 100%;
     margin-bottom: 0.5rem;
-    gap: 0.5rem;
-}
-
-@media (width <= 600px) {
-    .profile-header-actions {
-        justify-content: flex-start;
-    }
+    overflow-x: auto;
 }
 </style>

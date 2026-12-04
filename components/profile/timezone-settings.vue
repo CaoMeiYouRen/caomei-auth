@@ -79,6 +79,7 @@ const onSelect = async (value: string | number | null | undefined) => {
 <style lang="scss" scoped>
 .timezone-settings {
     margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--admin-border, #e5e7eb);
 
