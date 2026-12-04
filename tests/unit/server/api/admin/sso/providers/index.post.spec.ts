@@ -117,6 +117,12 @@ describe('server/api/admin/sso/providers/index.post', () => {
         }))
         expect(result.success).toBe(true)
         expect(result.message).toBe('SSO 提供商创建成功')
+
+        // 创建响应同样打码，不再回显明文凭据（阶段 28 M1.3）
+        expect(result.data.clientSecret).toBe('***')
+        expect(JSON.parse(String(result.data.oidcConfig)).clientSecret).toBe('***')
+        const serialized = JSON.stringify(result.data)
+        expect(serialized).not.toContain('client-secret')
     })
 
     it('should create a new SAML provider successfully', async () => {

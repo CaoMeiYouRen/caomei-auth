@@ -133,6 +133,7 @@ describe('server/api/admin/sso/providers/index.get', () => {
                 clientSecret: 'secret-123',
                 oidcConfig: JSON.stringify({ clientSecret: 'oidc-secret' }),
                 samlConfig: JSON.stringify({ signingKey: 'saml-key' }),
+                user: { id: 'u1', email: 'admin@example.com' },
             },
             {
                 id: 'p2',
@@ -148,10 +149,17 @@ describe('server/api/admin/sso/providers/index.get', () => {
         const p2 = result.data[1]!
 
         expect(p1.clientSecret).toBe('***')
-        expect(JSON.parse(p1.oidcConfig).clientSecret).toBe('***')
-        expect(JSON.parse(p1.samlConfig).signingKey).toBe('***')
+        expect(JSON.parse(String(p1.oidcConfig)).clientSecret).toBe('***')
+        expect(JSON.parse(String(p1.samlConfig)).signingKey).toBe('***')
 
-        expect(JSON.parse(p2.oidcConfig).clientSecret).toBe('***')
+        expect(JSON.parse(String(p2.oidcConfig)).clientSecret).toBe('***')
+
+        // 列表保留 user 关系，且响应 JSON 不含任何明文凭据（阶段 28 M1.3）
+        expect(p1.user).toEqual({ id: 'u1', email: 'admin@example.com' })
+        const serialized = JSON.stringify(result.data)
+        expect(serialized).not.toContain('secret-123')
+        expect(serialized).not.toContain('oidc-secret')
+        expect(serialized).not.toContain('saml-key')
     })
 
     it('should handle database errors', async () => {

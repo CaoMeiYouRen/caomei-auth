@@ -73,6 +73,7 @@ describe('server/api/admin/sso/providers/[id].get', () => {
                 clientId: 'client-id',
                 clientSecret: 'secret-456',
             }),
+            user: { id: 'u1', email: 'admin@example.com' },
         }
         mockRepo.findOne.mockResolvedValue(mockProvider)
 
@@ -83,9 +84,15 @@ describe('server/api/admin/sso/providers/[id].get', () => {
         expect(result.data.id).toBe('oidc-1')
         expect(result.data.clientSecret).toBe('***')
 
-        const parsedConfig = JSON.parse(result.data.oidcConfig)
+        const parsedConfig = JSON.parse(String(result.data.oidcConfig))
         expect(parsedConfig.clientSecret).toBe('***')
         expect(parsedConfig.clientId).toBe('client-id')
+
+        // 详情同样保留 user 关系，且响应 JSON 不含明文凭据（阶段 28 M1.3）
+        expect(result.data.user).toEqual({ id: 'u1', email: 'admin@example.com' })
+        const serialized = JSON.stringify(result.data)
+        expect(serialized).not.toContain('secret-123')
+        expect(serialized).not.toContain('secret-456')
     })
 
     it('should return provider details with sanitized secrets (SAML)', async () => {
@@ -106,7 +113,7 @@ describe('server/api/admin/sso/providers/[id].get', () => {
         expect(result.success).toBe(true)
         expect(result.data.id).toBe('saml-1')
 
-        const parsedConfig = JSON.parse(result.data.samlConfig)
+        const parsedConfig = JSON.parse(String(result.data.samlConfig))
         expect(parsedConfig.signingKey).toBe('***')
         expect(parsedConfig.entryPoint).toBe('https://sso')
     })
