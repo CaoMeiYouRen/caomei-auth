@@ -85,3 +85,21 @@ M1 → M2 → M3 → M4 → M5。
 - M3：新增 sortable 列缺 cell / 插槽时契约失败；`manualSorting` 口径写入规范 / backlog。
 - M4：单复数 scope 取证结论与配置契约落地；请求范围变化有说明或保持现状。
 - M5：全量门禁 + CI 全绿 + 归档与收口记录。
+
+## 10. M4 取证记录：社交登录 scope 单复数（2026-12-04）
+
+better-auth 1.7.29 下逐项核对，结论可复算：
+
+| 检查点 | 结论 | 证据 |
+| :--- | :--- | :--- |
+| 类型定义 | `ProviderOptions.scope?: string[]`，没有 `scopes` 字段 | `node_modules/@better-auth/core/dist/oauth2/oauth-provider.d.mts` |
+| Facebook 运行时 | 默认 `email, public_profile`，只追加 `options.scope`；复数被忽略 | `node_modules/@better-auth/core/dist/social-providers/facebook.mjs`（`if (options.scope) _scopes.push(...options.scope)`） |
+| Twitter 运行时 | 默认 `users.read, tweet.read, offline.access, users.email`，只追加 `options.scope` | `node_modules/@better-auth/core/dist/social-providers/twitter.mjs` |
+| 请求级 scopes | 登录请求体 `scopes` 与 provider 默认值同为追加关系 | `node_modules/better-auth/dist/api/routes/sign-in.mjs` |
+
+结论与处置：
+
+- 历史复数 `scopes` 从未被读取，`FACEBOOK_LEGACY_SCOPES` / `TWITTER_LEGACY_SCOPES` 实际未生效；`TWITTER_LEGACY_SCOPES` 里的 `user.email` 也不是有效 scope。
+- M4.2 迁移为单数 `scope`：Facebook 传 `FACEBOOK_SCOPES`（追加），Twitter 依赖上游默认值不再重复声明，请求范围与迁移前一致。
+- 契约见 `tests/unit/server/auth/social-scope-contract.spec.ts`（用真实 provider 生成授权 URL 复算 scope 集合）。
+- 登录配置文档同步说明「`FACEBOOK_SCOPES` 是追加而非覆盖」。
