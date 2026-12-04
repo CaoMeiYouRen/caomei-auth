@@ -442,7 +442,7 @@ function onTableSort(event: DataTableSortEvent) {
             display: block;
             max-width: 600px;
             color: var(--admin-muted);
-            font-size: $font-size-xs;
+            font-size: $font-size-sm;
         }
     }
 
@@ -509,7 +509,7 @@ function onTableSort(event: DataTableSortEvent) {
 
     .provider-description {
         color: var(--admin-muted);
-        font-size: $font-size-xs;
+        font-size: $font-size-sm;
     }
 
     .provider-meta {

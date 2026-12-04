@@ -373,7 +373,7 @@ function onTableSort(event: DataTableSortEvent) {
         }
 
         .text-muted {
-            font-size: $font-size-xs;
+            font-size: $font-size-sm;
             color: var(--admin-muted);
             display: block;
             max-width: 600px;
@@ -444,7 +444,7 @@ function onTableSort(event: DataTableSortEvent) {
 
         .application-description {
             color: var(--admin-muted);
-            font-size: $font-size-xs;
+            font-size: $font-size-sm;
             max-width: 300px;
             white-space: nowrap;
             overflow: hidden;
