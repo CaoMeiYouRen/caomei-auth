@@ -452,6 +452,7 @@ const {
 .auth-subtitle {
     margin-bottom: 2rem;
     color: $secondary-light;
+    line-height: 1.5;
 }
 
 .form-group {
@@ -520,8 +521,8 @@ const {
 .agreement-notice {
     margin-top: 0.75rem;
     color: $secondary-light;
-    font-size: 0.85rem;
-    line-height: 1.4;
+    font-size: 0.875rem;
+    line-height: 1.5;
     text-align: center;
 }
 

@@ -11,6 +11,14 @@
     box-sizing: border-box;
 }
 
+/*
+ * 正文基线行高。浏览器默认 `normal` 在 16px 下约 18.4px（1.15），中文长文过密；
+ * 统一到 1.6，组件内仍可按自身需要覆盖。
+ */
+body {
+    line-height: 1.6;
+}
+
 .social-btn {
     .icon-discord-simple {
         padding-top: 2px;

@@ -162,6 +162,7 @@ usePageMeta('static.about.title', 'static.about.intro')
     p {
         color: $secondary-light;
         font-size: 1rem;
+        line-height: 1.7;
     }
 
     a {

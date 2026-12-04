@@ -77,6 +77,7 @@ defineProps({
     margin-bottom: 2rem;
     color: $secondary-light;
     font-size: 1.15rem;
+    line-height: 1.5;
     opacity: 0.92;
 }
 </style>

@@ -345,6 +345,7 @@ const {
 .auth-subtitle {
     margin-bottom: 2rem;
     color: $secondary-light;
+    line-height: 1.5;
 }
 
 .form-group {
