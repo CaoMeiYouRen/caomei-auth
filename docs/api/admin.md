@@ -774,7 +774,7 @@ SAML 示例：
 }
 ```
 
-> 创建 / 更新响应与列表 / 详情同口径：`clientSecret`、`oidcConfig.clientSecret`、`samlConfig.signingKey` 一律打码为 `***`，只保留 `id` / `providerId` / `type` / `enabled` 等非敏感字段供调用方复用（见下方「SSO 凭据脱敏」）。
+> 创建 / 更新响应与列表 / 详情同口径：`clientSecret`、`oidcConfig.clientSecret`、`samlConfig.signingKey` 一律打码为 `***`；其余字段（含 `id` / `providerId` / `type` / `enabled`）照常返回，调用方不应持久化凭据字段（见下方「SSO 凭据脱敏」）。
 
 **错误:**
 
@@ -840,7 +840,7 @@ SAML 示例：
 - **打码字段**：实体 `clientSecret`、`oidcConfig`（JSON 字符串）内的 `clientSecret`、`samlConfig`（JSON 字符串）内的 `signingKey`，统一替换为 `***`。
 - **保留字段**：`id` / `providerId` / `type` / `enabled` / `clientId` 等非敏感字段，以及列表 / 详情的 `user` 关系；`oidcConfig` / `samlConfig` 仍以 JSON 字符串返回，前端解析逻辑无需改动。
 - **存储不变**：脱敏只作用于响应，实体仍保存完整凭据；完整值只在服务端内部链路读取。
-- **容错**：历史数据不是合法 JSON 时按原值返回，不抛错，与脱敏前行为一致。
+- **失败关闭**：配置不是合法 JSON、或不是对象形态时，整段返回 `***`（不抛错）；前端解析失败会回落到默认值，避免以「容错」名义回显可能夹带的明文。
 
 ### SSO 配置排查
 
