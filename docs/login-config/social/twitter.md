@@ -70,6 +70,8 @@ TWITTER_CLIENT_SECRET=your_twitter_api_secret
 
 ## 权限范围
 
+better-auth 的 Twitter provider 默认请求 `users.read` / `users.email` / `tweet.read` / `offline.access`；本项目未额外声明 scope（阶段 28 M4 取证：复数 `scopes` 字段在运行时被忽略，单数 `scope` 才是生效字段）。因此 `users.email` 可直接用于获取邮箱，无需额外环境变量。
+
 Twitter 登录可以获取以下用户信息：
 
 - 用户 ID 和用户名

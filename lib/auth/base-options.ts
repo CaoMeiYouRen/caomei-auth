@@ -37,9 +37,6 @@ import { auditEmailChangeRequested, auditPasswordReset } from '@/server/utils/au
 import { clearPasswordResetRequirement } from '@/server/utils/recovery-guards'
 import { AUTH_DISABLED_PATHS } from '@/utils/shared/auth-disabled-paths'
 
-const FACEBOOK_LEGACY_SCOPES = ['email', 'public_profile', ...FACEBOOK_SCOPES]
-const TWITTER_LEGACY_SCOPES = ['user.email', 'users.read']
-
 /**
  * better-auth 底座配置（阶段 27 M1.1）。
  *
@@ -186,9 +183,9 @@ export const baseAuthOptions = {
         facebook: { // 支持 Facebook 登录
             clientId: FACEBOOK_CLIENT_ID!,
             clientSecret: FACEBOOK_CLIENT_SECRET!,
-            /* better-auth 的 FacebookOptions 使用单数 scope；`scopes` 为历史字段，运行时忽略。
-             * 用展开保持拆分前的对象形态，避免本次重构改变配置。 */
-            ...{ scopes: FACEBOOK_LEGACY_SCOPES },
+            /* better-auth 只读取单数 `scope`（ProviderOptions.scope；facebook 实现里 `if (options.scope) _scopes.push(...)`），
+             * 历史复数 `scopes` 运行时被忽略。上游默认 scope 已含 email / public_profile，这里只追加 FACEBOOK_SCOPES。 */
+            scope: FACEBOOK_SCOPES,
             fields: ['id', 'name', 'email', 'picture', ...FACEBOOK_FIELDS],
             configId: FACEBOOK_CONFIG_ID,
         },
@@ -200,7 +197,9 @@ export const baseAuthOptions = {
         twitter: { // 支持 Twitter 登录
             clientId: TWITTER_CLIENT_ID!,
             clientSecret: TWITTER_CLIENT_SECRET!,
-            ...{ scopes: TWITTER_LEGACY_SCOPES }, // users.email 用于获取邮箱，users.read 用于获取基本用户信息
+            /* 上游默认 scope 已含 users.read / users.email / tweet.read / offline.access，无需重复声明；
+             * 历史复数写法（user.email / users.read）从未生效——复数被忽略，且 user.email 不是有效 scope，
+             * 阶段 28 M4 起移除，请求范围保持不变。 */
         },
     },
     session: {

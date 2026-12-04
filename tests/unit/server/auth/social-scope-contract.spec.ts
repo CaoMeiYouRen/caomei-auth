@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { facebook, twitter } from 'better-auth/social-providers'
 
@@ -13,6 +15,10 @@ import { facebook, twitter } from 'better-auth/social-providers'
  *
  * 下面用真实的 provider 实现生成授权 URL，让结论可复算；配置侧再用源码断言锁住单数写法。
  */
+function readSource(file: string): string {
+    return fs.readFileSync(path.join(process.cwd(), file), 'utf8')
+}
+
 const redirectURI = 'https://example.com/api/auth/callback/social'
 
 async function facebookScopes(options: Record<string, unknown>): Promise<string[]> {
@@ -55,5 +61,14 @@ describe('社交登录 scope 单复数契约', () => {
         expect(scopes).toEqual(expect.arrayContaining(['users.read', 'users.email']))
         /* 历史配置里的 `user.email`（单数）不是有效 scope，也不应出现在请求里 */
         expect(scopes).not.toContain('user.email')
+    })
+
+    it('baseAuthOptions 的社交登录配置只使用单数 scope', () => {
+        const source = readSource('lib/auth/base-options.ts')
+        const socialProviders = source.slice(source.indexOf('socialProviders:'), source.indexOf('session: {'))
+
+        expect(socialProviders).toMatch(/scope:\s*FACEBOOK_SCOPES/u)
+        expect(socialProviders).not.toMatch(/\bscopes:/u)
+        expect(source).not.toMatch(/LEGACY_SCOPES/u)
     })
 })

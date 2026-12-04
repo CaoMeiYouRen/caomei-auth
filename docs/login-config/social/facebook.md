@@ -53,7 +53,7 @@ FACEBOOK_FIELDS=id,name,email,picture
 FACEBOOK_CONFIG_ID=your_facebook_config_id
 ```
 
--   `FACEBOOK_SCOPES`：覆盖默认权限（默认为 `email,public_profile`）
+-   `FACEBOOK_SCOPES`：追加请求权限（better-auth 默认已含 `email,public_profile`，本项在其后追加，不是覆盖；阶段 28 M4 取证）
 -   `FACEBOOK_FIELDS`：扩展需要获取的用户字段
 -   `FACEBOOK_CONFIG_ID`：用于 Facebook Login for Business 配置
 
