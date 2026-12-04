@@ -149,6 +149,18 @@ async function cancelChange(): Promise<void> {
 </script>
 
 <style scoped lang="scss">
+/* 动作区与双因素 / 会话面板一致：右对齐、按钮最宽 180px（`.btn` 全局是 100% 宽） */
+.security-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: flex-end;
+
+    .btn {
+        max-width: 180px;
+    }
+}
+
 .channel-change {
     &__verify {
         display: flex;
