@@ -30,6 +30,14 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     const data = typeof error === 'object' && error !== null
         ? (error as { data?: unknown }).data
         : undefined
+    /* h3 的 `createLocalizedError` 把可读文案放在响应体 `data.data.message`（ofetch 的 `error.data` 是完整响应体），
+     * 优先取这一层，避免展示 `statusMessage` 这类机器文案（如 "Demo Mode"）。 */
+    const nested = typeof data === 'object' && data !== null
+        ? readMessage((data as { data?: unknown }).data)
+        : undefined
+    if (nested) {
+        return nested
+    }
     const localized = readMessage(data)
     if (localized) {
         return localized

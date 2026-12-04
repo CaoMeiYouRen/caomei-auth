@@ -9,6 +9,18 @@ describe('utils/shared/api-error', () => {
         expect(getApiErrorMessage(error, '操作失败')).toBe('该用户已存在')
     })
 
+    it('h3 响应体把文案包在 data.data.message 时优先取内层（避免显示 statusMessage）', () => {
+        const error = Object.assign(new Error('[POST] "https://example.com/api/admin/registration/rules": 403 Demo Mode'), {
+            data: {
+                statusCode: 403,
+                statusMessage: 'Demo Mode',
+                message: 'Demo Mode',
+                data: { message: 'Demo 模式下不允许执行管理后台的修改操作' },
+            },
+        })
+        expect(getApiErrorMessage(error, '操作失败')).toBe('Demo 模式下不允许执行管理后台的修改操作')
+    })
+
     it('无 data 时回退到普通 Error 文案', () => {
         expect(getApiErrorMessage(new Error('网络连接超时'), '操作失败')).toBe('网络连接超时')
     })
