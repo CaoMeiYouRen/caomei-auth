@@ -308,6 +308,34 @@ describe('admin 用户对话框', () => {
         expect(wrapper.text()).not.toContain('不能在此撤销自己的全部会话')
     })
 
+    it('多标签页下客户端会话 ID 未同步时单条撤销仍可发起，由服务端 409 兜底（阶段 28 M2.3）', async () => {
+        sessionState.value = { data: { session: { id: 'stale-session-id' }, user: { id: 'admin-1' } } }
+        fetchMock.mockImplementation(async (url: string) => {
+            if (String(url).includes('/trusted-devices')) {
+                return { data: { devices: [] } }
+            }
+            if (String(url).endsWith('/sessions')) {
+                return {
+                    status: true,
+                    data: {
+                        sessions: [{ id: 'session-server', createdAt: '2026-01-01T00:00:00', expiresAt: '2026-02-01T00:00:00' }],
+                    },
+                }
+            }
+            return { status: true }
+        })
+        const wrapper = mount(UserSessionsDialog, {
+            props: { visible: false, user },
+            ...mountOptions,
+        })
+
+        await wrapper.setProps({ visible: true })
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
+
+        const revokeButton = wrapper.findAll('button').find((button) => button.text().trim() === '撤销')
+        expect(revokeButton!.attributes('disabled')).toBeUndefined()
+    })
+
     it('撤销单个会话失败时弹出错误提示且不误报成功', async () => {
         fetchMock.mockImplementation(async (url: string) => {
             if (String(url).includes('/trusted-devices')) {
