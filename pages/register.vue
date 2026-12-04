@@ -45,7 +45,7 @@
                             autocomplete="nickname"
                             :label="t('auth.register.labelNickname')"
                             :placeholder="t('auth.register.placeholderNickname')"
-                            :error="errors.nickname"
+                            :error="activeTab === 'email' ? errors.nickname : ''"
                             required
                         />
                     </BaseTooltip>
@@ -57,7 +57,7 @@
                                 autocomplete="username"
                                 :label="t('auth.register.labelUsername')"
                                 :placeholder="t('auth.register.placeholderUsername')"
-                                :error="errors.username"
+                                :error="activeTab === 'email' ? errors.username : ''"
                                 required
                             />
                         </BaseTooltip>
@@ -118,7 +118,7 @@
                             autocomplete="nickname"
                             :label="t('auth.register.labelNickname')"
                             :placeholder="t('auth.register.placeholderNickname')"
-                            :error="errors.nickname"
+                            :error="activeTab === 'phone' ? errors.nickname : ''"
                             required
                         />
                     </BaseTooltip>
@@ -130,7 +130,7 @@
                                 autocomplete="username"
                                 :label="t('auth.register.labelUsername')"
                                 :placeholder="t('auth.register.placeholderUsername')"
-                                :error="errors.username"
+                                :error="activeTab === 'phone' ? errors.username : ''"
                                 required
                             />
                         </BaseTooltip>
