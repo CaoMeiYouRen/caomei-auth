@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**无进行中阶段**。阶段 28「认证安全与质量收尾」已于 2026-12-04 收口并推送（[里程碑](./archive/roadmap-phases-28.md)、[阶段正文](./archive/todo-archive-phases-28.md)、[收口记录](../design/governance/2026-12-04-phase28-closure.md)）。下一阶段须经需求评估与用户决策后登记；后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**阶段 29「UI 设计审计修复」进行中**（2026-12-05 立项）。范围见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)，审计来源见 [2026-12-04 UI 设计质量审计](../design/governance/2026-12-04-ui-design-audit.md)，进度见 [todo.md](./todo.md)。
 
 ---
 
@@ -283,6 +283,18 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
 
 > 5 大条目 / 11 小条目全部交付；范围、决策 D132–D137 与证据见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)，里程碑与未覆盖边界见 [roadmap-phases-28](./archive/roadmap-phases-28.md)，阶段正文见 [todo-archive-phases-28](./archive/todo-archive-phases-28.md)，收口记录见 [2026-12-04-phase28-closure](../design/governance/2026-12-04-phase28-closure.md)。
 
+## 阶段 29: UI 设计审计修复（进行中，2026-12-05 立项）
+
+_目标：关闭 2026-12-04 UI 设计审计的全部 9 条 blocker 与 18 条 warning；把主题选择、对比度、正文节奏、表单语义、长文案与可达性收敛到可复用 token / 组件契约。_
+
+- **M1 主题与排版 token**：主题选择优先级、`color-scheme`、对比度 token、正文节奏、主题细节。
+- **M2 表单语义与交互**：必填语义、autocomplete / type、提交后聚焦首个错误、触控与标签。
+- **M3 长文案与响应式**：安全页动作按钮、SSO 长文案、`100dvh`、页脚触控。
+- **M4 标题、字号与动效**：标题层级、字号档位、过渡与 reduced motion。
+- **M5 阶段收口**：全量门禁、两次视觉基线重采、文档与归档。
+
+> 4 大条目 / 15 小条目；范围与决策 D138–D152 见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)，进度见 [todo.md](./todo.md)。7 条 suggest 登记 [backlog §3.4](./backlog.md#34-ui-与主题)。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -403,6 +415,9 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
         ▼
 阶段 28（2026-12-04 收口）：认证安全与质量收尾
         │  SSO 脱敏 → 会话安全边界 → DataTable 守卫 → 社交 scope → 收口
+        ▼
+阶段 29（进行中 2026-12-05）：UI 设计审计修复
+        │  主题与排版 token → 表单语义 → 长文案与响应式 → 标题 / 字号 / 动效 → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │
