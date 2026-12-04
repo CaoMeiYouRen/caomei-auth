@@ -4,6 +4,7 @@ import { SSOProvider } from '@/server/entities/sso-provider'
 import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import logger from '@/server/utils/logger'
+import { sanitizeSsoProvider } from '@/server/utils/sso-provider-view'
 import { validateQuery } from '@/server/utils/validation'
 import { ssoProvidersQuerySchema, type SSOProvidersQuery } from '@/utils/shared/api-schemas'
 import { createZodErrorMap } from '@/utils/shared/zod-error-map'
@@ -54,49 +55,7 @@ export default defineEventHandler(async (event) => {
         })
 
         // 隐藏敏感信息
-        const sanitizedProviders = providers.map((provider) => {
-            const sanitized = { ...provider }
-
-            // 隐藏客户端密钥等敏感信息
-            if (sanitized.oidcConfig) {
-                try {
-                    const oidcConfig = typeof sanitized.oidcConfig === 'string'
-                        ? JSON.parse(sanitized.oidcConfig)
-                        : sanitized.oidcConfig
-
-                    if (oidcConfig.clientSecret) {
-                        oidcConfig.clientSecret = '***'
-                    }
-
-                    sanitized.oidcConfig = JSON.stringify(oidcConfig)
-                } catch {
-                    // 忽略解析错误
-                }
-            }
-
-            if (sanitized.samlConfig) {
-                try {
-                    const samlConfig = typeof sanitized.samlConfig === 'string'
-                        ? JSON.parse(sanitized.samlConfig)
-                        : sanitized.samlConfig
-
-                    if (samlConfig.signingKey) {
-                        samlConfig.signingKey = '***'
-                    }
-
-                    sanitized.samlConfig = JSON.stringify(samlConfig)
-                } catch {
-                    // 忽略解析错误
-                }
-            }
-
-            // 隐藏实体中的敏感字段
-            if (sanitized.clientSecret) {
-                sanitized.clientSecret = '***'
-            }
-
-            return sanitized
-        })
+        const sanitizedProviders = providers.map((provider) => sanitizeSsoProvider(provider))
 
         return {
             success: true,
