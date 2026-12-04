@@ -179,8 +179,12 @@ const finalDocUrl = computed(() => {
         }
     }
 
+    .banner-text span {
+        opacity: 1;
+    }
+
     .external-link {
-        color: #{$primary-light} !important;
+        color: #{$primary-200} !important;
     }
 }
 </style>

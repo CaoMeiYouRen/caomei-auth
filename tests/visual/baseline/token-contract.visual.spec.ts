@@ -142,6 +142,19 @@ function parseFloatConversion(value: string): number {
     return Number.parseFloat(value)
 }
 
+test.describe('暗色正文与链接 token', () => {
+    for (const theme of ['light', 'dark'] as const) {
+        test(`--text-secondary / --color-primary-text（${theme}）`, async ({ page }) => {
+            await applyTheme(page, theme)
+            await page.goto('/login', { waitUntil: 'domcontentloaded' })
+            await waitForVisualStable(page)
+
+            expect(await readToken(page, '--text-secondary')).toBe(theme === 'dark' ? '#a1a1aa' : '#64748b')
+            expect(await readToken(page, '--color-primary-text')).toBe(theme === 'dark' ? '#ff6b6b' : '#d12f3a')
+        })
+    }
+})
+
 test.describe('显式主题优先于系统偏好', () => {
     test('显式浅色 + 系统深色仍使用浅色', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'dark' })

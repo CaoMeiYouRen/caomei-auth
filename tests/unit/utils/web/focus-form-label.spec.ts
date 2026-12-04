@@ -20,6 +20,21 @@ describe('focusFormLabelControl', () => {
         expect(document.activeElement).toBe(input)
     })
 
+    it('优先按 aria-labelledby 聚焦手机号输入，而不是前面的区号选择器', () => {
+        document.body.innerHTML = `
+            <div class="caomei-form-item">
+                <span class="caomei-form-item__label" id="phone-label">手机号</span>
+                <button role="combobox" id="region">CN +86</button>
+                <input id="phone" aria-labelledby="phone-label" />
+            </div>
+        `
+        const label = document.querySelector('.caomei-form-item__label')!
+        const input = document.querySelector('#phone') as HTMLInputElement
+
+        expect(focusFormLabelControl({ target: label } as unknown as MouseEvent)).toBe(true)
+        expect(document.activeElement).toBe(input)
+    })
+
     it('点击非标签区域不抢焦点', () => {
         document.body.innerHTML = `
             <div class="caomei-form-item">

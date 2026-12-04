@@ -266,19 +266,6 @@ const security = reactive(useSecuritySettings())
     text-align: center;
 }
 
-.section-title {
-    font-size: $font-size-lg;
-    color: $primary-dark;
-    font-weight: 600;
-    margin-bottom: 0.7rem;
-}
-
-.section-desc {
-    color: $secondary-light;
-    font-size: $font-size-base;
-    margin-bottom: 1rem;
-}
-
 .security-section {
     margin-bottom: 2rem;
 
@@ -519,14 +506,6 @@ const security = reactive(useSecuritySettings())
     }
 
     .auth-subtitle {
-        color: #{$dark-secondary-light} !important;
-    }
-
-    .section-title {
-        color: #{$primary-light} !important;
-    }
-
-    .section-desc {
         color: #{$dark-secondary-light} !important;
     }
 
