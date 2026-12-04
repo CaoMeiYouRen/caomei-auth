@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：进行中阶段：阶段 28「认证安全与质量收尾」（[范围登记](../design/governance/2026-12-04-phase28-registration.md)，2026-12-04 立项）。阶段 27 已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
+> **状态**：无进行中阶段。阶段 28「认证安全与质量收尾」已于 2026-12-04 收口并推送（[归档](../plan/archive/todo-archive-phases-28.md)、[收口记录](../design/governance/2026-12-04-phase28-closure.md)）；阶段 27 已于 2026-12-04 收口（[收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---

@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 28 | 认证安全与质量收尾 | [todo-archive-phases-28.md](./archive/todo-archive-phases-28.md) | 2026-12-04 |
 | 27 | 认证内核拆分与管理端体验收口 | [todo-archive-phases-27.md](./archive/todo-archive-phases-27.md) | 2026-12-04 |
 | 26 | caomei-ui 高级组件替换与依赖收敛 | [todo-archive-phases-26.md](./archive/todo-archive-phases-26.md) | 2026-12-03 |
 | 25 | 安全凭据与 OAuth 边界收口 | [todo-archive-phases-25.md](./archive/todo-archive-phases-25.md) | 2026-12-02 |
