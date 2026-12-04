@@ -118,23 +118,67 @@ jobs:
         if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
         # Demo 与主站统一使用阿里云镜像：Jenkins 构建机在国内，Docker Hub 拉取易超时。
         # Jenkins 只负责接收构建请求，容器是否真正可用由下一步 Verify 校验。
+        # run 47176580577：该请求被 Cloudflare 人机校验拦下（403 + 挑战页），属边缘层拦截而非凭证问题。
+        # 只在「Jenkins 确定未受理」时重试（CF 挑战、502/503/504）；超时与 401 直接失败，避免重复排队构建。
+        # 成功判据取 Jenkins 受理语义：201/302/303 + Location 指向 queue item 或任务页，重定向到登录页不算成功。
         run: |
-          curl --fail-with-body --retry 3 --retry-delay 5 -sS -X GET -L \
-            --user ${{ secrets.JENKINS_DEMO_TOKEN }} \
-            "${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
+          url="${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
+          retryable=0
+          for attempt in 1 2 3; do
+            : > /tmp/jenkins-demo-body.txt
+            : > /tmp/jenkins-demo-headers.txt
+            code=$(curl -sS -m 30 -o /tmp/jenkins-demo-body.txt -D /tmp/jenkins-demo-headers.txt \
+              -w '%{http_code}' --user "${{ secrets.JENKINS_DEMO_TOKEN }}" "$url" || true)
+            case "$code" in '' | *[!0-9]*) code=000 ;; esac
+            location=$(grep -i '^location:' /tmp/jenkins-demo-headers.txt 2>/dev/null | tail -1 | tr -d '\r' | cut -d' ' -f2- || true)
+            if { [ "$code" = 201 ] || [ "$code" = 302 ] || [ "$code" = 303 ]; } && [ -n "$location" ] \
+              && ! printf '%s' "$location" | grep -qi 'login'; then
+              echo "Jenkins accepted the demo build request (HTTP ${code}, Location: ${location%%\?*}, attempt ${attempt})"
+              exit 0
+            fi
+            retryable=0
+            case "$code" in 502 | 503 | 504) retryable=1 ;; esac
+            if [ "$code" = 403 ] && grep -qiE 'just a moment|cf-mitigated|challenge-platform|cf-chl' \
+              /tmp/jenkins-demo-body.txt /tmp/jenkins-demo-headers.txt 2>/dev/null; then
+              retryable=1
+            fi
+            if [ "$retryable" = 1 ]; then
+              echo "attempt ${attempt}/3: HTTP ${code}（Cloudflare 挑战或边缘错误，Jenkins 未受理）"
+            else
+              echo "attempt ${attempt}/3: HTTP ${code}（不可重试）"
+            fi
+            if [ "$retryable" != 1 ] || [ "$attempt" -ge 3 ]; then
+              break
+            fi
+            sleep 15
+          done
+          echo "::error::Jenkins demo trigger failed (HTTP ${code}${location:+, Location: ${location%%\?*}})"
+          head -c 500 /tmp/jenkins-demo-body.txt 2>/dev/null | sed 's/^::/:/' || true
+          echo
+          if [ "$retryable" = 1 ]; then
+            echo "::error::Cloudflare 层拦截了 CI 请求（人机校验或边缘错误，Jenkins 未受理），需在 Cloudflare 为 Jenkins 构建接口放行 GitHub Actions 出口"
+          else
+            echo "::error::请检查 JENKINS_DEMO_* 凭证与 Jenkins 可达性，以及 buildWithParameters 的响应形态"
+          fi
+          exit 1
       - name: Verify demo deployment
         if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
         # Jenkins 部署是异步的，这里轮询 demo 健康检查，避免“部署成功但站点 502”静默通过。
+        # 预算固定 8 分钟，保证作业 15 分钟超时不会在诊断输出之前掐断（trigger 最坏约 2 分钟）。
+        timeout-minutes: 9
         run: |
-          for attempt in $(seq 1 60); do
+          deadline=$((SECONDS + 480))
+          attempt=0
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            attempt=$((attempt + 1))
             code=$(curl -sS -o /dev/null -m 10 -w '%{http_code}' "https://auth-demo.cmyr.dev/api/auth/ok?t=$(date +%s%N)" || true)
             if [ "$code" = "200" ]; then
               echo "Demo is healthy after ${attempt} attempt(s)"
               exit 0
             fi
-            echo "attempt ${attempt}/60: HTTP ${code}, retrying in 10s"
+            echo "attempt ${attempt}: HTTP ${code}, retrying in 10s"
             sleep 10
           done
-          echo "::error::Demo did not recover within 10 minutes"
+          echo "::error::Demo did not recover within 8 minutes"
           curl -sS -i -m 10 "https://auth-demo.cmyr.dev/api/auth/ok" || true
           exit 1

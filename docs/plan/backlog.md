@@ -112,6 +112,7 @@
 
 ### 3.3 基础设施
 
+- **Jenkins 部署触发链路加固**（2026-12-04 巡检发现 · 未评估）：`docker.yml` 的 demo 触发已收紧为「只在 Jenkins 确定未受理时重试（CF 挑战 / 502–504）+ 受理语义校验（201/302/303 + Location，登录跳转不算成功）」，见 run 47176580577。遗留两项：① Cloudflare 对 GitHub Actions 出口偶发人机校验（本次 403 挑战页），重试只覆盖瞬时抖动，根因需 CF 侧对 Jenkins 构建接口做 WAF skip / Service Token，或改走不经 CF 的入口；② 主站 `Deploy to Jenkins` 仍是无 `--fail` 的裸 `curl`（无超时、无状态码校验、无 Verify 兜底），失败静默，需按 demo 同款判定收紧。
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
 - **Nx / Turborepo 调研**：评估分模块构建的可行性，提升超大项目构建速度。
