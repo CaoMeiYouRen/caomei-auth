@@ -17,6 +17,7 @@
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [SSO 凭据打码值回写会覆盖真实密钥](#31-安全与合规) | 3 | 3 | 修复优先 | 管理员编辑并保存即触发，SSO 登录随即失败；修复面小（PUT 跳过打码值） |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
+| [文档国际化（英文优先）](#27-开发者生态长期方向) | 3 | 2 | 延后 | README 与 VitePress 均为单语（`lang: 'zh-CN'`）；首期只覆盖 README、部署与使用文档，翻译与长期同步需要持续投入 |
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -50,6 +51,10 @@
 - **文档中心自动化**：Swagger / OpenAPI 在线调试，API Playground。
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
+- **文档国际化（英文优先）**（重要 3 / 紧急 2 · 延后，2026-12-04 用户提出）：当前 `README.md` 与 VitePress 文档站均为中文（`lang: 'zh-CN'`，无 `locales`），海外用户无法自助部署与接入。
+    - **首期范围建议**：1）`README.en-US.md` + 中文 README 顶部语言切换（参考 `caomei-ui` 的 `README.en-US.md`、`momei` 的 `README.<locale>.md` 多语命名）；2）文档站英文路由的部署文档（Docker / Vercel / Cloudflare / Node.js / 数据库）与使用文档（快速开始 / 应用接入 / FAQ / 排障）；API、设计、规范、Plan 类文档暂不纳入。
+    - **待决策**：文件与目录策略（`docs/en/**` 还是同目录 `.en.md`）；语言切换入口与默认语言；与 `docs:anchors` / `lint-md` / `planning:check` 的联动（英文目录是否参与死链与锚点校验）；是否同步做 hreflang / sitemap。
+    - **同步成本**：中文文档改动需成对更新英文版，建议参考 `momei` 的 `docs/guide/translation-governance.md` 先定翻译治理口径（谁翻、何时翻、允许多大滞后），再决定纳入哪些文档。
 
 ### 2.8 安全增强（长期方向）
 
