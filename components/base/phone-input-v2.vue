@@ -7,21 +7,18 @@
         :name="name"
     >
         <template #default="field">
-            <div class="phone-input">
-                <div class="region-selector">
-                    <CaomeiSelect
-                        v-model="region"
-                        :options="options"
-                        option-label="label"
-                        option-value="value"
-                        :aria-label="t('auth.phone.regionLabel')"
-                        @update:model-value="formatPhone"
-                    />
-                </div>
+            <CaomeiInputGroup class="phone-input">
+                <CaomeiSelect
+                    v-model="region"
+                    :options="options"
+                    option-label="label"
+                    option-value="value"
+                    :aria-label="t('auth.phone.regionLabel')"
+                    @update:model-value="formatPhone"
+                />
                 <CaomeiInput
                     :id="field.id"
                     v-model="phoneNumber"
-                    class="phone-number-input"
                     :name="field.name"
                     :placeholder="placeholder || t('auth.phone.placeholder')"
                     :invalid="field.invalid"
@@ -30,7 +27,7 @@
                     :aria-describedby="field['aria-describedby']"
                     @update:model-value="formatPhone"
                 />
-            </div>
+            </CaomeiInputGroup>
         </template>
     </CaomeiFormItem>
 </template>
@@ -109,23 +106,12 @@ watch(() => props.modelValue, (newValue) => {
 
 <style scoped lang="scss">
 .phone-input {
-    display: flex;
-    gap: 0.5rem;
-    width: 100%;
-}
-
-.region-selector {
-    /* 固定宽度并预留下拉箭头：flex: 1 会把「CN +86」裁成「CN」，丢失区号信息 */
-    flex: 0 0 7rem;
-    min-width: 0;
-
-    :deep(.caomei-select) {
-        width: 100%;
+    /* 国码选择器保持固定宽度：InputGroup 默认让成员等分剩余空间。
+     * `[class]` 抬一档特异性，压过库内 `.caomei-input-group > :is(...)` 的宽度规则。 */
+    &[class] :deep(.caomei-select__field) {
+        flex: 0 0 7.5rem;
+        width: auto;
+        max-width: none;
     }
-}
-
-.phone-number-input {
-    flex: 1;
-    min-width: 0;
 }
 </style>
