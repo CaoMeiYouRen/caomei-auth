@@ -45,9 +45,12 @@
                         <BaseInputV2
                             id="email"
                             v-model="email"
+                            type="email"
+                            autocomplete="email"
                             :label="t('auth.forgot.fieldEmail')"
                             :placeholder="t('auth.forgot.placeholderEmail')"
                             :error="errors.email"
+                            required
                         />
                     </BaseTooltip>
                     <BaseTooltip :content="t('auth.forgot.emailCodeTip')">
@@ -57,6 +60,7 @@
                             :label="t('auth.forgot.fieldEmailCode')"
                             :placeholder="t('auth.forgot.placeholderEmailCode')"
                             :error="errors.emailCode"
+                            required
                         >
                             <template #append>
                                 <SendCodeButtonV2
@@ -77,6 +81,7 @@
                             v-model="phone"
                             :label="t('auth.forgot.fieldPhone')"
                             :error="errors.phone"
+                            required
                         />
                     </BaseTooltip>
                     <BaseTooltip :content="t('auth.forgot.smsCodeTip')">
@@ -86,6 +91,7 @@
                             :label="t('auth.forgot.fieldSmsCode')"
                             :placeholder="t('auth.forgot.placeholderSmsCode')"
                             :error="errors.phoneCode"
+                            required
                         >
                             <template #append>
                                 <SendCodeButtonV2
@@ -102,10 +108,12 @@
                     <BasePasswordV2
                         id="newPassword"
                         v-model="newPassword"
+                        autocomplete="new-password"
                         :label="t('auth.forgot.fieldNewPassword')"
                         :placeholder="t('auth.forgot.placeholderNewPassword')"
                         :feedback="false"
                         :error="errors.newPassword"
+                        required
                     >
                         <template #append>
                             <PasswordStrength
@@ -121,10 +129,12 @@
                     <BasePasswordV2
                         id="confirmPassword"
                         v-model="confirmPassword"
+                        autocomplete="new-password"
                         :label="t('auth.forgot.fieldConfirmPassword')"
                         :placeholder="t('auth.forgot.placeholderConfirmPassword')"
                         :feedback="false"
                         :error="errors.confirmPassword"
+                        required
                     />
                 </BaseTooltip>
                 <Captcha ref="captcha" />

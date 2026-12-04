@@ -25,6 +25,7 @@
                                 id="email"
                                 v-model="emailForm.email"
                                 type="email"
+                                autocomplete="email"
                                 :label="t('sso.emailLabel')"
                                 :placeholder="t('sso.emailPlaceholder')"
                                 :disabled="emailForm.loading"
@@ -55,6 +56,7 @@
                             <BaseInputV2
                                 id="domain"
                                 v-model="domainForm.domain"
+                                autocomplete="off"
                                 :label="t('sso.domainLabel')"
                                 :placeholder="t('sso.domainPlaceholder')"
                                 :disabled="domainForm.loading"
@@ -85,6 +87,7 @@
                             <BaseInputV2
                                 id="organization"
                                 v-model="orgForm.organizationSlug"
+                                autocomplete="off"
                                 :label="t('sso.orgLabel')"
                                 :placeholder="t('sso.orgPlaceholder')"
                                 :disabled="orgForm.loading"
@@ -115,6 +118,7 @@
                             <BaseInputV2
                                 id="providerId"
                                 v-model="providerForm.providerId"
+                                autocomplete="off"
                                 :label="t('sso.providerLabel')"
                                 :placeholder="t('sso.providerPlaceholder')"
                                 :disabled="providerForm.loading"

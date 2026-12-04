@@ -29,20 +29,24 @@
                     <BasePasswordV2
                         id="currentPassword"
                         v-model="currentPassword"
+                        autocomplete="current-password"
                         :label="t('auth.changePassword.fieldCurrentPassword')"
                         :placeholder="t('auth.changePassword.placeholderCurrentPassword')"
                         :feedback="false"
                         :error="errors.currentPassword"
+                        required
                     />
                 </BaseTooltip>
                 <BaseTooltip :content="passwordHint">
                     <BasePasswordV2
                         id="newPassword"
                         v-model="newPassword"
+                        autocomplete="new-password"
                         :label="t('auth.changePassword.fieldNewPassword')"
                         :placeholder="t('auth.changePassword.placeholderNewPassword')"
                         :feedback="false"
                         :error="errors.newPassword"
+                        required
                     >
                         <template #append>
                             <PasswordStrength
@@ -58,10 +62,12 @@
                     <BasePasswordV2
                         id="confirmPassword"
                         v-model="confirmPassword"
+                        autocomplete="new-password"
                         :label="t('auth.changePassword.fieldConfirmPassword')"
                         :placeholder="t('auth.changePassword.placeholderConfirmPassword')"
                         :feedback="false"
                         :error="errors.confirmPassword"
+                        required
                     />
                 </BaseTooltip>
                 <div class="form-group">

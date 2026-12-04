@@ -18,6 +18,7 @@ import type { SocialProvider } from '@/types/social'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
 import { useValidationMessage } from '@/composables/utils/use-validation-message'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
+import { useFocusFirstInvalid } from '@/composables/utils/use-focus-first-invalid'
 import { useCaptchaEnabled } from '@/composables/use-captcha'
 import { readTwoFactorChallengeQuery } from '@/utils/web/login-challenge'
 import { resolveTwoFactorErrorMessage } from '@/utils/web/two-factor-errors'
@@ -57,6 +58,7 @@ export function useLoginFlow() {
     const phonePassword = ref('')
     const rememberMe = ref(true)
     const errors = ref<Record<string, string>>({})
+    useFocusFirstInvalid(errors)
     const emailUseCode = ref(false)
     const emailCode = ref('')
     const phoneUseCode = ref(false)

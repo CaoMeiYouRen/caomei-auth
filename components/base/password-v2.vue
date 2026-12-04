@@ -5,16 +5,20 @@
         :error="error"
         :required="required"
         :name="name"
+        @click="onFormItemClick"
     >
         <template #default="field">
             <CaomeiPassword
                 :id="field.id"
+                ref="inputRef"
                 :name="field.name"
                 :model-value="modelValue"
                 :placeholder="placeholder"
                 :disabled="disabled"
                 :feedback="feedback"
                 :invalid="field.invalid"
+                :required="required"
+                :aria-required="required ? 'true' : undefined"
                 v-bind="$attrs"
                 :aria-labelledby="field['aria-labelledby']"
                 :aria-describedby="field['aria-describedby']"
@@ -26,6 +30,10 @@
 </template>
 
 <script setup lang="ts">
+import { useFormLabelFocus } from '@/composables/utils/use-form-label-focus'
+
+const { inputRef, onFormItemClick } = useFormLabelFocus()
+
 defineOptions({
     inheritAttrs: false,
 })

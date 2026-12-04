@@ -2,6 +2,7 @@ import { ref, computed } from 'vue'
 import { useToast } from 'caomei-ui'
 import { authClient } from '@/lib/auth-client'
 import { useForm } from '@/composables/core/use-form'
+import { useFocusFirstInvalid } from '@/composables/utils/use-focus-first-invalid'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
 import { changePasswordFormSchema } from '@/utils/shared/schemas'
 import { throwIfAuthError } from '@/utils/shared/api-error'
@@ -20,6 +21,8 @@ export function useChangePasswordFlow() {
         },
         zodSchema: changePasswordFormSchema,
     })
+
+    useFocusFirstInvalid(errors)
 
     // Computed proxies for backward compatibility
     const currentPassword = computed({ get: () => values.value.currentPassword, set: (v) => setField('currentPassword', v) })

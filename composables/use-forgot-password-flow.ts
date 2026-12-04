@@ -12,6 +12,7 @@ import { useEmailOtp, usePhoneOtp } from '@/composables/use-otp'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
 import { useValidationMessage } from '@/composables/utils/use-validation-message'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
+import { useFocusFirstInvalid } from '@/composables/utils/use-focus-first-invalid'
 import type { CaptchaExpose } from '@/utils/web/captcha'
 
 // Helper function to get first Zod error
@@ -40,6 +41,7 @@ export function useForgotPasswordFlow() {
     const newPassword = ref('')
     const confirmPassword = ref('')
     const errors = ref<Record<string, string>>({})
+    useFocusFirstInvalid(errors)
     const toast = useToast()
     const captcha = ref<CaptchaExpose | null>(null)
 

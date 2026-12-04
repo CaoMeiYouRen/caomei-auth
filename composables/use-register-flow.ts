@@ -10,6 +10,7 @@ import { useI18nText } from '@/composables/utils/use-i18n-text'
 import { useCaptchaEnabled } from '@/composables/use-captcha'
 import { resolveCaptchaToken, type CaptchaExpose, type ResolvedCaptchaToken } from '@/utils/web/captcha'
 import { useForm } from '@/composables/core/use-form'
+import { useFocusFirstInvalid } from '@/composables/utils/use-focus-first-invalid'
 
 export function useRegisterFlow() {
     const localePath = useLocalePath()
@@ -52,10 +53,11 @@ export function useRegisterFlow() {
             if (!result.success) {
                 result.error.issues.forEach((err) => {
                     const path = err.path.join('.')
+                    /* 同一字段可能同时触发 required / min / regex：保留首个（更具体）的提示 */
                     if (path) {
-                        newErrors[path] = translate(err.message)
+                        newErrors[path] ??= translate(err.message)
                     } else {
-                        newErrors._form = translate(err.message)
+                        newErrors._form ??= translate(err.message)
                     }
                 })
             }
@@ -67,6 +69,8 @@ export function useRegisterFlow() {
             return newErrors
         },
     })
+
+    useFocusFirstInvalid(errors)
 
     // Computed proxies for backward compatibility
     const nickname = computed({ get: () => values.value.nickname, set: (v) => setField('nickname', v) })

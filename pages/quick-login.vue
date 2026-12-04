@@ -46,17 +46,23 @@
                     <BaseInputV2
                         id="email"
                         v-model="email"
+                        type="email"
+                        autocomplete="email"
                         :label="t('auth.quickLogin.fieldEmail')"
                         :placeholder="t('auth.quickLogin.placeholderEmail')"
                         :error="errors.email"
+                        required
                     />
 
                     <BaseInputV2
                         id="emailCode"
                         v-model="emailCode"
+                        autocomplete="one-time-code"
+                        inputmode="numeric"
                         :label="t('auth.quickLogin.fieldCode')"
                         :placeholder="t('auth.quickLogin.placeholderEmailCode')"
                         :error="errors.emailCode"
+                        required
                         maxlength="6"
                         @input="handleEmailCodeInput"
                     >
@@ -88,14 +94,18 @@
                         v-model="phone"
                         :label="t('auth.quickLogin.fieldPhone')"
                         :error="errors.phone"
+                        required
                     />
 
                     <BaseInputV2
                         id="phoneCode"
                         v-model="phoneCode"
+                        autocomplete="one-time-code"
+                        inputmode="numeric"
                         :label="t('auth.quickLogin.fieldCode')"
                         :placeholder="t('auth.quickLogin.placeholderSmsCode')"
                         :error="errors.phoneCode"
+                        required
                         maxlength="6"
                         @input="handlePhoneCodeInput"
                     >

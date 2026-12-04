@@ -11,6 +11,7 @@ import { useEmailOtp, usePhoneOtp } from '@/composables/use-otp'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
 import { useValidationMessage } from '@/composables/utils/use-validation-message'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
+import { useFocusFirstInvalid } from '@/composables/utils/use-focus-first-invalid'
 import { navigateAfterLoginWithDelay } from '@/utils/web/navigation'
 import type { CaptchaExpose } from '@/utils/web/captcha'
 
@@ -49,6 +50,7 @@ export function useQuickLoginFlow() {
 
     // 错误状态
     const errors = ref<Record<string, string>>({})
+    useFocusFirstInvalid(errors)
 
     // 发送验证码状态
     const captcha = ref<CaptchaExpose | null>(null)

@@ -6,17 +6,21 @@
         :hint="hint"
         :required="required"
         :name="name"
+        @click="onFormItemClick"
     >
         <template #default="field">
             <div :class="{'code-row': $slots.append}">
                 <CaomeiInput
                     :id="field.id"
+                    ref="inputRef"
                     :name="field.name"
                     :model-value="modelValue"
                     :type="type"
                     :placeholder="placeholder"
                     :disabled="disabled"
                     :invalid="field.invalid"
+                    :required="required"
+                    :aria-required="required ? 'true' : undefined"
                     v-bind="$attrs"
                     :aria-labelledby="field['aria-labelledby']"
                     :aria-describedby="field['aria-describedby']"
@@ -30,10 +34,13 @@
 
 <script setup lang="ts">
 import type { InputType } from 'caomei-ui'
+import { useFormLabelFocus } from '@/composables/utils/use-form-label-focus'
 
 defineOptions({
     inheritAttrs: false,
 })
+
+const { inputRef, onFormItemClick } = useFormLabelFocus()
 
 withDefaults(defineProps<{
     id: string

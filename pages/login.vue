@@ -58,9 +58,12 @@
                     <BaseInputV2
                         id="email"
                         v-model="email"
+                        type="email"
+                        autocomplete="username"
                         :label="t('auth.login.fieldEmail')"
                         :placeholder="t('auth.login.placeholderEmail')"
                         :error="errors.email"
+                        required
                     />
                     <div class="form-group">
                         <template v-if="!emailUseCode">
@@ -70,6 +73,7 @@
                                 :label="t('auth.login.fieldPassword')"
                                 :placeholder="t('auth.login.placeholderPassword')"
                                 :error="errors.emailPassword"
+                                required
                                 :feedback="false"
                             />
                         </template>
@@ -77,9 +81,12 @@
                             <BaseInputV2
                                 id="emailCode"
                                 v-model="emailCode"
+                                autocomplete="one-time-code"
+                                inputmode="numeric"
                                 :label="t('auth.login.fieldEmailCode')"
                                 :placeholder="t('auth.login.placeholderEmailCode')"
                                 :error="errors.emailCode"
+                                required
                             >
                                 <template #append>
                                     <SendCodeButtonV2
@@ -106,9 +113,11 @@
                     <BaseInputV2
                         id="username"
                         v-model="username"
+                        autocomplete="username"
                         :label="t('auth.login.fieldUsername')"
                         :placeholder="t('auth.login.placeholderUsername')"
                         :error="errors.username"
+                        required
                     />
                     <BasePasswordV2
                         id="usernamePassword"
@@ -116,6 +125,7 @@
                         :label="t('auth.login.fieldPassword')"
                         :placeholder="t('auth.login.placeholderPassword')"
                         :error="errors.usernamePassword"
+                        required
                         :feedback="false"
                     />
                 </div>
@@ -126,6 +136,7 @@
                         v-model="phone"
                         :label="t('auth.login.fieldPhone')"
                         :error="errors.phone"
+                        required
                     />
                     <div class="form-group">
                         <template v-if="!phoneUseCode">
@@ -135,6 +146,7 @@
                                 :label="t('auth.login.fieldPassword')"
                                 :placeholder="t('auth.login.placeholderPassword')"
                                 :error="errors.phonePassword"
+                                required
                                 :feedback="false"
                             />
                         </template>
@@ -142,9 +154,12 @@
                             <BaseInputV2
                                 id="phoneCode"
                                 v-model="phoneCode"
+                                autocomplete="one-time-code"
+                                inputmode="numeric"
                                 :label="t('auth.login.fieldSmsCode')"
                                 :placeholder="t('auth.login.placeholderSmsCode')"
                                 :error="errors.phoneCode"
+                                required
                             >
                                 <template #append>
                                     <SendCodeButtonV2

@@ -100,6 +100,12 @@
     }
 }
 
+/* 密码显隐按钮默认 16×16，低于 WCAG 2.5.8 的 24×24 最小命中区 */
+.caomei-password__toggle {
+    min-width: 24px;
+    min-height: 24px;
+}
+
 .code-btn {
     min-width: 110px;
     padding: 0.75rem;

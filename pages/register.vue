@@ -42,6 +42,7 @@
                         <BaseInputV2
                             id="emailNickname"
                             v-model="nickname"
+                            autocomplete="nickname"
                             :label="t('auth.register.labelNickname')"
                             :placeholder="t('auth.register.placeholderNickname')"
                             :error="errors.nickname"
@@ -53,6 +54,7 @@
                             <BaseInputV2
                                 id="emailUsername"
                                 v-model="username"
+                                autocomplete="username"
                                 :label="t('auth.register.labelUsername')"
                                 :placeholder="t('auth.register.placeholderUsername')"
                                 :error="errors.username"
@@ -64,6 +66,8 @@
                         <BaseInputV2
                             id="email"
                             v-model="email"
+                            type="email"
+                            autocomplete="email"
                             :label="t('auth.register.labelEmail')"
                             :placeholder="t('auth.register.placeholderEmail')"
                             :error="errors.email"
@@ -74,6 +78,7 @@
                         <BasePasswordV2
                             id="password"
                             v-model="password"
+                            autocomplete="new-password"
                             :label="t('auth.register.labelPassword')"
                             :placeholder="t('auth.register.placeholderPassword')"
                             :error="errors.password"
@@ -94,6 +99,7 @@
                         <BasePasswordV2
                             id="confirmPassword"
                             v-model="confirmPassword"
+                            autocomplete="new-password"
                             :label="t('auth.register.labelConfirmPassword')"
                             :placeholder="t('auth.register.placeholderConfirmPassword')"
                             :error="errors.confirmPassword"
@@ -109,6 +115,7 @@
                         <BaseInputV2
                             id="phoneNickname"
                             v-model="nickname"
+                            autocomplete="nickname"
                             :label="t('auth.register.labelNickname')"
                             :placeholder="t('auth.register.placeholderNickname')"
                             :error="errors.nickname"
@@ -120,6 +127,7 @@
                             <BaseInputV2
                                 id="phoneUsername"
                                 v-model="username"
+                                autocomplete="username"
                                 :label="t('auth.register.labelUsername')"
                                 :placeholder="t('auth.register.placeholderUsername')"
                                 :error="errors.username"
