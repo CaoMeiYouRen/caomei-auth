@@ -268,7 +268,8 @@ describe('admin 用户对话框', () => {
         await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
 
         expect(wrapper.text()).toContain('仅显示最近 50 条活跃会话，共 120 条')
-        const link = wrapper.find('a')
+        const link = wrapper.find('.user-sessions__logs-link')
+        expect(link.exists()).toBe(true)
         expect(link.attributes('href')).toContain('/admin/logs')
         expect(link.attributes('href')).toContain('userId=user-1')
     })

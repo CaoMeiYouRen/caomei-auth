@@ -100,6 +100,7 @@ better-auth 1.7.29 下逐项核对，结论可复算：
 结论与处置：
 
 - 历史复数 `scopes` 从未被读取，`FACEBOOK_LEGACY_SCOPES` / `TWITTER_LEGACY_SCOPES` 实际未生效；`TWITTER_LEGACY_SCOPES` 里的 `user.email` 也不是有效 scope。
-- M4.2 迁移为单数 `scope`：Facebook 传 `FACEBOOK_SCOPES`（追加），Twitter 依赖上游默认值不再重复声明，请求范围与迁移前一致。
+- M4.2 迁移为单数 `scope`：Facebook 传 `FACEBOOK_SCOPES`，Twitter 依赖上游默认值不再重复声明。
+- 请求范围口径：`FACEBOOK_SCOPES` 未配置（默认 `[]`）时与迁移前一致；配置非空时由「从未生效」变为「真实追加」，可能扩大授权范围，删除该环境变量即可回滚。
 - 契约见 `tests/unit/server/auth/social-scope-contract.spec.ts`（用真实 provider 生成授权 URL 复算 scope 集合）。
 - 登录配置文档同步说明「`FACEBOOK_SCOPES` 是追加而非覆盖」。

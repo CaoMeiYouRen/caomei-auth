@@ -46,7 +46,8 @@ FACEBOOK_CLIENT_ID=your_facebook_client_id
 FACEBOOK_CLIENT_SECRET=your_facebook_client_secret
 
 # 可选配置（逗号分隔）
-FACEBOOK_SCOPES=email,public_profile
+# 默认已含 email,public_profile，这里只需填额外权限
+FACEBOOK_SCOPES=pages_read_engagement
 FACEBOOK_FIELDS=id,name,email,picture
 
 # Facebook Login for Business (可选)

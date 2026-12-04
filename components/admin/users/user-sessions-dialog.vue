@@ -18,12 +18,14 @@
                         size="sm"
                         :loading="revokeAllLoading"
                         :disabled="isCurrentUser"
+                        :aria-describedby="isCurrentUser ? 'user-sessions-revoke-all-hint' : undefined"
                         @click="revokeAllUserSessions"
                     >
                         {{ t('admin.users.sessions.revokeAll') }}
                     </CaomeiButton>
                     <small
                         v-if="isCurrentUser"
+                        id="user-sessions-revoke-all-hint"
                         class="user-sessions__current-hint"
                     >
                         {{ t('admin.users.sessions.revokeAllSelfHint') }}

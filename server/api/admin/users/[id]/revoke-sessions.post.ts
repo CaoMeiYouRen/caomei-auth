@@ -21,8 +21,9 @@ export default defineEventHandler(async (event) => {
     if (!user) {
         throw await createLocalizedError(event, { statusCode: 404, key: 'errors.admin.userNotFound' })
     }
-    /* 自身全部撤销会把管理员自己踢下线，与单条撤销的 409 口径对齐（阶段 28 M2.1） */
-    if (admin.data?.userId === params.data.id) {
+    /* 自身全部撤销会把管理员自己踢下线，与单条撤销的 409 口径对齐（阶段 28 M2.1）。
+     * 用数据库规范化后的 `user.id` 比较，避免 DB collation 与 JS 严格比较的大小写差异被绕过。 */
+    if (admin.data?.userId === user.id) {
         throw await createLocalizedError(event, { statusCode: 409, key: 'errors.admin.cannotRevokeOwnSessions' })
     }
     await auth.api.revokeUserSessions({

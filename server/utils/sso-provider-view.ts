@@ -10,7 +10,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 /**
  * 解析 JSON 配置，打码指定敏感字段后重新序列化。
  *
- * - 字符串形态解析失败时原样返回，保持对历史脏数据的容错（与阶段 27 前的实现一致）；
+ * - 字符串形态解析失败时整段打码（fail-closed）：非法 JSON 无法确认其中是否夹带明文凭据，
+ *   前端本来也解析不了，宁可丢失回显也不泄漏；
+ * - 非对象形态（数组 / 标量）同样整段打码，形态异常不作为「无敏感字段」处理；
  * - 对象形态统一序列化为字符串，避免同一入口出现两种响应形态；
  * - 字段为空时保持原值，不额外制造 `{}`。
  */
@@ -24,12 +26,12 @@ function maskJsonSecret(raw: unknown, secretKey: string): unknown {
         try {
             parsed = JSON.parse(raw)
         } catch {
-            return raw
+            return SSO_SECRET_MASK
         }
     }
 
     if (!isRecord(parsed)) {
-        return typeof raw === 'string' ? raw : JSON.stringify(parsed)
+        return SSO_SECRET_MASK
     }
 
     const masked: Record<string, unknown> = { ...parsed }

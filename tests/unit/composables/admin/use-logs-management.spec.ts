@@ -53,7 +53,8 @@ describe('useLogsManagement', () => {
         await new Promise((resolve) => setTimeout(resolve, 0))
 
         const call = fetchMock.mock.calls.find((item) => item[0] === '/api/admin/logs/sessions')
-        expect(call?.[1]?.query).not.toHaveProperty('userId')
+        expect(call).toBeDefined()
+        expect(call![1]?.query).not.toHaveProperty('userId')
     })
 
     it('initializes and loads data', async () => {

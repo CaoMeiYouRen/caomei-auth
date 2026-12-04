@@ -72,6 +72,14 @@ describe('admin users revoke all sessions', () => {
         expect(auditFromEvent).not.toHaveBeenCalled()
     })
 
+    it('路径参数大小写不同但命中同一用户时仍按数据库 id 判定自身（阶段 28 R1-W3）', async () => {
+        vi.mocked(validateParamsSafe).mockResolvedValue({ success: true, data: { id: 'ADMIN-1' } } as never)
+        userRepo.findOne.mockResolvedValue({ id: 'admin-1' })
+
+        await expect(handler(event)).rejects.toMatchObject({ statusCode: 409 })
+        expect(auth.api.revokeUserSessions).not.toHaveBeenCalled()
+    })
+
     it('目标用户不存在时返回 404', async () => {
         userRepo.findOne.mockResolvedValue(null)
 
