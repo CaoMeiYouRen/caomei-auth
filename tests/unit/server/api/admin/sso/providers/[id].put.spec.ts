@@ -91,11 +91,20 @@ describe('server/api/admin/sso/providers/[id].put', () => {
                 clientSecret: 'oidc-client-secret',
             }),
         }))
-        expect(result).toEqual({
-            success: true,
-            data: savedProvider,
-            message: 'SSO 提供商更新成功',
+        expect(result.success).toBe(true)
+        expect(result.message).toBe('SSO 提供商更新成功')
+
+        // 更新响应同样打码，不再回显明文凭据（阶段 28 M1.2 / M1.3）
+        expect(result.data).toMatchObject({
+            id: providerId,
+            name: 'Updated Provider',
+            clientSecret: '***',
         })
+        expect(JSON.parse(String(result.data.oidcConfig)).clientSecret).toBe('***')
+
+        const serialized = JSON.stringify(result.data)
+        expect(serialized).not.toContain('new-secret')
+        expect(serialized).not.toContain('oidc-client-secret')
     })
 
     it('should throw 400 if provider ID is missing', async () => {

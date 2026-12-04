@@ -3,6 +3,7 @@ import { SSOProvider } from '@/server/entities/sso-provider'
 import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import logger from '@/server/utils/logger'
+import { sanitizeSsoProvider } from '@/server/utils/sso-provider-view'
 import { ssoProviderSchema } from '@/utils/shared/schemas'
 import { snowflake } from '@/server/utils/snowflake'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
@@ -92,7 +93,7 @@ export default defineEventHandler(async (event) => {
 
         return {
             success: true,
-            data: savedProvider,
+            data: sanitizeSsoProvider(savedProvider),
             message: t('errors.admin.ssoCreated'),
         }
     } catch (error: any) {

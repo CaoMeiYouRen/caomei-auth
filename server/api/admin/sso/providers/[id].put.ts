@@ -3,6 +3,7 @@ import { SSOProvider } from '@/server/entities/sso-provider'
 import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import logger from '@/server/utils/logger'
+import { sanitizeSsoProvider } from '@/server/utils/sso-provider-view'
 import { ssoProviderUpdateSchema } from '@/utils/shared/schemas'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
 import { createLocalizedError, getServerI18n } from '@/server/utils/i18n'
@@ -82,7 +83,7 @@ export default defineEventHandler(async (event) => {
 
         return {
             success: true,
-            data: updatedProvider,
+            data: sanitizeSsoProvider(updatedProvider),
             message: t('errors.admin.ssoUpdated'),
         }
     } catch (error: any) {
