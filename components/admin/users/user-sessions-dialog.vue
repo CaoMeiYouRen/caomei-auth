@@ -39,7 +39,7 @@
                 <span>{{ t('admin.users.sessions.truncatedNotice', {shown: sessionsLimit, total: sessionsTotal}) }}</span>
                 <NuxtLink
                     class="user-sessions__logs-link"
-                    :to="localePath('/admin/logs')"
+                    :to="localePath({path: '/admin/logs', query: {userId: user?.id}})"
                 >
                     {{ t('admin.users.sessions.viewAllSessions') }}
                 </NuxtLink>

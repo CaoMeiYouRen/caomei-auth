@@ -268,7 +268,9 @@ describe('admin 用户对话框', () => {
         await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/admin/users/user-1/sessions'), { timeout: 5000 })
 
         expect(wrapper.text()).toContain('仅显示最近 50 条活跃会话，共 120 条')
-        expect(wrapper.find('a[href$="/admin/logs"]').exists()).toBe(true)
+        const link = wrapper.find('a')
+        expect(link.attributes('href')).toContain('/admin/logs')
+        expect(link.attributes('href')).toContain('userId=user-1')
     })
 
     it('目标为当前登录用户时禁用「撤销所有会话」并说明（阶段 28 M2.1）', async () => {

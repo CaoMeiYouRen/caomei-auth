@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { nextTick } from 'vue'
+import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { useLogsManagement } from '@/composables/admin/use-logs-management'
 
 // Mock dependencies
@@ -10,6 +11,10 @@ vi.mock('caomei-ui', () => ({
 }))
 
 vi.mock('@/composables/utils/use-i18n-text', () => import('@/tests/mocks/i18n-text'))
+
+/* 日志页从路由 query 读取 userId 过滤（阶段 28 M2.2） */
+const { routeQuery } = vi.hoisted(() => ({ routeQuery: { current: {} as Record<string, unknown> } }))
+mockNuxtImport('useRoute', () => () => ({ query: routeQuery.current }))
 
 // Mock $fetch
 const fetchMock = vi.hoisted(() => vi.fn())
@@ -28,7 +33,27 @@ const emptySessionsResponse = {
 describe('useLogsManagement', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        routeQuery.current = {}
         fetchMock.mockResolvedValue(emptySessionsResponse)
+    })
+
+    it('带 userId query 时会话列表按用户过滤（阶段 28 M2.2）', async () => {
+        routeQuery.current = { userId: 'user-9' }
+
+        useLogsManagement()
+        await new Promise((resolve) => setTimeout(resolve, 0))
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/logs/sessions', expect.objectContaining({
+            query: expect.objectContaining({ userId: 'user-9' }),
+        }))
+    })
+
+    it('无 userId query 时不携带 userId，既有筛选行为不变（阶段 28 M2.2）', async () => {
+        useLogsManagement()
+        await new Promise((resolve) => setTimeout(resolve, 0))
+
+        const call = fetchMock.mock.calls.find((item) => item[0] === '/api/admin/logs/sessions')
+        expect(call?.[1]?.query).not.toHaveProperty('userId')
     })
 
     it('initializes and loads data', async () => {

@@ -26,17 +26,25 @@ interface LogStatsResponse {
 export function useLogsManagement() {
     const t = useI18nText()
     const toast = useToast()
+    const route = useRoute()
     const selectedStatus = ref<string | undefined>(undefined)
     /** 日期区间只在两端齐全时由 `CaomeiDatePicker` 抛值；`null` 表示未筛选 */
     const dateRange = ref<DatePickerRange | null>(null)
     /** 精确 IP 筛选（搜索框仍为模糊匹配） */
     const ipFilter = ref('')
+    /** 会话弹窗截断提示跳转带的用户过滤；无 query 时保持原行为（阶段 28 M2.2） */
+    const userIdFilter = ref(typeof route.query.userId === 'string' ? route.query.userId : '')
     const revokingSessionId = ref<string>('')
 
     const fetcher = async (params: DataTableFetchParams) => {
         const query: Record<string, string | number> = {
             page: params.page + 1,
             limit: params.limit,
+        }
+
+        /* 统计接口不支持按用户过滤，userId 只作用于会话列表 */
+        if (userIdFilter.value) {
+            query.userId = userIdFilter.value
         }
 
         if (params.searchQuery) {
@@ -93,6 +101,17 @@ export function useLogsManagement() {
         page.value = 0
         loadSessions()
         loadStats()
+    })
+
+    /* 同一页面内再次带不同 userId 跳转时同步过滤条件（阶段 28 M2.2） */
+    watch(() => route.query.userId, (value) => {
+        const next = typeof value === 'string' ? value : ''
+        if (next === userIdFilter.value) {
+            return
+        }
+        userIdFilter.value = next
+        page.value = 0
+        loadSessions()
     })
 
     const onFilterChange = () => {
@@ -203,6 +222,7 @@ export function useLogsManagement() {
         selectedStatus,
         dateRange,
         ipFilter,
+        userIdFilter,
         revokingSessionId,
         refreshSessions,
         revokeSession,
