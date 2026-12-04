@@ -43,6 +43,7 @@ export const defaultErrorMessages: Record<string, string> = {
     'admin.ssoProviderIdRequired': '缺少提供商 ID',
     'admin.ssoProviderNotFound': 'SSO 提供商不存在',
     'admin.cannotRevokeSelf': '不能撤销当前登录的会话',
+    'admin.cannotRevokeOwnSessions': '不能撤销自己的全部会话，请前往个人安全页操作',
     'admin.sessionNotFound': '会话不存在或已被撤销',
     'admin.sessionRevokeFailed': '撤销会话失败，请稍后重试',
     'admin.ssoUpdated': 'SSO 提供商更新成功',
