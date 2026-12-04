@@ -5,7 +5,6 @@
         :error="error"
         :required="required"
         :name="name"
-        @click="onFormItemClick"
     >
         <template #default="field">
             <CaomeiInputGroup class="phone-input">
@@ -19,7 +18,6 @@
                 />
                 <CaomeiInput
                     :id="field.id"
-                    ref="inputRef"
                     v-model="phoneNumber"
                     :name="field.name"
                     type="tel"
@@ -44,7 +42,6 @@ import { ref, watch } from 'vue'
 import pkg, { type RegionCode, type RegionCodeUnknown } from 'google-libphonenumber'
 import { SUPPORTED_REGIONS, formatPhoneNumber, phoneUtil } from '@/utils/shared/phone'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
-import { useFormLabelFocus } from '@/composables/utils/use-form-label-focus'
 
 const { PhoneNumberFormat } = pkg
 
@@ -75,7 +72,6 @@ const emit = defineEmits<{
 }>()
 
 const t = useI18nText()
-const { inputRef, onFormItemClick } = useFormLabelFocus()
 
 const options = SUPPORTED_REGIONS.map((item) => ({
     label: `${item.region} +${item.countryCode}`,

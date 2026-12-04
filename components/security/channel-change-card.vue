@@ -45,6 +45,7 @@
                 autocomplete="one-time-code"
             />
             <CaomeiButton
+                wrap
                 class="btn btn-primary"
                 :disabled="!ownershipCode.trim() || flow.submitting.value"
                 @click="confirmOwnership"
@@ -56,6 +57,7 @@
         <div class="security-actions">
             <CaomeiButton
                 v-if="flow.isPending.value && flow.status.value.scheduledAt"
+                wrap
                 class="btn btn-danger"
                 tone="danger"
                 :disabled="flow.submitting.value"
@@ -68,6 +70,7 @@
             </CaomeiButton>
             <CaomeiButton
                 v-if="!flow.isPending.value"
+                wrap
                 class="btn btn-primary"
                 :disabled="flow.loading.value"
                 @click="showDialog = true"
@@ -149,15 +152,20 @@ async function cancelChange(): Promise<void> {
 </script>
 
 <style scoped lang="scss">
+@include security-section-heading;
+
 /* 动作区与双因素 / 会话面板一致：右对齐、按钮最宽 180px（`.btn` 全局是 100% 宽） */
 .security-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1rem;
     justify-content: flex-end;
 
     .btn {
-        max-width: 180px;
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
     }
 }
 

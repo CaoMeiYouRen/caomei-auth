@@ -182,6 +182,8 @@ onMounted(load)
 </script>
 
 <style lang="scss" scoped>
+@include security-section-heading;
+
 .trusted-devices {
     &__state {
         color: var(--admin-muted);

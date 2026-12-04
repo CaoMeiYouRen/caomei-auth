@@ -25,6 +25,7 @@
                                 id="email"
                                 v-model="emailForm.email"
                                 type="email"
+                                inputmode="email"
                                 autocomplete="email"
                                 :label="t('sso.emailLabel')"
                                 :placeholder="t('sso.emailPlaceholder')"
@@ -231,6 +232,7 @@ const {
 <style lang="scss" scoped>
 
 .sso-login {
+    min-height: 100vh;
     min-height: 100dvh;
     background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     padding: 2rem;

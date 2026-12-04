@@ -179,5 +179,8 @@ const finalDocUrl = computed(() => {
         }
     }
 
+    .external-link {
+        color: #{$primary-light} !important;
+    }
 }
 </style>

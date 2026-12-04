@@ -228,6 +228,7 @@ const {
 <style lang="scss" scoped>
 
 .oauth-clients-page {
+    min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--admin-bg);
 
@@ -370,7 +371,7 @@ const {
                     display: inline-flex;
                     gap: 0.25rem;
                     align-items: center;
-                    color: var(--color-primary);
+                    color: var(--color-primary-text);
                     font-size: $font-size-sm;
                     text-decoration: none;
 
@@ -414,7 +415,7 @@ const {
 
                     .scope-tag {
                         padding: 0.25rem 0.5rem;
-                        color: var(--color-primary);
+                        color: var(--color-primary-on-soft);
                         font-weight: 500;
                         font-size: $font-size-xs;
                         background: var(--admin-primary-soft);

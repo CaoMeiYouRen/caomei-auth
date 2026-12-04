@@ -269,6 +269,7 @@ const toggleSidebar = () => {
 
 .admin-layout {
     display: flex;
+    min-height: 100vh;
     min-height: 100dvh;
     background: var(--admin-bg);
 }
@@ -281,6 +282,7 @@ const toggleSidebar = () => {
     display: flex;
     flex-direction: column;
     width: 280px;
+    height: 100vh;
     height: 100dvh;
     background: var(--admin-surface);
     border-right: 1px solid var(--admin-border);
@@ -499,6 +501,7 @@ const toggleSidebar = () => {
 
 .admin-main {
     flex: 1;
+    min-height: 100vh;
     min-height: 100dvh;
     margin-left: 280px;
     transition: margin-left 0.3s ease;

@@ -181,4 +181,11 @@ const emit = defineEmits<{
     color: $secondary;
     font-weight: 500;
 }
+
+@include dark-mode {
+    .verified,
+    .unverified {
+        color: #{$primary-light} !important;
+    }
+}
 </style>

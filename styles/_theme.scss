@@ -120,6 +120,7 @@ html.dark {
     // 主题色
     --color-primary: #{$primary};
     --color-primary-text: #{$primary-text};
+    --color-primary-on-soft: #{$primary-dark};
     --color-secondary: #{$secondary};
     --color-secondary-light: #{$secondary-light};
 
@@ -146,8 +147,6 @@ html.dark {
     --text-primary: #{$secondary};
     --text-secondary: #{$secondary-light};
     --text-muted: #{$secondary-light};
-
-    // 原生控件配色
 }
 
 // 深色主题支持
@@ -172,6 +171,7 @@ html.dark {
     --color-secondary: #{$dark-secondary};
     --color-secondary-light: #{$dark-secondary-light};
     --color-primary-text: #{$primary-light};
+    --color-primary-on-soft: #{$primary-light};
 }
 
 html.dark {

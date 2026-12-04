@@ -30,6 +30,7 @@
 
         @media (width >=768px) {
             width: 50%;
+            min-height: 100vh;
             min-height: 100dvh;
 
             .auth-logo img {
@@ -48,6 +49,7 @@
 
         @media (width >=768px) {
             width: 50%;
+            min-height: 100vh;
             min-height: 100dvh;
         }
     }
@@ -133,6 +135,32 @@
     }
 }
 
+// 安全页分组标题：子组件统一尺寸与亮/暗颜色，避免直接使用 FormItem 的组件退回浏览器默认 h2
+@mixin security-section-heading {
+    .section-title {
+        margin-bottom: 0.7rem;
+        color: $primary-dark;
+        font-weight: 600;
+        font-size: $font-size-lg;
+    }
+
+    .section-desc {
+        margin-bottom: 1rem;
+        color: $secondary-light;
+        font-size: $font-size-base;
+    }
+
+    @include dark-mode {
+        .section-title {
+            color: #{$primary-light} !important;
+        }
+
+        .section-desc {
+            color: #{$dark-secondary-light} !important;
+        }
+    }
+}
+
 // 认证页面通用暗色模式样式混合宏
 @mixin auth-page-dark-theme {
     @include dark-mode {
@@ -154,13 +182,34 @@
         }
 
         .auth-section {
-            color: #{$secondary-light} !important;
+            color: #{$dark-secondary-light} !important;
 
-            ul {
-                li {
-                    color: #{$secondary-light} !important;
-                }
+            h2 {
+                color: #{$primary-light} !important;
             }
+
+            p,
+            ul li,
+            ol li {
+                color: #{$dark-secondary-light} !important;
+            }
+
+            a {
+                color: #{$primary-light} !important;
+            }
+        }
+
+        .auth-author,
+        .auth-contact {
+            color: #{$dark-secondary-light} !important;
+
+            a {
+                color: #{$primary-light} !important;
+            }
+        }
+
+        .external-link {
+            color: #{$primary-light} !important;
         }
 
         .form-label {
@@ -405,6 +454,19 @@
             &::placeholder {
                 color: #{$dark-secondary-light} !important;
             }
+        }
+
+        .separator {
+            color: #{$dark-secondary-light} !important;
+
+            &::before,
+            &::after {
+                border-bottom-color: #{$dark-border-color} !important;
+            }
+        }
+
+        .remember-me {
+            color: #{$dark-secondary-light} !important;
         }
 
         // 协议说明暗色模式

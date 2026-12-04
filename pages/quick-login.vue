@@ -47,6 +47,7 @@
                         id="email"
                         v-model="email"
                         type="email"
+                        inputmode="email"
                         autocomplete="email"
                         :label="t('auth.quickLogin.fieldEmail')"
                         :placeholder="t('auth.quickLogin.placeholderEmail')"

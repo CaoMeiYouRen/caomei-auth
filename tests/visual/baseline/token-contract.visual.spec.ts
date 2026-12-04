@@ -21,7 +21,7 @@ const ADMIN_BORDER: Record<VisualTheme, string> = {
     dark: 'rgb(55, 65, 81)',
 }
 
-/* 阶段 29：文字承载主色 $primary-text（#d12f3a），保证白字 / 浅底 ≥ 4.5:1 */
+/* 文字承载主色：保证白字 / 浅底 ≥ 4.5:1 */
 const PRIMARY = 'rgb(209, 47, 58)'
 
 /** 把任意合法颜色写法（hex / rgb / 命名色）经浏览器解析为 rgb 三元组 */
@@ -141,6 +141,30 @@ function parseFloatConversion(value: string): number {
     expect(value).not.toBe('')
     return Number.parseFloat(value)
 }
+
+test.describe('显式主题优先于系统偏好', () => {
+    test('显式浅色 + 系统深色仍使用浅色', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'dark' })
+        await applyTheme(page, 'light')
+        await page.goto('/login', { waitUntil: 'domcontentloaded' })
+        await waitForVisualStable(page)
+
+        await expect(page.locator('html')).not.toHaveClass(/dark/)
+        await expect(page.locator('.auth-card')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+        expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('light')
+    })
+
+    test('显式深色 + 系统浅色仍使用深色', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' })
+        await applyTheme(page, 'dark')
+        await page.goto('/login', { waitUntil: 'domcontentloaded' })
+        await waitForVisualStable(page)
+
+        await expect(page.locator('html')).toHaveClass(/dark/)
+        await expect(page.locator('.auth-card')).toHaveCSS('background-color', 'rgb(30, 30, 30)')
+        expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('dark')
+    })
+})
 
 test.describe('Admin 页面 token 消费（浅色 / 暗色）', () => {
     for (const theme of ['light', 'dark'] as const) {

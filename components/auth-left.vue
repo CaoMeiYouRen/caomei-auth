@@ -52,6 +52,7 @@ defineProps({
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
 
         .auth-logo img {

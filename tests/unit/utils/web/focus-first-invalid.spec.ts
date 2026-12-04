@@ -7,7 +7,7 @@ function createInput(attributes: Record<string, string> = {}) {
         input.setAttribute(key, value)
     }
     /* jsdom 不实现布局，getClientRects 恒为空；这里显式模拟可见 */
-    vi.spyOn(input, 'getClientRects').mockReturnValue([{} as DOMRect])
+    vi.spyOn(input, 'getClientRects').mockReturnValue([{} as DOMRect] as unknown as DOMRectList)
     document.body.append(input)
     return input
 }
@@ -35,6 +35,16 @@ describe('focusFirstInvalidField', () => {
         expect(document.activeElement).toBe(visible)
         expect(document.activeElement).not.toBe(hidden)
         expect(document.activeElement).not.toBe(disabled)
+    })
+
+    it('跳没有布局盒的 v-show 隐藏字段', () => {
+        const hidden = createInput({ 'aria-invalid': 'true' })
+        hidden.getClientRects = vi.fn(() => [] as unknown as DOMRectList)
+        const visible = createInput({ 'aria-invalid': 'true' })
+
+        expect(focusFirstInvalidField()).toBe(true)
+        expect(document.activeElement).toBe(visible)
+        expect(document.activeElement).not.toBe(hidden)
     })
 
     it('没有无效字段时返回 false', () => {

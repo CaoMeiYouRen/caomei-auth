@@ -8,5 +8,5 @@
 - 主题：`useColorMode` 把用户选择写成 `html.light` / `html.dark`，规范要求显式选择优先于系统偏好（`styles/_theme.scss` 的 `:root:not(.light)` 模式）。审查必须覆盖「显式 light + 系统 dark」与「显式 dark + 系统 light」。
 - 视觉证据：生产构建 + `tests/visual` 固定夹具（`NODE_ENV=test`、`VISUAL_HARNESS=1`、固定时钟）；`pnpm test:visual` / `pnpm test:visual:update` 只回答「相对基线是否漂移」，不能替代设计质量审查。证据放 `artifacts/`（gitignored）。
 - 组件库：caomei-ui 是唯一组件库；`.caomei-hit-target` 提供 24px 命中区，但 `caomei-password__toggle` 未使用，按 R6 单独复核。
-- 已知 token 风险：`$secondary-light`（`#718096`）与 `$primary`（`#e63946`）在浅色底上低于 4.5:1；`--text-muted` 未定义，禁止用 `#6b7280` 兜底暗色文本。
+- 对比度 token：`$secondary-light` `#64748b`、`$primary-text` `#d12f3a` 用于浅色面；暗色正文用 `$dark-secondary-light`、暗色链接用 `$primary-light`。`$primary` `#e63946` 只用于图形 / 指示条。`--text-muted` 已在 `_theme.scss` 定义，不再用 `#6b7280` 兜底。
 - audit-depth：常规 UI 改动 `standard`；跨布局 / 排版 / i18n / 主题改动 `deep`。

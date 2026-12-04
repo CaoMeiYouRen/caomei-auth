@@ -46,6 +46,7 @@
                             id="email"
                             v-model="email"
                             type="email"
+                            inputmode="email"
                             autocomplete="email"
                             :label="t('auth.forgot.fieldEmail')"
                             :placeholder="t('auth.forgot.placeholderEmail')"
@@ -57,6 +58,8 @@
                         <BaseInputV2
                             id="emailCode"
                             v-model="emailCode"
+                            autocomplete="one-time-code"
+                            inputmode="numeric"
                             :label="t('auth.forgot.fieldEmailCode')"
                             :placeholder="t('auth.forgot.placeholderEmailCode')"
                             :error="errors.emailCode"
@@ -88,6 +91,8 @@
                         <BaseInputV2
                             id="phoneCode"
                             v-model="phoneCode"
+                            autocomplete="one-time-code"
+                            inputmode="numeric"
                             :label="t('auth.forgot.fieldSmsCode')"
                             :placeholder="t('auth.forgot.placeholderSmsCode')"
                             :error="errors.phoneCode"
@@ -229,6 +234,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
 
         .auth-logo img {
@@ -247,6 +253,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }

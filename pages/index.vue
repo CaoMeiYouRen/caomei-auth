@@ -129,6 +129,7 @@ const {
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
+    min-height: 100vh;
     min-height: 100dvh;
     background: $background;
 
@@ -198,6 +199,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }

@@ -110,6 +110,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-container {
     display: flex;
+    min-height: 100vh;
     min-height: 100dvh;
     flex-direction: column-reverse;
     background: $background;
@@ -129,6 +130,7 @@ const security = reactive(useSecuritySettings())
 
     @media (width >= 768px) {
         width: 100%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }
@@ -216,6 +218,7 @@ const security = reactive(useSecuritySettings())
 
 .auth-container {
     display: flex;
+    min-height: 100vh;
     min-height: 100dvh;
     flex-direction: column-reverse;
     background: $background;
@@ -235,6 +238,7 @@ const security = reactive(useSecuritySettings())
 
     @media (width >= 768px) {
         width: 100%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }

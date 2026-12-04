@@ -483,4 +483,11 @@ const revokeAllUserSessions = async () => {
     border: 1px solid var(--admin-border);
     border-radius: 8px;
 }
+
+@include dark-mode {
+    .user-sessions__title,
+    .user-sessions__logs-link {
+        color: #{$primary-light} !important;
+    }
+}
 </style>

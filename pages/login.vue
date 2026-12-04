@@ -59,6 +59,7 @@
                         id="email"
                         v-model="email"
                         type="email"
+                        inputmode="email"
                         autocomplete="username"
                         :label="t('auth.login.fieldEmail')"
                         :placeholder="t('auth.login.placeholderEmail')"
@@ -70,6 +71,7 @@
                             <BasePasswordV2
                                 id="emailPassword"
                                 v-model="emailPassword"
+                                autocomplete="current-password"
                                 :label="t('auth.login.fieldPassword')"
                                 :placeholder="t('auth.login.placeholderPassword')"
                                 :error="errors.emailPassword"
@@ -122,6 +124,7 @@
                     <BasePasswordV2
                         id="usernamePassword"
                         v-model="usernamePassword"
+                        autocomplete="current-password"
                         :label="t('auth.login.fieldPassword')"
                         :placeholder="t('auth.login.placeholderPassword')"
                         :error="errors.usernamePassword"
@@ -143,6 +146,7 @@
                             <BasePasswordV2
                                 id="phonePassword"
                                 v-model="phonePassword"
+                                autocomplete="current-password"
                                 :label="t('auth.login.fieldPassword')"
                                 :placeholder="t('auth.login.placeholderPassword')"
                                 :error="errors.phonePassword"
@@ -398,6 +402,7 @@ const {
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
+    min-height: 100vh;
     min-height: 100dvh;
     background: $background;
 
@@ -422,6 +427,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
 
         .auth-logo img {
@@ -440,6 +446,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }

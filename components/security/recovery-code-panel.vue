@@ -236,6 +236,8 @@ onMounted(loadStatus)
 </script>
 
 <style scoped lang="scss">
+@include security-section-heading;
+
 /* 动作区与双因素 / 会话面板一致：右对齐、按钮最宽 180px（`.btn` 全局是 100% 宽） */
 .security-actions {
     display: flex;

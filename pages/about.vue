@@ -78,6 +78,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 .auth-container {
     display: flex;
     flex-direction: column-reverse;
+    min-height: 100vh;
     min-height: 100dvh;
     background-color: $background;
 

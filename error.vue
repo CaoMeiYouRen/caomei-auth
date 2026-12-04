@@ -90,7 +90,7 @@ function goBack() {
     margin-bottom: 0.5rem;
     color: $primary;
     font-weight: 800;
-    font-size: 4.5rem;
+    font-size: $font-size-6xl;
     letter-spacing: 2px;
 }
 
@@ -105,6 +105,6 @@ function goBack() {
 .error-message {
     margin-top: 1rem;
     color: $error;
-    font-size: 1.05rem;
+    font-size: $font-size-base;
 }
 </style>

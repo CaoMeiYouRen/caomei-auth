@@ -16,7 +16,7 @@ describe('useFocusFirstInvalid', () => {
         focusFirstInvalidField.mockClear()
     })
 
-    it('错误出现后尝试聚焦首个无效字段', async () => {
+    it('新增非空错误后尝试聚焦首个无效字段', async () => {
         const errors = ref<Record<string, string>>({})
         useFocusFirstInvalid(errors)
 
@@ -27,14 +27,43 @@ describe('useFocusFirstInvalid', () => {
         expect(focusFirstInvalidField).toHaveBeenCalledTimes(1)
     })
 
-    it('清空错误时不抢焦点', async () => {
+    it('仅写入空串不抢焦点', async () => {
+        const errors = ref<Record<string, string>>({})
+        useFocusFirstInvalid(errors)
+
+        errors.value = { captcha: '' }
+        await nextTick()
+        await nextTick()
+
+        expect(focusFirstInvalidField).not.toHaveBeenCalled()
+    })
+
+    it('已有错误时新增空串不重复抢焦点', async () => {
+        const errors = ref<Record<string, string>>({})
+        useFocusFirstInvalid(errors)
+
+        errors.value = { email: '请输入邮箱' }
+        await nextTick()
+        await nextTick()
+        focusFirstInvalidField.mockClear()
+
+        errors.value = { email: '请输入邮箱', captcha: '' }
+        await nextTick()
+        await nextTick()
+
+        expect(focusFirstInvalidField).not.toHaveBeenCalled()
+    })
+
+    it('清空后再次出现错误会重新聚焦', async () => {
         const errors = ref<Record<string, string>>({})
         useFocusFirstInvalid(errors)
 
         errors.value = {}
         await nextTick()
+        errors.value = { email: '请输入邮箱' }
+        await nextTick()
         await nextTick()
 
-        expect(focusFirstInvalidField).not.toHaveBeenCalled()
+        expect(focusFirstInvalidField).toHaveBeenCalledTimes(1)
     })
 })

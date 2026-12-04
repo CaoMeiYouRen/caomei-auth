@@ -67,6 +67,7 @@
                             id="email"
                             v-model="email"
                             type="email"
+                            inputmode="email"
                             autocomplete="email"
                             :label="t('auth.register.labelEmail')"
                             :placeholder="t('auth.register.placeholderEmail')"
@@ -148,6 +149,8 @@
                         <BaseInputV2
                             id="phoneCode"
                             v-model="phoneCode"
+                            autocomplete="one-time-code"
+                            inputmode="numeric"
                             :label="t('auth.register.labelSmsCode')"
                             :placeholder="t('auth.register.placeholderSmsCode')"
                             :error="errors.phoneCode"
@@ -306,6 +309,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
 
         .auth-logo img {
@@ -324,6 +328,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }

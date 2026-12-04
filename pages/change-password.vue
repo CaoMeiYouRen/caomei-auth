@@ -160,6 +160,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
 
         .auth-logo img {
@@ -178,6 +179,7 @@ const {
 
     @media (width >= 768px) {
         width: 50%;
+        min-height: 100vh;
         min-height: 100dvh;
     }
 }
@@ -233,6 +235,16 @@ const {
 
     &:hover {
         text-decoration: underline;
+    }
+}
+
+@include auth-page-dark-theme;
+
+@include dark-mode {
+    .info-note {
+        color: #{$dark-secondary-light} !important;
+        background: rgb(230 57 70 / 0.12) !important;
+        border-left-color: #{$primary-light} !important;
     }
 }
 </style>
