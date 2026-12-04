@@ -362,7 +362,7 @@ const toggleSidebar = () => {
     .app-name {
         margin: 0;
         overflow: hidden;
-        color: $primary;
+        color: $primary-text;
         font-weight: 700;
         font-size: 1.2rem;
         white-space: nowrap;
@@ -381,7 +381,7 @@ const toggleSidebar = () => {
         transition: all 0.2s ease;
 
         &:hover {
-            color: $primary;
+            color: $primary-text;
             background: var(--admin-primary-soft);
         }
 
@@ -433,12 +433,12 @@ const toggleSidebar = () => {
     transition: all 0.2s ease;
 
     &:hover {
-        color: $primary;
+        color: $primary-dark;
         background: var(--admin-primary-soft);
     }
 
     &.active {
-        color: $primary;
+        color: $primary-dark;
         font-weight: 600;
         background: var(--admin-primary-soft-strong);
 

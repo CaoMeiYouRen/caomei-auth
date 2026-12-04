@@ -570,7 +570,7 @@ const handleUnbanUser = async () => {
     }
 
     &__section-title {
-        color: $primary;
+        color: $primary-text;
         margin: 0;
         font-size: 1.2rem;
     }

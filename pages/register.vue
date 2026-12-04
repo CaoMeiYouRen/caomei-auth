@@ -358,7 +358,7 @@ const {
 }
 
 .toggle-link {
-    color: $primary;
+    color: $primary-text;
     font-weight: 500;
     text-decoration: none;
 
@@ -392,7 +392,7 @@ const {
 }
 
 .agreement-link {
-    color: $primary;
+    color: $primary-text;
     font-weight: 500;
     text-decoration: none;
 

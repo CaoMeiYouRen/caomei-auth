@@ -80,7 +80,7 @@
     }
 
     .toggle-link {
-        color: $primary;
+        color: $primary-text;
         font-weight: 500;
         text-decoration: none;
 
@@ -122,7 +122,7 @@
     }
 
     .agreement-link {
-        color: $primary;
+        color: $primary-text;
         font-weight: 500;
         text-decoration: none;
 
@@ -168,6 +168,10 @@
 
         .toggle-login {
             color: #{$dark-secondary-light} !important;
+        }
+
+        .toggle-link {
+            color: #{$primary-light} !important;
         }
     }
 }
@@ -364,12 +368,12 @@
             color: #{$dark-secondary} !important;
 
             &:hover {
-                color: #{$primary} !important;
+                color: #{$primary-light} !important;
                 background: #{$primary-950} !important;
             }
 
             &.active {
-                color: #{$primary} !important;
+                color: #{$primary-light} !important;
                 background: #{$primary-900} !important;
             }
         }

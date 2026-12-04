@@ -148,7 +148,7 @@ const finalDocUrl = computed(() => {
 }
 
 .external-link {
-    color: $primary;
+    color: $primary-text;
     font-weight: 500;
     text-decoration: none;
 

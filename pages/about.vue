@@ -97,7 +97,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 
 .auth-title {
     margin-bottom: 1.2rem;
-    color: $primary;
+    color: $primary-text;
     font-weight: 700;
     font-size: 2rem;
     letter-spacing: 1px;
@@ -118,7 +118,7 @@ usePageMeta('static.about.title', 'static.about.intro')
     font-weight: 500;
     font-size: 0.95rem;
     text-decoration: none;
-    background-color: $primary;
+    background-color: $primary-text;
     border-radius: 8px;
     transition: all 0.3s ease;
 
@@ -166,7 +166,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 
     a {
         margin-left: 0.3rem;
-        color: $primary;
+        color: $primary-text;
         text-decoration: none;
 
         &:hover {
@@ -182,7 +182,7 @@ usePageMeta('static.about.title', 'static.about.intro')
 
     a {
         margin-left: 0.3rem;
-        color: $primary;
+        color: $primary-text;
         text-decoration: none;
 
         &:hover {

@@ -1,6 +1,9 @@
 // 主题色变量，供全局 SCSS 使用
 // 主色调
 $primary: #e63946;
+
+// 文字承载面（正文链接 / 主按钮背景）：白字与浅底均 ≥ 4.5:1
+$primary-text: #d12f3a;
 $primary-light: #ff6b6b;
 $primary-dark: #a52834;
 $primary-50: #ffe5e9;
@@ -17,7 +20,7 @@ $primary-950: #3a0c12;
 
 // 辅助色
 $secondary: #2d3748;
-$secondary-light: #718096;
+$secondary-light: #64748b;
 $secondary-bg: #e2e8f0;
 
 // 蓝色主题（用于数据展示）
@@ -104,6 +107,7 @@ html.dark {
 
     // 主题色
     --color-primary: #{$primary};
+    --color-primary-text: #{$primary-text};
     --color-secondary: #{$secondary};
     --color-secondary-light: #{$secondary-light};
 
@@ -129,6 +133,9 @@ html.dark {
     // 文字颜色
     --text-primary: #{$secondary};
     --text-secondary: #{$secondary-light};
+    --text-muted: #{$secondary-light};
+
+    // 原生控件配色
 }
 
 // 深色主题支持
@@ -143,6 +150,7 @@ html.dark {
     // 文字颜色
     --text-primary: #{$dark-secondary};
     --text-secondary: #{$dark-secondary-light};
+    --text-muted: #{$dark-secondary-light};
 
     // 边框颜色
     --border-color: #{$dark-border-color};
@@ -151,6 +159,7 @@ html.dark {
     // 辅助色
     --color-secondary: #{$dark-secondary};
     --color-secondary-light: #{$dark-secondary-light};
+    --color-primary-text: #{$primary-light};
 }
 
 html.dark {

@@ -155,13 +155,13 @@ const emit = defineEmits<{
 }
 
 .verified {
-    color: $primary;
+    color: $primary-text;
     margin-left: 0.5em;
     font-size: 0.98em;
 }
 
 .unverified {
-    color: $primary;
+    color: $primary-text;
     margin-left: 0.5em;
     font-size: 0.98em;
 }

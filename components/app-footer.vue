@@ -193,7 +193,7 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
             transition: color 0.2s;
 
             &:hover {
-                color: $primary;
+                color: $primary-text;
             }
 
             i {
@@ -224,7 +224,7 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
                 text-decoration: none;
 
                 &:hover {
-                    color: $primary;
+                    color: $primary-text;
                     text-decoration: underline;
                 }
             }

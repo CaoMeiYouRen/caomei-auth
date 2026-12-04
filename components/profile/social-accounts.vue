@@ -105,7 +105,7 @@ const getProviderColor = (provider: string) => {
     flex-wrap: wrap;
 
     .linked {
-        background: $primary;
+        background: $primary-text;
         color: #fff;
     }
 

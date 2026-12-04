@@ -240,7 +240,7 @@ const {
     .sso-title {
         font-size: 2.5rem;
         font-weight: 700;
-        color: $primary;
+        color: $primary-text;
         margin: 0 0 1rem;
     }
 
@@ -265,7 +265,7 @@ const {
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
 
     h3 {
-        color: $primary;
+        color: $primary-text;
         margin: 0 0 1rem;
         font-size: 1.25rem;
         font-weight: 600;
@@ -301,7 +301,7 @@ const {
     margin-bottom: 2rem;
 
     h3 {
-        color: $primary;
+        color: $primary-text;
         margin: 0 0 1.5rem;
         font-size: 1.25rem;
         font-weight: 600;
@@ -377,7 +377,7 @@ const {
     }
 
     .login-link {
-        color: $primary;
+        color: $primary-text;
         text-decoration: none;
         font-weight: 500;
 

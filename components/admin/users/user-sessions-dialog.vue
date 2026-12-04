@@ -372,7 +372,7 @@ const revokeAllUserSessions = async () => {
 
     &__title {
         margin: 0;
-        color: $primary;
+        color: $primary-text;
         font-size: 1rem;
     }
 
@@ -421,7 +421,7 @@ const revokeAllUserSessions = async () => {
     }
 
     &__logs-link {
-        color: $primary;
+        color: $primary-text;
         text-decoration: underline;
     }
 
