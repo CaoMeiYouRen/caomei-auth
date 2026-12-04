@@ -226,7 +226,7 @@ const legalKeypath = computed(() => {
 
     .loading-icon {
         margin-bottom: 1rem;
-        color: var(--color-primary);
+        color: var(--color-primary-text);
         font-size: 3rem;
     }
 
@@ -306,7 +306,7 @@ const legalKeypath = computed(() => {
                 }
 
                 a {
-                    color: var(--color-primary);
+                    color: var(--color-primary-text);
                     text-decoration: none;
 
                     &:hover {
@@ -351,7 +351,7 @@ const legalKeypath = computed(() => {
                     color: var(--admin-muted);
 
                     i {
-                        color: var(--color-primary);
+                        color: var(--color-primary-text);
                     }
                 }
             }
@@ -385,7 +385,7 @@ const legalKeypath = computed(() => {
             text-align: center;
 
             .legal-link {
-                color: var(--color-primary);
+                color: var(--color-primary-text);
                 font-weight: 500;
                 text-decoration: none;
 
@@ -467,6 +467,21 @@ const legalKeypath = computed(() => {
                     width: 100%;
                 }
             }
+        }
+    }
+}
+
+@include dark-mode {
+    .oauth-consent {
+        .trusted-client-badge {
+            color: #4ade80;
+            background: rgb(22 101 52 / 0.18);
+            border-color: rgb(22 101 52 / 0.45);
+        }
+
+        .legal-info {
+            background: rgb(30 64 175 / 0.18);
+            border-color: rgb(37 99 235 / 0.45);
         }
     }
 }

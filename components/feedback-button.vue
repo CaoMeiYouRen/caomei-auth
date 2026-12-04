@@ -57,7 +57,7 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #e63946;
+    background: $primary-text;
     color: white;
     border: none;
     border-radius: 50px;
@@ -69,7 +69,7 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
     font-weight: 500;
 
     &:hover {
-        background: #d12f3a;
+        background: $primary-dark;
         color: white;
         text-decoration: none;
         transform: translateY(-2px);
@@ -77,7 +77,7 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
     }
 
     &:focus {
-        outline: 2px solid #e63946;
+        outline: 2px solid $primary-text;
         outline-offset: 2px;
     }
 
@@ -118,16 +118,29 @@ const feedbackUrl = computed(() => config.public.feedbackUrl)
 .feedback-button-container.inline {
     .feedback-button {
         background: transparent;
-        color: #6b7280;
+        color: $secondary-light;
         box-shadow: none;
         border-radius: 8px;
         padding: 0.75rem 1.5rem;
 
         &:hover {
-            background: #f3f4f6;
-            color: #e63946;
+            background: $background;
+            color: $primary-text;
             transform: none;
             box-shadow: none;
+        }
+    }
+}
+
+@include dark-mode {
+    .feedback-button-container.inline {
+        .feedback-button {
+            color: #{$dark-secondary-light};
+
+            &:hover {
+                background: #{$dark-background-light};
+                color: #{$primary-light};
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ export interface SocialProvider {
     oauth2?: boolean
     icon?: string
     color?: string
+    darkColor?: string
     anonymous?: boolean
     label?: string
     tooltip?: string

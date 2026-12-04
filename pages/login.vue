@@ -222,7 +222,7 @@
                             <CaomeiButton
                                 wrap
                                 class="social-btn"
-                                :style="{'--social-color': provider.color}"
+                                :style="{'--social-color': provider.color, '--social-color-dark': provider.darkColor || provider.color}"
                                 variant="secondary"
                                 @click="loginWithSocial(provider)"
                             >
@@ -321,15 +321,23 @@ const {
     margin-bottom: 1em;
 }
 
-// 社交按钮品牌色：按 CSS 变量切换，避免 SSR 依赖系统主题
+// 社交按钮：品牌色只用于图标，文字使用中性前景色以满足 4.5:1 对比度
 .social-login .social-btn {
-    color: var(--social-color);
+    color: $secondary;
+
+    :deep(.caomei-button__icon) {
+        color: var(--social-color);
+    }
 }
 
 @include dark-mode {
-    /* 暗色下沿用中性前景色（与既有基线一致），避免深色品牌色在深底上不可读 */
+    /* 暗色下文字沿用中性前景色；品牌图标使用暗色变体，避免 GitHub 等深色品牌在深底上不可见 */
     .social-login .social-btn {
         color: #{$dark-secondary};
+
+        :deep(.caomei-button__icon) {
+            color: var(--social-color-dark, var(--social-color));
+        }
     }
 }
 

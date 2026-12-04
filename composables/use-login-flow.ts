@@ -81,6 +81,7 @@ export function useLoginFlow() {
     const socialProviders = computed<SocialProvider[]>(() => providersData?.value?.providers?.map((provider: any) => ({
         ...provider,
         color: getSocialColor(provider.provider, 'light'),
+        darkColor: getSocialColor(provider.provider, 'dark'),
     })) || [])
 
     // URL Params

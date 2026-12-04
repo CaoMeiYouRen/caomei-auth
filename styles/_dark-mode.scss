@@ -448,6 +448,12 @@
             color: #{$dark-secondary-light} !important;
         }
 
+        .sso-title,
+        .sso-method h3,
+        .available-providers h3 {
+            color: #{$primary-light} !important;
+        }
+
         .sso-method .form-group label {
             color: #{$dark-secondary} !important;
         }
