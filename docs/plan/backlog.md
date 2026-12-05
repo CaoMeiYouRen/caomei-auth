@@ -7,12 +7,13 @@
 
 ## 0. 优先级评分视图（当前期）
 
-> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核），季度或状态变化时复评。
+> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核；2026-12-05 新登记候选按登记日评分），季度或状态变化时复评。
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 5 major（Node 版本与 `pnpm commit` 适配需重验） |
+| [caomei-ui 1.6.0 升级与基线重采](#32-质量与测试) | 2 | 1 | 延后 | 无功能缺口；唯一硬改造为 Chart kernel 注入，主要成本是视觉基线重采（2026-12-05 评估） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
@@ -105,6 +106,8 @@
 - **SSO 凭据打码值回写会覆盖真实密钥**（重要 3 / 紧急 3 · 修复优先，2026-12-04 阶段 28 复审发现）：详情 GET 已打码 `clientSecret` / `signingKey`，编辑对话框把 `***` 当真实值回填，保存时经 `PUT /api/admin/sso/providers/{id}` 覆盖实体，之后 SSO 登录会失败。修复方向：PUT 侧把打码值视为「未修改」并跳过赋值，或前端不回填密钥只显示「已配置」。属既有缺陷，未在本阶段扩大范围。
 
 ### 3.2 质量与测试
+
+- **caomei-ui 1.6.0 升级与视觉基线重采**（重要 2 / 紧急 1 · 延后，2026-12-05 评估）：1.6.0 新增 11 个组件、17 语与可选 peer 内核注入。唯一硬改造是 `CaomeiChart`：内核对 `vue-echarts` 的加载改为运行期说明符（`@vite-ignore`），浏览器打包场景必须传入 `kernel={ VChart }` 并引入 `vue-echarts/style.css`，否则趋势图显示「内核不可用」占位（CI `admin-trend-chart` 视觉用例可捕获）。其余消费方可见变化：Button 单行行高 1.25（可删除 `components/profile/social-accounts.vue` 的 `line-height: 1.25` workaround）、8 处必需面边框对比度提升、DatePicker / 时间字段外观与 DataTable 命中区调整；项目未使用 clearable 密码框、Combobox、Stepper，无影响。兼容性：vue 3.5.46 / echarts 6.1.0 / vue-echarts 8.3.2 / @nuxt/kit 4.7.1 均满足 peer，exports 仅新增 7 个 locale 子路径，运行时新增 `@formkit/drag-and-drop`（无安装脚本）并升级 reka-ui 2.11.0→2.12.0。约束：1.6.0 于 2026-12-05 18:27（Asia/Shanghai）发布 GitHub Release、18:30 进入 npm registry，pnpm 默认 `minimumReleaseAge=1440` 需满 24 小时（早于 2026-12-06 18:30 会报 `ERR_PNPM_NO_MATCHING_VERSION`），或按 1.5.0 先例加入 `minimumReleaseAgeExclude`。建议拆两份提交：实现 + Chart 内核契约测试 → 视觉基线逐项归因后重采；落地时同步关闭阶段 29 S03「`CaomeiButton` 内容行高」。
 
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
