@@ -118,8 +118,8 @@ jobs:
         if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
         # Demo 与主站统一使用阿里云镜像：Jenkins 构建机在国内，Docker Hub 拉取易超时。
         # Jenkins 只负责接收构建请求，容器是否真正可用由下一步 Verify 校验。
-        # run 47476916433：Cloudflare 已放行（请求到达 Jenkins），但 demo 步骤使用的 JENKINS_DEMO_TOKEN 被 Jenkins 视为 anonymous
-        # （403 Authentication required）；主站步骤的 JENKINS_TOKEN 正常。这里统一改用 JENKINS_TOKEN，并区分 Jenkins / Cloudflare 403。
+        # 主站与 demo 是两个独立 Jenkins：主站使用 JENKINS_URL + JENKINS_TOKEN，demo 使用 JENKINS_DEMO_URL + JENKINS_DEMO_TOKEN。
+        # run 47476916433：Cloudflare 已放行（请求到达 Jenkins），403 是 demo Jenkins 的 Authentication required；需区分 Jenkins / Cloudflare 403。
         # 只在「Jenkins 确定未受理」时重试（CF 挑战、502/503/504）；Jenkins 认证 403、超时与 401 直接失败，避免重复排队构建。
         # 成功判据取 Jenkins 受理语义：201/302/303 + Location 指向 queue item 或任务页，重定向到登录页不算成功。
         run: |
@@ -130,7 +130,7 @@ jobs:
             : > /tmp/jenkins-demo-body.txt
             : > /tmp/jenkins-demo-headers.txt
             code=$(curl -sS -m 30 -o /tmp/jenkins-demo-body.txt -D /tmp/jenkins-demo-headers.txt \
-              -w '%{http_code}' --user "${{ secrets.JENKINS_TOKEN }}" "$url" || true)
+              -w '%{http_code}' --user "${{ secrets.JENKINS_DEMO_TOKEN }}" "$url" || true)
             case "$code" in '' | *[!0-9]*) code=000 ;; esac
             location=$(grep -i '^location:' /tmp/jenkins-demo-headers.txt 2>/dev/null | tail -1 | tr -d '\r' | cut -d' ' -f2- || true)
             if { [ "$code" = 201 ] || [ "$code" = 302 ] || [ "$code" = 303 ]; } && [ -n "$location" ] \
@@ -140,7 +140,7 @@ jobs:
             fi
             retryable=0
             jenkins_auth=0
-            if grep -qiE 'Authentication required|x-you-are-authenticated-as:[[:space:]]*anonymous|Jenkins-Crumb' \
+            if [ "$code" = 401 ] || grep -qiE 'Authentication required|x-you-are-authenticated-as:[[:space:]]*anonymous|Jenkins-Crumb' \
               /tmp/jenkins-demo-body.txt /tmp/jenkins-demo-headers.txt 2>/dev/null; then
               jenkins_auth=1
             fi
@@ -169,7 +169,7 @@ jobs:
           grep -iE '^(content-type|server|x-you-are-authenticated-as|x-required-permission|cf-mitigated):' \
             /tmp/jenkins-demo-headers.txt 2>/dev/null | sed 's/^/  /' || true
           if [ "$jenkins_auth" = 1 ]; then
-            echo "::error::Jenkins 返回 403（Authentication required，已到达 Jenkins，不是 Cloudflare）：请检查 JENKINS_TOKEN / JENKINS_DEMO_JOB_TOKEN 与 demo job 的 Build 权限"
+            echo "::error::Jenkins 返回 401/403（认证失败，已到达 Jenkins，不是 Cloudflare）：请检查 JENKINS_DEMO_TOKEN / JENKINS_DEMO_JOB_TOKEN 与 demo job 的 Build 权限"
           elif [ "$retryable" = 1 ]; then
             echo "::error::Cloudflare 层拦截了 CI 请求（人机校验或边缘错误，Jenkins 未受理），需在 Cloudflare 为 Jenkins 构建接口放行 GitHub Actions 出口"
           else
