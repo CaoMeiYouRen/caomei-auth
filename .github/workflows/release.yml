@@ -29,6 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6
       - name: Setup Node.js environment
@@ -49,6 +50,13 @@ jobs:
             --scope=release \
             --report=security-alert-report.md \
             --json=security-alert-report.json
+      # 审计证据（阶段一：审计缺口不阻断；策略/证据结构错误仍阻断）：下一阶段改为 pnpm audit:release --strict
+      - name: Release audit evidence
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          node scripts/quality/check-audit-cadence.mjs --release | tee artifacts/audit-evidence.md
+          cat artifacts/audit-evidence.md >> "${GITHUB_STEP_SUMMARY}"
       - run: pnpm i --frozen-lockfile
       - run: pnpm run lint
       - run: pnpm run lint:css

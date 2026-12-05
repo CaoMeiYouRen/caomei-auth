@@ -44,6 +44,7 @@
 2.  若需要吸收外部方案，必须按本项目规范重写为内部定义，而不是直接复制成长期镜像。
 3.  首批允许引用的外部 skills 及其来源、同步地址、更新频率、失效处理与转内部化门槛，以 [外部 Skills 准入清单](./external-skills-intake.md) 与 `.github/external-skills-registry.json` 为准。
 4.  **先验来源核验（投毒面防御）**: 引入任何外部 skill / agent / MCP / 模板前，必须核对来源仓库 URL 与维护组织是否为可信主体，禁止仅凭"内容看起来有用"直接采纳。来源不明的资产必须登记到准入清单并完成来源核验后才能引用。
+5.  **全局 canonical 技能去重**: `security-guardian` / `ui-validator` 只在上游维护，项目不在 `.github/skills/` vendor 同名副本；项目差异写入 `.ai/overrides/skills/<name>.md`。全局副本缺失时运行 `pnpm setup:ai:check-global` 按提示安装，不以恢复本地副本作为兜底；机检由 `pnpm ai:check` 串联 `scripts/ai/check-global-skill-vendoring.mjs`（`vendored-global-skill` / `missing-skill-override`）。
 
 ## 3. 目录与命名规范
 

@@ -64,5 +64,27 @@
         "failurePolicy": "若外部 skill 建议与本项目既有依赖审计、冻结安装或 workspace 约束不一致，则以项目脚本与安全规范为准。",
         "internalizationThreshold": "当依赖治理、workspace 约束与发版前校验出现稳定复用需求时，沉淀到内部治理能力。",
         "adoptedFor": "pnpm workspace、frozen lockfile、依赖管理与 lockfile 治理"
+    },
+    {
+        "id": "security-guardian",
+        "displayName": "security-guardian",
+        "sourceType": "user-profile-skill",
+        "sourcePath": "%USERPROFILE%/.copilot/skills/security-guardian/SKILL.md",
+        "syncAddress": "%USERPROFILE%/.copilot/skills/security-guardian/",
+        "updateCadence": "跟随上游 CaoMeiYouRen/cmyr-skills-agents；每次同步或每月复核，基线 commit 8821168",
+        "failurePolicy": "全局副本缺失或漂移时，先读项目 override 与 docs/standards/security.md；不得临时恢复本地 vendor 副本，按 setup:ai:check-global 提示安装。",
+        "internalizationThreshold": "仅当项目差异无法用 override 表达，或上游长期不维护时，才重新评估内部化。",
+        "adoptedFor": "认证、会话、权限、2FA、OAuth / SSO 安全审计与修复复验"
+    },
+    {
+        "id": "ui-validator",
+        "displayName": "ui-validator",
+        "sourceType": "user-profile-skill",
+        "sourcePath": "%USERPROFILE%/.copilot/skills/ui-validator/SKILL.md",
+        "syncAddress": "%USERPROFILE%/.copilot/skills/ui-validator/",
+        "updateCadence": "跟随上游 CaoMeiYouRen/cmyr-skills-agents；每次同步或每月复核，基线 commit 8821168",
+        "failurePolicy": "全局副本缺失或漂移时，先读项目 override 与 docs/design/ui-ux.md；不得临时恢复本地 vendor 副本，按 setup:ai:check-global 提示安装。",
+        "internalizationThreshold": "仅当项目差异无法用 override 表达，或上游长期不维护时，才重新评估内部化。",
+        "adoptedFor": "UI 设计质量审查、浏览器证据与视觉闭环"
     }
 ]

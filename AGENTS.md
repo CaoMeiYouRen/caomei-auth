@@ -119,6 +119,7 @@ AI 代理在遇到以下情况时，**必须优先使用搜索工具获取一手
 -   `.claude/agents/` 与 `.claude/skills/` 是 Claude 发现入口的兼容镜像，`.opencode/agents/` 与 `.opencode/skills/` 是 OpenCode 发现入口的兼容镜像，`.agents/agents/` 与 `.agents/skills/` 是通用 Agent 入口的兼容镜像；所有平台镜像必须与 `.github/` 保持同名、同库存、同职责边界（本地以链接形式指向主定义，由 `scripts/setup-ai.mjs` 维护），不得独立发明另一套角色体系。
 -   Agent 文件应优先引用既有 skills 与项目规范文档，只保留角色定位、输入输出、交接点和禁区；PDTFC 全流程、质量门禁及专项规则应沉淀在 `AGENTS.md`、专项 skills 与规范文档中，不在多个 agent 文件里重复抄写。
 -   任何 agent / skill 库存变更，都应同步更新 `AGENTS.md`、平台适配入口文档，以及受影响的 `.github/` / `.claude/` / `.opencode/` / `.agents/` 镜像文件，避免角色名、路径和 fallback 约定漂移。
+-   `security-guardian` / `ui-validator` 使用上游全局 canonical 技能；项目不在 `.github/skills/` vendor 同名副本，只保留 `.ai/overrides/skills/<name>.md` 的项目差异。全局缺失时运行 `pnpm setup:ai:check-global` 按提示安装，不以恢复本地副本作为兜底。
 
 ## 7. 安全与行为红线
 
@@ -159,6 +160,37 @@ AI 代理在遇到以下情况时，**必须优先使用搜索工具获取一手
 -   **PR**：依赖类 PR 走 Mergify 自动合并（CI 为门禁），未通过自动合并的按常规流程处理；任何 PR 都必须审查，只有可信来源可合并，可信 PR 仅允许为合并做简单修正。
 -   **推送**：默认不推送；授权情形、目标分支与前置验证以 [Git 规范 §8](./docs/standards/git.md#8-推送策略) 为准，其余情况需用户明确指示。
 -   完整条款以 [Git 规范 §5–§10](./docs/standards/git.md#5-可信提交者与来源校验) 为唯一事实源。
+
+### 7.6 审计策略
+
+审计等级、周期、触发与发版门禁以上游 [audit-cadence](https://github.com/CaoMeiYouRen/cmyr-skills-agents/blob/master/standards/audit-cadence.md) 为政策源；项目只声明参数、证据路径与调度入口，不重抄政策正文。项目参数以下表为唯一事实源，`scripts/quality/check-audit-cadence.mjs` 机检字段、证据文件与逾期状态。
+
+| 项 | 值 |
+| :--- | :--- |
+| tier | `important` |
+| externalExposure | `public-web` |
+| securityCadence | `weekly` |
+| uiCadence | `weekly + release` |
+| lastAudit | `2026-12-04` |
+| lastSecurityAudit | `2026-12-02` |
+| lastSecurityAuditStatus | `open` |
+| lastSecurityAuditEvidence | `docs/design/governance/2026-12-02-phase25-security-retrospective.md` |
+| lastUiAudit | `2026-12-04` |
+| lastUiAuditStatus | `verified` |
+| lastUiAuditEvidence | `docs/design/governance/2026-12-04-ui-design-audit.md` |
+| nextAudit | `2026-12-09` |
+| confirmedBy | `CaoMeiYouRen` |
+| confirmedAt | `2026-12-05` |
+| evidencePath | `docs/design/governance/` |
+
+> `lastAudit` 是 `lastSecurityAudit` / `lastUiAudit` 的派生快照（取较晚者）；机检要求两者一致。
+
+-   **安全触发**：登录 / 会话 / 权限 / 角色 / 2FA / OAuth / SSO / 输入校验 / 数据写入 / 密钥 / 日志脱敏 / 外部请求 / 安全配置改动；Dependabot、Code Scanning 或安全公告；外部访问面变化；安全修复落地。
+-   **UI 触发**：页面 / 组件 / 布局 / 表单 / 弹窗 / 表格 / 导航新建或修改；排版 / 间距 / 响应式 / 暗色 / i18n / 动效 / 组件语义变化；设计 token、组件库、主题、字体、图标体系变化；每次发版。
+-   **节奏**：每周为轻量巡检 + 本周变更定向审计；每月至少一次 `deep`；发版前按改动面至少 `standard`，涉及布局 / 排版 / i18n / 主题时 `deep`。纯视觉回归只证明“没漂移”，不算 UI 审计。
+-   **发版门禁分阶段**：当前 `release.yml` 生成审计证据报告（`pnpm audit:release`；审计缺口非阻断，但策略 / 证据结构错误或变更采集失败仍阻断）；下一阶段切换为 `--strict` 硬阻断。blocker 必须修复并 `verified`，warning 登记后可放行，blocker 不得 `deferred`。
+-   **证据与闭环**：审计摘要提交到 `docs/design/governance/`，原始截图 / 大 JSON 放 gitignored `artifacts/`；findings 状态为 `open` / `fixed` / `verified` / `deferred`；审计摘要与 `todo.md` / `backlog.md` 同步，未同步视为未闭环。`lastSecurityAuditStatus` / `lastUiAuditStatus` 为 `verified` / `closed` 才视为可发布；`open` 不得按无遗留处理。2026-12-02 整改复盘已闭环，但全量安全审计未完成，安全状态保持 `open`，完成认证面 `deep` 后改为 `verified`。状态是人工声明，必须与证据文档和 Review Gate 核验；`nextAudit` 应等于按各自 cadence 从 `lastSecurityAudit` / `lastUiAudit` 推算的最早日期，机检不一致时提示。
+-   **补审优先**：最近一次安全记录是 2026-12-02 的整改复盘，不是全量安全审计；下一次月度 `deep` 优先补认证面安全审计。审计逾期时应尽快补审，不以“本周无变更”替代。
 
 ## 8. 其他要求
 

@@ -117,6 +117,43 @@ jobs:
           gh issue comment "${existing}" --body "安全告警门禁已恢复通过（$(date -u +%Y-%m-%dT%H:%M:%SZ)），自动关闭。"
           gh issue close "${existing}"
 
+  # ── 周审计提醒：读取 AGENTS.md 审计策略，生成/更新周审计追踪 Issue ────────────
+  audit-reminder:
+    name: Weekly Audit Reminder
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+
+      - name: Build audit reminder
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          node scripts/quality/check-audit-cadence.mjs --weekly | tee artifacts/audit-reminder.md
+          cat artifacts/audit-reminder.md >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Open or update audit tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          set -euo pipefail
+          title="审计追踪：周审计（安全 / UI）"
+          existing="$(gh issue list --state open --search "审计追踪 in:title" \
+            --json number,title --jq '.[] | select(.title == "'"${title}"'") | .number' | head -n 1)"
+
+          if [ -n "${existing}" ]; then
+            gh issue edit "${existing}" --body-file artifacts/audit-reminder.md
+            echo "已更新审计追踪 Issue #${existing}"
+          else
+            gh issue create --title "${title}" --body-file artifacts/audit-reminder.md
+          fi
+
   # ── 周级回归：与 release.yml 发布前质量门一致，另补静态检查与文档构建 ──────────
   regression:
     name: Release-equivalent Regression
