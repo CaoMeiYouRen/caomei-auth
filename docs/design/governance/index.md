@@ -63,3 +63,4 @@
 -   [阶段 29 范围登记：UI 设计审计修复](./2026-12-05-phase29-registration.md): 4 大条目 / 15 小条目、D138–D152 决策；9 blocker / 18 warning 必修、7 suggest 入 backlog、两次视觉基线重采（2026-12-05 立项）。
 -   [阶段 29 收口记录](./2026-12-05-phase29-closure.md): 交付结论、质量门（1975 单测 / 434 视觉）、R1 Reject → R2 Pass、提交清单与未覆盖边界（2026-12-05）。
 -   [审计节奏与全局技能去重落地记录](./2026-12-05-ai-audit-and-global-skills-adoption.md): `important` + `public-web`、周审计 + 发版证据、全局 `security-guardian` / `ui-validator` 去重与机检入口（2026-12-05）。
+-   [阶段 30 范围登记：组件库 1.6.0 升级与 UI 精致度收口](./2026-12-06-phase30-registration.md): 4 大条目 / 14 小条目、D153–D160 决策；caomei-ui 1.6.0、Chart kernel、S01–S07 与两次视觉基线重采（2026-12-06 立项）。
