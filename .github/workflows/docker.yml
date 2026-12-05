@@ -116,14 +116,14 @@ jobs:
         run: curl -X GET -L --user ${{ secrets.JENKINS_TOKEN }} "${{ secrets.JENKINS_URL }}/buildWithParameters?token=${{ secrets.JENKINS_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
       - name: Deploy Demo to Jenkins
         if: ${{ github.repository == 'CaoMeiYouRen/caomei-auth' }}
-        # Demo 与主站统一使用阿里云镜像：Jenkins 构建机在国内，Docker Hub 拉取易超时。
+        # Demo 使用 Docker Hub：该服务器可访问 Docker Hub；主站仍使用阿里云镜像（Jenkins 构建机在国内）。
         # Jenkins 只负责接收构建请求，容器是否真正可用由下一步 Verify 校验。
         # 主站与 demo 是两个独立 Jenkins：主站使用 JENKINS_URL + JENKINS_TOKEN，demo 使用 JENKINS_DEMO_URL + JENKINS_DEMO_TOKEN。
         # run 47476916433：Cloudflare 已放行（请求到达 Jenkins），403 是 demo Jenkins 的 Authentication required；需区分 Jenkins / Cloudflare 403。
         # 只在「Jenkins 确定未受理」时重试（CF 挑战、502/503/504）；Jenkins 认证 403、超时与 401 直接失败，避免重复排队构建。
         # 成功判据取 Jenkins 受理语义：201/302/303 + Location 指向 queue item 或任务页，重定向到登录页不算成功。
         run: |
-          url="${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=registry.cn-hangzhou.aliyuncs.com/${{ env.REPO }}:${{ env.TAG }}"
+          url="${{ secrets.JENKINS_DEMO_URL }}/buildWithParameters?token=${{ secrets.JENKINS_DEMO_JOB_TOKEN }}&DOCKER_IMAGE=${{ env.REPO }}:${{ env.TAG }}"
           retryable=0
           jenkins_auth=0
           for attempt in 1 2 3; do
