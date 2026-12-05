@@ -40,6 +40,11 @@ overrides:
   postcss: ^8.5.31
   tmp: ^0.2.6
   devalue: ^6.0.3
+  # 2026-12-05：@intlify/core-base / shared 11.4.18（dev，经 @intlify/eslint-plugin-vue-i18n）在 11.4.19 前有 high 告警（Dependabot 414/415）；主依赖已是 11.4.24。
+  "@intlify/core-base@11.4.18": 11.4.24
+  "@intlify/devtools-types@11.4.18": 11.4.24
+  "@intlify/message-compiler@11.4.18": 11.4.24
+  "@intlify/shared@11.4.18": 11.4.24
   # 2026-12-02：GHSA-7cfw-w2rf-f3jc（CVE-2026-141469）首修 5.12.1，下限随之上移。（Dependabot 392）
   fast-xml-parser: ^5.12.1
   nanotar: ^0.3.0
