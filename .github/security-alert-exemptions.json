@@ -227,6 +227,18 @@
             "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
             "expiresAt": "2026-12-31",
             "note": "2026-12-03 新增告警并入同一 tar 批次；与 alert #388 同源（tar 8 不可达），到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
+        },
+        {
+            "source": "dependabot",
+            "alertNumber": 418,
+            "ghsaId": "GHSA-9239-v992-p74f",
+            "package": "tar",
+            "path": "pnpm-lock.yaml",
+            "category": "no-fix",
+            "reason": "CVE-2026-140229：解压时可通过绕过 maxDecompressionRatio 触发无界内存分配（DoS）；修复版本为 tar 8.x（vulnerable < 8.0.0，无 7.x 修复版），唯一入口 @vercel/nft → @mapbox/node-pre-gyp（2.0.3 与 2.0.4-pre.0）仍声明 tar ^7.4.0，无支持 tar 8 的上游版本（tar 8 将 extract 改为 async 并要求经 options.input 传入数据源，node-pre-gyp 以 dataStream.pipe(tar.extract(...)) 调用会抛 TypeError）；项目仅在构建期解包官方 registry 产物，不接受用户可控归档，已升级 tar 至 7.x 最新 7.5.24。",
+            "tracking": "docs/design/governance/2026-12-02-phase25-tar-exemption-review.md",
+            "expiresAt": "2026-12-31",
+            "note": "2026-12-05 新增告警并入同一 tar 批次；与 alert #388 同源（tar 8 不可达），到期或上游支持 tar 8 后必须重新评估并删除本豁免。"
         }
     ]
 }
