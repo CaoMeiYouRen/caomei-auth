@@ -231,6 +231,6 @@
       "node scripts/i18n/audit-hardcoded-text.mjs"
     ]
   },
-  "version": "1.19.0",
+  "version": "1.20.0",
   "packageManager": "pnpm@11.17.0"
 }
