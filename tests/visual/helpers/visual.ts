@@ -21,6 +21,16 @@ export async function applyTheme(page: Page, theme: VisualTheme): Promise<void> 
     }, [THEME_STORAGE_KEY, theme] as const)
 }
 
+/**
+ * 模拟系统配色偏好（阶段 30 S04）。
+ *
+ * 与 `applyTheme` 组合使用，覆盖「显式主题 + 相反系统偏好」交叉：
+ * 应用应始终以显式选择为准，系统 `prefers-color-scheme` 只在 `auto` 下生效。
+ */
+export async function emulateSystemColorScheme(page: Page, scheme: VisualTheme): Promise<void> {
+    await page.emulateMedia({ colorScheme: scheme })
+}
+
 /** 等待页面渲染稳定：网络空闲 + 字体就绪。 */
 export async function waitForVisualStable(page: Page): Promise<void> {
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {

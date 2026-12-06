@@ -11,6 +11,10 @@ $font-size-4xl: 2.5rem;
 $font-size-5xl: 3rem;
 $font-size-6xl: 4rem;
 
+// 全站字体栈：CJK + Latin 混合，减少跨平台字形与行高漂移（阶段 30 S07）
+$font-family-sans: system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Helvetica Neue', arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+
 // 主色调
 $primary: #e63946;
 

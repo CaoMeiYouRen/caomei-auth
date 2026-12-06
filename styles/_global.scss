@@ -16,7 +16,32 @@
  * 统一到 1.6，组件内仍可按自身需要覆盖。
  */
 body {
+    font-family: var(--caomei-font-sans, #{$font-family-sans});
     line-height: 1.6;
+}
+
+/*
+ * 全站字体栈（阶段 30 S07）：CJK + Latin 混合，覆盖 macOS / Windows / Linux 常见系统中文字体，
+ * 减少跨平台字形与行高漂移；`--caomei-font-sans` 同步给组件库，保证表单 / 表格同栈。
+ */
+:root {
+    --caomei-font-sans: #{$font-family-sans};
+}
+
+/*
+ * 弹窗 / 抽屉内容容器限制滚动链（阶段 30 S06）：内容滚到底不带动页面背景。
+ */
+.caomei-dialog__body,
+.caomei-drawer__body {
+    overscroll-behavior: contain;
+}
+
+/*
+ * 数据表数字列等宽（阶段 30 S05）：避免比例数字在列内左右跳动；右对齐由列定义控制。
+ */
+.caomei-data-table__td,
+.caomei-data-table__th {
+    font-variant-numeric: tabular-nums;
 }
 
 /* 尊重系统减少动效设置：关闭非必要过渡与动画 */
