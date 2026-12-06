@@ -221,6 +221,7 @@ const publicSecurityBeianNumber = computed(() => config.publicSecurityBeianNumbe
 
         .app-footer__bottom-links {
             display: flex;
+            flex-wrap: wrap;
             gap: 1.2rem;
             margin-top: 0.2rem;
 
