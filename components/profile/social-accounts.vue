@@ -92,13 +92,6 @@ const getProviderColor = (provider: string) => {
 }
 
 .social-list {
-    /* caomei-ui 按钮内容默认 line-height: 1 且 overflow: hidden，16px 字号下字形盒约 19px，
-     * 「绑定 Google / Apple」这类含 g / p 的文案会被裁掉上下 1–2px；此处放宽本区块的行高。
-     * 全局按钮同一问题登记在 backlog，避免一次改动波及全部视觉基线。 */
-    :deep(.caomei-button__content) {
-        line-height: 1.25;
-    }
-
     margin-top: 1rem;
     display: flex;
     gap: 0.5rem;
