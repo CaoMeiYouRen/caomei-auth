@@ -5,7 +5,7 @@
             "privacyName": "Privacy policy"
         },
         "consent": {
-            "loading": "Verifying application details...",
+            "loading": "Verifying application details…",
             "invalidTitle": "Invalid authorization request",
             "invalidDescription": "This authorization request cannot be processed. Check the link or contact the application provider.",
             "backHome": "Back to home",
@@ -28,13 +28,13 @@
             "legalPrivacy": "Before authorizing, review the application's {privacy} to understand your rights and obligations.",
             "deny": "Deny",
             "allow": "Authorize",
-            "processing": "Processing..."
+            "processing": "Processing…"
         },
         "clients": {
             "title": "Authorized apps",
             "description": "Manage the third-party applications you have authorized to access your account",
             "backProfile": "Back to profile",
-            "loading": "Loading authorized apps...",
+            "loading": "Loading authorized apps…",
             "visitWebsite": "Visit website",
             "grantedAt": "Authorized at:",
             "permissions": "Permissions:",

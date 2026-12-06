@@ -5,7 +5,7 @@
             "privacyName": "隱私權政策"
         },
         "consent": {
-            "loading": "正在驗證應用資訊...",
+            "loading": "正在驗證應用資訊…",
             "invalidTitle": "授權請求無效",
             "invalidDescription": "無法處理此授權請求，請檢查連結是否正確或聯絡應用提供方。",
             "backHome": "返回首頁",
@@ -28,13 +28,13 @@
             "legalPrivacy": "在授權前，建議您仔細閱讀該應用的{privacy}，瞭解您的權利和義務。",
             "deny": "拒絕",
             "allow": "授權",
-            "processing": "處理中..."
+            "processing": "處理中…"
         },
         "clients": {
             "title": "已授權應用",
             "description": "管理您授權存取帳號的第三方應用",
             "backProfile": "返回個人中心",
-            "loading": "正在載入授權應用...",
+            "loading": "正在載入授權應用…",
             "visitWebsite": "造訪官網",
             "grantedAt": "授權時間：",
             "permissions": "應用權限：",

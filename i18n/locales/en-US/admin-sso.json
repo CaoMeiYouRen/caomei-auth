@@ -7,7 +7,7 @@
                 "noticeText": "The current SSO implementation is based on the Better Auth SSO plugin and supports standard OIDC/OAuth2 and SAML 2.0.",
                 "noticeText2": "Make sure the provider is configured with the correct callback URL and scopes.",
                 "create": "Create provider",
-                "searchPlaceholder": "Search by provider name, domain or provider ID...",
+                "searchPlaceholder": "Search by provider name, domain or provider ID…",
                 "searchLabel": "Search providers",
                 "typeFilter": "Filter by type",
                 "statusFilter": "Filter by status",

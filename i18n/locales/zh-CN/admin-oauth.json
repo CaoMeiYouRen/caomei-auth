@@ -84,7 +84,7 @@
             },
             "secret": {
                 "title": "应用创建成功",
-                "created": "应用 \"{name}\" 已成功创建！",
+                "created": "应用“{name}”已成功创建！",
                 "copyClientId": "复制 Client ID",
                 "copyClientSecret": "复制 Client Secret",
                 "warning": "请务必保存这些凭据，关闭此对话框后将无法再次查看 Client Secret。",
@@ -134,7 +134,7 @@
                 "deleteFailedTitle": "删除失败",
                 "deleteFailed": "删除失败",
                 "confirmDeleteTitle": "确认删除",
-                "confirmDelete": "确定要删除应用 \"{name}\" 吗？此操作无法撤销。",
+                "confirmDelete": "确定要删除应用“{name}”吗？此操作无法撤销。",
                 "deleteLabel": "删除"
             }
         }

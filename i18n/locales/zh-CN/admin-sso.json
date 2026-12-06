@@ -7,7 +7,7 @@
                 "noticeText": "当前 SSO 实现基于 Better Auth SSO 插件，支持标准 OIDC/OAuth2 和 SAML 2.0 协议。",
                 "noticeText2": "请确保提供商端配置正确的回调 URL 和授权范围。",
                 "create": "创建提供商",
-                "searchPlaceholder": "搜索提供商名称、域名或 Provider ID...",
+                "searchPlaceholder": "搜索提供商名称、域名或 Provider ID…",
                 "searchLabel": "搜索提供商",
                 "typeFilter": "筛选类型",
                 "statusFilter": "筛选状态",
@@ -37,7 +37,7 @@
                     "daysAgo": "{count}天前"
                 },
                 "confirmDeleteTitle": "确认删除",
-                "confirmDelete": "确定要删除 SSO 提供商 \"{name}\" 吗？此操作不可撤销。",
+                "confirmDelete": "确定要删除 SSO 提供商“{name}”吗？此操作不可撤销。",
                 "deleteLabel": "删除",
                 "seoKeywords": "SSO,单点登录,OIDC,SAML,身份验证,提供商管理"
             },

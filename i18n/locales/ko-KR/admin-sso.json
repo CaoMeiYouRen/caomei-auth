@@ -7,7 +7,7 @@
                 "noticeText": "현재 SSO 구현은 Better Auth SSO 플러그인 기반이며 표준 OIDC/OAuth2와 SAML 2.0 프로토콜을 지원합니다.",
                 "noticeText2": "공급자 측에 올바른 콜백 URL과 권한 범위가 설정되어 있는지 확인해 주세요.",
                 "create": "공급자 생성",
-                "searchPlaceholder": "공급자 이름, 도메인 또는 Provider ID 검색...",
+                "searchPlaceholder": "공급자 이름, 도메인 또는 Provider ID 검색…",
                 "searchLabel": "공급자 검색",
                 "typeFilter": "유형 필터",
                 "statusFilter": "상태 필터",

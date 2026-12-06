@@ -5,7 +5,7 @@
             "privacyName": "개인정보 처리방침"
         },
         "consent": {
-            "loading": "앱 정보를 확인하는 중입니다...",
+            "loading": "앱 정보를 확인하는 중입니다…",
             "invalidTitle": "권한 요청이 올바르지 않습니다",
             "invalidDescription": "이 권한 요청을 처리할 수 없습니다. 링크가 올바른지 확인하거나 앱 제공자에게 문의해 주세요.",
             "backHome": "홈으로 돌아가기",
@@ -28,13 +28,13 @@
             "legalPrivacy": "권한을 부여하기 전에 이 앱의 {privacy}을 주의 깊게 읽고 권리와 의무를 확인하시기 바랍니다.",
             "deny": "거부",
             "allow": "허용",
-            "processing": "처리 중..."
+            "processing": "처리 중…"
         },
         "clients": {
             "title": "권한을 부여한 앱",
             "description": "계정 접근 권한을 부여한 외부 앱을 관리합니다",
             "backProfile": "마이페이지로 돌아가기",
-            "loading": "권한을 부여한 앱을 불러오는 중입니다...",
+            "loading": "권한을 부여한 앱을 불러오는 중입니다…",
             "visitWebsite": "웹사이트 열기",
             "grantedAt": "권한 부여 일시:",
             "permissions": "앱 권한:",

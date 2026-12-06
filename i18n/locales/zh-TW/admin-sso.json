@@ -7,7 +7,7 @@
                 "noticeText": "目前 SSO 實現基於 Better Auth SSO 外掛，支援標準 OIDC/OAuth2 和 SAML 2.0 協定。",
                 "noticeText2": "請確保提供者端設定正確的回呼 URL 和授權範圍。",
                 "create": "建立提供者",
-                "searchPlaceholder": "搜尋提供者名稱、網域或 Provider ID...",
+                "searchPlaceholder": "搜尋提供者名稱、網域或 Provider ID…",
                 "searchLabel": "搜尋提供者",
                 "typeFilter": "篩選類型",
                 "statusFilter": "篩選狀態",

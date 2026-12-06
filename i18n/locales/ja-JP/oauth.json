@@ -5,7 +5,7 @@
             "privacyName": "プライバシーポリシー"
         },
         "consent": {
-            "loading": "アプリ情報を確認しています...",
+            "loading": "アプリ情報を確認しています…",
             "invalidTitle": "認可リクエストが無効です",
             "invalidDescription": "この認可リクエストを処理できません。リンクが正しいか確認するか、アプリ提供者にお問い合わせください。",
             "backHome": "ホームに戻る",
@@ -28,13 +28,13 @@
             "legalPrivacy": "認可する前に、このアプリの{privacy}をよく読み、ご自身の権利と義務をご確認ください。",
             "deny": "拒否",
             "allow": "認可",
-            "processing": "処理中..."
+            "processing": "処理中…"
         },
         "clients": {
             "title": "認可済みアプリ",
             "description": "アカウントへのアクセスを認可した外部アプリを管理します",
             "backProfile": "マイページに戻る",
-            "loading": "認可済みアプリを読み込んでいます...",
+            "loading": "認可済みアプリを読み込んでいます…",
             "visitWebsite": "公式サイトを開く",
             "grantedAt": "認可日時：",
             "permissions": "アプリの権限：",

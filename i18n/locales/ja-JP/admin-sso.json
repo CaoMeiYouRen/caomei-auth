@@ -7,7 +7,7 @@
                 "noticeText": "現在の SSO 実装は Better Auth SSO プラグインに基づいており、標準的な OIDC/OAuth2 と SAML 2.0 に対応しています。",
                 "noticeText2": "プロバイダー側で正しいコールバック URL と認可スコープが設定されていることを確認してください。",
                 "create": "プロバイダーを作成",
-                "searchPlaceholder": "プロバイダー名、ドメイン、Provider ID で検索...",
+                "searchPlaceholder": "プロバイダー名、ドメイン、Provider ID で検索…",
                 "searchLabel": "プロバイダーを検索",
                 "typeFilter": "種別で絞り込み",
                 "statusFilter": "ステータスで絞り込み",
