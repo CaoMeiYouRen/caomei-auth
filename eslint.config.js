@@ -19,6 +19,8 @@ export default withNuxt(cmyrConfig,
         'logs',
         'jscpd-report',
         '.session',
+        'artifacts',
+        'artifacts',
     ]),
     {
         rules: {
