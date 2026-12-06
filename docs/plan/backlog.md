@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）；当前无进行中阶段。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 31「认证面安全审计与凭据写回收口」已登记（未开始，[范围登记](../design/governance/2026-12-07-phase31-registration.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -16,11 +16,11 @@
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
-| [SSO 凭据打码值回写会覆盖真实密钥](#31-安全与合规) | 3 | 3 | 修复优先 | 管理员编辑并保存即触发，SSO 登录随即失败；修复面小（PUT 跳过打码值） |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
 | [文档国际化（英文优先）](#27-开发者生态长期方向) | 3 | 2 | 延后 | README 与 VitePress 均为单语（`lang: 'zh-CN'`）；首期只覆盖 README、部署与使用文档，翻译与长期同步需要持续投入 |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
+> 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -103,7 +103,7 @@
 - 2026-12-02：管理端会话令牌按会话 ID 撤销、微博 `emailVerified`、`tar` 豁免复核、terser / fast-xml-parser / node-forge 告警与阶段外安全整改留痕已上收阶段 25（见 [§4.1](#41-候选组合状态未授权)），不再作为候选保留。
 - 2026-12-04：阶段 27 的管理端会话列表收尾、`lib/auth.ts` 拆分、根路径语言别名与 SSO providers API 文档已随阶段 27 交付并移出候选池（见 [阶段 27 收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 - **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen@5.0.2`（依赖 glob 15，但要求 Node `^22.23.5 || ^24.22.3 || >=26.13.1`，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
-- **SSO 凭据打码值回写会覆盖真实密钥**（重要 3 / 紧急 3 · 修复优先，2026-12-04 阶段 28 复审发现）：详情 GET 已打码 `clientSecret` / `signingKey`，编辑对话框把 `***` 当真实值回填，保存时经 `PUT /api/admin/sso/providers/{id}` 覆盖实体，之后 SSO 登录会失败。修复方向：PUT 侧把打码值视为「未修改」并跳过赋值，或前端不回填密钥只显示「已配置」。属既有缺陷，未在本阶段扩大范围。**2026-12-06 用户决策**：编辑时留空 = 保留现有密钥；显式清除需独立动作；不在阶段 30 实施，留给后续认证安全阶段。
+- **SSO 凭据打码值回写**：2026-12-07 已上收**阶段 31** M2（D162：留空/打码值=保留，显式清除用独立动作），从候选池移出；记录见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。
 
 ### 3.2 质量与测试
 
@@ -126,7 +126,7 @@
 
 ### 3.3 基础设施
 
-- **Jenkins 部署触发链路加固**（2026-12-04 巡检发现 · 未评估）：`docker.yml` 的 demo 触发已收紧为「只在 Jenkins 确定未受理时重试（CF 挑战 / 502–504）+ 受理语义校验（201/302/303 + Location，登录跳转不算成功）」，见 run 47176580577。遗留两项：① Cloudflare 对 GitHub Actions 出口偶发人机校验（本次 403 挑战页），重试只覆盖瞬时抖动，根因需 CF 侧对 Jenkins 构建接口做 WAF skip / Service Token，或改走不经 CF 的入口；② 主站 `Deploy to Jenkins` 仍是无 `--fail` 的裸 `curl`（无超时、无状态码校验、无 Verify 兜底），失败静默，需按 demo 同款判定收紧。**2026-12-06 用户决策**：阶段 30 暂不处理，保留候选。
+- Jenkins / Cloudflare 加固：2026-12-07 经用户确认已解决，从候选池移除（D164）。
 - **Dependency Cruiser 依赖图**：配置 `depcruise` 验证 `utils/shared` / `server/utils` / `utils/web` 分层约束。
 - **SonarQube / Codecov 集成**：接入外部质量平台，持续追踪覆盖率与代码异味趋势。
 - **Nx / Turborepo 调研**：评估分模块构建的可行性，提升超大项目构建速度。
@@ -196,9 +196,9 @@
 
 **2026-12-04 立项（阶段 28）**：用户选择方案 A「认证安全与质量收尾」，上收 SSO 响应脱敏、会话自身全部撤销 409 与截断跳转、DataTable sortable 列守卫与 `manualSorting` 裁定、社交登录 scope 单复数取证与配置契约；范围见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)。
 
-**2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。未纳入本阶段的 SSO 凭据回写、Jenkins / Cloudflare、Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译继续保留在候选池。
+**2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。SSO 凭据回写已上收阶段 31 M2；Jenkins / Cloudflare 已解决；Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译继续保留在候选池。
 
-后续建议顺序（未授权，只记录依赖与取舍）：阶段 31「认证安全补口与审计」→ 阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。其中阶段 31 需优先关闭 `lastSecurityAuditStatus=open`，并沿用 D158 的 SSO 留空=保留决策。
+后续建议顺序（阶段 31 已于 2026-12-07 登记；其余未授权，只记录依赖与取舍）：阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。阶段 31 承接 `lastSecurityAuditStatus=open` 与 D158 的 SSO 留空=保留决策。
 
 ---
 
