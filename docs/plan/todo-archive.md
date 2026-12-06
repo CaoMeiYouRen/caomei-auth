@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 30 | 组件库 1.6.0 升级与 UI 精致度收口 | [todo-archive-phases-30.md](./archive/todo-archive-phases-30.md) | 2026-12-06 |
 | 29 | UI 设计审计修复 | [todo-archive-phases-29.md](./archive/todo-archive-phases-29.md) | 2026-12-05 |
 | 28 | 认证安全与质量收尾 | [todo-archive-phases-28.md](./archive/todo-archive-phases-28.md) | 2026-12-04 |
 | 27 | 认证内核拆分与管理端体验收口 | [todo-archive-phases-27.md](./archive/todo-archive-phases-27.md) | 2026-12-04 |

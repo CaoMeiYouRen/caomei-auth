@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已登记（未开始，[范围登记](../design/governance/2026-12-06-phase30-registration.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。阶段 28「认证安全与质量收尾」已于 2026-12-04 收口并推送（[归档](../plan/archive/todo-archive-phases-28.md)、[收口记录](../design/governance/2026-12-04-phase28-closure.md)）。
+> **状态**：阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）；当前无进行中阶段。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -20,7 +20,7 @@
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
 | [文档国际化（英文优先）](#27-开发者生态长期方向) | 3 | 2 | 延后 | README 与 VitePress 均为单语（`lang: 'zh-CN'`）；首期只覆盖 README、部署与使用文档，翻译与长期同步需要持续投入 |
 
-> 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30**，从候选池移出；阶段 30 范围见 [2026-12-06-phase30-registration](../design/governance/2026-12-06-phase30-registration.md)。
+> 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -107,7 +107,7 @@
 
 ### 3.2 质量与测试
 
-> `caomei-ui 1.6.0` 升级与视觉基线重采已上收**阶段 30**（2026-12-06）；评估要点见 [阶段 30 登记](../design/governance/2026-12-06-phase30-registration.md) 与 D153–D157。
+> `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；交付与验证见 [阶段 30 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md) 与 [收口记录](../design/governance/2026-12-06-phase30-closure.md)。
 
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
@@ -133,8 +133,9 @@
 
 ### 3.4 UI 与主题
 
-> **2026-12-04 UI 设计审计 → 2026-12-05 阶段 29 已收口**：9 条 blocker / 18 条 warning 全部关闭。7 条 suggest（S01–S07）已于 2026-12-06 全部上收**阶段 30**，从 backlog 移出；完成后按实际结果回填，未完成项再回候选池。证据与修复映射见 [UI 设计质量审计](../design/governance/2026-12-04-ui-design-audit.md)，阶段范围见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)，收口记录见 [2026-12-05-phase29-closure](../design/governance/2026-12-05-phase29-closure.md)。
+> **2026-12-04 UI 设计审计 → 2026-12-05 阶段 29 已收口**：9 条 blocker / 18 条 warning 全部关闭。6 条 suggest 已于 2026-12-06 在**阶段 30** 收口，S01 部分 deferred：S03 随 1.6.0 关闭，S04–S07 落地，S02 抽样确认无 3 层嵌套边框；S01 的数字 / 单位 NBSP 转入下方候选。证据见 [阶段 30 收口记录](../design/governance/2026-12-06-phase30-closure.md)。
 
+- **数字 / 单位不换行空格全量替换（S01 残项）**（重要 1 / 紧急 1 · 延后）：阶段 30 已统一省略号与中文引号；NBSP 因单测与视觉夹具按普通空格引用、当前无可见断行问题而 deferred，需先更新断言与基线再按页面组替换。
 - **Admin 数据表移动端卡片化**（重要 2 / 紧急 1 · 延后）（2026-11-26 阶段 15 D49 延后）：当前移动端只保证侧栏收起、输入字号 ≥16px 与表格横向滚动；卡片化需要新的行 / 列映射、选择态与视觉矩阵，待评估后另立条目。
 - **Demo 模式语言切换偏移验证**：`data-preset` / GitHub 角标与右上角语言切换共存时的偏移仅在 `NUXT_PUBLIC_DEMO_MODE=true` 下可见，需在 Demo 构建中补一次视觉确认。
 - **日志页 userId 过滤的可见性与统计口径**（重要 2 / 紧急 1 · 延后，2026-12-04）：会话弹窗截断跳转会带 `userId`，但日志页没有「正在按用户过滤」的提示或清除入口，统计卡片 / 趋势 / 登录事件仍是全局数据，容易被误读。修复方向：过滤 chip + 清除按钮（同步移除 query），或标注统计口径并给登录事件面板传同一过滤。
@@ -195,7 +196,7 @@
 
 **2026-12-04 立项（阶段 28）**：用户选择方案 A「认证安全与质量收尾」，上收 SSO 响应脱敏、会话自身全部撤销 409 与截断跳转、DataTable sortable 列守卫与 `manualSorting` 裁定、社交登录 scope 单复数取证与配置契约；范围见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)。
 
-**2026-12-06 立项（阶段 30）**：用户选择「caomei-ui 1.6.0 与 UI 精致度收口」，上收 caomei-ui 1.6.0 升级与阶段 29 的 7 条 suggest（S01–S07）。本阶段不纳入：SSO 凭据回写（用户已定留空=保留，留给后续认证安全阶段）、Jenkins / Cloudflare（用户选择暂不做）、Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译。范围见 [阶段 30 范围登记](../design/governance/2026-12-06-phase30-registration.md)。
+**2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。未纳入本阶段的 SSO 凭据回写、Jenkins / Cloudflare、Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译继续保留在候选池。
 
 后续建议顺序（未授权，只记录依赖与取舍）：阶段 31「认证安全补口与审计」→ 阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。其中阶段 31 需优先关闭 `lastSecurityAuditStatus=open`，并沿用 D158 的 SSO 留空=保留决策。
 

@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已登记（未开始）**。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[里程碑](./archive/roadmap-phases-29.md)、[阶段正文](./archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。阶段 30 范围见 [2026-12-06-phase30-registration](../design/governance/2026-12-06-phase30-registration.md)；后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口**（[里程碑](./archive/roadmap-phases-30.md)、[阶段正文](./archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）；当前无进行中阶段，下一阶段待规划。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -295,16 +295,16 @@ _目标：关闭 2026-12-04 UI 设计审计的全部 9 条 blocker 与 18 条 wa
 
 > 4 大条目 / 15 小条目；范围与决策 D138–D152 见 [阶段 29 范围登记](../design/governance/2026-12-05-phase29-registration.md)，交付摘要见 [roadmap-phases-29](./archive/roadmap-phases-29.md)，阶段正文见 [todo-archive-phases-29](./archive/todo-archive-phases-29.md)，收口记录见 [2026-12-05-phase29-closure](../design/governance/2026-12-05-phase29-closure.md)。7 条 suggest 登记 [backlog §3.4](./backlog.md#34-ui-与主题)。
 
-## 阶段 30: 组件库 1.6.0 升级与 UI 精致度收口（已登记，未开始）
+## 阶段 30: 组件库 1.6.0 升级与 UI 精致度收口（已闭环，2026-12-06）
 
-_目标：caomei-ui 精确升级到 1.6.0，完成 Chart 内核注入与消费方适配；收口阶段 29 的 7 条 UI suggest；以两次视觉基线重采与逐项归因完成收口。_
+_目标：caomei-ui 精确升级到 1.6.0，完成 Chart 内核注入与消费方适配；收口阶段 29 的 7 条 UI suggest；以视觉基线重采与逐项归因完成收口。_
 
-- **M1 依赖升级与消费方适配**：1.6.0 精确锁定、最小发布年龄、消费方变化核对、workaround 回收、兼容性与包体。
-- **M2 Chart 内核契约**：`kernel={VChart}` + `vue-echarts/style.css`、运行期注册、契约与视觉用例。
+- **M1 依赖升级与消费方适配**：1.6.0 精确锁定、消费方变化核对、workaround 回收、兼容性与包体。
+- **M2 Chart 内核契约**：`kernel={ VChart }` + `vue-echarts/style.css`、运行期注册、契约与视觉用例。
 - **M3 UI suggest 收口**：S01 标点、S02 嵌套边框、S04 视觉矩阵、S05 等宽数字、S06 滚动链、S07 字体栈；S03 随 1.6.0。
-- **M4 视觉基线重采与收口**：两次重采归因、全量门禁、文档与归档。
+- **M4 视觉基线重采与收口**：基线重采与归因、全量门禁、文档与归档。
 
-> 4 大条目 / 14 小条目；范围与决策 D153–D160 见 [阶段 30 范围登记](../design/governance/2026-12-06-phase30-registration.md)。阶段外义务：认证面全量安全审计仍为 `open`，需在 2026-12-09 前后单独安排。
+> 4 大条目 / 14 小条目；范围与决策 D153–D160 见 [阶段 30 范围登记](../design/governance/2026-12-06-phase30-registration.md)，交付摘要见 [roadmap-phases-30](./archive/roadmap-phases-30.md)，阶段正文见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)，收口记录见 [2026-12-06-phase30-closure](../design/governance/2026-12-06-phase30-closure.md)。阶段外义务：认证面全量安全审计仍为 `open`，需在 2026-12-09 前后单独安排。
 
 ## 后续方向（未授权）
 
@@ -430,7 +430,7 @@ _目标：caomei-ui 精确升级到 1.6.0，完成 Chart 内核注入与消费�
 阶段 29（2026-12-05 收口）：UI 设计审计修复
         │  主题与排版 token → 表单语义 → 长文案与响应式 → 标题 / 字号 / 动效 → 收口
         ▼
-阶段 30（2026-12-06 登记，未开始）：组件库 1.6.0 升级与 UI 精致度收口
+阶段 30（2026-12-06 收口）：组件库 1.6.0 升级与 UI 精致度收口
         │  依赖升级与消费方适配 → Chart 内核契约 → S01–S07 → 视觉重采与收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
