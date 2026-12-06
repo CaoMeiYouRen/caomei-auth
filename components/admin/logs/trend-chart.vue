@@ -9,6 +9,7 @@
             <CaomeiChart
                 v-if="ready"
                 class="chart-canvas"
+                :kernel="chartKernel"
                 :option="option"
                 height="400px"
                 role="img"
@@ -26,12 +27,18 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import dayjs from 'dayjs'
+import VChart from 'vue-echarts'
+import 'vue-echarts/style.css'
 import { useAppTheme } from '@/composables/use-app-theme'
 import { formatDate } from '@/utils/shared/date'
 import { useDemoMode } from '@/composables/use-demo-mode'
+import type { ChartKernel } from 'caomei-ui'
 import type { AdminLogTrendPoint } from '@/types/admin'
 import { buildTrendChartOption, type TrendChartTokens } from './trend-chart-option'
 import { ensureTrendChartRuntime } from './trend-chart-runtime'
+
+/** caomei-ui 1.6.0 起图表内核改为运行期说明符，浏览器打包场景需由消费方注入 */
+const chartKernel: ChartKernel = { VChart }
 
 const props = defineProps<{
     trendData: AdminLogTrendPoint[]

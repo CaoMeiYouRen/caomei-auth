@@ -83,6 +83,16 @@ describe('图表与二维码依赖契约', () => {
         expect(readSource('components/security/two-factor-panel.vue')).toMatch(/<CaomeiQRCode/u)
     })
 
+    it('趋势图向 CaomeiChart 注入 vue-echarts 内核并引入样式', () => {
+        const source = readSource('components/admin/logs/trend-chart.vue')
+
+        /* 1.6.0 起浏览器的运行期说明符无法解析，必须由消费方注入 kernel */
+        expect(source).toMatch(/import\s+VChart\s+from\s+['"]vue-echarts['"]/u)
+        expect(source).toMatch(/import\s+['"]vue-echarts\/style\.css['"]/u)
+        expect(source).toMatch(/:kernel="chartKernel"/u)
+        expect(source).toMatch(/const\s+chartKernel\s*:\s*ChartKernel\s*=\s*\{\s*VChart\s*\}/u)
+    })
+
     it('echarts 运行时只按需注册所需模块', () => {
         const source = readSource('components/admin/logs/trend-chart-runtime.ts')
 

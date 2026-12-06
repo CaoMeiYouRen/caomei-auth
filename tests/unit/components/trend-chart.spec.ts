@@ -13,6 +13,11 @@ vi.mock('@/components/admin/logs/trend-chart-runtime', () => ({
     ensureTrendChartRuntime: runtime.ensure,
 }))
 
+/* 图表内核注入：单测只验证 kernel 形态，不加载真实 ECharts */
+const vchart = vi.hoisted(() => ({ name: 'EChartsStub' }))
+vi.mock('vue-echarts', () => ({ default: vchart }))
+vi.mock('vue-echarts/style.css', () => ({}))
+
 const isDark = ref(false)
 vi.mock('@/composables/use-app-theme', () => ({
     useAppTheme: () => ({ isDark, toggle: vi.fn() }),
@@ -31,7 +36,7 @@ interface ChartOption {
 
 const ChartStub = {
     name: 'CaomeiChart',
-    props: ['option', 'height', 'label'],
+    props: ['option', 'height', 'label', 'kernel'],
     template: '<div class="chart-stub" />',
 }
 
@@ -78,6 +83,12 @@ describe('TrendChart', () => {
         expect(runtime.ensure).toHaveBeenCalledTimes(1)
         expect(lastOption(wrapper).xAxis.data).toEqual(['2026-06-01', '2026-06-02'])
         expect(lastOption(wrapper).series[0]?.data).toEqual([3, 5])
+    })
+
+    it('injects the vue-echarts kernel for browser bundles', async () => {
+        const wrapper = await mountReady([{ date: '2026-06-01', count: 1 }])
+
+        expect(wrapper.findComponent(ChartStub).props('kernel')).toEqual({ VChart: vchart })
     })
 
     it('renders empty labels outside demo mode', async () => {
