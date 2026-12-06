@@ -87,7 +87,7 @@
     "better-auth-localization": "^4.0.0",
     "better-bytes": "^1.2.6",
     "better-sqlite3": "^12.11.1",
-    "caomei-ui": "1.5.0",
+    "caomei-ui": "1.6.0",
     "dayjs": "^1.11.23",
     "echarts": "^6.1.0",
     "file-type": "^22.3.0",
