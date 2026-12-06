@@ -79,7 +79,7 @@ describe('ApplicationSecretDialog', () => {
 
         expect(wrapper.find('.dialog-stub__title').text()).toBe('应用创建成功')
         const text = wrapper.text()
-        expect(text).toContain('应用 "我的博客" 已成功创建！')
+        expect(text).toContain('应用“我的博客”已成功创建！')
         expect(text).toContain('client-id-1')
         expect(text).toContain('client-secret-1')
         expect(wrapper.find('.alert-stub').text()).toContain('关闭此对话框后将无法再次查看 Client Secret')

@@ -57,7 +57,7 @@ const { t } = useI18n()
 
 const columns = computed<DataTableColumn<AdminLogProviderStat>[]>(() => [
     { key: 'provider', header: t('admin.logs.providers.columns.provider') },
-    { key: 'count', header: t('admin.logs.providers.columns.count'), align: 'right' },
+    { key: 'count', header: t('admin.logs.providers.columns.count') },
     {
         key: 'percentage',
         header: t('admin.logs.providers.columns.share'),

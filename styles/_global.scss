@@ -15,8 +15,8 @@
  * 正文基线行高。浏览器默认 `normal` 在 16px 下约 18.4px（1.15），中文长文过密；
  * 统一到 1.6，组件内仍可按自身需要覆盖。
  */
-body {
-    font-family: var(--caomei-font-sans, #{$font-family-sans});
+html body {
+    font-family: $font-family-sans;
     line-height: 1.6;
 }
 
@@ -24,7 +24,7 @@ body {
  * 全站字体栈（阶段 30 S07）：CJK + Latin 混合，覆盖 macOS / Windows / Linux 常见系统中文字体，
  * 减少跨平台字形与行高漂移；`--caomei-font-sans` 同步给组件库，保证表单 / 表格同栈。
  */
-:root {
+html:root {
     --caomei-font-sans: #{$font-family-sans};
 }
 
