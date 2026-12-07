@@ -4,6 +4,7 @@ import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import logger from '@/server/utils/logger'
 import { sanitizeSsoProvider } from '@/server/utils/sso-provider-view'
+import { isUnchangedSsoSecret } from '@/utils/shared/sso'
 import { ssoProviderSchema } from '@/utils/shared/schemas'
 import { snowflake } from '@/server/utils/snowflake'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
@@ -76,14 +77,30 @@ export default defineEventHandler(async (event) => {
         newProvider.userId = auth.data?.userId || ''
         newProvider.metadataUrl = metadataUrl || ''
         newProvider.clientId = clientId || oidcConfig?.clientId || ''
-        newProvider.clientSecret = clientSecret || oidcConfig?.clientSecret || ''
+        newProvider.clientSecret = (!isUnchangedSsoSecret(clientSecret) ? clientSecret : undefined) || oidcConfig?.clientSecret || ''
         newProvider.redirectUri = redirectUri || ''
         newProvider.scopes = scopes ? scopes.join(',') : ''
         if (type === 'oidc' && oidcConfig) {
-            newProvider.oidcConfig = JSON.stringify(oidcConfig)
+            const storedConfig: Record<string, unknown> = { ...oidcConfig }
+            /* `private_key_jwt` 私钥与 clientSecret 同等敏感：打码占位不落库 */
+            if (isUnchangedSsoSecret(storedConfig.privateKey)) {
+                delete storedConfig.privateKey
+            }
+            newProvider.oidcConfig = JSON.stringify(storedConfig)
         }
         if (type === 'saml' && samlConfig) {
-            newProvider.samlConfig = JSON.stringify(samlConfig)
+            const storedConfig: Record<string, unknown> = { ...samlConfig }
+            /* 打码占位不是真实私钥，创建时直接不落库（密钥应留空，由后续显式设置） */
+            for (const key of ['signingKey', 'privateKey'] as const) {
+                if (isUnchangedSsoSecret(storedConfig[key])) {
+                    delete storedConfig[key]
+                }
+            }
+            /* 前端使用 `certificate`，上游 SAML 读取 `cert`：落库时补齐兼容键 */
+            if (typeof storedConfig.certificate === 'string' && !storedConfig.cert) {
+                storedConfig.cert = storedConfig.certificate
+            }
+            newProvider.samlConfig = JSON.stringify(storedConfig)
         }
         if (additionalConfig) {
             newProvider.additionalConfig = JSON.stringify(additionalConfig)

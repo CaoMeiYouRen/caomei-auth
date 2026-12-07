@@ -65,6 +65,48 @@ describe('server/api/admin/sso/providers/index.post', () => {
         await expect(handler(event as any)).rejects.toThrow()
     })
 
+    it('rejects a masked clientSecret on create', async () => {
+        vi.mocked(readBody).mockResolvedValue({
+            type: 'oidc',
+            providerId: 'masked-provider',
+            issuer: 'https://issuer.com',
+            domain: 'example.com',
+            oidcConfig: {
+                clientId: 'client-id',
+                clientSecret: '***',
+            },
+        })
+
+        const event = { context: {} }
+        await expect(handler(event as any)).rejects.toThrow()
+        expect(mockRepo.save).not.toHaveBeenCalled()
+    })
+
+    it('strips masked saml secrets and mirrors certificate to cert on create', async () => {
+        vi.mocked(readBody).mockResolvedValue({
+            type: 'saml',
+            providerId: 'saml-provider',
+            issuer: 'https://idp.example.com',
+            domain: 'example.com',
+            samlConfig: {
+                entryPoint: 'https://idp.example.com/sso',
+                certificate: '-----BEGIN CERTIFICATE-----cert-----END CERTIFICATE-----',
+                signingKey: '***',
+                privateKey: '***',
+            },
+        })
+        mockRepo.findOne.mockResolvedValue(null)
+        mockRepo.save.mockImplementation((provider) => Promise.resolve(provider))
+
+        await handler({ context: {} } as any)
+
+        const saved = mockRepo.save.mock.calls[0]![0] as any
+        const config = JSON.parse(saved.samlConfig)
+        expect(config.signingKey).toBeUndefined()
+        expect(config.privateKey).toBeUndefined()
+        expect(config.cert).toBe('-----BEGIN CERTIFICATE-----cert-----END CERTIFICATE-----')
+    })
+
     it('should return 409 if providerId already exists', async () => {
         const validBody = {
             type: 'oidc',

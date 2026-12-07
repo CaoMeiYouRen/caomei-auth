@@ -1,7 +1,9 @@
 import type { SSOProvider } from '@/server/entities/sso-provider'
 
-/** 敏感字段脱敏后统一使用的占位值，管理端据此判断「已配置」而不暴露明文。 */
-export const SSO_SECRET_MASK = '***'
+import { SSO_SECRET_MASK } from '@/utils/shared/sso'
+
+/** 敏感字段脱敏后统一使用的占位值；来源见 `utils/shared/sso.ts`，管理端据此判断「已配置」。 */
+export { SSO_SECRET_MASK }
 
 type SsoProviderSource = Partial<SSOProvider> | Record<string, unknown>
 
@@ -16,7 +18,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
  * - 对象形态统一序列化为字符串，避免同一入口出现两种响应形态；
  * - 字段为空时保持原值，不额外制造 `{}`。
  */
-function maskJsonSecret(raw: unknown, secretKey: string): unknown {
+function maskJsonSecret(raw: unknown, secretKeys: readonly string[]): unknown {
     if (raw === undefined || raw === null || raw === '') {
         return raw
     }
@@ -35,8 +37,10 @@ function maskJsonSecret(raw: unknown, secretKey: string): unknown {
     }
 
     const masked: Record<string, unknown> = { ...parsed }
-    if (masked[secretKey]) {
-        masked[secretKey] = SSO_SECRET_MASK
+    for (const secretKey of secretKeys) {
+        if (masked[secretKey]) {
+            masked[secretKey] = SSO_SECRET_MASK
+        }
     }
     return JSON.stringify(masked)
 }
@@ -51,10 +55,10 @@ export function sanitizeSsoProvider(provider: SsoProviderSource): Record<string,
     const sanitized: Record<string, unknown> = { ...provider }
 
     if (sanitized.oidcConfig) {
-        sanitized.oidcConfig = maskJsonSecret(sanitized.oidcConfig, 'clientSecret')
+        sanitized.oidcConfig = maskJsonSecret(sanitized.oidcConfig, ['clientSecret', 'privateKey'])
     }
     if (sanitized.samlConfig) {
-        sanitized.samlConfig = maskJsonSecret(sanitized.samlConfig, 'signingKey')
+        sanitized.samlConfig = maskJsonSecret(sanitized.samlConfig, ['signingKey', 'privateKey'])
     }
     if (sanitized.clientSecret) {
         sanitized.clientSecret = SSO_SECRET_MASK

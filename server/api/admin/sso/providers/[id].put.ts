@@ -4,6 +4,7 @@ import { dataSource } from '@/server/database'
 import { checkAdmin } from '@/server/utils/check-admin'
 import logger from '@/server/utils/logger'
 import { sanitizeSsoProvider } from '@/server/utils/sso-provider-view'
+import { applySsoProviderPatch, type SsoProviderPatch } from '@/server/utils/sso-provider-update'
 import { ssoProviderUpdateSchema } from '@/utils/shared/schemas'
 import { resolveValidationMessage } from '@/utils/shared/zod-messages'
 import { createLocalizedError, getServerI18n } from '@/server/utils/i18n'
@@ -47,39 +48,10 @@ export default defineEventHandler(async (event) => {
 
         const validatedData = validationResult.data
 
-        // 允许更新的字段
-        const allowedFields = [
-            'name',
-            'description',
-            'issuer',
-            'domain',
-            'organizationId',
-            'enabled',
-            'metadataUrl',
-            'clientId',
-            'clientSecret',
-            'redirectUri',
-            'scopes',
-            'oidcConfig',
-            'samlConfig',
-            'additionalConfig',
-        ]
-
-        // 过滤并应用更新
-        for (const field of allowedFields) {
-            if (field in validatedData) {
-                if (field === 'oidcConfig' || field === 'samlConfig' || field === 'additionalConfig') {
-                    // 确保配置是字符串格式
-                    if (validatedData[field]) {
-                        (provider as any)[field] = JSON.stringify(validatedData[field])
-                    }
-                } else {
-                    (provider as any)[field] = validatedData[field as keyof typeof validatedData]
-                }
-            }
-        }
-
-        const updatedProvider = await ssoProviderRepository.save(provider)
+        /* 只更新提交的字段；`***` / 空串 / 未提交的密钥保持原值，显式清除走 clearSecrets（阶段 31 M2.1） */
+        const updatedProvider = await ssoProviderRepository.save(
+            applySsoProviderPatch(provider, validatedData as SsoProviderPatch),
+        )
 
         return {
             success: true,

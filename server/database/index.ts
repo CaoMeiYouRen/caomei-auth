@@ -39,8 +39,9 @@ import {
 /**
  * 数据库 TLS 配置。
  *
- * 默认校验证书链（`rejectUnauthorized: true`）；自签证书需通过 `DATABASE_SSL_CA`
- * 提供 CA，而不是关闭校验，避免数据库链路被中间人窃听 / 篡改。
+ * 默认口径：提供 `DATABASE_SSL_CA` 时校验证书链（`rejectUnauthorized: true`）；
+ * 未提供 CA 的既有部署默认不校验，需要校验时显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=true`。
+ * 自签证书应通过 `DATABASE_SSL_CA` 提供 CA，而不是长期关闭校验，避免数据库链路被中间人窃听 / 篡改。
  */
 function buildDatabaseSslOptions(): false | { rejectUnauthorized: boolean, ca?: string } {
     if (!DATABASE_SSL) {

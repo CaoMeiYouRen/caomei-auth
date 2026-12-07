@@ -7,6 +7,7 @@ import {
     passwordSchema,
 } from './validators'
 import { isSafeRedirectUrl, splitRedirectUriInput, validateEmail, validateUrl } from './validate'
+import { isUnchangedSsoSecret } from './sso'
 
 // ========== 登录表单 Schemas ==========
 
@@ -218,6 +219,49 @@ export const oauthApplicationSchema = oauthApplicationBaseSchema.refine((data) =
 export const oauthApplicationUpdateSchema = oauthApplicationBaseSchema.partial()
 
 // SSO Provider Schema
+/* 配置对象按 JSON 落库，允许透传上游新增字段（passthrough）；只为需要校验的键声明规则，
+ * 避免管理端表单字段被 Zod 默认剥离后静默丢失（阶段 31 M1.2 F-02）。 */
+const ssoAttributeMappingSchema = z.object({
+    email: z.string().optional(),
+    emailVerified: z.string().optional(),
+    name: z.string().optional(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    image: z.string().optional(),
+}).passthrough()
+
+const ssoOidcConfigSchema = z.object({
+    clientId: z.string().optional(),
+    /* 编辑时可为空 / `***`，由写回逻辑判断是否保留原值 */
+    clientSecret: z.string().max(4096).optional(),
+    /* private_key_jwt 客户端私钥，与 clientSecret 同等敏感 */
+    privateKey: z.string().max(16384).optional(),
+    authorizationUrl: optionalHttpUrlSchema,
+    tokenUrl: optionalHttpUrlSchema,
+    userInfoUrl: optionalHttpUrlSchema,
+    discoveryEndpoint: optionalHttpUrlSchema,
+    authorizationEndpoint: optionalHttpUrlSchema,
+    tokenEndpoint: optionalHttpUrlSchema,
+    userInfoEndpoint: optionalHttpUrlSchema,
+    jwksEndpoint: optionalHttpUrlSchema,
+    scopes: z.array(z.string().max(128)).optional(),
+    pkce: z.boolean().optional(),
+    mapping: ssoAttributeMappingSchema.optional(),
+}).passthrough()
+
+const ssoSamlConfigSchema = z.object({
+    entryPoint: z.string().min(1, 'validation.entryPointRequiredEn').refine(validateUrl, {
+        message: 'validation.urlInvalid',
+    }),
+    /* 兼容历史 `cert` 与前端 `certificate` 两种命名 */
+    cert: z.string().min(1, 'validation.certRequiredEn').optional(),
+    certificate: z.string().min(1, 'validation.certRequiredEn').optional(),
+    issuer: z.string().optional(),
+    signingKey: z.string().max(16384).optional(),
+    attributeConsumingServiceIndex: z.number().int().min(0).optional(),
+    mapping: ssoAttributeMappingSchema.optional(),
+}).passthrough()
+
 export const ssoProviderBaseSchema = z.object({
     type: z.enum(['oidc', 'saml']),
     providerId: z.string().min(1, 'validation.providerIdRequiredEn'),
@@ -231,41 +275,54 @@ export const ssoProviderBaseSchema = z.object({
     enabled: z.boolean().optional(),
     metadataUrl: optionalHttpUrlSchema,
     clientId: z.string().optional(),
-    clientSecret: z.string().optional(),
+    clientSecret: z.string().max(4096).optional(),
     redirectUri: optionalHttpUrlSchema,
     scopes: z.array(z.string()).optional(),
-    oidcConfig: z.object({
-        clientId: z.string().min(1, 'validation.clientIdRequiredEn'),
-        clientSecret: z.string().min(1, 'validation.clientSecretRequiredEn'),
-        authorizationUrl: optionalHttpUrlSchema,
-        tokenUrl: optionalHttpUrlSchema,
-        userInfoUrl: optionalHttpUrlSchema,
-    }).optional(),
-    samlConfig: z.object({
-        entryPoint: z.string().min(1, 'validation.entryPointRequiredEn').refine(validateUrl, {
-            message: 'validation.urlInvalid',
-        }),
-        cert: z.string().min(1, 'validation.certRequiredEn'),
-        issuer: z.string().optional(),
-    }).optional(),
+    oidcConfig: ssoOidcConfigSchema.optional(),
+    samlConfig: ssoSamlConfigSchema.optional(),
     additionalConfig: z.any().optional(),
 })
 
-export const ssoProviderSchema = ssoProviderBaseSchema.refine((data) => {
+export const ssoProviderSchema = ssoProviderBaseSchema.superRefine((data, ctx) => {
     if (data.type === 'oidc') {
-        return !!data.oidcConfig
+        if (!data.oidcConfig) {
+            ctx.addIssue({ code: 'custom', message: 'validation.configRequired', path: ['type'] })
+            return
+        }
+        if (!data.oidcConfig.clientId) {
+            ctx.addIssue({ code: 'custom', message: 'validation.clientIdRequiredEn', path: ['oidcConfig', 'clientId'] })
+        }
+        /* 创建时必须有真实密钥；打码占位不能当作新值落库 */
+        if (isUnchangedSsoSecret(data.oidcConfig.clientSecret)) {
+            ctx.addIssue({ code: 'custom', message: 'validation.clientSecretRequiredEn', path: ['oidcConfig', 'clientSecret'] })
+        }
+        return
     }
     if (data.type === 'saml') {
-        return !!data.samlConfig
+        if (!data.samlConfig) {
+            ctx.addIssue({ code: 'custom', message: 'validation.configRequired', path: ['type'] })
+            return
+        }
+        if (!data.samlConfig.cert && !data.samlConfig.certificate) {
+            ctx.addIssue({ code: 'custom', message: 'validation.certRequiredEn', path: ['samlConfig', 'cert'] })
+        }
     }
-    return true
-}, {
-    message: 'validation.configRequired',
-    path: ['type'],
 })
 
 // SSO Provider Update Schema
-export const ssoProviderUpdateSchema = ssoProviderBaseSchema.partial()
+/* 更新允许只提交部分字段，因此内层配置对象同样 partial：编辑密钥留空不触发必填错误 */
+export const ssoProviderUpdateSchema = ssoProviderBaseSchema.partial().extend({
+    oidcConfig: ssoOidcConfigSchema.partial().optional(),
+    samlConfig: ssoSamlConfigSchema.partial().optional(),
+    /* 显式清除账号级密钥；未列入的密钥保持不变（阶段 31 D162） */
+    clearSecrets: z.array(z.enum([
+        'clientSecret',
+        'oidcConfig.clientSecret',
+        'oidcConfig.privateKey',
+        'samlConfig.signingKey',
+        'samlConfig.privateKey',
+    ])).optional(),
+})
 
 // Admin Role Sync Schema
 export const adminRoleSyncSchema = z.object({
@@ -331,7 +388,8 @@ export const ssoProviderFormSchema = z.object({
     enabled: z.boolean().optional(),
     oidcConfig: z.object({
         clientId: z.string().min(1, 'validation.clientIdRequired'),
-        clientSecret: z.string().min(1, 'validation.clientSecretRequired'),
+        /* 编辑时留空表示保留原密钥；创建模式的必填由 `validateForm({ requireSecret: true })` 收紧 */
+        clientSecret: z.string().optional(),
         discoveryEndpoint: z.string().optional().refine((val) => !val || validateUrl(val), {
             message: 'validation.discoveryEndpointInvalid',
         }),
