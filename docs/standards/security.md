@@ -88,6 +88,17 @@
 -   **D14 边界**: 启用 2FA 前的既有会话不回溯；只有主动撤销或重新登录后才按当前 2FA 策略重新校验。
 -   **审计**: `trustedDevice.create` / `trustedDevice.revoke` / `session.revokeAll` / `session.revoke` 与 `twoFactor.challenge` / `twoFactor.verify` 统一走 `logger.audit`，只记录标识与结果，不记录凭据。
 
+## 1.5 SSO 凭据写回与显式清除 (SSO Credential Write-back)
+
+阶段 31 M2 起，SSO 提供商的管理端读写遵循以下口径（D162，审计见 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)）：
+
+-   **读取一律打码**: `GET /api/admin/sso/providers`、`GET /api/admin/sso/providers/{id}` 与创建 / 更新响应只返回 `***`（`utils/shared/sso.ts` 的 `SSO_SECRET_MASK`），覆盖 `clientSecret`、`oidcConfig.clientSecret` / `privateKey`、`samlConfig.signingKey` / `privateKey`；非法 JSON 配置整体打码（fail-closed）。
+-   **留空 / 打码即保留**: `PUT` 时字段缺省、空串或 `***` 都表示「未修改」，后端保留原值；编辑表单不得把打码值回填成明文输入。
+-   **显式清除**: 清除使用独立字段 `clearSecrets`，取值为 `clientSecret`、`oidcConfig.clientSecret`、`oidcConfig.privateKey`、`samlConfig.signingKey`、`samlConfig.privateKey`；顶层 `clientSecret` 与 `oidcConfig.clientSecret` 视为同一凭据，清除任一形态会同时清空两份；`private_key_jwt` 的 `privateKey` 与 client secret 同等对待，避免残留可用副本。前端必须二次确认。
+-   **配置合并不是覆盖**: `oidcConfig` / `samlConfig` 按字段合并，未提交的键保持不变；未知键透传，避免上游新增字段被 Zod 静默剥离。
+-   **创建必须有真实密钥**: 创建 OIDC 提供商时 `oidcConfig.clientSecret` 必填且不得为 `***`（顶层 `clientSecret` 按同一凭据处理）；SAML 私钥可选，但提交打码值时不会落库。
+-   **回归测试**: 修改写回语义时必须覆盖「打码保留」「空串保留」「显式清除」「创建拒绝打码」四类用例（`tests/unit/server/api/admin/sso/providers/*.spec.ts`）。
+
 ## 2. 数据安全 (Data Security)
 
 -   **输入校验**: 所有 API 请求参数必须使用 `utils/shared/` 下的 Zod Schema 校验，禁止直接信任 `getQuery` 或 `readBody` 的原始结果（见 [API 规范 - 参数校验](./api.md#5-参数校验-zod)）。

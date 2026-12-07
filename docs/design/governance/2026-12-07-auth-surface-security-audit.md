@@ -36,8 +36,8 @@
 
 | 编号 | 级别 | 状态 | 结论 | 证据 | 处置 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| SF-01 | blocker | open | SSO 详情以 `***` 打码，编辑对话框把打码值回填并随 PUT 提交，`[id].put.ts` 直接写入实体，真实密钥被覆盖 | `server/utils/sso-provider-view.ts`、`server/api/admin/sso/providers/[id].put.ts:70-96`、`composables/admin/use-sso-provider-form.ts:241-260,286-289` | M2.1 / M2.2 修复；M2.3 覆盖测试 |
-| SF-02 | blocker | open | 服务端 SSO schema 与前端表单字段漂移，创建与编辑两条路径都受影响：`oidcConfig` 只接受 clientId / clientSecret / authorizationUrl / tokenUrl / userInfoUrl，前端提交的 discoveryEndpoint、tokenEndpoint、jwksEndpoint、scopes、pkce、mapping 被 Zod 丢弃；SAML 前端提交 `certificate` / `signingKey`，服务端 `samlConfig.cert` 必填（浅层 `.partial()` 不放开内层），只发 `certificate` 会直接 400，`signingKey` 永远无法落库 | `utils/shared/schemas.ts:221-268`（HEAD）、`server/api/admin/sso/providers/index.post.ts:78-95`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts:52-66,278-317` | M2.1 对齐 schema 与合并语义（含创建路径用例）；M2.2 表单适配 |
+| SF-01 | blocker | fixed | SSO 详情以 `***` 打码，编辑对话框把打码值回填并随 PUT 提交，直接写入实体覆盖真实密钥 | `server/utils/sso-provider-view.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（后端）/ `455e923`（前端）修复，`fd900bd` 补文案 |
+| SF-02 | blocker | fixed | 服务端 SSO schema 与前端表单字段漂移，创建与编辑两条路径都受影响：`oidcConfig` 只接受 clientId / clientSecret / authorizationUrl / tokenUrl / userInfoUrl，前端提交的 discoveryEndpoint、tokenEndpoint、jwksEndpoint、scopes、pkce、mapping 被 Zod 丢弃；SAML 前端提交 `certificate` / `signingKey`，服务端 `samlConfig.cert` 必填（浅层 `.partial()` 不放开内层），只发 `certificate` 会直接 400，`signingKey` 永远无法落库 | `utils/shared/schemas.ts`、`server/api/admin/sso/providers/index.post.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（schema / 合并 / 创建路径）/ `455e923`（表单）修复 |
 | SF-03 | risk | open | SSO 属性 `department` / `jobTitle` 命中即映射 `admin`，属性由 IdP / 租户管理，普通员工可能被误提权 | `lib/auth/sso.ts:31-44` | 拟登记 backlog（M1.3），需产品决策（改人工确认或白名单）；不插队理由：默认配置下无 IdP 属性可控证据，需先确认租户模型再改，避免误伤既有企业登录 |
 | SF-04 | risk | open | `trustEmailVerified: true` 与 `disableImplicitSignUp: false` 仅在「上游自助注册端点已关闭」前提下成立，属于隐式前提 | `lib/auth/sso.ts:59-63`、`utils/shared/auth-disabled-paths.ts` | 拟登记 backlog（M1.3），要求后续放开端点时同步改配置 |
 | SF-05 | risk | accepted | 生产运行时配置守卫默认只告警，需 `STRICT_RUNTIME_CONFIG=true` 才拒绝启动 | `server/plugins/00-config-guard.ts:24-29` | accepted（接受人 CaoMeiYouRen，2026-12-07；Vercel 全量路由 500 的既定取舍，见 `2e4fc44`）；复核条件：部署文档要求显式开启严格模式，M3 复核 |
@@ -47,7 +47,7 @@
 | SF-09 | suggest | open | 上传对象 key 用 `Math.random()` 生成随机段，非密码学随机 | `server/api/file/upload.post.ts:202-203` | 拟登记 backlog（M1.3，改用 `crypto.randomUUID()`） |
 | SF-10 | suggest | open | `/api` 返回版本号；`/api/social/providers?includeDisabled=1` 允许匿名枚举未启用渠道 | `server/api/index.ts`、`server/api/social/providers.get.ts` | 拟登记 backlog（M1.3），低优先级 |
 | SF-11 | suggest | open | 全站 CSP 只含 `frame-ancestors` / `base-uri`，无 script / style 限制 | `server/middleware/0-headers.ts:17-22` | 已在注释登记为后续项；拟登记 backlog（M1.3），M4 不阻塞 |
-| SF-12 | info | open | `server/database/index.ts:42-43` 注释称「默认校验证书链」，与 env 实际默认值不一致 | `server/database/index.ts:40-53` | M2.1 修正注释（同一事实源） |
+| SF-12 | info | fixed | `server/database/index.ts` 注释曾称「默认校验证书链」，与 env 实际默认值不一致 | `server/database/index.ts` | 已由 `e4be9e7` 修正 |
 | SF-13 | risk | open | 邮件 / 短信 / 存储 SDK 未显式设置超时，依赖库默认值；长挂起会占用请求 | `server/utils/email/*`、`server/utils/sms/*`、`server/storage/*` | 拟登记 backlog（M1.3，补显式超时） |
 
 **未构成 finding 的核对结果**
@@ -247,7 +247,7 @@
 | 字段 | 建议值 | 说明 |
 | :--- | :--- | :--- |
 | `lastSecurityAudit` | `2026-12-07` | 本文执行日 |
-| `lastSecurityAuditStatus` | `open` | 85 项逐项取证完成，但 SF-01 / SF-02 仍为 `open`；按 AGENTS §7.6「blocker 必须修复并 verified」，M2 修复并复验后才改为 `verified` |
+| `lastSecurityAuditStatus` | `open` | 85 项逐项取证完成；SF-01 / SF-02 已在 M2 修复（M2.3 记录为 `fixed`），仍需 M4.1 全量门禁复验后才改为 `verified` |
 | `lastSecurityAuditEvidence` | `docs/design/governance/2026-12-07-auth-surface-security-audit.md` | 本报告 |
 | `lastAudit` | `2026-12-07` | 取安全 / UI 两条中较晚者（UI 为 2026-12-04） |
 | `lastUiAudit` / `lastUiAuditStatus` / `lastUiAuditEvidence` | 保持 `2026-12-04` / `verified` / `docs/design/governance/2026-12-04-ui-design-audit.md` | 本阶段不改 UI 审计 |
