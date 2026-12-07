@@ -34,7 +34,7 @@
             <CaomeiFormItem
                 id="signingKey"
                 :label="t('admin.sso.saml.privateKey')"
-                :hint="t('admin.sso.saml.privateKeyHint')"
+                :hint="secretConfigured ? t('admin.sso.saml.privateKeyConfigured') : t('admin.sso.saml.privateKeyHint')"
             >
                 <template #default="field">
                     <CaomeiTextarea
@@ -47,6 +47,15 @@
                     />
                 </template>
             </CaomeiFormItem>
+
+            <CaomeiButton
+                v-if="secretConfigured"
+                type="button"
+                variant="secondary"
+                @click="emit('clear-secret')"
+            >
+                {{ t('admin.sso.saml.clearSecret') }}
+            </CaomeiButton>
 
             <CaomeiFormItem
                 id="attributeConsumingServiceIndex"
@@ -71,6 +80,8 @@
 import { ref, watch } from 'vue'
 
 const props = defineProps<{
+    /** 详情接口已返回打码值：提示「已配置」，留空保存表示保留 */
+    secretConfigured?: boolean
     modelValue: {
         entryPoint: string
         certificate: string
@@ -81,6 +92,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     (e: 'update:modelValue', value: typeof props.modelValue): void
+    (e: 'clear-secret'): void
 }>()
 
 const { t } = useI18n()

@@ -5,6 +5,7 @@
         :error="error"
         :required="required"
         :name="name"
+        :hint="hint"
     >
         <template #default="field">
             <CaomeiPassword
@@ -43,6 +44,7 @@ withDefaults(defineProps<{
     feedback?: boolean
     required?: boolean
     name?: string
+    hint?: string
 }>(), {
     label: '',
     placeholder: '',
@@ -51,6 +53,7 @@ withDefaults(defineProps<{
     feedback: false,
     required: false,
     name: '',
+    hint: '',
 })
 
 defineEmits<{

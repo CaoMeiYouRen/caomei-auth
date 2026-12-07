@@ -32,7 +32,7 @@ describe('useSsoProviderForm', () => {
     })
 
     it('回填 OIDC 详情（JSON 字符串配置）', () => {
-        const { formData, oidcFormData, mappingFormData, applyProviderDetail } = useSsoProviderForm()
+        const { formData, oidcFormData, mappingFormData, clientSecretConfigured, applyProviderDetail } = useSsoProviderForm()
 
         applyProviderDetail(createProvider({
             organizationId: 'org-1',
@@ -47,9 +47,11 @@ describe('useSsoProviderForm', () => {
         }))
 
         expect(formData.value).toMatchObject({ providerId: 'corp-sso', organizationId: 'org-1', type: 'oidc' })
+        expect(clientSecretConfigured.value).toBe(true)
         expect(oidcFormData.value).toMatchObject({
             clientId: 'client-1',
-            clientSecret: '***',
+            /* 打码值不回填到表单，留空保存由后端保留原密钥 */
+            clientSecret: '',
             discoveryEndpoint: 'https://idp.example.com/.well-known/openid-configuration',
             scopes: ['openid', 'email'],
             pkce: false,
@@ -65,7 +67,7 @@ describe('useSsoProviderForm', () => {
     })
 
     it('回填 SAML 详情（含已解析对象配置）', () => {
-        const { formData, samlFormData, mappingFormData, applyProviderDetail } = useSsoProviderForm()
+        const { formData, samlFormData, mappingFormData, signingKeyConfigured, applyProviderDetail } = useSsoProviderForm()
 
         applyProviderDetail(createProvider({
             type: 'saml',
@@ -79,9 +81,10 @@ describe('useSsoProviderForm', () => {
         }))
 
         expect(formData.value.type).toBe('saml')
+        expect(signingKeyConfigured.value).toBe(true)
         expect(samlFormData.value).toMatchObject({
             entryPoint: 'https://idp.example.com/sso',
-            signingKey: '***',
+            signingKey: '',
             attributeConsumingServiceIndex: 3,
         })
         expect(mappingFormData.value).toMatchObject({
@@ -179,6 +182,61 @@ describe('useSsoProviderForm', () => {
         oidcFormData.value.clientId = 'client-1'
         oidcFormData.value.clientSecret = 'secret'
 
+        expect(validateForm()).toEqual([])
+    })
+
+    it('留空保存不下发密钥，显式清除才带 clearSecrets', () => {
+        const { formData, oidcFormData, buildPayload, markSecretCleared } = useSsoProviderForm()
+
+        formData.value.type = 'oidc'
+        oidcFormData.value.clientId = 'client-1'
+
+        const kept = buildPayload()
+        expect(kept.oidcConfig?.clientSecret).toBeUndefined()
+        /* JSON 序列化后该键不存在，不会把空值提交给后端 */
+        expect(JSON.stringify(kept.oidcConfig)).not.toContain('"clientSecret"')
+        expect(kept.clearSecrets).toBeUndefined()
+
+        markSecretCleared('clientSecret')
+
+        const cleared = buildPayload()
+        expect(cleared.clearSecrets).toEqual(['oidcConfig.clientSecret'])
+        /* 确认清除后输入框同步置空，避免显示与待生效动作不一致 */
+        expect(oidcFormData.value.clientSecret).toBe('')
+    })
+
+    it('清除 SAML 私钥时同时清掉 signingKey 与 privateKey 两种形态', () => {
+        const { samlFormData, markSecretCleared, buildPayload } = useSsoProviderForm()
+
+        samlFormData.value.signingKey = 'typed-key'
+        markSecretCleared('signingKey')
+
+        expect(samlFormData.value.signingKey).toBe('')
+        expect(buildPayload().clearSecrets).toEqual(['samlConfig.signingKey', 'samlConfig.privateKey'])
+    })
+
+    it('重新打开详情会清掉上次未保存的清除标记', () => {
+        const { formData, oidcFormData, applyProviderDetail, markSecretCleared, buildPayload } = useSsoProviderForm()
+
+        markSecretCleared('clientSecret')
+        expect(buildPayload().clearSecrets).toEqual(['oidcConfig.clientSecret'])
+
+        formData.value.type = 'oidc'
+        oidcFormData.value.clientId = 'client'
+        applyProviderDetail(createProvider({ oidcConfig: JSON.stringify({ clientId: 'client', clientSecret: '***' }) }))
+
+        expect(buildPayload().clearSecrets).toBeUndefined()
+    })
+
+    it('创建模式下缺少密钥时校验失败', () => {
+        const { formData, oidcFormData, validateForm } = useSsoProviderForm()
+
+        formData.value.providerId = 'corp-sso'
+        formData.value.issuer = 'https://idp.example.com'
+        formData.value.domain = 'example.com'
+        oidcFormData.value.clientId = 'client-1'
+
+        expect(validateForm({ requireSecret: true }).length).toBeGreaterThan(0)
         expect(validateForm()).toEqual([])
     })
 

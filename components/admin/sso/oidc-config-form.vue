@@ -18,8 +18,18 @@
                 v-model="localModel.clientSecret"
                 :label="t('admin.sso.oidc.clientSecret')"
                 :placeholder="t('admin.sso.oidc.clientSecretPlaceholder')"
-                required
+                :hint="secretConfigured ? t('admin.sso.oidc.clientSecretConfigured') : undefined"
+                :required="!secretConfigured"
             />
+
+            <CaomeiButton
+                v-if="secretConfigured"
+                type="button"
+                variant="secondary"
+                @click="emit('clear-secret')"
+            >
+                {{ t('admin.sso.oidc.clearSecret') }}
+            </CaomeiButton>
 
             <BaseInputV2
                 id="discoveryEndpoint"
@@ -79,6 +89,8 @@
 import { ref, watch } from 'vue'
 
 const props = defineProps<{
+    /** 详情接口已返回打码值：提示「已配置」，留空保存表示保留 */
+    secretConfigured?: boolean
     modelValue: {
         clientId: string
         clientSecret: string
@@ -94,6 +106,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     (e: 'update:modelValue', value: typeof props.modelValue): void
+    (e: 'clear-secret'): void
 }>()
 
 const { t } = useI18n()

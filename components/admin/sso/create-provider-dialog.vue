@@ -109,12 +109,16 @@
             <OidcConfigForm
                 v-if="formData.type === 'oidc'"
                 v-model="oidcFormData"
+                :secret-configured="clientSecretConfigured"
+                @clear-secret="handleClearSecret('clientSecret')"
             />
 
             <!-- SAML 配置 -->
             <SamlConfigForm
                 v-if="formData.type === 'saml'"
                 v-model="samlFormData"
+                :secret-configured="signingKeyConfigured"
+                @clear-secret="handleClearSecret('signingKey')"
             />
 
             <!-- 属性映射 -->
@@ -143,7 +147,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useToast } from 'caomei-ui'
+import { useConfirm, useToast } from 'caomei-ui'
 import type { AdminSsoProviderDetail } from '@/types/admin'
 import { useSsoProviderForm } from '@/composables/admin/use-sso-provider-form'
 import OidcConfigForm from './oidc-config-form.vue'
@@ -187,6 +191,9 @@ const {
     oidcFormData,
     samlFormData,
     mappingFormData,
+    clientSecretConfigured,
+    signingKeyConfigured,
+    markSecretCleared,
     resetForm,
     applyProviderDetail,
     buildPayload,
@@ -194,6 +201,26 @@ const {
 } = useSsoProviderForm()
 
 const { t } = useI18n()
+const confirm = useConfirm()
+
+/** 清除已保存密钥前二次确认；确认后由后端 clearSecrets 显式清空（阶段 31 M2.2） */
+async function handleClearSecret(kind: 'clientSecret' | 'signingKey') {
+    const confirmed = await confirm.open({
+        title: t('admin.sso.create.clearSecretTitle'),
+        description: t('admin.sso.create.clearSecretDescription'),
+        confirmLabel: t('admin.sso.create.clearSecretConfirm'),
+        tone: 'danger',
+    })
+    if (!confirmed) {
+        return
+    }
+    markSecretCleared(kind)
+    toast.info({
+        title: t('admin.sso.create.clearSecretQueuedTitle'),
+        description: t('admin.sso.create.clearSecretQueuedDescription'),
+        duration: 4000,
+    })
+}
 
 // 监听 provider 变化，初始化表单
 watch(() => props.provider, async (provider) => {
@@ -233,7 +260,7 @@ async function submitProvider() {
     try {
         submitting.value = true
 
-        const validationErrors = validateForm()
+        const validationErrors = validateForm({ requireSecret: !isEditing.value })
         if (validationErrors.length > 0) {
             toast.danger({
                 title: t('admin.sso.create.validationFailed'),
