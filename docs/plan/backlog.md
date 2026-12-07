@@ -58,6 +58,7 @@
     - **首期范围建议**：1）`README.en-US.md` + 中文 README 顶部语言切换（参考 `caomei-ui` 的 `README.en-US.md`、`momei` 的 `README.<locale>.md` 多语命名）；2）文档站英文路由的部署文档（Docker / Vercel / Cloudflare / Node.js / 数据库）与使用文档（快速开始 / 应用接入 / FAQ / 排障）；API、设计、规范、Plan 类文档暂不纳入。
     - **待决策**：文件与目录策略（`docs/en/**` 还是同目录 `.en.md`）；语言切换入口与默认语言；与 `docs:anchors` / `lint-md` / `planning:check` 的联动（英文目录是否参与死链与锚点校验）；是否同步做 hreflang / sitemap。
     - **同步成本**：中文文档改动需成对更新英文版，建议参考 `momei` 的 `docs/guide/translation-governance.md` 先定翻译治理口径（谁翻、何时翻、允许多大滞后），再决定纳入哪些文档。
+    - **2026-12-07 用户确认**：首期只补英文 README 与 docs 英文站点，优先 `deployment/` 与 `usage/`；`design/` / `plan/` / `standards/` / `archive/` 不翻译。需先定 VitePress `locales` 结构、英文目录策略与 `docs:anchors` / `lint-md` 是否纳入英文目录。
 
 ### 2.8 安全增强（长期方向）
 
@@ -120,6 +121,9 @@
 
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；交付与验证见 [阶段 30 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md) 与 [收口记录](../design/governance/2026-12-06-phase30-closure.md)。
 
+- **语言选择器与语言包对齐（2026-12-07，未评估）**：切换器当前只显示 5 种语言，原因是 `i18n/config/locale-registry.ts` 对 es-ES / fr-FR / de-DE / ru-RU / pt-BR 设 `enabled: false`；这 5 个语言包的 1796 个键目前 100% 为 `TODO:` 占位，直接启用会显示占位文案。需先完成翻译与母语审校（或明确标为 beta），再逐语言启用并更新 `readiness`。复核点：翻译批次交付后逐语言开放，`i18n:check` 与语言切换视觉用例同步。
+- **caomei-ui 新增语言对齐（2026-12-07，未评估）**：caomei-ui 1.6.0 已内置 17 种语言（在项目 10 种之外还有 id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN），项目 Registry 仍停留在 10 种；需评估目标语言面、术语表与翻译产能，避免组件库与项目语言面长期漂移。复核点：每次 caomei-ui 大版本升级时对比 `node_modules/caomei-ui/dist/locale` 清单。
+- **路径前缀 i18n 的三处语言丢失（2026-12-07，未评估）**：调研结论见 [路径前缀回调调研](../design/governance/2026-12-07-i18n-path-prefix-callback-research.md)。**不构成回调失效或安全问题**；确认 2 处回跳落到默认 zh-CN：2FA 覆盖挑战 `buildChallengeRedirect`、社交登录 / 绑定 `callbackURL`；注册验证默认回调 `/` 为待验证（可能被 root 语言检测兜住）。修复时同步补 `locale-paths` 对模板字面量的覆盖。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
