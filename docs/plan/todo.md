@@ -22,7 +22,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 | M1 认证面 deep 安全审计 | 3/3 | 已闭环 | `f4dd1b0`（M1.1）、`31a37b8`（M1.2）、`156f302`（M1.3） | R1 Reject → R2 Pass（M1.1）；R1 Reject → R2 Pass（M1.2）；R1 Reject → R2 Pass（M1.3） | 3 → 3 |
 | M2 SSO 凭据写回修复 | 3/3 | 已闭环 | `e4be9e7`（M2.1）、`455e923`（M2.2）、`fd900bd`（M2.2 i18n）、`02aca4f`（M2.3） | R2 Pass（M2.1）；R1 Pass（M2.2）；R1 Pass（M2.3） | 3 → 3 |
 | M3 安全告警豁免复核 | 3/3 | 已闭环 | `8402405`（M3.1）、`fa1e655`（M3.2）、`9dd05cd`（M3.3） | R1 Pass（M3 合并审查） | 3 → 3 |
-| M4 阶段收口 | 1/2 | 进行中 | —（M4.1 待回填） | M4.1 R1 Reject → R2 Pass；M4.2 待授权 | 2 → — |
+| M4 阶段收口 | 1/2 | 进行中 | `5013c08`（M4.1） | M4.1 R1 Reject → R2 Pass；M4.2 待授权 | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4；M1.3 的 findings 决定是否追加修复。
 - **不做范围**：Jenkins / Cloudflare（D164，已解决）、Admin 数据表卡片化、日志 userId 过滤、文档国际化、i18n 10 语、依赖 major 迁移。
