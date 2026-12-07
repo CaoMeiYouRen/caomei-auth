@@ -12,7 +12,7 @@
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
-| [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 5 major（Node 版本与 `pnpm commit` 适配需重验） |
+| [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 6 major（Node 版本与 `pnpm commit` 适配需重验） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 2 | 1 | 延后 | 5 语已启用，其余 5 语各 18 模块 / 1777 个 `TODO:` 键；需翻译产能 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
@@ -102,8 +102,9 @@
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 - 2026-12-02：管理端会话令牌按会话 ID 撤销、微博 `emailVerified`、`tar` 豁免复核、terser / fast-xml-parser / node-forge 告警与阶段外安全整改留痕已上收阶段 25（见 [§4.1](#41-候选组合状态未授权)），不再作为候选保留。
 - 2026-12-04：阶段 27 的管理端会话列表收尾、`lib/auth.ts` 拆分、根路径语言别名与 SSO providers API 文档已随阶段 27 交付并移出候选池（见 [阶段 27 收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
-- **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen@5.0.2`（依赖 glob 15，但要求 Node `^22.23.5 || ^24.22.3 || >=26.13.1`，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
+- **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen`（2026-12-07 复核最新为 `6.0.0`，已不再依赖 glob；引擎要求 `^22.23.5 || ^24.22.3 || >=26.13.1`，高于项目当前 engines，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
 - **SSO 凭据打码值回写**：2026-12-07 已上收**阶段 31** M2（D162：留空/打码值=保留，显式清除用独立动作），从候选池移出；记录见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。
+- **medium `tar #406`**（`GHSA-p96f-8xj2-g85p`）：与 19 条 high 同因（仅构建期、上游未支持 tar 8），按 medium 不阻塞发布、不登记豁免；tracking = [tar 豁免复核](../design/governance/2026-12-07-tar-exemption-review.md)，随 tar 8 升级修复。
 - **认证面审计移交**（2026-12-07，未评估，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)）：
     - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。
     - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。

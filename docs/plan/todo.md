@@ -85,7 +85,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 #### M3.2 medium 告警与 commitizen 评估
 
-- 目标：处置 glob #412 与 tar #406；评估 commitizen 5 迁移成本，不在本阶段执行 major。
+- 目标：处置 glob #412 与 tar #406；评估 commitizen 6 迁移成本，不在本阶段执行 major。
 - 验收标准：每条 medium 有修复 / 延期理由与 tracking；不静默忽略。
 - 交付物：backlog、豁免表或依赖说明。
 - 依赖：M3.1。
