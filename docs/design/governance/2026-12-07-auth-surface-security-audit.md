@@ -38,9 +38,9 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | SF-01 | blocker | open | SSO 详情以 `***` 打码，编辑对话框把打码值回填并随 PUT 提交，`[id].put.ts` 直接写入实体，真实密钥被覆盖 | `server/utils/sso-provider-view.ts`、`server/api/admin/sso/providers/[id].put.ts:70-96`、`composables/admin/use-sso-provider-form.ts:241-260,286-289` | M2.1 / M2.2 修复；M2.3 覆盖测试 |
 | SF-02 | blocker | open | 服务端 SSO schema 与前端表单字段漂移，创建与编辑两条路径都受影响：`oidcConfig` 只接受 clientId / clientSecret / authorizationUrl / tokenUrl / userInfoUrl，前端提交的 discoveryEndpoint、tokenEndpoint、jwksEndpoint、scopes、pkce、mapping 被 Zod 丢弃；SAML 前端提交 `certificate` / `signingKey`，服务端 `samlConfig.cert` 必填（浅层 `.partial()` 不放开内层），只发 `certificate` 会直接 400，`signingKey` 永远无法落库 | `utils/shared/schemas.ts:221-268`（HEAD）、`server/api/admin/sso/providers/index.post.ts:78-95`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts:52-66,278-317` | M2.1 对齐 schema 与合并语义（含创建路径用例）；M2.2 表单适配 |
-| SF-03 | risk | open | SSO 属性 `department` / `jobTitle` 命中即映射 `admin`，属性由 IdP / 租户管理，普通员工可能被误提权 | `lib/auth/sso.ts:31-44` | 拟登记 backlog（M1.3），需产品决策（改人工确认或白名单） |
+| SF-03 | risk | open | SSO 属性 `department` / `jobTitle` 命中即映射 `admin`，属性由 IdP / 租户管理，普通员工可能被误提权 | `lib/auth/sso.ts:31-44` | 拟登记 backlog（M1.3），需产品决策（改人工确认或白名单）；不插队理由：默认配置下无 IdP 属性可控证据，需先确认租户模型再改，避免误伤既有企业登录 |
 | SF-04 | risk | open | `trustEmailVerified: true` 与 `disableImplicitSignUp: false` 仅在「上游自助注册端点已关闭」前提下成立，属于隐式前提 | `lib/auth/sso.ts:59-63`、`utils/shared/auth-disabled-paths.ts` | 拟登记 backlog（M1.3），要求后续放开端点时同步改配置 |
-| SF-05 | risk | deferred | 生产运行时配置守卫默认只告警，需 `STRICT_RUNTIME_CONFIG=true` 才拒绝启动 | `server/plugins/00-config-guard.ts:24-29` | accepted（接受人 CaoMeiYouRen，2026-12-07；Vercel 全量路由 500 的既定取舍，见 `2e4fc44`）；复核条件：部署文档要求显式开启严格模式，M3 复核 |
+| SF-05 | risk | accepted | 生产运行时配置守卫默认只告警，需 `STRICT_RUNTIME_CONFIG=true` 才拒绝启动 | `server/plugins/00-config-guard.ts:24-29` | accepted（接受人 CaoMeiYouRen，2026-12-07；Vercel 全量路由 500 的既定取舍，见 `2e4fc44`）；复核条件：部署文档要求显式开启严格模式，M3 复核 |
 | SF-06 | risk | open | 数据库 TLS 未提供 `DATABASE_SSL_CA` 时 `rejectUnauthorized` 默认 false，既有部署可能静默不校验证书 | `utils/shared/env.ts:113-122`、`docs/standards/security.md:98` | 拟登记 backlog（M1.3，部署加固），M3 复核 |
 | SF-07 | risk | open | SSO 凭据（`clientSecret`、`oidcConfig.clientSecret`、SAML 私钥）以明文 JSON 入库；只有 OAuth 客户端密钥做了哈希 | `server/entities/sso-provider.ts:36-43,118`、`server/api/admin/oauth/applications/index.post.ts:85`（`hashClientSecret`） | 拟登记 backlog（M1.3，静态加密 / KMS），需部署决策 |
 | SF-08 | risk | open | OAuth 客户端密钥永不过期且无轮换端点（`client_secret_expires_at: 0`） | `server/api/admin/oauth/applications/index.post.ts` 响应字段 | 拟登记 backlog（M1.3，轮换能力），非阻塞 |
@@ -239,3 +239,19 @@
 2. SF-03 / SF-04 / SF-06 / SF-07 / SF-08 / SF-09 / SF-10 / SF-11 / SF-13（O-04） 登记 `docs/plan/backlog.md`，写明触发条件与复核点。
 3. SF-05 记为 accepted，理由写入 M3 的豁免 / 复核记录，不按「无遗留」处理。
 4. `AGENTS.md §7.6` 的状态更新仍需用户明确授权，M4.2 执行前请求确认。
+
+## 8. `AGENTS.md §7.6` 变更申请（待用户授权）
+
+> M1.3 只提交申请，不修改 `AGENTS.md`（该文件修改需用户明确授权，M4.2 执行）。以下为建议值，`confirmedAt` 与最终 `nextAudit` 以授权日为准。
+
+| 字段 | 建议值 | 说明 |
+| :--- | :--- | :--- |
+| `lastSecurityAudit` | `2026-12-07` | 本文执行日 |
+| `lastSecurityAuditStatus` | `open` | 85 项逐项取证完成，但 SF-01 / SF-02 仍为 `open`；按 AGENTS §7.6「blocker 必须修复并 verified」，M2 修复并复验后才改为 `verified` |
+| `lastSecurityAuditEvidence` | `docs/design/governance/2026-12-07-auth-surface-security-audit.md` | 本报告 |
+| `lastAudit` | `2026-12-07` | 取安全 / UI 两条中较晚者（UI 为 2026-12-04） |
+| `lastUiAudit` / `lastUiAuditStatus` / `lastUiAuditEvidence` | 保持 `2026-12-04` / `verified` / `docs/design/governance/2026-12-04-ui-design-audit.md` | 本阶段不改 UI 审计 |
+| `nextAudit` | `2026-12-11` | 安全 weekly → 2026-12-14；UI weekly → 2026-12-11，取较早者 |
+| `confirmedBy` / `confirmedAt` | `CaoMeiYouRen` / 授权日 | 需用户明确确认 |
+
+> 未授权前，`lastSecurityAuditStatus` 保持 `open`，`pnpm audit:check` 的提示属预期；M2 blocker 关闭并复验后，才在 M4.2 申请置 `verified`。

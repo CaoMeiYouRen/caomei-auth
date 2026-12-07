@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 31「认证面安全审计与凭据写回收口」已登记（未开始，[范围登记](../design/governance/2026-12-07-phase31-registration.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 31「认证面安全审计与凭据写回收口」进行中（M1 交付中，M1.3 待审，[范围登记](../design/governance/2026-12-07-phase31-registration.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -104,6 +104,16 @@
 - 2026-12-04：阶段 27 的管理端会话列表收尾、`lib/auth.ts` 拆分、根路径语言别名与 SSO providers API 文档已随阶段 27 交付并移出候选池（见 [阶段 27 收口记录](../design/governance/2026-12-04-phase27-closure.md)）。
 - **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen@5.0.2`（依赖 glob 15，但要求 Node `^22.23.5 || ^24.22.3 || >=26.13.1`，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
 - **SSO 凭据打码值回写**：2026-12-07 已上收**阶段 31** M2（D162：留空/打码值=保留，显式清除用独立动作），从候选池移出；记录见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。
+- **认证面审计移交**（2026-12-07，未评估，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)）：
+    - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。
+    - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。
+    - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。
+    - **SSO 凭据明文入库（SF-07）**：`clientSecret` / `oidcConfig` / SAML 私钥建议静态加密或接 KMS。复核点：接入需要额外密钥的 IdP 或做合规审计时重评。
+    - **OAuth 客户端密钥无轮换（SF-08）**：`client_secret_expires_at: 0`，需补轮换端点与过期策略。复核点：新增客户端管理能力或安全公告涉及凭据轮换时。
+    - **上传 key 随机段非密码学（SF-09）**：`Math.random()` 改为 `crypto.randomUUID()`。复核点：下一次上传 / 存储相关改动时顺带修复。
+    - **指纹信息（SF-10）**：`/api` 返回版本号、`includeDisabled` 匿名可枚举未启用社交渠道。复核点：对外暴露面审计或安全巡检时重评。
+    - **CSP 覆盖不足（SF-11）**：仅 `frame-ancestors` / `base-uri`，script / style 待推进。复核点：引入构建期 nonce / hash 或新增内联脚本时。
+    - **外部请求无显式超时（SF-13）**：邮件 / 短信 / 存储 SDK 依赖库默认值。复核点：出现请求挂起告警或供应商 SDK 升级时。
 
 ### 3.2 质量与测试
 

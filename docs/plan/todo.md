@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 31「认证面安全审计与凭据写回收口」进行中（M1.1、M1.2 已交付，M1.3 待开始）。** 范围登记见 [2026-12-07-phase31-registration](../design/governance/2026-12-07-phase31-registration.md)。上一阶段 30 已于 2026-12-06 收口，归档见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)。
+**当前阶段：阶段 31「认证面安全审计与凭据写回收口」进行中（M1 交付中，M1.3 待审）。** 范围登记见 [2026-12-07-phase31-registration](../design/governance/2026-12-07-phase31-registration.md)。上一阶段 30 已于 2026-12-06 收口，归档见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -19,7 +19,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 认证面 deep 安全审计 | 2/3 | 进行中 | `f4dd1b0`（M1.1）；M1.2 待回填 | M1.1 R1 Reject → R2 Pass；M1.2 R1 Reject → R2 Pass | 3 → — |
+| M1 认证面 deep 安全审计 | 2/3 | 进行中 | `f4dd1b0`（M1.1）、`31a37b8`（M1.2） | R1 Reject → R2 Pass（M1.1）；R1 Reject → R2 Pass（M1.2）；M1.3 待审 | 3 → — |
 | M2 SSO 凭据写回修复 | 0/3 | 未开始 | — | — | 3 → — |
 | M3 安全告警豁免复核 | 0/3 | 未开始 | — | — | 3 → — |
 | M4 阶段收口 | 0/2 | 未开始 | — | — | 2 → — |
@@ -57,7 +57,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 - 目标：`***` 与空字符串视为未修改；显式清除用独立标志（如 `clearSecrets`），不覆盖未提交密钥。
 - 验收标准：`clientSecret`、`oidcConfig.clientSecret`、`samlConfig.signingKey` 均不被打码值覆盖；显式清除有单测。
-- 交付物：`server/api/admin/sso/providers/[id].put.ts`、校验 schema、单测。
+- 交付物：`server/api/admin/sso/providers/[id].put.ts`、`server/api/admin/sso/providers/index.post.ts`（创建路径）、校验 schema、`server/database/index.ts` 注释修正（SF-12）、单测。
 - 依赖：M1（认证面结论）。
 
 #### M2.2 前端编辑与显式清除
@@ -92,7 +92,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 #### M3.3 发布门禁证据
 
-- 目标：复核 `security:alerts` 与豁免机检，形成发布前证据。
+- 目标：复核 `security:alerts` 与豁免机检，形成发布前证据；顺带复核 `STRICT_RUNTIME_CONFIG` 部署口径（SF-05）。
 - 验收标准：门禁通过；豁免无过期项；异常扫描按未通过处理。
 - 交付物：门禁日志 / 收口记录 §质量门。
 - 依赖：M3.1、M3.2。
