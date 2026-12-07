@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 31「认证面安全审计与凭据写回收口」进行中（M1.1 交付，M1.2 待开始）。** 范围登记见 [2026-12-07-phase31-registration](../design/governance/2026-12-07-phase31-registration.md)。上一阶段 30 已于 2026-12-06 收口，归档见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)。
+**当前阶段：阶段 31「认证面安全审计与凭据写回收口」进行中（M1.1、M1.2 已交付，M1.3 待开始）。** 范围登记见 [2026-12-07-phase31-registration](../design/governance/2026-12-07-phase31-registration.md)。上一阶段 30 已于 2026-12-06 收口，归档见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -19,7 +19,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 认证面 deep 安全审计 | 1/3 | 进行中 | —（M1.1 待回填） | R1 Reject → R2 Pass | 3 → — |
+| M1 认证面 deep 安全审计 | 2/3 | 进行中 | `f4dd1b0`（M1.1）；M1.2 待回填 | M1.1 R1 Reject → R2 Pass；M1.2 R1 Reject → R2 Pass | 3 → — |
 | M2 SSO 凭据写回修复 | 0/3 | 未开始 | — | — | 3 → — |
 | M3 安全告警豁免复核 | 0/3 | 未开始 | — | — | 3 → — |
 | M4 阶段收口 | 0/2 | 未开始 | — | — | 2 → — |
