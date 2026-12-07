@@ -16,7 +16,8 @@
             "securityTip": "TODO: Account security settings",
             "security": "TODO: Security",
             "logoutTip": "TODO: Sign out",
-            "logout": "TODO: Sign out"
+            "logout": "TODO: Sign out",
+            "actionsLabel": "TODO: Profile navigation"
         },
         "basic": {
             "idLabel": "TODO: ID",

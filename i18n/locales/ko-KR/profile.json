@@ -16,7 +16,8 @@
             "securityTip": "계정 보안 설정",
             "security": "보안 설정",
             "logoutTip": "로그아웃",
-            "logout": "로그아웃"
+            "logout": "로그아웃",
+            "actionsLabel": "프로필 탐색"
         },
         "basic": {
             "idLabel": "ID",

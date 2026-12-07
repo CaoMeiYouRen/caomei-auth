@@ -16,7 +16,8 @@
             "securityTip": "アカウントのセキュリティ設定",
             "security": "セキュリティ設定",
             "logoutTip": "ログアウト",
-            "logout": "ログアウト"
+            "logout": "ログアウト",
+            "actionsLabel": "プロフィールのナビゲーション"
         },
         "basic": {
             "idLabel": "ID",

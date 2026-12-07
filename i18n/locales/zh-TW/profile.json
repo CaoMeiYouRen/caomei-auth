@@ -16,7 +16,8 @@
             "securityTip": "帳號安全設定",
             "security": "安全設定",
             "logoutTip": "登出",
-            "logout": "登出"
+            "logout": "登出",
+            "actionsLabel": "個人資料頁面導覽"
         },
         "basic": {
             "idLabel": "ID",

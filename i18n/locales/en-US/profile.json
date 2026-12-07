@@ -16,7 +16,8 @@
             "securityTip": "Account security settings",
             "security": "Security",
             "logoutTip": "Sign out",
-            "logout": "Sign out"
+            "logout": "Sign out",
+            "actionsLabel": "Profile navigation"
         },
         "basic": {
             "idLabel": "ID",

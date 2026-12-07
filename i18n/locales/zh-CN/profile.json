@@ -16,7 +16,8 @@
             "securityTip": "账号安全设置",
             "security": "安全设置",
             "logoutTip": "退出登录",
-            "logout": "退出登录"
+            "logout": "退出登录",
+            "actionsLabel": "个人资料页面导航"
         },
         "basic": {
             "idLabel": "ID",
