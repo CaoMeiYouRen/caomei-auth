@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段。** 阶段 31「认证面安全审计与凭据写回收口」已于 2026-12-07 收口（[里程碑](./archive/roadmap-phases-31.md)、[阶段正文](./archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。下一阶段需经用户授权后登记，后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**阶段 32「文档国际化首期」已登记（未开始）**，范围见 [阶段 32 范围登记](../design/governance/2026-12-07-phase32-registration.md)。阶段 31 已于 2026-12-07 收口（[里程碑](./archive/roadmap-phases-31.md)、[阶段正文](./archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -316,6 +316,18 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 - **M4 阶段收口**：全量门禁、归档与状态更新（`AGENTS.md` 需用户授权）。
 
 > 4 大条目 / 11 小条目；范围与决策 D161–D164 见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)，交付摘要见 [roadmap-phases-31](./archive/roadmap-phases-31.md)，阶段正文见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)，收口记录见 [2026-12-07-phase31-closure](../design/governance/2026-12-07-phase31-closure.md)。`lastSecurityAuditStatus` 已转为 `verified`。
+
+## 阶段 32: 文档国际化首期（已登记，未开始）
+
+_目标：提供英文 README 与文档站英文首期（deployment 核心 + usage），建立双语文档治理与门禁。_
+
+- **M1 双语结构与治理**：VitePress locales / 导航 / 语言切换；术语表、链接规则与门禁。
+- **M2 英文 README**：`README.en-US.md` + 中文 README 语言切换与链接核对。
+- **M3 英文部署文档**：index / Node.js / local-https / Docker / 数据库 / Vercel / Cloudflare。
+- **M4 英文使用文档**：index / 快速开始 / 应用接入 / 用户管理 / Demo / 对比 / FAQ / 排障。
+- **M5 收口**：双语构建、链接与命令核对、归档与状态同步。
+
+> 5 大条目 / 15 小条目；范围与决策 D165–D169 见 [阶段 32 范围登记](../design/governance/2026-12-07-phase32-registration.md)。不翻译 design / plan / standards / archive / development / api、deployment/integrations 与 login-config；hreflang / sitemap 首期不做。
 
 ## 后续方向（未授权）
 

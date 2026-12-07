@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 31「认证面安全审计与凭据写回收口」已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 32「文档国际化首期」已登记（未开始，[范围登记](../design/governance/2026-12-07-phase32-registration.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -17,7 +17,6 @@
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
-| [文档国际化（英文优先）](#27-开发者生态长期方向) | 3 | 2 | 延后 | README 与 VitePress 均为单语（`lang: 'zh-CN'`）；首期只覆盖 README、部署与使用文档，翻译与长期同步需要持续投入 |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 > 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
@@ -54,11 +53,11 @@
 - **文档中心自动化**：Swagger / OpenAPI 在线调试，API Playground。
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
-- **文档国际化（英文优先）**（重要 3 / 紧急 2 · 延后，2026-12-04 用户提出）：当前 `README.md` 与 VitePress 文档站均为中文（`lang: 'zh-CN'`，无 `locales`），海外用户无法自助部署与接入。
+- **文档国际化（英文优先）**（2026-12-07 已上收**阶段 32**，见 [范围登记](../design/governance/2026-12-07-phase32-registration.md)）：当前 `README.md` 与 VitePress 文档站均为中文（`lang: 'zh-CN'`，无 `locales`），海外用户无法自助部署与接入。
     - **首期范围建议**：1）`README.en-US.md` + 中文 README 顶部语言切换（参考 `caomei-ui` 的 `README.en-US.md`、`momei` 的 `README.<locale>.md` 多语命名）；2）文档站英文路由的部署文档（Docker / Vercel / Cloudflare / Node.js / 数据库）与使用文档（快速开始 / 应用接入 / FAQ / 排障）；API、设计、规范、Plan 类文档暂不纳入。
-    - **待决策**：文件与目录策略（`docs/en/**` 还是同目录 `.en.md`）；语言切换入口与默认语言；与 `docs:anchors` / `lint-md` / `planning:check` 的联动（英文目录是否参与死链与锚点校验）；是否同步做 hreflang / sitemap。
+    - **决策（2026-12-07）**：已上收**阶段 32**，目录策略 / 语言切换 / 门禁 / 排除范围见 [D165–D169](../design/governance/2026-12-07-phase32-registration.md)；hreflang / sitemap 首期不做，保留为后续候选。
     - **同步成本**：中文文档改动需成对更新英文版，建议参考 `momei` 的 `docs/guide/translation-governance.md` 先定翻译治理口径（谁翻、何时翻、允许多大滞后），再决定纳入哪些文档。
-    - **2026-12-07 用户确认**：首期只补英文 README 与 docs 英文站点，优先 `deployment/` 与 `usage/`；`design/` / `plan/` / `standards/` / `archive/` 不翻译。需先定 VitePress `locales` 结构、英文目录策略与 `docs:anchors` / `lint-md` 是否纳入英文目录。
+    - **2026-12-07 用户确认**：首期只补英文 README 与 docs 英文站点，优先 `deployment/` 与 `usage/`；`design/` / `plan/` / `standards/` / `archive/` 不翻译。目录结构与门禁口径已由 D165–D169 决策。
 
 ### 2.8 安全增强（长期方向）
 
@@ -214,9 +213,9 @@
 
 **2026-12-04 立项（阶段 28）**：用户选择方案 A「认证安全与质量收尾」，上收 SSO 响应脱敏、会话自身全部撤销 409 与截断跳转、DataTable sortable 列守卫与 `manualSorting` 裁定、社交登录 scope 单复数取证与配置契约；范围见 [阶段 28 范围登记](../design/governance/2026-12-04-phase28-registration.md)。
 
-**2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。SSO 凭据回写已上收阶段 31 M2；Jenkins / Cloudflare 已解决；Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译继续保留在候选池。
+**2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。SSO 凭据回写已上收阶段 31 M2；Jenkins / Cloudflare 已解决；Admin 数据表卡片化、日志 userId 过滤与 10 语翻译继续保留在候选池；文档国际化已上收阶段 32。
 
-后续建议顺序（阶段 31 已于 2026-12-07 收口；其余未授权，只记录依赖与取舍）：阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。阶段 31 已关闭 `lastSecurityAuditStatus=open` 并落地 D158 的 SSO 留空=保留决策。
+后续建议顺序（阶段 32 已于 2026-12-07 登记；其余未授权，只记录依赖与取舍）：后续阶段（未授权）建议依次为「i18n 回调修复与语言面治理」→「Admin 数据表卡片化 / 日志过滤」→「i18n 10 语与母语审校」。阶段 32 承接英文 README 与 deployment/usage 文档；5 语翻译、caomei-ui 17 语言与回调修复仍在候选池。
 
 ---
 
