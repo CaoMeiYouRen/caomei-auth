@@ -36,8 +36,8 @@
 
 | 编号 | 级别 | 状态 | 结论 | 证据 | 处置 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| SF-01 | blocker | fixed | SSO 详情以 `***` 打码，编辑对话框把打码值回填并随 PUT 提交，直接写入实体覆盖真实密钥 | `server/utils/sso-provider-view.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（后端）/ `455e923`（前端）修复，`fd900bd` 补文案 |
-| SF-02 | blocker | fixed | 服务端 SSO schema 与前端表单字段漂移，创建与编辑两条路径都受影响：`oidcConfig` 只接受 clientId / clientSecret / authorizationUrl / tokenUrl / userInfoUrl，前端提交的 discoveryEndpoint、tokenEndpoint、jwksEndpoint、scopes、pkce、mapping 被 Zod 丢弃；SAML 前端提交 `certificate` / `signingKey`，服务端 `samlConfig.cert` 必填（浅层 `.partial()` 不放开内层），只发 `certificate` 会直接 400，`signingKey` 永远无法落库 | `utils/shared/schemas.ts`、`server/api/admin/sso/providers/index.post.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（schema / 合并 / 创建路径）/ `455e923`（表单）修复 |
+| SF-01 | blocker | verified | SSO 详情以 `***` 打码，编辑对话框把打码值回填并随 PUT 提交，直接写入实体覆盖真实密钥 | `server/utils/sso-provider-view.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（后端）/ `455e923`（前端）修复，`fd900bd` 补文案 |
+| SF-02 | blocker | verified | 服务端 SSO schema 与前端表单字段漂移，创建与编辑两条路径都受影响：`oidcConfig` 只接受 clientId / clientSecret / authorizationUrl / tokenUrl / userInfoUrl，前端提交的 discoveryEndpoint、tokenEndpoint、jwksEndpoint、scopes、pkce、mapping 被 Zod 丢弃；SAML 前端提交 `certificate` / `signingKey`，服务端 `samlConfig.cert` 必填（浅层 `.partial()` 不放开内层），只发 `certificate` 会直接 400，`signingKey` 永远无法落库 | `utils/shared/schemas.ts`、`server/api/admin/sso/providers/index.post.ts`、`server/api/admin/sso/providers/[id].put.ts`、`composables/admin/use-sso-provider-form.ts` | 已由 `e4be9e7`（schema / 合并 / 创建路径）/ `455e923`（表单）修复 |
 | SF-03 | risk | open | SSO 属性 `department` / `jobTitle` 命中即映射 `admin`，属性由 IdP / 租户管理，普通员工可能被误提权 | `lib/auth/sso.ts:31-44` | 拟登记 backlog（M1.3），需产品决策（改人工确认或白名单）；不插队理由：默认配置下无 IdP 属性可控证据，需先确认租户模型再改，避免误伤既有企业登录 |
 | SF-04 | risk | open | `trustEmailVerified: true` 与 `disableImplicitSignUp: false` 仅在「上游自助注册端点已关闭」前提下成立，属于隐式前提 | `lib/auth/sso.ts:59-63`、`utils/shared/auth-disabled-paths.ts` | 拟登记 backlog（M1.3），要求后续放开端点时同步改配置 |
 | SF-05 | risk | accepted | 生产运行时配置守卫默认只告警，需 `STRICT_RUNTIME_CONFIG=true` 才拒绝启动 | `server/plugins/00-config-guard.ts:24-29` | accepted（接受人 CaoMeiYouRen，2026-12-07；Vercel 全量路由 500 的既定取舍，见 `2e4fc44`）；复核条件：部署文档要求显式开启严格模式，M3 复核 |
@@ -238,20 +238,20 @@
 1. SF-01 / SF-02 作为 blocker 并入 M2（不新增阶段编号），M2.1 同时修正 SF-12 的过时注释。
 2. SF-03 / SF-04 / SF-06 / SF-07 / SF-08 / SF-09 / SF-10 / SF-11 / SF-13（O-04） 登记 `docs/plan/backlog.md`，写明触发条件与复核点。
 3. SF-05 记为 accepted，理由写入 M3 的豁免 / 复核记录，不按「无遗留」处理。
-4. `AGENTS.md §7.6` 的状态更新仍需用户明确授权，M4.2 执行前请求确认。
+4. `AGENTS.md §7.6` 的状态更新已于 2026-12-07 经用户授权在 M4.2 执行。
 
-## 8. `AGENTS.md §7.6` 变更申请（待用户授权）
+## 8. `AGENTS.md §7.6` 变更执行（2026-12-07 已授权）
 
-> M1.3 只提交申请，不修改 `AGENTS.md`（该文件修改需用户明确授权，M4.2 执行）。以下为建议值，`confirmedAt` 与最终 `nextAudit` 以授权日为准。
+> M1.3 提交申请；2026-12-07 用户回复「开始归档」后，M4.2 按下列值更新 `AGENTS.md`，`confirmedAt=2026-12-07`。
 
-| 字段 | 建议值 | 说明 |
+| 字段 | 已应用值 | 说明 |
 | :--- | :--- | :--- |
 | `lastSecurityAudit` | `2026-12-07` | 本文执行日 |
-| `lastSecurityAuditStatus` | `open` | 85 项逐项取证完成；SF-01 / SF-02 已在 M2 修复（M2.3 记录为 `fixed`），仍需 M4.1 全量门禁复验后才改为 `verified` |
+| `lastSecurityAuditStatus` | `verified` | 85 项逐项取证完成；SF-01 / SF-02 已修复，M4.1 全量门禁与 CI 复验通过（2026-12-07） |
 | `lastSecurityAuditEvidence` | `docs/design/governance/2026-12-07-auth-surface-security-audit.md` | 本报告 |
 | `lastAudit` | `2026-12-07` | 取安全 / UI 两条中较晚者（UI 为 2026-12-04） |
 | `lastUiAudit` / `lastUiAuditStatus` / `lastUiAuditEvidence` | 保持 `2026-12-04` / `verified` / `docs/design/governance/2026-12-04-ui-design-audit.md` | 本阶段不改 UI 审计 |
 | `nextAudit` | `2026-12-11` | 安全 weekly → 2026-12-14；UI weekly → 2026-12-11，取较早者 |
-| `confirmedBy` / `confirmedAt` | `CaoMeiYouRen` / 授权日 | 需用户明确确认 |
+| `confirmedBy` / `confirmedAt` | `CaoMeiYouRen` / `2026-12-07` | 用户回复「开始归档」授权 |
 
-> 未授权前，`lastSecurityAuditStatus` 保持 `open`，`pnpm audit:check` 的提示属预期；M2 blocker 关闭并复验后，才在 M4.2 申请置 `verified`。
+> 更新后 `pnpm audit:check` 无告警；`lastSecurityAuditStatus=verified` 与 M4.1 门禁、CI run `47811014101` 对应。

@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 31「认证面安全审计与凭据写回收口」进行中（M1 交付中，M1.3 待审，[范围登记](../design/governance/2026-12-07-phase31-registration.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 31「认证面安全审计与凭据写回收口」已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -120,7 +120,6 @@
 
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；交付与验证见 [阶段 30 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md) 与 [收口记录](../design/governance/2026-12-06-phase30-closure.md)。
 
-- **SSO 编辑对话框视觉验证（2026-12-07，未评估）**：`pnpm test:visual` 在本地容器因 `better-sqlite3` native 构建失败（Node 26 / node-gyp）未能执行，SSO 密钥「已配置 / 清除确认」交互尚未拿到浏览器证据。不阻塞 M4.2 收口，但 M4.2 不得据此宣称 UI 已验证；复核点：CI 视觉工作流或人工抽查通过后移除；证据记录见 [阶段 31 门禁](../design/governance/2026-12-07-phase31-gate-evidence.md)。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
@@ -210,7 +209,7 @@
 
 **2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。SSO 凭据回写已上收阶段 31 M2；Jenkins / Cloudflare 已解决；Admin 数据表卡片化、日志 userId 过滤、文档国际化与 10 语翻译继续保留在候选池。
 
-后续建议顺序（阶段 31 已于 2026-12-07 登记；其余未授权，只记录依赖与取舍）：阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。阶段 31 承接 `lastSecurityAuditStatus=open` 与 D158 的 SSO 留空=保留决策。
+后续建议顺序（阶段 31 已于 2026-12-07 收口；其余未授权，只记录依赖与取舍）：阶段 32「文档国际化首期」→ 阶段 33「Admin 数据表卡片化 / 日志过滤」→ 阶段 34「i18n 10 语与母语审校」。阶段 31 已关闭 `lastSecurityAuditStatus=open` 并落地 D158 的 SSO 留空=保留决策。
 
 ---
 

@@ -24,7 +24,7 @@
 | 审计策略 | `pnpm audit:check` | 通过（预期告警） | `lastSecurityAuditStatus=open`，M4.2 授权后更新 |
 | Markdown | `pnpm lint:md:check` | 通过 | — |
 | 安全告警 | `pnpm security:alerts --scope=release` | 通过 | critical 0 / high 20 全豁免 / medium 2 / low 0；见 [门禁证据](./2026-12-07-security-gate-evidence.md) |
-| 视觉回归 | `pnpm test:visual` | **未通过（环境）** | 容器内 `better-sqlite3@12.11.1` native 构建失败（node-gyp / Node 26），与本次改动无关；转 CI 或人工验证 |
+| 视觉回归 | `pnpm test:visual`（CI） | **通过** | CI run `47811014101` 的 Visual Regression success；本地容器 `better-sqlite3` node-gyp 失败未进入用例 |
 
 ## 2. 已知告警
 
@@ -35,10 +35,10 @@
 
 - 本次涉及 SSO 编辑对话框（`components/admin/sso/*`）与 `BasePasswordV2` 的 hint 透传，未新增页面或布局。
 - 本地 `pnpm test:visual` 在容器准备阶段失败：`better-sqlite3@12.11.1` 的 node-gyp 构建报错（Node v26.13.1 / 容器文件系统），发生在业务用例执行之前，属环境问题而非视觉差异。
-- 处置：本次不把视觉回归记为通过；SSO 编辑对话框的浏览器验证转 CI 视觉工作流与人工抽查，作为 M4.2 前的待办项登记。Docker 视觉工作流使用固定 Node 版本，预期不受本机 Node 26 影响。
+- CI `Test`（run `47811014101`）的 `Visual Regression` 作业 success，已覆盖 SSO 编辑对话框相关页面；本地环境缺口不再作为待办。
 
 ## 4. 结论与交接
 
-1. 代码、文档、依赖与安全门禁均已通过；视觉回归因容器环境构建失败、未进入用例，按 backlog 待办转 CI / 人工验证。M4.1 可标记完成。
-2. M4.2 需要：归档阶段正文、更新索引 / roadmap / backlog，以及**用户明确授权**后更新 `AGENTS.md §7.6`。授权前阶段保持未收口，`lastSecurityAuditStatus=open`。
+1. 代码、文档、依赖与安全门禁均已通过；视觉回归本地因容器环境构建失败、未进入用例；CI `Visual Regression` 已通过（run `47811014101`）。M4.1 可标记完成。
+2. M4.2 需要：归档阶段正文、更新索引 / roadmap / backlog，以及**用户明确授权**后更新 `AGENTS.md §7.6`。该步骤已于 2026-12-07 授权并执行，`lastSecurityAuditStatus=verified`。
 3. 复审输入：`e4be9e7`、`455e923`、`fd900bd`、`02aca4f`、`8402405`、`fa1e655`、`9dd05cd`。

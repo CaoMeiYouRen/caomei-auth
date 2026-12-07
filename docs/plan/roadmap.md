@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**阶段 31「认证面安全审计与凭据写回收口」已登记（未开始）**，范围见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。阶段 30 已于 2026-12-06 收口（[里程碑](./archive/roadmap-phases-30.md)、[阶段正文](./archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**当前无进行中阶段。** 阶段 31「认证面安全审计与凭据写回收口」已于 2026-12-07 收口（[里程碑](./archive/roadmap-phases-31.md)、[阶段正文](./archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。下一阶段需经用户授权后登记，后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -306,7 +306,7 @@ _目标：caomei-ui 精确升级到 1.6.0，完成 Chart 内核注入与消费�
 
 > 4 大条目 / 14 小条目；范围与决策 D153–D160 见 [阶段 30 范围登记](../design/governance/2026-12-06-phase30-registration.md)，交付摘要见 [roadmap-phases-30](./archive/roadmap-phases-30.md)，阶段正文见 [todo-archive-phases-30](./archive/todo-archive-phases-30.md)，收口记录见 [2026-12-06-phase30-closure](../design/governance/2026-12-06-phase30-closure.md)。阶段外义务：认证面全量安全审计仍为 `open`，需在 2026-12-09 前后单独安排。
 
-## 阶段 31: 认证面安全审计与凭据写回收口（已登记，未开始）
+## 阶段 31: 认证面安全审计与凭据写回收口（已收口 2026-12-07）
 
 _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditStatus=open`；修复 SSO 凭据打码值回写；复核并续期 tar 豁免。_
 
@@ -315,7 +315,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 - **M3 安全告警豁免复核**：tar high 续期、medium 告警处置、发布门禁证据。
 - **M4 阶段收口**：全量门禁、归档与状态更新（`AGENTS.md` 需用户授权）。
 
-> 4 大条目 / 11 小条目；范围与决策 D161–D164 见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。Jenkins / Cloudflare 经用户确认已解决，不再列入。
+> 4 大条目 / 11 小条目；范围与决策 D161–D164 见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)，交付摘要见 [roadmap-phases-31](./archive/roadmap-phases-31.md)，阶段正文见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)，收口记录见 [2026-12-07-phase31-closure](../design/governance/2026-12-07-phase31-closure.md)。`lastSecurityAuditStatus` 已转为 `verified`。
 
 ## 后续方向（未授权）
 
@@ -443,6 +443,9 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
         ▼
 阶段 30（2026-12-06 收口）：组件库 1.6.0 升级与 UI 精致度收口
         │  依赖升级与消费方适配 → Chart 内核契约 → S01–S07 → 视觉重采与收口
+        ▼
+阶段 31（2026-12-07 收口）：认证面安全审计与凭据写回收口
+        │  认证面 deep 审计 → SSO 凭据写回 → 告警豁免复核 → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │
