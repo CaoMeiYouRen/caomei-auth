@@ -27,7 +27,20 @@
             "saved": "Rule saved",
             "deleted": "Rule deleted",
             "failed": "Operation failed",
-            "refresh": "Refresh"
+            "refresh": "Refresh",
+            "allTypes": "All types",
+            "allModes": "All modes",
+            "allStatus": "All statuses",
+            "statusEnabled": "Enabled",
+            "statusDisabled": "Disabled",
+            "filterValuePlaceholder": "Search values",
+            "addTitle": "Add registration rule",
+            "addSubmit": "Save",
+            "cancel": "Cancel",
+            "noMatch": "No matching rules",
+            "status": "Status",
+            "filterValueLabel": "Value keyword",
+            "filtersLabel": "Filter registration rules"
         }
     }
 }

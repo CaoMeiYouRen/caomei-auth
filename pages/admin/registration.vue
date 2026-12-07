@@ -9,50 +9,54 @@
                     {{ t('admin.registration.subtitle') }}
                 </p>
             </div>
-            <CaomeiButton
-                variant="secondary"
-                :loading="loading"
-                @click="loadRules"
-            >
-                {{ t('admin.registration.refresh') }}
-            </CaomeiButton>
+            <div class="admin-registration__actions">
+                <CaomeiButton
+                    variant="secondary"
+                    :loading="loading"
+                    @click="loadRules"
+                >
+                    {{ t('admin.registration.refresh') }}
+                </CaomeiButton>
+                <CaomeiButton @click="openAddDialog">
+                    {{ t('admin.registration.add') }}
+                </CaomeiButton>
+            </div>
         </header>
 
         <p class="admin-registration__hint">
             {{ t('admin.registration.hint') }}
         </p>
 
-        <section class="admin-registration__form">
+        <section class="admin-registration__filters" :aria-label="t('admin.registration.filtersLabel')">
             <CaomeiSelect
-                v-model="draft.type"
-                :options="typeOptions"
+                v-model="filters.type"
+                :options="typeFilterOptions"
                 option-label="label"
                 option-value="value"
                 :label="t('admin.registration.type')"
+                allow-empty-value
             />
             <CaomeiSelect
-                v-model="draft.mode"
-                :options="modeOptions"
+                v-model="filters.mode"
+                :options="modeFilterOptions"
                 option-label="label"
                 option-value="value"
                 :label="t('admin.registration.mode')"
+                allow-empty-value
+            />
+            <CaomeiSelect
+                v-model="filters.status"
+                :options="statusFilterOptions"
+                option-label="label"
+                option-value="value"
+                :label="t('admin.registration.status')"
+                allow-empty-value
             />
             <CaomeiInput
-                v-model="draft.value"
-                :label="t('admin.registration.value')"
-                :placeholder="t('admin.registration.valuePlaceholder')"
-                :invalid="valueInvalid"
-                @update:model-value="valueInvalid = false"
-                @enter="createRule"
+                v-model="filters.keyword"
+                :label="t('admin.registration.filterValueLabel')"
+                :placeholder="t('admin.registration.filterValuePlaceholder')"
             />
-            <CaomeiInput
-                v-model="draft.note"
-                :label="t('admin.registration.note')"
-                :placeholder="t('admin.registration.notePlaceholder')"
-            />
-            <CaomeiButton :loading="saving" @click="createRule">
-                {{ t('admin.registration.add') }}
-            </CaomeiButton>
         </section>
 
         <div class="admin-registration__table-wrapper">
@@ -68,7 +72,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="rule in rules" :key="rule.id">
+                    <tr v-for="rule in filteredRules" :key="rule.id">
                         <td>{{ typeLabel(rule.type) }}</td>
                         <td>{{ modeLabel(rule.mode) }}</td>
                         <td><code>{{ rule.value }}</code></td>
@@ -91,14 +95,61 @@
                             </CaomeiButton>
                         </td>
                     </tr>
-                    <tr v-if="!rules.length">
+                    <tr v-if="!filteredRules.length">
                         <td colspan="6" class="admin-registration__empty">
-                            {{ t('admin.registration.empty') }}
+                            {{ rules.length ? t('admin.registration.noMatch') : t('admin.registration.empty') }}
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
+
+        <BaseDialogV2
+            :visible="showAddDialog"
+            :title="t('admin.registration.addTitle')"
+            size="md"
+            :closable="!saving"
+            :close-on-esc="!saving"
+            :close-on-overlay="!saving"
+            @update:visible="showAddDialog = $event"
+        >
+            <form class="admin-registration__dialog-form" @submit.prevent="createRule">
+                <CaomeiSelect
+                    v-model="draft.type"
+                    :options="typeOptions"
+                    option-label="label"
+                    option-value="value"
+                    :label="t('admin.registration.type')"
+                />
+                <CaomeiSelect
+                    v-model="draft.mode"
+                    :options="modeOptions"
+                    option-label="label"
+                    option-value="value"
+                    :label="t('admin.registration.mode')"
+                />
+                <CaomeiInput
+                    v-model="draft.value"
+                    :label="t('admin.registration.value')"
+                    :placeholder="t('admin.registration.valuePlaceholder')"
+                    :invalid="valueInvalid"
+                    @update:model-value="valueInvalid = false"
+                />
+                <CaomeiInput
+                    v-model="draft.note"
+                    :label="t('admin.registration.note')"
+                    :placeholder="t('admin.registration.notePlaceholder')"
+                />
+                <div class="admin-registration__dialog-actions">
+                    <CaomeiButton variant="secondary" @click="showAddDialog = false">
+                        {{ t('admin.registration.cancel') }}
+                    </CaomeiButton>
+                    <CaomeiButton type="submit" :loading="saving">
+                        {{ t('admin.registration.addSubmit') }}
+                    </CaomeiButton>
+                </div>
+            </form>
+        </BaseDialogV2>
     </div>
 </template>
 
@@ -126,9 +177,18 @@ const toast = useToast()
 const rules = ref<RegistrationRuleRow[]>([])
 const loading = ref(false)
 const saving = ref(false)
+const showAddDialog = ref(false)
 const draft = reactive({ type: 'email-domain' as RegistrationRuleRow['type'], mode: 'deny' as RegistrationRuleRow['mode'], value: '', note: '' })
 /** 匹配值为空时给出可见错误，而不是静默返回（用户反馈「点新增无响应」） */
 const valueInvalid = ref(false)
+
+/** 列表筛选：空串表示不限；关键字按匹配值做包含匹配 */
+const filters = reactive({
+    type: '' as '' | RegistrationRuleRow['type'],
+    mode: '' as '' | RegistrationRuleRow['mode'],
+    status: '' as '' | 'enabled' | 'disabled',
+    keyword: '',
+})
 
 const typeOptions = computed(() => [
     { label: t('admin.registration.typeOptions.email'), value: 'email-domain' },
@@ -138,6 +198,47 @@ const modeOptions = computed(() => [
     { label: t('admin.registration.modeOptions.allow'), value: 'allow' },
     { label: t('admin.registration.modeOptions.deny'), value: 'deny' },
 ])
+const typeFilterOptions = computed(() => [
+    { label: t('admin.registration.allTypes'), value: '' },
+    ...typeOptions.value,
+])
+const modeFilterOptions = computed(() => [
+    { label: t('admin.registration.allModes'), value: '' },
+    ...modeOptions.value,
+])
+const statusFilterOptions = computed(() => [
+    { label: t('admin.registration.allStatus'), value: '' },
+    { label: t('admin.registration.statusEnabled'), value: 'enabled' },
+    { label: t('admin.registration.statusDisabled'), value: 'disabled' },
+])
+
+const filteredRules = computed(() => {
+    const keyword = filters.keyword.trim().toLowerCase()
+    return rules.value.filter((rule) => {
+        if (filters.type && rule.type !== filters.type) {
+            return false
+        }
+        if (filters.mode && rule.mode !== filters.mode) {
+            return false
+        }
+        if (filters.status === 'enabled' && !rule.enabled) {
+            return false
+        }
+        if (filters.status === 'disabled' && rule.enabled) {
+            return false
+        }
+        return !keyword || rule.value.toLowerCase().includes(keyword)
+    })
+})
+
+const openAddDialog = () => {
+    draft.type = 'email-domain'
+    draft.mode = 'deny'
+    draft.value = ''
+    draft.note = ''
+    valueInvalid.value = false
+    showAddDialog.value = true
+}
 
 const typeLabel = (type: RegistrationRuleRow['type']) => type === 'phone-country'
     ? t('admin.registration.typeOptions.phone')
@@ -159,6 +260,10 @@ const loadRules = async () => {
 }
 
 const createRule = async () => {
+    /* 防重复提交：Enter 与 submit 可能同时到达，saving 期间直接忽略 */
+    if (saving.value) {
+        return
+    }
     if (!draft.value.trim()) {
         valueInvalid.value = true
         toast.danger({ title: t('admin.registration.valueRequired'), duration: 3000 })
@@ -172,6 +277,12 @@ const createRule = async () => {
         })
         draft.value = ''
         draft.note = ''
+        showAddDialog.value = false
+        /* 清空筛选，确保新建规则立即可见 */
+        filters.type = ''
+        filters.mode = ''
+        filters.status = ''
+        filters.keyword = ''
         toast.success({ title: t('admin.registration.saved'), duration: 3000 })
         await loadRules()
     } catch (error: unknown) {
@@ -210,6 +321,7 @@ onMounted(loadRules)
 
     &__header {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-start;
         justify-content: space-between;
         gap: 1rem;
@@ -227,12 +339,31 @@ onMounted(loadRules)
         font-size: $font-size-sm;
     }
 
-    &__form {
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    &__filters {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
         gap: 1rem;
         align-items: end;
         margin: 1.5rem 0;
+    }
+
+    &__dialog-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
     }
 
     &__table-wrapper {
@@ -262,6 +393,18 @@ onMounted(loadRules)
     &__empty {
         text-align: center;
         color: var(--text-muted, #6b7280);
+    }
+
+    @media (width <= 768px) {
+        padding: 1rem;
+
+        &__actions {
+            width: 100%;
+
+            :deep(button) {
+                flex: 1;
+            }
+        }
     }
 }
 </style>

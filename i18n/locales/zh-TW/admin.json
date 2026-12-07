@@ -27,7 +27,20 @@
             "saved": "規則已儲存",
             "deleted": "規則已刪除",
             "failed": "操作失敗",
-            "refresh": "重新整理"
+            "refresh": "重新整理",
+            "allTypes": "全部類型",
+            "allModes": "全部模式",
+            "allStatus": "全部狀態",
+            "statusEnabled": "已啟用",
+            "statusDisabled": "已停用",
+            "filterValuePlaceholder": "搜尋匹配值",
+            "addTitle": "新增註冊規則",
+            "addSubmit": "儲存",
+            "cancel": "取消",
+            "noMatch": "沒有符合的規則",
+            "status": "狀態",
+            "filterValueLabel": "匹配值關鍵字",
+            "filtersLabel": "篩選註冊規則"
         }
     }
 }

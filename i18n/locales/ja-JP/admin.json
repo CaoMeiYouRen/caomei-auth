@@ -27,7 +27,20 @@
             "saved": "ルールを保存しました",
             "deleted": "ルールを削除しました",
             "failed": "操作に失敗しました",
-            "refresh": "更新"
+            "refresh": "更新",
+            "allTypes": "すべての種類",
+            "allModes": "すべてのモード",
+            "allStatus": "すべての状態",
+            "statusEnabled": "有効",
+            "statusDisabled": "無効",
+            "filterValuePlaceholder": "一致値を検索",
+            "addTitle": "登録ルールを追加",
+            "addSubmit": "保存",
+            "cancel": "キャンセル",
+            "noMatch": "一致するルールがありません",
+            "status": "状態",
+            "filterValueLabel": "一致値キーワード",
+            "filtersLabel": "登録ルールを絞り込む"
         }
     }
 }

@@ -27,7 +27,20 @@
             "saved": "TODO: Rule saved",
             "deleted": "TODO: Rule deleted",
             "failed": "TODO: Operation failed",
-            "refresh": "TODO: Refresh"
+            "refresh": "TODO: Refresh",
+            "allTypes": "TODO: All types",
+            "allModes": "TODO: All modes",
+            "allStatus": "TODO: All statuses",
+            "statusEnabled": "TODO: Enabled",
+            "statusDisabled": "TODO: Disabled",
+            "filterValuePlaceholder": "TODO: Search values",
+            "addTitle": "TODO: Add registration rule",
+            "addSubmit": "TODO: Save",
+            "cancel": "TODO: Cancel",
+            "noMatch": "TODO: No matching rules",
+            "status": "TODO: Status",
+            "filterValueLabel": "TODO: Value keyword",
+            "filtersLabel": "TODO: Filter registration rules"
         }
     }
 }

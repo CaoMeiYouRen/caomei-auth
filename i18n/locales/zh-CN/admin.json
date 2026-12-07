@@ -27,7 +27,20 @@
             "saved": "规则已保存",
             "deleted": "规则已删除",
             "failed": "操作失败",
-            "refresh": "刷新"
+            "refresh": "刷新",
+            "allTypes": "全部类型",
+            "allModes": "全部模式",
+            "allStatus": "全部状态",
+            "statusEnabled": "已启用",
+            "statusDisabled": "已停用",
+            "filterValuePlaceholder": "搜索匹配值",
+            "addTitle": "新增注册规则",
+            "addSubmit": "保存",
+            "cancel": "取消",
+            "noMatch": "没有匹配的规则",
+            "status": "状态",
+            "filterValueLabel": "匹配值关键字",
+            "filtersLabel": "筛选注册规则"
         }
     }
 }

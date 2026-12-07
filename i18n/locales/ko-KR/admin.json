@@ -27,7 +27,20 @@
             "saved": "규칙을 저장했습니다",
             "deleted": "규칙을 삭제했습니다",
             "failed": "작업에 실패했습니다",
-            "refresh": "새로고침"
+            "refresh": "새로고침",
+            "allTypes": "모든 유형",
+            "allModes": "모든 모드",
+            "allStatus": "모든 상태",
+            "statusEnabled": "사용 중",
+            "statusDisabled": "사용 안 함",
+            "filterValuePlaceholder": "일치 값 검색",
+            "addTitle": "등록 규칙 추가",
+            "addSubmit": "저장",
+            "cancel": "취소",
+            "noMatch": "일치하는 규칙이 없습니다",
+            "status": "상태",
+            "filterValueLabel": "일치 값 키워드",
+            "filtersLabel": "등록 규칙 필터"
         }
     }
 }
