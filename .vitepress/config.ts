@@ -298,7 +298,10 @@ export default defineConfig({
                             items: [
                                 { text: 'Usage overview', link: '/en/usage/' },
                                 { text: 'Quick start', link: '/en/usage/getting-started' },
-                                { text: 'Application integration', link: '/en/usage/app-integration' }
+                                { text: 'Application integration', link: '/en/usage/app-integration' },
+                                { text: 'User management', link: '/en/usage/user-management' },
+                                { text: 'Demo mode', link: '/en/usage/demo' },
+                                { text: 'Comparison', link: '/en/usage/comparison' }
                             ]
                         },
                         {

@@ -17,7 +17,7 @@ Caomei Auth is a powerful unified sign-in platform. This documentation helps you
 
 Learn how to get started with Caomei Auth, including account registration, sign-in and basic settings.
 
-### 👥 [User management](/docs/usage/user-management) (Chinese)
+### 👥 [User management](./user-management)
 
 Learn how to manage user accounts, including profile edits, password management and security settings.
 
@@ -33,7 +33,7 @@ Answers to common questions and their solutions.
 
 Troubleshooting guides and fixes for when you run into problems.
 
-### 🆚 [Comparison](/docs/usage/comparison) (Chinese)
+### 🆚 [Comparison](./comparison)
 
 A detailed comparison of Caomei Auth and other authentication solutions, to help you pick the best fit.
 
