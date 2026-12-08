@@ -25,7 +25,7 @@
 
 ## 3. 质量门
 
-- `lint`（0 error；23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`、`test`（272 文件 / 2027 用例）、`test:coverage`（statements 79.89% / branches 68.52% / functions 73.45% / lines 80.03%）、`lint:duplicate`（3.81% < 5%）、`docs:anchors`（266 文件 / 18 链接）、`lint:md:check`、`docs:build`（英文 17 页）、`planning:check`、`audit:check`、`security:alerts`（critical 0 / high 22 全豁免 / medium 2）全部通过。
+- `lint`（0 error；23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`、`test`（272 文件 / 2027 用例）、`test:coverage`（statements 79.83% / branches 68.55% / functions 73.31% / lines 79.97%）、`lint:duplicate`（3.81% < 5%）、`docs:anchors`（266 文件 / 18 链接）、`lint:md:check`、`docs:build`（英文 17 页）、`planning:check`、`audit:check`、`security:alerts`（critical 0 / high 22 全豁免 / medium 2）全部通过。
 - CI（head `b9334e7`）：Deploy VitePress、Publish Docker Image、Run TODO to Issue、Push on master 通过；Test job 已通过，Visual Regression 在收口审查时仍在运行，推送后以新 run 为准。
 
 ## 4. Review Gate 轮次
