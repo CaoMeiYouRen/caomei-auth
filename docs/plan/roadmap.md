@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段**。阶段 32「文档国际化首期」已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**阶段 33「i18n 回调修复与语言面治理」已登记（未开始）**，范围见 [阶段 33 范围登记](../design/governance/2026-12-08-phase33-registration.md)。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -449,6 +449,9 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
         ▼
 阶段 32（2026-12-08 收口）：文档国际化首期
         │  双语结构与门禁 → 英文 README → 英文部署 7 篇 → 英文使用 8 篇 → 收口
+        ▼
+阶段 33（2026-12-08 登记，未开始）：i18n 回调修复与语言面治理
+        │  回调语言修复 → 门禁与回归 → 收口
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │

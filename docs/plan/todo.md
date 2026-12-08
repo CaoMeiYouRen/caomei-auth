@@ -4,8 +4,79 @@
 
 ## 当前状态
 
-**当前无进行中阶段。** 阶段 32「文档国际化首期」已于 2026-12-08 收口，归档见 [todo-archive-phases-32](./archive/todo-archive-phases-32.md)、[里程碑](./archive/roadmap-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)。
+**当前阶段：阶段 33「i18n 回调修复与语言面治理」已登记，状态未开始。** 范围登记见 [2026-12-08-phase33-registration](../design/governance/2026-12-08-phase33-registration.md)。上一阶段 32 已于 2026-12-08 收口，归档见 [todo-archive-phases-32](./archive/todo-archive-phases-32.md)、[里程碑](./archive/roadmap-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
 ---
+
+## 阶段 33：i18n 回调修复与语言面治理
+
+_目标：修复调研确认的 3 处语言丢失（2FA 覆盖挑战、社交登录 / 绑定、注册默认回调），补齐语言前缀门禁与回调回归用例；不改认证端点、`trustedOrigins` 与路由策略。_
+
+### 阶段进度
+
+| 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| M1 回调语言修复 | 0/3 | 未开始 | — | — | 3 → — |
+| M2 门禁与回归 | 0/2 | 未开始 | — | — | 2 → — |
+| M3 收口 | 0/2 | 未开始 | — | — | 2 → — |
+
+- **执行顺序**：M1 → M2 → M3；M1.3 的实测结论决定 M2.2 用例范围。
+- **不做范围**：i18n 10 语与母语审校、caomei-ui 17 语言对齐、文档国际化第 2 期、语言切换 UI 重构、中文文档死链清理。
+- **阶段外**：`AGENTS.md` 无需变更；安全 / UI 周审计（`nextAudit=2026-12-11`）按 §7.6 节奏在阶段内照常执行，不单列条目。
+
+### M1 回调语言修复（P0）
+
+#### M1.1 2FA 覆盖挑战回调保留语言
+
+- 目标：`buildChallengeRedirect` 返回的回跳路径带当前语言前缀，`en-US` 用户挑战后回到 `/<locale>/login`。
+- 验收标准：服务端单测覆盖 en-US 与默认语言；缺失语言信息时回退默认语言且不产生双前缀。
+- 交付物：`server/utils/two-factor-coverage/channels.ts`（含调用方 `plugin.ts`）、`tests/unit/server/two-factor-coverage-core.spec.ts`（或同目录既有用例）。
+- 依赖：无。
+
+#### M1.2 社交登录 / 绑定回调使用 localePath
+
+- 目标：`signIn.social` 与 `linkSocial` 的 `callbackURL` 走 `localePath('/profile')`，与 SSO 流程口径一致。
+- 验收标准：en-US 下回调地址带语言前缀；单测断言两个 composable 的 callbackURL 生成。
+- 交付物：`composables/use-login-flow.ts`、`composables/use-profile-flow.ts`、对应单测。
+- 依赖：无。
+
+#### M1.3 注册 / 邮箱验证默认回调实测
+
+- 目标：复现 `redirectOn: 'root'` 与 `localeDetector` 对默认回调 `/` 的处理，确认是否丢失语言；丢失则显式传本地化回调，否则只补断言。
+- 验收标准：给出实测结论（带用例）；若改行为，en-US 注册验证后仍停留 en-US。
+- 交付物：`composables/use-register-flow.ts`（按结论决定是否改）、`tests/unit/composables/use-register-flow.spec.ts`。
+- 依赖：无。
+
+### M2 门禁与回归（P1）
+
+#### M2.1 locale-paths 覆盖 callbackURL 与模板字面量
+
+- 目标：`check-locale-paths.mjs` 能识别 `callbackURL` 的模板字面量写法（如 `` `${origin}/path` ``）及同类写法，并维持既有白名单口径。
+- 验收标准：新增单测覆盖命中与放行两类写法；`pnpm locale-paths:check` 在全仓通过。
+- 交付物：`scripts/quality/check-locale-paths.mjs`、`tests/unit/scripts/locale-paths.spec.ts`（已存在，扩展现有用例）。
+- 依赖：M1（门禁规则以修复后的写法为准）。
+
+#### M2.2 回调语言与不双前缀回归用例
+
+- 目标：覆盖 2FA、社交、注册三条回调路径的语言保持，以及「已带前缀的路径不再重复加前缀」。
+- 验收标准：用例在默认语言与 en-US 下均通过；失败信息可定位到具体回调。
+- 交付物：回调相关单测（服务端 / composable / i18n 路由）。
+- 依赖：M1、M2.1。
+
+### M3 收口（P0）
+
+#### M3.1 全量门禁与 CI
+
+- 目标：跑全量门禁与 CI，复核回调语言修复未影响认证流程。
+- 验收标准：`lint` / `lint:css` / `typecheck` / `test` / `test:coverage` / `build` / `i18n:check` / `locale-paths:check` / `lint:duplicate` 全绿；CI 全绿。
+- 交付物：门禁证据、必要修正。
+- 依赖：M1、M2。
+
+#### M3.2 归档与状态同步
+
+- 目标：归档阶段正文、更新索引 / roadmap / backlog；确认 `AGENTS.md` 无需变更。
+- 验收标准：归档块 6 项齐全；索引 / roadmap / backlog 指针一致；阶段状态可发布。
+- 交付物：归档分片、索引、roadmap、收口记录。
+- 依赖：M3.1。
