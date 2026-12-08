@@ -18,9 +18,9 @@ Containerized deployment for simpler management and scaling.
 
 Serverless deployment with automatic scaling and a global CDN.
 
-### [Cloudflare Workers deployment](/docs/deployment/cloudflare) (Chinese)
+### [Cloudflare Workers deployment](./cloudflare)
 
-Edge computing with low latency and a global footprint. The English guide is in progress.
+Edge computing with low latency and a global footprint.
 
 ### [Local HTTPS debugging](./local-https)
 
@@ -78,4 +78,4 @@ Each deployment target needs a slightly different set:
 -   [Node.js environment variables](./nodejs#2-configure-environment-variables)
 -   [Docker environment variables](./docker#custom-configuration)
 -   [Vercel environment variables](./vercel#environment-management)
--   [Cloudflare Workers environment variables](/docs/deployment/cloudflare) (Chinese)
+-   [Cloudflare Workers environment variables](./cloudflare)

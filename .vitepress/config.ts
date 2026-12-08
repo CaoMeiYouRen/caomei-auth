@@ -300,6 +300,7 @@ export default defineConfig({
                                 { text: 'Node.js deployment', link: '/en/deployment/nodejs' },
                                 { text: 'Docker deployment', link: '/en/deployment/docker' },
                                 { text: 'Vercel deployment', link: '/en/deployment/vercel' },
+                                { text: 'Cloudflare Workers deployment', link: '/en/deployment/cloudflare' },
                                 { text: 'Local HTTPS debugging', link: '/en/deployment/local-https' }
                             ]
                         }

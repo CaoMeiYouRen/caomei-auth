@@ -81,6 +81,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/en/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-08 phase 32 M3.2 | in sync |
 | `docs/en/deployment/database.md` | `docs/deployment/database.md` | 2026-12-08 phase 32 M3.3 | in sync |
 | `docs/en/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
+| `docs/en/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
 | `docs/en/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
 
 ## 6. Gates
