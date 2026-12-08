@@ -4,7 +4,7 @@ This page defines how the English documentation under `docs/en/` is written, kep
 
 ## 1. Scope
 
--   Translated: `README.en-US.md`, `docs/en/deployment/**` (core guides) and `docs/en/usage/**`.
+-   Translated: `README.en-US.md`, the core guides under `docs/en/deployment/**` and `docs/en/usage/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
 -   Not translated in the first installment: `docs/design/**`, `docs/plan/**`, `docs/standards/**`, `docs/archive/**`, `docs/development/**`, `docs/api/**`, `docs/deployment/integrations/**` and `docs/login-config/**`. Those pages stay Chinese-only and are linked from English pages with a `(Chinese)` marker.
 -   Never translated: commands, code blocks, environment variables, configuration keys, identifiers, file paths, API paths and URLs.
 
@@ -28,6 +28,7 @@ This page defines how the English documentation under `docs/en/` is written, kep
 -   Headings are translated, so their anchors differ from the Chinese page. Cross-page links must use the English anchors.
 -   Relative links inside `docs/en/**` must resolve to existing files. Links to Chinese-only pages are written as `/docs/...` and labelled `(Chinese)`.
 -   This page quotes Chinese source terms in the glossary, so it is not part of any English-only text scan.
+-   The language switcher label (`简体中文`) on `README.en-US.md` and in the site nav is the only CJK allowed outside code blocks in English pages.
 
 ## 4. Glossary
 

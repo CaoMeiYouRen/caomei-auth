@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <strong>简体中文</strong> | <a href="./README.en-US.md">English</a>
+</p>
+
+<p align="center">
   <img alt="Version" src="https://img.shields.io/github/package-json/v/CaoMeiYouRen/caomei-auth.svg" />
   <a href="https://hub.docker.com/r/caomeiyouren/caomei-auth" target="_blank">
     <img alt="Docker Pulls" src="https://img.shields.io/docker/pulls/caomeiyouren/caomei-auth">
