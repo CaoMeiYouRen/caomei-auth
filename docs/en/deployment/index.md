@@ -14,9 +14,9 @@ Full control and customization on a VPS or cloud server.
 
 Containerized deployment for simpler management and scaling.
 
-### [Vercel deployment](/docs/deployment/vercel) (Chinese)
+### [Vercel deployment](./vercel)
 
-Serverless deployment with automatic scaling and a global CDN. The English guide is in progress.
+Serverless deployment with automatic scaling and a global CDN.
 
 ### [Cloudflare Workers deployment](/docs/deployment/cloudflare) (Chinese)
 
@@ -77,5 +77,5 @@ Each deployment target needs a slightly different set:
 
 -   [Node.js environment variables](./nodejs#2-configure-environment-variables)
 -   [Docker environment variables](./docker#custom-configuration)
--   [Vercel environment variables](/docs/deployment/vercel) (Chinese)
+-   [Vercel environment variables](./vercel#environment-management)
 -   [Cloudflare Workers environment variables](/docs/deployment/cloudflare) (Chinese)
