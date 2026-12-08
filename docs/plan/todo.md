@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 32「文档国际化首期」已登记，状态未开始。** 范围登记见 [2026-12-07-phase32-registration](../design/governance/2026-12-07-phase32-registration.md)。上一阶段 31 已于 2026-12-07 收口，归档见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)。
+**当前阶段：阶段 32「文档国际化首期」进行中（M1.1 已交付）。** 范围登记见 [2026-12-07-phase32-registration](../design/governance/2026-12-07-phase32-registration.md)。上一阶段 31 已于 2026-12-07 收口，归档见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -18,7 +18,7 @@ _目标：提供英文 README 与文档站英文首期（deployment 核心 + usa
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 双语结构与治理 | 0/2 | 未开始 | — | — | 2 → — |
+| M1 双语结构与治理 | 1/2 | 进行中 | —（M1.1 待回填） | M1.1 R1 Pass → R2 Pass | 2 → 2 |
 | M2 英文 README | 0/1 | 未开始 | — | — | 1 → — |
 | M3 英文部署文档 | 0/5 | 未开始 | — | — | 5 → — |
 | M4 英文使用文档 | 0/5 | 未开始 | — | — | 5 → — |

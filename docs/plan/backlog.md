@@ -120,6 +120,11 @@
 
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；交付与验证见 [阶段 30 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md) 与 [收口记录](../design/governance/2026-12-06-phase30-closure.md)。
 
+- **文档站双语首期的遗留项（2026-12-08，未评估）**：阶段 32 M1.1 / M1.2 审计与门禁发现，均不影响首期验收，登记待评估：
+    - **语言切换的按页映射**：英文页与中文页目录结构不同（`/docs/**` vs `/en/**`），VitePress 默认「当前路径换前缀」会生成 `/en/docs/...` 死链（253 个中文页），M1.1 因此设 `themeConfig.i18nRouting: false`，语言菜单只跳各语言首页。后续若要「切到当前页的英文版」，需为每篇英文页维护中文源 + 英文路由映射（可落在 `docs/en/translation.md` 的滞后登记表扩展上）。
+    - **中文存量死链**：`docs/design/governance/**` 等约 75 处相对路径指向已归档 / 移动的目标（如 `../plan/backlog.md`），当前由 `ignoreDeadLinks: true` 放行；清理后收窄为全局阻断，门禁脚本见 `scripts/quality/check-doc-anchors.mjs`。
+    - **文档内模板插值未转义**：`docs/design/governance/2026-11-15-m2-locale-modules.md` 第 46 行在行内代码里写了双大括号 + `$t(...)` 的 Vue 模板插值，VitePress 构建期打印 `TypeError: _ctx.$t is not a function`（退出码 0，但该段内容不渲染）。修复方向：改用 `v-pre` / 转义占位，或在文档规范补「模板插值需转义」。
+    - 复核点：阶段 32 M5 发布前逐项确认处理口径；死链项收窄 `ignoreDeadLinks` 需同时补中文文档回归门禁。
 - **语言选择器与语言包对齐（2026-12-07，未评估）**：切换器当前只显示 5 种语言，原因是 `i18n/config/locale-registry.ts` 对 es-ES / fr-FR / de-DE / ru-RU / pt-BR 设 `enabled: false`；这 5 个语言包的 1796 个键目前 100% 为 `TODO:` 占位，直接启用会显示占位文案。需先完成翻译与母语审校（或明确标为 beta），再逐语言启用并更新 `readiness`。复核点：翻译批次交付后逐语言开放，`i18n:check` 与语言切换视觉用例同步。
 - **caomei-ui 新增语言对齐（2026-12-07，未评估）**：caomei-ui 1.6.0 已内置 17 种语言（在项目 10 种之外还有 id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN），项目 Registry 仍停留在 10 种；需评估目标语言面、术语表与翻译产能，避免组件库与项目语言面长期漂移。复核点：每次 caomei-ui 大版本升级时对比 `node_modules/caomei-ui/dist/locale` 清单。
 - **路径前缀 i18n 的三处语言丢失（2026-12-07，未评估）**：调研结论见 [路径前缀回调调研](../design/governance/2026-12-07-i18n-path-prefix-callback-research.md)。**不构成回调失效或安全问题**；确认 2 处回跳落到默认 zh-CN：2FA 覆盖挑战 `buildChallengeRedirect`、社交登录 / 绑定 `callbackURL`；注册验证默认回调 `/` 为待验证（可能被 root 语言检测兜住）。修复时同步补 `locale-paths` 对模板字面量的覆盖。
