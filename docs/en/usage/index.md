@@ -29,7 +29,7 @@ Learn how to integrate Caomei Auth into your application, including OAuth2.0 con
 
 Answers to common questions and their solutions.
 
-### 🔧 [Troubleshooting](/docs/usage/troubleshooting) (Chinese)
+### 🔧 [Troubleshooting](./troubleshooting)
 
 Troubleshooting guides and fixes for when you run into problems.
 

@@ -302,7 +302,8 @@ export default defineConfig({
                                 { text: 'User management', link: '/en/usage/user-management' },
                                 { text: 'Application integration', link: '/en/usage/app-integration' },
                                 { text: 'Demo mode', link: '/en/usage/demo' },
-                                { text: 'Frequently asked questions', link: '/en/usage/faq' }
+                                { text: 'Frequently asked questions', link: '/en/usage/faq' },
+                                { text: 'Troubleshooting', link: '/en/usage/troubleshooting' }
                             ]
                         },
                         {

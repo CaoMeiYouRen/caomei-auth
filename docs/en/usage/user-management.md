@@ -246,6 +246,6 @@ A: Yes. For security, changing your password clears the sign-in state on all oth
 If you run into problems while using the platform, you can:
 
 -   Read the [FAQ](./faq) documentation
--   Consult the [troubleshooting](/docs/usage/troubleshooting) (Chinese) guide
+-   Consult the [troubleshooting](./troubleshooting) guide
 -   Contact the system administrator
 -   File a technical support ticket

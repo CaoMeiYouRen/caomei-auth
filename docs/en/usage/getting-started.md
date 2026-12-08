@@ -280,5 +280,5 @@ Congratulations! You have completed the basic integration. Next you can:
 If you run into problems during the integration:
 
 -   Read the [FAQ](./faq)
--   Read the [troubleshooting guide](/docs/usage/troubleshooting) (Chinese)
+-   Read the [troubleshooting guide](./troubleshooting)
 -   Contact technical support
