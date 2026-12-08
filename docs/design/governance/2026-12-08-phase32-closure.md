@@ -1,6 +1,6 @@
 # 2026-12-08 阶段 32 收口记录：文档国际化首期
 
-> **状态**：已收口。阶段 32 于 2026-12-07 立项，2026-12-08 完成 M1–M5 与全量门禁，CI 结果随收口提交记录。
+> **状态**：已收口。阶段 32 于 2026-12-07 立项，2026-12-08 完成 M1–M5、全量门禁与 CI 复验。
 > **范围登记**：[2026-12-07-phase32-registration](./2026-12-07-phase32-registration.md)（D165–D169）。
 > **归档**：[阶段正文](../../plan/archive/todo-archive-phases-32.md)、[里程碑](../../plan/archive/roadmap-phases-32.md)、[索引](../../plan/todo-archive.md)。
 > **门禁证据**：[双语与链接门禁](./2026-12-08-phase32-gate-evidence.md)。
@@ -26,7 +26,7 @@
 ## 3. 质量门
 
 - `lint`（0 error；23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`、`test`（272 文件 / 2027 用例）、`test:coverage`（statements 79.83% / branches 68.55% / functions 73.31% / lines 79.97%）、`lint:duplicate`（3.81% < 5%）、`docs:anchors`（266 文件 / 18 链接）、`lint:md:check`、`docs:build`（英文 17 页）、`planning:check`、`audit:check`、`security:alerts`（critical 0 / high 22 全豁免 / medium 2）全部通过。
-- CI（head `b9334e7`）：Deploy VitePress、Publish Docker Image、Run TODO to Issue、Push on master 通过；Test job 已通过，Visual Regression 在收口审查时仍在运行，推送后以新 run 为准。
+- CI（head `6e47064d`）：Test（含 Visual Regression）、Deploy VitePress、Publish Docker Image、Run TODO to Issue、Push on master 全部 success。
 
 ## 4. Review Gate 轮次
 
