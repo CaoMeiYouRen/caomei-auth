@@ -279,6 +279,7 @@ export default defineConfig({
             themeConfig: {
                 nav: [
                     { text: 'Home', link: '/en/' },
+                    { text: 'Deployment', link: '/en/deployment/' },
                     { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
                 ],
 
@@ -289,6 +290,14 @@ export default defineConfig({
                             text: 'Documentation',
                             items: [
                                 { text: 'Documentation Home', link: '/en/' }
+                            ]
+                        },
+                        {
+                            text: 'Deployment',
+                            items: [
+                                { text: 'Deployment overview', link: '/en/deployment/' },
+                                { text: 'Node.js deployment', link: '/en/deployment/nodejs' },
+                                { text: 'Local HTTPS debugging', link: '/en/deployment/local-https' }
                             ]
                         }
                     ]

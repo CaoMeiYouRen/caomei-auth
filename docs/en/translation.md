@@ -22,7 +22,8 @@ This page defines how the English documentation under `docs/en/` is written, kep
 
 ## 3. Style rules
 
--   Translate explanatory prose only. Keep tables, lists, code blocks, commands, environment variables and identifiers exactly as they are in the Chinese source.
+-   Translate explanatory prose only. Keep tables, lists, code blocks, commands, environment variables, configuration keys and identifiers exactly as they are in the Chinese source.
+-   Comments inside fenced code blocks are explanatory prose and are translated; the code itself is never changed. Brand names in sample values (for example the `NUXT_PUBLIC_APP_NAME` example) may be localized.
 -   Use the glossary in section 4 for recurring terms; introduce a new term here first if it is not listed.
 -   Use second person ("you") and present tense. Prefer short sentences over literal translations.
 -   Headings are translated, so their anchors differ from the Chinese page. Cross-page links must use the English anchors.
