@@ -28,9 +28,9 @@ Edge computing with low latency and a global footprint. The English guide is in 
 
 ## Configuration
 
-### [Database configuration](/docs/deployment/database) (Chinese)
+### [Database configuration](./database)
 
-Installation, configuration and tuning for PostgreSQL, MySQL and SQLite. The English guide is in progress.
+Installation, configuration and tuning for PostgreSQL, MySQL and SQLite.
 
 ## Third-party integrations
 
@@ -52,7 +52,7 @@ Caomei Auth integrates with third-party services for analytics, monitoring and m
 ## Quick start
 
 1. **Choose a deployment target** that fits your needs.
-2. **Configure the database** as described in the [database configuration guide](/docs/deployment/database) (Chinese).
+2. **Configure the database** as described in the [database configuration guide](./database).
 3. **Set the environment variables** required by that target.
 4. **Start the application** following the guide for your target.
 
@@ -69,7 +69,7 @@ Caomei Auth integrates with third-party services for analytics, monitoring and m
 
 -   **Development and testing**: SQLite, zero configuration.
 -   **Production**: PostgreSQL (recommended) or MySQL.
--   See the [database configuration guide](/docs/deployment/database) (Chinese) for the full comparison.
+-   See the [database configuration guide](./database) for the full comparison.
 
 ### Q: Which environment variables are required?
 

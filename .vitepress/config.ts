@@ -296,6 +296,7 @@ export default defineConfig({
                             text: 'Deployment',
                             items: [
                                 { text: 'Deployment overview', link: '/en/deployment/' },
+                                { text: 'Database configuration', link: '/en/deployment/database' },
                                 { text: 'Node.js deployment', link: '/en/deployment/nodejs' },
                                 { text: 'Docker deployment', link: '/en/deployment/docker' },
                                 { text: 'Local HTTPS debugging', link: '/en/deployment/local-https' }
