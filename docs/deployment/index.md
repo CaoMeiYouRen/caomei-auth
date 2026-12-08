@@ -77,7 +77,7 @@
 
 每种部署方式的环境变量要求略有不同，请参考对应的部署指南：
 
--   [Node.js 部署环境变量](./nodejs#环境变量配置)
+-   [Node.js 部署环境变量](./nodejs#2-环境变量配置)
 -   [Docker 部署环境变量](./docker#自定义配置)
--   [Vercel 部署环境变量](./vercel#环境变量配置)
+-   [Vercel 部署环境变量](./vercel#环境管理)
 -   [Cloudflare Workers 环境变量](./cloudflare#环境变量配置)

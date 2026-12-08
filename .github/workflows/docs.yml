@@ -34,6 +34,8 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
       - name: Install dependencies
         run: pnpm i --frozen-lockfile
+      - name: Check documentation links and anchors
+        run: pnpm run docs:anchors
       - name: Build with VitePress
         run: pnpm run docs:build
       - name: Upload artifact

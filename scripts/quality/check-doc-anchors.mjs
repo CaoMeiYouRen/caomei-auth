@@ -11,12 +11,15 @@ import { extractHeadingSlugs, githubSlugify } from './doc-slug.mjs'
  * 30+ 交叉引用在站点上点不到。阶段 18 已把站点 slugify 对齐 GitHub；
  * 本脚本负责证明「仓库里的锚点都能在目标文件里找到对应标题」。
  *
- * 扫描范围：`docs/**\/*.md`、`AGENTS.md`、`README.md`、`CLAUDE.md`。
+ * 扫描范围：`docs/**\/*.md`、`AGENTS.md`、`README.md`、`README.en-US.md`、`CLAUDE.md`。
  * 支持：同文件 `(#x)`、跨文件 `y.md#x`（相对路径，含 `./` / `../`）。
  * 忽略：外部 URL、纯 anchor 但目标文件不在扫描范围内的引用（如 issue 链接）。
+ *
+ * 阶段 32 M1.2 追加：英文文档（`docs/en/**`、`README.en-US.md`）的文件级死链，
+ * 以及 `.vitepress/config.ts` 里英文 nav / sidebar 条目的目标页面是否存在。
  */
 
-export const SCAN_ROOTS = ['docs', 'AGENTS.md', 'README.md', 'CLAUDE.md']
+export const SCAN_ROOTS = ['docs', 'AGENTS.md', 'README.md', 'README.en-US.md', 'CLAUDE.md']
 
 /** 收集待扫描的 md 文件 */
 export function collectMarkdownFiles(rootDir, entries = SCAN_ROOTS) {
@@ -78,7 +81,7 @@ export function checkFile(rootDir, file, cache) {
 
     const lines = content.split(/\r?\n/u)
     lines.forEach((line, index) => {
-        for (const target of extractLinkTargets(line)) {
+        for (const target of [...extractLinkTargets(line), ...extractHtmlLinkTargets(line)]) {
             if (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('//')) {
                 continue
             }
@@ -86,12 +89,12 @@ export function checkFile(rootDir, file, cache) {
             if (!rawAnchor) {
                 continue
             }
-            const anchor = decodeURIComponent(rawAnchor)
-            const targetFile = pathPart
-                ? resolve(dirname(file), pathPart)
-                : file
-            if (!existsSync(targetFile)) {
-                /* 文件级死链不归本脚本管（ignoreDeadLinks 另议）；只关心锚点 */
+            const anchor = safeDecode(rawAnchor)
+            /* 与文件级链接共用候选解析：cleanUrls 无扩展名、目录 index.md、站点 rewrites */
+            const targetFiles = resolveAnchorTargets(rootDir, file, pathPart)
+            const targetFile = targetFiles.find((candidate) => isFile(candidate))
+            if (!targetFile) {
+                /* 文件级死链由 checkFileLinks 负责（仅英文域阻断）；锚点只校验存在的目标 */
                 continue
             }
             const slugs = fallbackSlugsOf(targetFile)
@@ -122,19 +125,269 @@ export function checkAnchors(rootDir, entries = SCAN_ROOTS) {
     return { files: files.length, problems }
 }
 
+/**
+ * 解析 `.vitepress/config.ts` 的 `rewrites`，得到「路由 → 源文件」映射（阶段 32 M1.2）。
+ *
+ * 站点把 `README.md` 等根文件映射成干净路由，并把英文源目录 `docs/en/**` 映射到 `/en/**`；
+ * 校验站点绝对链接时必须走同一套映射，否则 `/security`、`/en/` 会被误判为死链。
+ *
+ * @returns {{ source: string, route: string }[]}
+ */
+export function readRouteRewrites(rootDir, configPath = '.vitepress/config.ts') {
+    const configFile = resolve(rootDir, configPath)
+    if (!existsSync(configFile)) {
+        return []
+    }
+    const content = readFileSync(configFile, 'utf8')
+    if (!content.includes('rewrites')) {
+        return []
+    }
+    const block = /rewrites:\s*\{([\s\S]*?)\n\s*\}/u.exec(content)?.[1]
+    if (block === undefined) {
+        /* 解析失败必须拦截：静默返回空映射会把 `/security`、`/en/**` 全判成死链（或漏检） */
+        throw new Error('[docs:anchors] 无法解析 .vitepress/config.ts 的 rewrites 块，请检查配置写法')
+    }
+    /* 注释里可能出现带引号的示例，先剥离再解析 */
+    const withoutComments = block
+        .replace(/\/\*[\s\S]*?\*\//gu, '')
+        .replace(/^\s*\/\/.*$/gmu, '')
+    const entries = []
+    const pairPattern = /['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/gu
+    for (const match of withoutComments.matchAll(pairPattern)) {
+        entries.push({ source: match[1], route: match[2] })
+    }
+    if (entries.length === 0) {
+        throw new Error('[docs:anchors] rewrites 块中没有解析到任何映射，请检查配置写法')
+    }
+    return entries
+}
+
+/** 把 `:name` / `:name*` 形式的 rewrite 模式套到具体路由上，返回参数表或 `null` */
+function matchRoutePattern(route, pattern) {
+    const names = []
+    const regexSource = pattern.split(/(:[a-zA-Z]+\*?)/u).map((part) => {
+        if (part.startsWith(':')) {
+            names.push(part.slice(1).replace(/\*$/u, ''))
+            return part.endsWith('*') ? '(.*)' : '([^/]+)'
+        }
+        return part.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+    }).join('')
+    const match = new RegExp(`^${regexSource}$`, 'u').exec(route)
+    if (!match) {
+        return null
+    }
+    return names.map((name, index) => [name, match[index + 1] ?? ''])
+}
+
+/**
+ * 站点绝对链接是否落到真实源文件：考虑 cleanUrls、目录取 `index.md` 与 `rewrites`。
+ *
+ * @param {string} pathPart 去掉锚点 / 查询串后的站点绝对路径（如 `/en/deployment/`）
+ * @returns {string[]} 源文件相对路径候选
+ */
+export function resolveRouteSources(rootDir, pathPart, rewrites = readRouteRewrites(rootDir)) {
+    const cleaned = safeDecode(pathPart.split('#')[0]?.split('?')[0] ?? '')
+    let route = cleaned.replace(/^\//u, '')
+    if (route === '' || route.endsWith('/')) {
+        route += 'index.md'
+    } else if (extname(route) === '') {
+        route += '.md'
+    }
+    const sources = new Set([route])
+    /* `/en` 这类省略尾斜杠的写法应等价于 `/en/` */
+    if (!route.endsWith('index.md')) {
+        sources.add(route.replace(/\.md$/u, '/index.md'))
+    }
+    for (const entry of rewrites) {
+        const params = matchRoutePattern(route, entry.route)
+        if (!params) {
+            continue
+        }
+        const valueOf = (token) => params.find(([name]) => token === `:${name}` || token === `:${name}*`)?.[1]
+        sources.add(entry.source.replace(/(:[a-zA-Z]+\*?)/gu, (token) => valueOf(token) ?? token))
+    }
+    return [...sources]
+}
+
+/** 锚点所在目标文件候选：相对路径按文件目录、站点绝对路径按 rewrites 解析 */
+function resolveAnchorTargets(rootDir, file, pathPart) {
+    if (!pathPart) {
+        return [file]
+    }
+    return pathPart.startsWith('/')
+        ? resolveRouteSources(rootDir, pathPart).map((source) => resolve(rootDir, source))
+        : resolveLinkCandidates(dirname(file), pathPart)
+}
+
+/** 候选路径必须是真实文件：目录（如 `./dir#x`）不能当成命中 */
+function isFile(candidate) {
+    try {
+        return statSync(candidate).isFile()
+    } catch {
+        return false
+    }
+}
+
+/** 畸形百分号转义不应让门禁抛堆栈 */
+function safeDecode(value) {
+    try {
+        return decodeURIComponent(value)
+    } catch {
+        return value
+    }
+}
+
+/**
+ * 目标文件是否真实存在（阶段 32 M1.2 / D168）。
+ *
+ * 站点开启 `cleanUrls`，且文档里同时存在 `./x.md`、`./x`、`./x/` 三种写法，
+ * 因此按「原样 → 补 `.md` → 目录取 `index.md`」依次尝试。
+ *
+ * @param {string} base 链接所在的绝对目录
+ * @param {string} pathPart 去掉锚点 / 查询串后的相对链接路径
+ * @returns {string[]} 候选绝对路径
+ */
+export function resolveLinkCandidates(base, pathPart) {
+    const decoded = safeDecode(pathPart)
+    const target = resolve(base, decoded)
+    const candidates = [target]
+    if (extname(target) === '') {
+        candidates.push(`${target}.md`)
+    }
+    candidates.push(resolve(target, 'index.md'))
+    return candidates
+}
+
+/**
+ * 从一行里取出 HTML 锚点链接的 href（README 的语言切换用 `<a href>` 而不是 markdown 链接）。
+ *
+ * @returns {string[]}
+ */
+export function extractHtmlLinkTargets(line) {
+    const targets = []
+    const pattern = /<a\s[^>]*href=["']([^"']+)["']/giu
+    let match
+    while ((match = pattern.exec(line)) !== null) {
+        targets.push(match[1])
+    }
+    return targets
+}
+
+/**
+ * 校验单个文件的相对 / 站点绝对链接是否存在（文件级死链）。
+ *
+ * 覆盖：markdown 内联 / 引用式链接、HTML `<a href>`。
+ * 不覆盖：带空格的 `<path with space>` 写法、单引号 title、跨行链接（已知局限）。
+ *
+ * @returns {{ file: string, line: number, target: string, reason: string }[]}
+ */
+export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootDir)) {
+    const problems = []
+    const lines = readFileSync(file, 'utf8').split(/\r?\n/u)
+    lines.forEach((line, index) => {
+        const targets = [...extractLinkTargets(line), ...extractHtmlLinkTargets(line)]
+        for (const target of targets) {
+            if (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('//') || target.startsWith('#')) {
+                continue
+            }
+            const pathPart = target.split('#')[0]?.split('?')[0] ?? ''
+            if (!pathPart) {
+                continue
+            }
+            /* 站点绝对路径（`/docs/...`、`/en/...`）走 rewrite 映射，相对路径以当前文件所在目录为基准 */
+            const candidates = pathPart.startsWith('/')
+                ? resolveRouteSources(rootDir, pathPart, rewrites).map((source) => resolve(rootDir, source))
+                : resolveLinkCandidates(dirname(file), pathPart)
+            if (candidates.some((candidate) => isFile(candidate))) {
+                continue
+            }
+            problems.push({
+                file: relative(rootDir, file),
+                line: index + 1,
+                target,
+                reason: '链接目标文件不存在',
+            })
+        }
+    })
+    return problems
+}
+
+/** English docs that must keep their links resolvable (the rest of `docs/` has pre-existing debt). */
+export const LINK_CHECK_ROOTS = ['docs/en', 'README.en-US.md']
+
+/** Prefix of the English locale routes, see `.vitepress/config.ts` locales.en */
+export const EN_LOCALE_PREFIX = '/en/'
+
+/**
+ * 校验 `.vitepress/config.ts` 里英文 locale 的 nav / sidebar 条目都指向已存在的英文页面
+ * （阶段 32 M1.1 验收：英文侧栏无未翻译页面链接）。
+ *
+ * 配置是 TS，脚本不引入 TS 运行时，因此按文本提取 `/en/...` 形式的 `link` 字面量；
+ * 只用于死链守卫，不参与配置生成。
+ *
+ * @returns {{ file: string, line: number, target: string, reason: string }[]}
+ */
+export function checkEnglishNavLinks(rootDir, configPath = '.vitepress/config.ts') {
+    const configFile = resolve(rootDir, configPath)
+    if (!existsSync(configFile)) {
+        return []
+    }
+    const problems = []
+    const lines = readFileSync(configFile, 'utf8').split(/\r?\n/u)
+    const linkPattern = new RegExp(`link:\\s*['"](${EN_LOCALE_PREFIX}[^'"]*)['"]`, 'u')
+    lines.forEach((line, index) => {
+        const match = linkPattern.exec(line)
+        if (!match?.[1]) {
+            return
+        }
+        const target = match[1]
+        const candidates = resolveRouteSources(rootDir, target).map((source) => resolve(rootDir, source))
+        if (candidates.some((candidate) => isFile(candidate))) {
+            return
+        }
+        problems.push({
+            file: relative(rootDir, configFile),
+            line: index + 1,
+            target,
+            reason: '英文导航 / 侧栏条目没有对应的英文页面',
+        })
+    })
+    return problems
+}
+
+/** 英文文档链接门禁：文件级死链 + 英文导航 / 侧栏条目（阶段 32 M1.2） */
+export function checkLinks(rootDir, entries = LINK_CHECK_ROOTS) {
+    /* 缺失入口不能让链接门禁静默空转（例如 README.en-US.md 被误删后仍全绿） */
+    for (const entry of entries) {
+        if (!existsSync(resolve(rootDir, entry))) {
+            throw new Error(`[docs:anchors] 链接门禁入口不存在：${entry}`)
+        }
+    }
+    const files = collectMarkdownFiles(rootDir, entries)
+    const rewrites = readRouteRewrites(rootDir)
+    const problems = []
+    for (const file of files) {
+        problems.push(...checkFileLinks(rootDir, file, rewrites))
+    }
+    const navProblems = checkEnglishNavLinks(rootDir)
+    return { files: files.length, problems: [...problems, ...navProblems] }
+}
+
 function main() {
     const rootDir = resolve(import.meta.dirname, '../..')
     const { files, problems } = checkAnchors(rootDir)
+    const links = checkLinks(rootDir)
+    const failures = [...problems, ...links.problems]
 
-    if (problems.length > 0) {
-        console.error(`[docs:anchors] ${problems.length} 个锚点引用失效（扫描 ${files} 个文件）：`)
-        for (const problem of problems) {
+    if (failures.length > 0) {
+        console.error(`[docs:anchors] ${failures.length} 个文档链接失效（锚点扫描 ${files} 个文件，链接扫描 ${links.files} 个文件）：`)
+        for (const problem of failures) {
             console.error(`  - ${problem.file}:${problem.line} → ${problem.target}：${problem.reason}`)
         }
         process.exit(1)
     }
 
-    console.log(`[docs:anchors] 锚点校验通过（扫描 ${files} 个文件）`)
+    console.log(`[docs:anchors] 锚点与英文文档链接校验通过（锚点扫描 ${files} 个文件，链接扫描 ${links.files} 个文件）`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {

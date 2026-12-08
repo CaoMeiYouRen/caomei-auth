@@ -10,7 +10,11 @@ export default defineConfig({
     lastUpdated: true,
     // 删除 .html 后缀
     cleanUrls: true,
-    // 不会因为死链而导致构建失败
+    /* 站点级死链检查保持放行（阶段 32 M1.2 / D168 的「写明放行范围」）：
+     * 中文存量文档约有 67 处历史失效相对路径（2026-12-08 实测）（`docs/design/governance/*` 指向旧的
+     * `../plan/...`），一次性收窄会让整站构建失败，超出阶段 32 范围。
+     * 补偿门禁：`pnpm docs:anchors` 对 `docs/en/**`、`README.en-US.md` 做文件级死链检查，
+     * 并校验英文 nav / sidebar 条目都有对应页面；中文存量死链见 backlog §3.2 遗留项。 */
     ignoreDeadLinks: true,
     /* artifacts/ 是本地审查记录（gitignored），不参与文档站构建：
      * 其中的尖括号占位（如 `<commit>`）会被当成 Vue 模板标签导致构建失败 */

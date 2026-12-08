@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { extractHeadingSlugs, githubSlugify } from '../../../scripts/quality/doc-slug.mjs'
-import { checkAnchors, extractLinkTargets } from '../../../scripts/quality/check-doc-anchors.mjs'
+import { checkAnchors, checkEnglishNavLinks, checkFileLinks, extractLinkTargets, resolveRouteSources } from '../../../scripts/quality/check-doc-anchors.mjs'
 
 /**
  * 阶段 18 M3.2：文档锚点 slug 与引用校验。
@@ -62,5 +62,124 @@ describe('scripts/quality/check-doc-anchors', () => {
         mkdirSync(join(root, 'docs'), { recursive: true })
         writeFileSync(join(root, 'docs', 'a.md'), '# A\n\n[外链](https://example.com/#x)\n', 'utf8')
         expect(checkAnchors(root, ['docs']).problems).toEqual([])
+    })
+})
+
+/**
+ * 阶段 32 M1.2 / D168：英文文档的文件级死链与英文导航 / 侧栏条目。
+ *
+ * 关键不变量：`docs/en/**` 与 `README.en-US.md` 里的相对链接必须落到真实文件；
+ * `.vitepress/config.ts` 里 `/en/**` 的 nav / sidebar 条目必须有对应英文页面；
+ * 站点绝对链接需经 `rewrites` 映射（`/security` → `SECURITY.md`、`/en/x` → `docs/en/x`）。
+ */
+describe('scripts/quality/check-doc-anchors 英文链接门禁', () => {
+    const writeConfig = (root: string) => {
+        mkdirSync(join(root, '.vitepress'), { recursive: true })
+        writeFileSync(join(root, '.vitepress', 'config.ts'), [
+            'export default {',
+            '    rewrites: {',
+            '        \'SECURITY.md\': \'security.md\',',
+            '        \'docs/en/:path*\': \'en/:path*\'',
+            '    },',
+            '    themeConfig: {',
+            '        nav: [{ text: \'Home\', link: \'/en/\' }]',
+            '    }',
+            '}',
+            '',
+        ].join('\n'), 'utf8')
+    }
+
+    it('站点绝对链接按 rewrites 映射到源文件', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        writeConfig(root)
+        mkdirSync(join(root, 'docs', 'en', 'deployment'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'en', 'index.md'), '# Home\n', 'utf8')
+        writeFileSync(join(root, 'docs', 'en', 'deployment', 'index.md'), '# Deployment\n', 'utf8')
+        writeFileSync(join(root, 'SECURITY.md'), '# Security\n', 'utf8')
+
+        expect(resolveRouteSources(root, '/security')).toContain('SECURITY.md')
+        expect(resolveRouteSources(root, '/en/deployment/')).toContain('docs/en/deployment/index.md')
+        expect(resolveRouteSources(root, '/')).toContain('index.md')
+    })
+
+    it('报告英文文档里的相对死链，通过有效链接', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        writeConfig(root)
+        mkdirSync(join(root, 'docs', 'en', 'usage'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'en', 'usage', 'index.md'), '# Usage\n', 'utf8')
+        writeFileSync(join(root, 'SECURITY.md'), '# Security\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'en', 'index.md'),
+            ['# Home', '', '有效：[u](./usage/)', '有效：[s](/security)', '失效：[x](./missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'en', 'index.md'))
+
+        expect(problems).toHaveLength(1)
+        expect(problems[0]).toMatchObject({ line: 5 })
+        expect(problems[0]!.target).toBe('./missing.md')
+    })
+
+    it('报告没有对应英文页面的 nav / sidebar 条目', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs', 'en'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'en', 'index.md'), '# Home\n', 'utf8')
+        mkdirSync(join(root, '.vitepress'), { recursive: true })
+        writeFileSync(join(root, '.vitepress', 'config.ts'), [
+            'export default {',
+            '    rewrites: {',
+            '        \'docs/en/:path*\': \'en/:path*\'',
+            '    },',
+            '    themeConfig: {',
+            '        sidebar: {',
+            '            \'/en/\': [',
+            '                { text: \'Home\', link: \'/en/\' },',
+            '                { text: \'Missing\', link: \'/en/missing\' }',
+            '            ]',
+            '        }',
+            '    }',
+            '}',
+            '',
+        ].join('\n'), 'utf8')
+
+        const problems = checkEnglishNavLinks(root)
+
+        expect(problems).toHaveLength(1)
+        expect(problems[0]).toMatchObject({ line: 9, target: '/en/missing' })
+    })
+
+    it('报告站点绝对路径死链与 HTML href 死链', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        writeConfig(root)
+        mkdirSync(join(root, 'docs', 'en'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'en', 'index.md'), '# Home\n', 'utf8')
+        writeFileSync(join(root, 'SECURITY.md'), '# Security\n', 'utf8')
+        writeFileSync(join(root, 'README.md'), '# 中文\n', 'utf8')
+        writeFileSync(
+            join(root, 'README.en-US.md'),
+            ['<a href="./README.md">English</a>', '', '绝对路径死链：[x](/en/missing)', '有效：[s](/security)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'README.en-US.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['/en/missing'])
+    })
+
+    it('无扩展名的 cleanUrls 链接也校验锚点', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-anchors-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'b.md'), '# B\n\n## 2. Configure\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['# A', '', '有效：[x](./b#2-configure)', '失效：[y](./b#configure)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkAnchors(root, ['docs']).problems
+
+        expect(problems).toHaveLength(1)
+        expect(problems[0]).toMatchObject({ line: 4, target: './b#configure' })
     })
 })
