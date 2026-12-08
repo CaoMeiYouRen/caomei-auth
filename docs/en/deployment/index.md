@@ -10,9 +10,9 @@ Caomei Auth supports several deployment targets. Pick the one that matches your 
 
 Full control and customization on a VPS or cloud server.
 
-### [Docker deployment](/docs/deployment/docker) (Chinese)
+### [Docker deployment](./docker)
 
-Containerized deployment for simpler management and scaling. The English guide is in progress.
+Containerized deployment for simpler management and scaling.
 
 ### [Vercel deployment](/docs/deployment/vercel) (Chinese)
 
@@ -76,6 +76,6 @@ Caomei Auth integrates with third-party services for analytics, monitoring and m
 Each deployment target needs a slightly different set:
 
 -   [Node.js environment variables](./nodejs#2-configure-environment-variables)
--   [Docker environment variables](/docs/deployment/docker) (Chinese)
+-   [Docker environment variables](./docker#custom-configuration)
 -   [Vercel environment variables](/docs/deployment/vercel) (Chinese)
 -   [Cloudflare Workers environment variables](/docs/deployment/cloudflare) (Chinese)

@@ -125,6 +125,7 @@
     - **中文存量死链**：`docs/design/governance/**` 等约 67 处相对路径（2026-12-08 实测）指向已归档 / 移动的目标（如 `../plan/backlog.md`），当前由 `ignoreDeadLinks: true` 放行；清理后收窄为全局阻断，门禁脚本见 `scripts/quality/check-doc-anchors.mjs`。
     - **文档内模板插值未转义**：`docs/design/governance/2026-11-15-m2-locale-modules.md` 第 46 行在行内代码里写了双大括号 + `$t(...)` 的 Vue 模板插值，VitePress 构建期打印 `TypeError: _ctx.$t is not a function`（退出码 0，但该段内容不渲染）。修复方向：改用 `v-pre` / 转义占位，或在文档规范补「模板插值需转义」。
     - 复核点：阶段 32 M5 发布前逐项确认处理口径；死链项收窄 `ignoreDeadLinks` 需同时补中文文档回归门禁。
+    - **中文源结构缺陷**：`docs/deployment/docker.md` 有一个空标题（`### 生产部署（PostgreSQL + Redis）` 下无内容）与一段四反引号 `env` / 内层 `yaml` 围栏嵌套错位，英文版忠实继承；修的时候源文与译文必须同批改。`docs/usage/getting-started.md` 有 5 处 `/docs/guides/*` 死链（英文版已改指存在的页面），中文源待清理。
 - **README 环境要求与 engines 不一致（2026-12-08，未评估）**：中英文 README 的「环境要求」均写 `Node.js >= 18`，而 `package.json` 的 `engines.node` 为 `^22.22.3 || ^24.15.0 || >=26.0.0`，徽章为 `>=22.22.3`；照原文翻译会把该错误带进英文主入口。修复时两版一起改为与 `engines` 对齐，避免单边漂移。复核点：`pnpm lint:md:check` 与一次全量 `pnpm install` 的 engine 校验。
 - **语言选择器与语言包对齐（2026-12-07，未评估）**：切换器当前只显示 5 种语言，原因是 `i18n/config/locale-registry.ts` 对 es-ES / fr-FR / de-DE / ru-RU / pt-BR 设 `enabled: false`；这 5 个语言包的 1796 个键目前 100% 为 `TODO:` 占位，直接启用会显示占位文案。需先完成翻译与母语审校（或明确标为 beta），再逐语言启用并更新 `readiness`。复核点：翻译批次交付后逐语言开放，`i18n:check` 与语言切换视觉用例同步。
 - **caomei-ui 新增语言对齐（2026-12-07，未评估）**：caomei-ui 1.6.0 已内置 17 种语言（在项目 10 种之外还有 id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN），项目 Registry 仍停留在 10 种；需评估目标语言面、术语表与翻译产能，避免组件库与项目语言面长期漂移。复核点：每次 caomei-ui 大版本升级时对比 `node_modules/caomei-ui/dist/locale` 清单。

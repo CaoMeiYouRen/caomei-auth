@@ -78,6 +78,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | English page | Chinese source | Chinese change (date / commit) | Status |
 | :--- | :--- | :--- | :--- |
 | `README.en-US.md` | `README.md` | 2026-12-08 phase 32 M2.1 | in sync |
+| `docs/en/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-08 phase 32 M3.2 | in sync |
 | `docs/en/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
 
 ## 6. Gates
