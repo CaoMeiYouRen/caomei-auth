@@ -88,6 +88,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/en/usage/user-management.md` | `docs/usage/user-management.md` | 2026-12-08 phase 32 M4.3 | in sync |
 | `docs/en/usage/demo.md` | `docs/usage/demo.md` | 2026-12-08 phase 32 M4.3 | in sync (source had no H1; English adds `# Demo mode`) |
 | `docs/en/usage/comparison.md` | `docs/usage/comparison.md` | 2026-12-08 phase 32 M4.3 | in sync |
+| `docs/en/usage/faq.md` | `docs/usage/faq.md` | 2026-12-08 phase 32 M4.4 | in sync |
 | `docs/en/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
 
 ## 6. Gates

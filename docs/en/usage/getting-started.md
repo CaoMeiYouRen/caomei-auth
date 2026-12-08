@@ -271,7 +271,7 @@ Here is a complete JavaScript example:
 Congratulations! You have completed the basic integration. Next you can:
 
 1. [Configure more sign-in methods](/docs/login-config/) (Chinese) - Add social login
-2. [Manage user accounts and security settings](/docs/usage/user-management) (Chinese) - Review roles, password changes and security options
+2. [Manage user accounts and security settings](./user-management) - Review roles, password changes and security options
 3. [Read the API documentation](/docs/api) (Chinese) - Learn about more API features
 4. [Best practices](/docs/development/best-practices) (Chinese) - Security and performance tuning
 
@@ -279,6 +279,6 @@ Congratulations! You have completed the basic integration. Next you can:
 
 If you run into problems during the integration:
 
--   Read the [FAQ](/docs/usage/faq) (Chinese)
+-   Read the [FAQ](./faq)
 -   Read the [troubleshooting guide](/docs/usage/troubleshooting) (Chinese)
 -   Contact technical support

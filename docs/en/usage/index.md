@@ -25,7 +25,7 @@ Learn how to manage user accounts, including profile edits, password management 
 
 Learn how to integrate Caomei Auth into your application, including OAuth2.0 configuration and API usage.
 
-### ❓ [FAQ](/docs/usage/faq) (Chinese)
+### ❓ [FAQ](./faq)
 
 Answers to common questions and their solutions.
 

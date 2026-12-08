@@ -297,11 +297,12 @@ export default defineConfig({
                             text: 'Usage',
                             items: [
                                 { text: 'Usage overview', link: '/en/usage/' },
+                                { text: 'Comparison', link: '/en/usage/comparison' },
                                 { text: 'Quick start', link: '/en/usage/getting-started' },
-                                { text: 'Application integration', link: '/en/usage/app-integration' },
                                 { text: 'User management', link: '/en/usage/user-management' },
+                                { text: 'Application integration', link: '/en/usage/app-integration' },
                                 { text: 'Demo mode', link: '/en/usage/demo' },
-                                { text: 'Comparison', link: '/en/usage/comparison' }
+                                { text: 'Frequently asked questions', link: '/en/usage/faq' }
                             ]
                         },
                         {
