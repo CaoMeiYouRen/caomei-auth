@@ -36,11 +36,11 @@
 | M1.2 | R1 Reject → R2 Pass | blocker：cleanUrls 链接的锚点被静默跳过（英文站已有死锚点）；修复候选解析并补 2 条用例；`rewrites` 解析失败改为报错、HTML href 纳入检查。 |
 | M2.1 | R1 Pass | 修正 Node 版本口径登记、CJK 例外与徽章 alt。 |
 | M3.1 | R1 Pass | 补「集成概览」入口、锚点产物验证、代码块注释翻译规则。 |
-| M3.2 | R1 Reject → 修复后通过 | 英文概览仍把 Docker 标为中文页（blocker）；改为英文页并修正 FAQ 锚点。 |
+| M3.2 | R1 Reject → R2 Pass | 英文概览仍把 Docker 标为中文页（blocker）；改为英文页并修正 FAQ 锚点。 |
 | M3.3 / M3.4 / M3.5 | R1 Pass | M3.4 补示例值引号；M3.5 保留与源文 1:1 的 `wrangler auth login` 差异。 |
 | M4.1 / M4.2 / M4.3 / M4.4 / M4.5 | R1 Pass | M4.1 修正 MFA 锚文本错配；M4.4 同步把 FAQ / 账号安全链接切到英文页。 |
 | M5.1 | R1 Pass | 修正锚点文件数（265 → 266）与 M5 进度口径。 |
-| M5.2 | 随收口审查 | 归档块 6 项、索引 / roadmap / backlog 指针与 `planning:check` 一致。 |
+| M5.2 | R1 Reject → R2 Pass | 修正归档记录口径（M5.2 不得预记 Pass）、删除 roadmap 残留阶段正文、补安全提交与覆盖率；复审确认。 |
 
 ## 5. 提交清单
 
