@@ -280,6 +280,7 @@ export default defineConfig({
                 nav: [
                     { text: 'Home', link: '/en/' },
                     { text: 'Deployment', link: '/en/deployment/' },
+                    { text: 'Usage', link: '/en/usage/' },
                     { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
                 ],
 
@@ -290,6 +291,13 @@ export default defineConfig({
                             text: 'Documentation',
                             items: [
                                 { text: 'Documentation Home', link: '/en/' }
+                            ]
+                        },
+                        {
+                            text: 'Usage',
+                            items: [
+                                { text: 'Usage overview', link: '/en/usage/' },
+                                { text: 'Quick start', link: '/en/usage/getting-started' }
                             ]
                         },
                         {
