@@ -21,7 +21,7 @@ Learn how to get started with Caomei Auth, including account registration, sign-
 
 Learn how to manage user accounts, including profile edits, password management and security settings.
 
-### 🔗 [Application integration](/docs/usage/app-integration) (Chinese)
+### 🔗 [Application integration](./app-integration)
 
 Learn how to integrate Caomei Auth into your application, including OAuth2.0 configuration and API usage.
 

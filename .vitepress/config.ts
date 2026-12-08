@@ -297,7 +297,8 @@ export default defineConfig({
                             text: 'Usage',
                             items: [
                                 { text: 'Usage overview', link: '/en/usage/' },
-                                { text: 'Quick start', link: '/en/usage/getting-started' }
+                                { text: 'Quick start', link: '/en/usage/getting-started' },
+                                { text: 'Application integration', link: '/en/usage/app-integration' }
                             ]
                         },
                         {

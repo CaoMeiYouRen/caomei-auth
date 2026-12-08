@@ -84,6 +84,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/en/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
 | `docs/en/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-08 phase 32 M4.1 | in sync (5 dead `/docs/guides/*` links redirected; Chinese source pending) |
 | `docs/en/usage/index.md` | `docs/usage/index.md` | 2026-12-08 phase 32 M4.1 | in sync |
+| `docs/en/usage/app-integration.md` | `docs/usage/app-integration.md` | 2026-12-08 phase 32 M4.2 | in sync |
 | `docs/en/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
 
 ## 6. Gates
