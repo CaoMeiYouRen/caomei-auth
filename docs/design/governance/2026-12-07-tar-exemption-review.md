@@ -1,6 +1,6 @@
 # 2026-12-07 阶段 31 M3.1：tar high 豁免复核
 
-> **状态**：M3.1 交付物，2026-12-07 复核。
+> **状态**：M3.1 交付物，2026-12-07 复核；2026-12-08 增量复核见 §6。
 > **依据**：[阶段 31 范围登记](./2026-12-07-phase31-registration.md) D163；[安全开发规范 §5.1.3](../../standards/security.md#513-发布前安全告警门禁-release-security-alert-gate)。
 > **上一次复核**：[2026-12-02 阶段 25 tar 豁免复核](./2026-12-02-phase25-tar-exemption-review.md)（expiresAt 2026-12-31）。
 
@@ -64,3 +64,24 @@ tar@7.5.24
 - **触发条件**：`@mapbox/node-pre-gyp` 发布声明 `tar ^8` 的版本，或 tar 8 出现新的 high / critical 告警。
 - **截止日期**：2027-03-31（到期未复核即阻塞发布）。
 - **复核动作**：重跑本文 §3 命令 + `pnpm security:alerts --scope=release`，更新 `.github/security-alert-exemptions.json` 与本记录。
+
+## 6. 2026-12-08 复核（新增两条告警）
+
+2026-12-08 上游新发布 2 条 tar 安全公告（与 `54683648` 阶段 32 推送时点相邻，无因果关系），Security alert gate 因此阻塞，均为同一 tar 批次：
+
+| 告警 | CVE | GHSA | 说明 | 修复版本 |
+| :--- | :--- | :--- | :--- | :--- |
+| #419 | CVE-2026-140118 | GHSA-343g-5v7x-x325 | 异步解包 linkpath 无上限，getDirs 二次复杂度导致 OOM DoS | tar 8.0.0 |
+| #420 | CVE-2026-140119 | GHSA-5qxq-cgm8-6j7r | 深层 symlink linkpath 导致堆耗尽 DoS | tar 8.0.0 |
+
+复核命令与结果：
+
+```bash
+npm view tar version                     # 8.1.5
+npm view @mapbox/node-pre-gyp version    # 2.0.3
+npm view @mapbox/node-pre-gyp dependencies.tar  # ^7.4.0
+```
+
+门禁实测：`pnpm security:alerts` → 「安全告警门禁通过：已豁免 high 22 个（21 条 tar + 1 条 code-scanning #20），非阻塞 2 个」。
+
+结论：修复仍要求 tar 8，`@mapbox/node-pre-gyp` 最新版仍声明 `^7.4.0`，tar 8 不可达；项目只在构建期解包官方 registry 产物，不接受用户可控归档。两条告警按 `no-fix` 并入同一豁免批次（`expiresAt` 2027-03-31），到期或上游支持 tar 8 时重新评估并删除。
