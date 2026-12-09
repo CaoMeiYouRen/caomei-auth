@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 33「i18n 回调修复与语言面治理」已登记（未开始，[范围登记](../design/governance/2026-12-08-phase33-registration.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[范围登记](../design/governance/2026-12-08-phase33-registration.md)、[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -21,6 +21,7 @@
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 > 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
 > 2026-12-08：路径前缀 i18n 的三处语言丢失已上收**阶段 33**（[范围登记](../design/governance/2026-12-08-phase33-registration.md)），从候选池移出。
+> 2026-12-09：阶段 33 已收口（[收口记录](../design/governance/2026-12-09-phase33-closure.md)）；2FA 挑战、社交登录 / 绑定与注册默认回调的语言保持已交付，门禁与回归用例同批落地。
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -129,7 +130,7 @@
 - **caomei-ui 新增语言对齐（2026-12-07，未评估）**：caomei-ui 1.6.0 已内置 17 种语言（在项目 10 种之外还有 id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN），项目 Registry 仍停留在 10 种；需评估目标语言面、术语表与翻译产能，避免组件库与项目语言面长期漂移。复核点：每次 caomei-ui 大版本升级时对比 `node_modules/caomei-ui/dist/locale` 清单。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
-- **Request 级 locale 解析归属（2026-12-09，未评估）**：2FA 覆盖挑战需要从 better-auth 的 `Request` 推断语言，当前复用 `server/utils/email/i18n.ts` 的 `getRequestLocaleFromRequest`，认证插件模块图因此带入 5 份邮件语言包。功能正确；后续把该函数与 Cookie / Accept-Language 解析上移到 `server/utils/i18n.ts`，邮件模块改为转调，避免认证面依赖邮件域资源。复核点：`getRequestLocale` 与 `getRequestLocaleFromRequest` 口径一致（query → cookie → Accept-Language → 默认），迁移后跑 2FA 与邮件两组单测。
+- **Request 级 locale 解析归属（重要 1 / 紧急 1 · 延后，2026-12-09）**：2FA 覆盖挑战需要从 better-auth 的 `Request` 推断语言，当前复用 `server/utils/email/i18n.ts` 的 `getRequestLocaleFromRequest`，认证插件模块图因此带入 5 份邮件语言包。功能正确；后续把该函数与 Cookie / Accept-Language 解析上移到 `server/utils/i18n.ts`，邮件模块改为转调，避免认证面依赖邮件域资源。复核点：`getRequestLocale` 与 `getRequestLocaleFromRequest` 口径一致（query → cookie → Accept-Language → 默认），迁移后跑 2FA 与邮件两组单测。
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
@@ -220,7 +221,7 @@
 
 **2026-12-06 阶段 30 已收口**：`caomei-ui` 1.6.0 与阶段 29 suggest（S01–S07）已完成，记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。SSO 凭据回写已上收阶段 31 M2；Jenkins / Cloudflare 已解决；Admin 数据表卡片化、日志 userId 过滤与 10 语翻译继续保留在候选池；文档国际化已由阶段 32 交付（2026-12-08 收口）。
 
-后续建议顺序（阶段 33 已登记，未开始；其余未授权，只记录依赖与取舍）：阶段 33「i18n 回调修复与语言面治理」之后，建议依次为「文档站质量收口」→「Admin 数据表卡片化 / 日志过滤」→「i18n 10 语与母语审校」。文档站质量收口为新登记方向，尚未评分，排期前需按 §9 补分。英文 README 与 deployment/usage 文档已随阶段 32 交付；5 语翻译、caomei-ui 17 语言与回调修复仍在候选池。
+后续建议顺序（阶段 33 已于 2026-12-09 收口；其余未授权，只记录依赖与取舍）：建议依次为「文档站质量收口」→「Admin 数据表卡片化 / 日志过滤」→「i18n 10 语与母语审校」。文档站质量收口为新登记方向，尚未评分，排期前需按 §9 补分。英文 README 与 deployment/usage 文档已随阶段 32 交付；5 语翻译与 caomei-ui 17 语言仍在候选池，阶段 33 的 Request 级 locale 上移义务见 §3.2。
 
 ---
 

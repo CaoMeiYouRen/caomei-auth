@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 33 | i18n 回调修复与语言面治理 | [todo-archive-phases-33.md](./archive/todo-archive-phases-33.md) | 2026-12-09 |
 | 32 | 文档国际化首期 | [todo-archive-phases-32.md](./archive/todo-archive-phases-32.md) | 2026-12-08 |
 | 31 | 认证面安全审计与凭据写回收口 | [todo-archive-phases-31.md](./archive/todo-archive-phases-31.md) | 2026-12-07 |
 | 30 | 组件库 1.6.0 升级与 UI 精致度收口 | [todo-archive-phases-30.md](./archive/todo-archive-phases-30.md) | 2026-12-06 |

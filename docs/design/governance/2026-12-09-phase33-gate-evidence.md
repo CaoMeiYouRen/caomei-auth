@@ -1,6 +1,6 @@
 # 2026-12-09 阶段 33 质量门证据
 
-> **阶段**：[阶段 33「i18n 回调修复与语言面治理」](../../plan/todo.md)（范围登记见 [2026-12-08-phase33-registration](./2026-12-08-phase33-registration.md)）。
+> **阶段**：[阶段 33「i18n 回调修复与语言面治理」](../../plan/archive/todo-archive-phases-33.md)（范围登记见 [2026-12-08-phase33-registration](./2026-12-08-phase33-registration.md)）。
 > **对应条目**：M3.1 全量门禁与 CI。原始日志与截图不入库（`artifacts/` 已 gitignore）。
 
 ## 1. 本地门禁
