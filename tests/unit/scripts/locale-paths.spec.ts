@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { compareWithBaseline, findLiteralPaths, isIgnoredTarget, MIN_FILES_SCANNED, scan, SCAN_ROOTS } from '../../../scripts/quality/check-locale-paths.mjs'
+import { compareWithBaseline, findLiteralPaths, isIgnoredTarget, MIN_FILES_SCANNED, normalizeTemplateLiteral, scan, SCAN_ROOTS } from '../../../scripts/quality/check-locale-paths.mjs'
 
 /**
  * 阶段 20 M1.2：站内字面路径扫描与基线比较。
@@ -59,6 +59,59 @@ describe('scripts/quality/check-locale-paths', () => {
             'callbackURL: \'https://example.com/cb\',',
         ].join('\n')
         expect(findLiteralPaths(content)).toEqual([])
+    })
+
+    /* 阶段 33 M2.1：模板字面量写法不能绕过回调字段门禁 */
+    it('识别回调字段的模板字面量静态路径', () => {
+        const content = [
+            'callbackURL: `${window.location.origin}/profile`,',
+            'errorCallbackURL: `${AUTH_BASE_URL}/sso-login?error=sso_failed`,',
+            'redirectTo: `/en-US/profile/${id}`,',
+        ].join('\n')
+        expect(findLiteralPaths(content).map((hit) => [hit.pattern, hit.target])).toEqual([
+            ['jump-field-template', '/profile'],
+            ['jump-field-template', '/sso-login?error=sso_failed'],
+            ['jump-field-template', '/en-US/profile/'],
+        ])
+    })
+
+    it('模板字面量只有表达式或已包 localePath 时不误报', () => {
+        const content = [
+            'callbackURL: `${origin}`,',
+            'callbackURL: `${localePath(\'/profile\')}`,',
+            'callbackURL: `${origin}/api/auth/callback`,',
+            'callbackURL: `https://example.com/cb`,',
+            'callbackURL: `${condition ? \'/a\' : \'/b\'}`,',
+        ].join('\n')
+        expect(findLiteralPaths(content)).toEqual([])
+    })
+
+    it('表达式里含对象或嵌套括号时不漏掉静态路径', () => {
+        const content = [
+            'callbackURL: `${resolveOrigin({ base: \'/x\' })}/profile`,',
+            'callbackURL: `${pick(data, { key: \'origin\' })}/profile?tab=security`,',
+        ].join('\n')
+        expect(findLiteralPaths(content).map((hit) => [hit.pattern, hit.target])).toEqual([
+            ['jump-field-template', '/profile'],
+            ['jump-field-template', '/profile?tab=security'],
+        ])
+    })
+
+    it('字面与模板写法按规则各自归属，不互相吞并', () => {
+        const content = [
+            'callbackURL: \'/profile\',',
+            'callbackURL: `${origin}/profile`,',
+        ].join('\n')
+        expect(findLiteralPaths(content).map((hit) => [hit.pattern, hit.target])).toEqual([
+            ['jump-field', '/profile'],
+            ['jump-field-template', '/profile'],
+        ])
+    })
+
+    it('模板静态片段按括号深度剥离表达式', () => {
+        expect(normalizeTemplateLiteral('${origin}/profile?tab=1')).toBe('/profile?tab=1')
+        expect(normalizeTemplateLiteral('${fn({ a: 1 })}/profile')).toBe('/profile')
+        expect(normalizeTemplateLiteral('${condition ? \'/a\' : \'/b\'}')).toBe('')
     })
 
     it('已包在 localePath 的调用不重复计数', () => {

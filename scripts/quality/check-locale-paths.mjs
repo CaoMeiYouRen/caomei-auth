@@ -16,7 +16,9 @@ import process from 'node:process'
  * - `navigateTo('/…')` / `navigateTo({ path: '/…' })`；
  * - `window.location.href = '/…'`；
  * - `router.push('/…')`；
- * - 项目延迟跳转封装器的字面调用（`navigateToWithDelay('/…')`）。
+ * - 项目延迟跳转封装器的字面调用（`navigateToWithDelay('/…')`）；
+ * - 第三方回调字段（`callbackURL` / `errorCallbackURL` / `redirectTo` / `returnTo`）的字面
+ *   路径与模板字面量静态片段（`` `${origin}/profile` `` → `/profile`）。
  *
  * 排除：外部 URL / 协议相对地址、已包在 `localePath(` 里的调用、纯锚点 `#…`、
  * 以变量或 `import.meta` 开头的表达式、以及 `/api` 前缀（服务端接口不是页面路由）。
@@ -58,6 +60,12 @@ export const NAVIGATION_WRAPPERS = ['navigateToWithDelay']
 
 const WRAPPER_PATTERN = new RegExp(`\\b(?:${NAVIGATION_WRAPPERS.join('|')})\\(\\s*['\`"](\\/[^'\`"]*)['\`"]`, 'gu')
 
+/** 由 `JUMP_FIELDS` 生成正则，避免新增字段时两条规则漂移 */
+const JUMP_FIELD_PATTERN = JUMP_FIELDS.join('|')
+
+/** 由 `JUMP_ALIASES` 生成正则，新增跳转别名时只改常量 */
+const JUMP_ALIAS_PATTERN = JUMP_ALIASES.join('|')
+
 const PATTERNS = [
     /* to="/login" */
     { name: 'static-to', regex: /\sto="(\/[^"]*)"/gu },
@@ -72,13 +80,45 @@ const PATTERNS = [
     /* router.push('/login') */
     { name: 'router-push', regex: /router\.push\(\s*['`](\/[^'`]*)['`]/gu },
     /* 项目内的跳转别名：navigateHandler('/login') */
-    { name: 'jump-alias', regex: /\b(?:navigateHandler)\(\s*['`"](\/[^'`"]*)['`"]/gu },
+    { name: 'jump-alias', regex: new RegExp(`\\b(?:${JUMP_ALIAS_PATTERN})\\(\\s*['\`"](\\/[^'\`"]*)['\`"]`, 'gu') },
     /* 延迟跳转封装器：navigateToWithDelay('/profile', 600)。
      * 注释 / 文档字符串里的示例调用也会命中；需要保留示例时请写成变量或 localePath 形式。 */
     { name: 'wrapper-literal', regex: WRAPPER_PATTERN },
     /* 第三方回调字段：callbackURL: '/login'（只认已知跳转语义的键，避免图片等误报） */
-    { name: 'jump-field', regex: /\b(?:callbackURL|errorCallbackURL|redirectTo|returnTo)\s*:\s*['`"](\/[^'`"]*)['`"]/gu },
+    { name: 'jump-field', regex: new RegExp(`\\b(?:${JUMP_FIELD_PATTERN})\\s*:\\s*['"](\\/[^'"]*)['"]`, 'gu') },
+    /* 第三方回调字段的模板字面量：callbackURL: `${origin}/profile`（阶段 33 M2.1）。
+     * 表达式片段由 normalizeTemplateLiteral 按 `${…}` 括号深度剥离，只校验静态部分是否为站内绝对路径。
+     * 外部 base 变量拼接（`` `${SSO_ISSUER}/login` ``）同样会被判为站内路径：这是有意保守，
+     * 确属外部地址时请改写为变量或登记基线，不要随手放宽规则。 */
+    { name: 'jump-field-template', template: true, regex: new RegExp(`\\b(?:${JUMP_FIELD_PATTERN})\\s*:\\s*\`([^\`]*)\``, 'gu') },
 ]
+
+/**
+ * 模板字面量只保留静态片段：`` `${window.location.origin}/profile` `` → `/profile`。
+ * 按 `${…}` 括号深度扫描，支持 `${{ a: 1 }}` 这类嵌套对象；纯表达式（如三元）静态片段为空，不视为站内路径。
+ * 已知边界：表达式内含字符串字面量花括号（如 `${fn('}')}`）或嵌套模板字面量时无法精确剥离，按「不保证覆盖」处理。
+ */
+export function normalizeTemplateLiteral(raw) {
+    let staticText = ''
+    let depth = 0
+    for (let index = 0; index < raw.length; index += 1) {
+        if (depth === 0 && raw.startsWith('${', index)) {
+            depth = 1
+            index += 1
+            continue
+        }
+        if (depth > 0) {
+            if (raw[index] === '{') {
+                depth += 1
+            } else if (raw[index] === '}') {
+                depth -= 1
+            }
+            continue
+        }
+        staticText += raw[index]
+    }
+    return staticText
+}
 
 export function isIgnoredTarget(path) {
     if (!path.startsWith('/')) {
@@ -101,7 +141,7 @@ export function findLiteralPaths(content) {
         pattern.regex.lastIndex = 0
         let match
         while ((match = pattern.regex.exec(content)) !== null) {
-            const target = match[1]
+            const target = pattern.template ? normalizeTemplateLiteral(match[1]) : match[1]
             if (isIgnoredTarget(target)) {
                 continue
             }
