@@ -176,12 +176,12 @@ describe('two-factor challenge adapter failure handling', () => {
 
 
 describe('two-factor coverage handler contract for callback-only channels', () => {
-    function createHookContext(path: string) {
+    function createHookContext(path: string, options: { headers?: Record<string, string> } = {}) {
         return {
             path,
             returnHeaders: true,
             query: {},
-            request: new Request(`http://localhost:3000/api/auth${path}`),
+            request: new Request(`http://localhost:3000/api/auth${path}`, { headers: options.headers }),
             responseHeaders: new Headers(),
             context: {
                 newSession: {
@@ -223,6 +223,18 @@ describe('two-factor coverage handler contract for callback-only channels', () =
         expect(error.headers?.get('location')).toContain('/login?twoFactor=1')
         expect(error.headers?.get('location')).toContain('channel=sso-saml')
         expect(error.headers?.getSetCookie()).toContain('better-auth.two_factor=challenge-cookie')
+    })
+
+    /* 阶段 33 M1.1：服务端挑战跳转按请求语言补前缀，en-US 用户不再回到 zh-CN 登录页 */
+    it('redirects to the localized login page when the request carries a locale cookie', async () => {
+        const context = createHookContext('/sso/saml2/sp/acs/fixture', { headers: { cookie: 'i18n_locale=en-US' } })
+        const hook = findHook('/sso/saml2/sp/acs/fixture')
+
+        const error = await hook.handler(context).catch((caught) => caught) as { status?: string, headers?: Headers }
+        const location = error.headers?.get('location') ?? ''
+        expect(location).toContain('/en-US/login?twoFactor=1')
+        expect(location).not.toContain('/en-US/en-US/')
+        expect(location).toContain('channel=sso-saml')
     })
 
     it('returns twoFactorRedirect for the social idToken path', async () => {
@@ -268,5 +280,26 @@ describe('two-factor coverage channel definitions', () => {
         expect(resolveSafeRedirect(undefined)).toBe('/')
         expect(buildChallengeRedirect('magic-link', '/profile?tab=security')).toBe('/login?twoFactor=1&channel=magic-link&redirect=%2Fprofile%3Ftab%3Dsecurity')
         expect(buildChallengeRedirect('sso-saml', 'https://evil.example')).toBe('/login?twoFactor=1&channel=sso-saml&redirect=%2F')
+    })
+
+    /* 阶段 33 M1.1：挑战跳转保留请求语言，且缺失 / 未知语言回退默认语言 */
+    it('prefixes the challenge redirect with the request locale', () => {
+        expect(buildChallengeRedirect('magic-link', '/profile', 'en-US'))
+            .toBe('/en-US/login?twoFactor=1&channel=magic-link&redirect=%2Fprofile')
+        expect(buildChallengeRedirect('magic-link', '/profile', 'zh-CN'))
+            .toBe('/login?twoFactor=1&channel=magic-link&redirect=%2Fprofile')
+        expect(buildChallengeRedirect('magic-link', '/profile'))
+            .toBe('/login?twoFactor=1&channel=magic-link&redirect=%2Fprofile')
+        expect(buildChallengeRedirect('magic-link', '/profile', 'xx-XX'))
+            .toBe('/login?twoFactor=1&channel=magic-link&redirect=%2Fprofile')
+    })
+
+    /* 阶段 33 M2.2：已带语言前缀的回跳目标剥掉前缀，登录页与回跳都只有一个前缀 */
+    it('keeps a single locale prefix when the callback already carries one', () => {
+        const redirect = buildChallengeRedirect('sso-saml', '/en-US/profile?tab=security', 'en-US')
+        expect(redirect).toBe('/en-US/login?twoFactor=1&channel=sso-saml&redirect=%2Fprofile%3Ftab%3Dsecurity')
+        expect(redirect.match(/\/en-US/gu)).toHaveLength(1)
+        expect(buildChallengeRedirect('magic-link', '/en-US', 'en-US'))
+            .toBe('/en-US/login?twoFactor=1&channel=magic-link&redirect=%2F')
     })
 })

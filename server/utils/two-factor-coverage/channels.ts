@@ -1,5 +1,6 @@
 import { TWO_FACTOR_COVERAGE } from '@/utils/shared/env'
 import type { TwoFactorCoverageChannel } from '@/utils/shared/two-factor-coverage-channels'
+import { getLocaleDefinition, normalizeDetectedLocale, stripLocalePrefix, type LocaleCode } from '@/i18n/config/locale-registry'
 
 /**
  * 2FA 覆盖收紧（阶段 11）的通道定义。
@@ -128,7 +129,21 @@ export function resolveSafeRedirect(value: unknown): string {
     return value
 }
 
-export function buildChallengeRedirect(channel: TwoFactorCoverageChannel, callbackURL: unknown): string {
-    const redirect = resolveSafeRedirect(callbackURL)
-    return `/login?twoFactor=1&channel=${encodeURIComponent(channel)}&redirect=${encodeURIComponent(redirect)}`
+/**
+ * 构造 2FA 覆盖挑战的登录页跳转地址。
+ *
+ * - 回跳目标先剥掉语言前缀：登录页用 `localePath(redirect)` 按当前语言重建，带前缀会二次拼接。
+ * - 登录页本身按请求语言补前缀（`prefix_except_default` 下默认语言无前缀）。
+ * - 语言缺失或未启用时回退默认语言，不产生双前缀。
+ * - 回跳语言以请求语言为准（D171）：`callbackURL` 若自带其它语言前缀，会先剥掉再按请求语言重建。
+ */
+export function buildChallengeRedirect(
+    channel: TwoFactorCoverageChannel,
+    callbackURL: unknown,
+    locale?: LocaleCode | string | null,
+): string {
+    const redirect = stripLocalePrefix(resolveSafeRedirect(callbackURL))
+    const search = `twoFactor=1&channel=${encodeURIComponent(channel)}&redirect=${encodeURIComponent(redirect)}`
+    const prefix = getLocaleDefinition(normalizeDetectedLocale(locale))?.routePrefix ?? ''
+    return `${prefix}/login?${search}`
 }
