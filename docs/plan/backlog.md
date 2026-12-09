@@ -129,6 +129,7 @@
 - **caomei-ui 新增语言对齐（2026-12-07，未评估）**：caomei-ui 1.6.0 已内置 17 种语言（在项目 10 种之外还有 id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN），项目 Registry 仍停留在 10 种；需评估目标语言面、术语表与翻译产能，避免组件库与项目语言面长期漂移。复核点：每次 caomei-ui 大版本升级时对比 `node_modules/caomei-ui/dist/locale` 清单。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
+- **Request 级 locale 解析归属（2026-12-09，未评估）**：2FA 覆盖挑战需要从 better-auth 的 `Request` 推断语言，当前复用 `server/utils/email/i18n.ts` 的 `getRequestLocaleFromRequest`，认证插件模块图因此带入 5 份邮件语言包。功能正确；后续把该函数与 Cookie / Accept-Language 解析上移到 `server/utils/i18n.ts`，邮件模块改为转调，避免认证面依赖邮件域资源。复核点：`getRequestLocale` 与 `getRequestLocaleFromRequest` 口径一致（query → cookie → Accept-Language → 默认），迁移后跑 2FA 与邮件两组单测。
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。

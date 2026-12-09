@@ -18,9 +18,9 @@ _目标：修复调研确认的 3 处语言丢失（2FA 覆盖挑战、社交登
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 回调语言修复 | 0/3 | 未开始 | — | — | 3 → — |
-| M2 门禁与回归 | 0/2 | 未开始 | — | — | 2 → — |
-| M3 收口 | 0/2 | 未开始 | — | — | 2 → — |
+| M1 回调语言修复 | 3/3 | 已闭环 | `c221cf4`、`6dc27f6`、`0fc5d32` | R1 Pass → R2 Pass | 3 → 3 |
+| M2 门禁与回归 | 2/2 | 已闭环 | `54b0a9e` | R1 Pass（M2.1）→ R2 Pass | 2 → 2 |
+| M3 收口 | 1/2 | 进行中 | 本提交（M3.1） | — | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3；M1.3 的实测结论决定 M2.2 用例范围。
 - **不做范围**：i18n 10 语与母语审校、caomei-ui 17 语言对齐、文档国际化第 2 期、语言切换 UI 重构、中文文档死链清理。
@@ -48,6 +48,7 @@ _目标：修复调研确认的 3 处语言丢失（2FA 覆盖挑战、社交登
 - 验收标准：给出实测结论（带用例）；若改行为，en-US 注册验证后仍停留 en-US。
 - 交付物：`composables/use-register-flow.ts`（按结论决定是否改）、`tests/unit/composables/use-register-flow.spec.ts`。
 - 依赖：无。
+- **实测结论（2026-12-09）**：不丢失语言，未改行为。dev server 上 `GET /` 带 `i18n_locale=en-US` 或 `Accept-Language: en-US` 均 302 → `/en-US`，随后 `/en-US` → `/en-US/login`；断言落在 `tests/unit/i18n/locale-detector.spec.ts`（含 `redirectOn: 'root'` 配置锁定）。
 
 ### M2 门禁与回归（P1）
 
@@ -72,6 +73,7 @@ _目标：修复调研确认的 3 处语言丢失（2FA 覆盖挑战、社交登
 - 目标：跑全量门禁与 CI，复核回调语言修复未影响认证流程。
 - 验收标准：`lint` / `lint:css` / `typecheck` / `test` / `test:coverage` / `build` / `i18n:check` / `locale-paths:check` / `lint:duplicate` 全绿；CI 全绿。
 - 交付物：门禁证据、必要修正。
+- 证据：[2026-12-09 阶段 33 质量门证据](../design/governance/2026-12-09-phase33-gate-evidence.md)。
 - 依赖：M1、M2。
 
 #### M3.2 归档与状态同步
