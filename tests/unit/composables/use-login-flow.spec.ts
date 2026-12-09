@@ -496,6 +496,17 @@ describe('useLoginFlow', () => {
         expect(navigateAfterLoginWithDelay).toHaveBeenCalledWith(expect.any(Function), 600)
     })
 
+    /* 阶段 33 M1.2：社交登录回调与 SSO 口径一致，走 localePath 保留语言前缀 */
+    it('uses the localized profile path as the social callback', async () => {
+        const socialMock = vi.fn().mockResolvedValue({ data: { url: 'https://github.example/oauth' }, error: null })
+        ;(authClient.signIn as any).social = socialMock
+
+        const { loginWithSocial } = useLoginFlow()
+        await loginWithSocial({ provider: 'github', name: 'GitHub', enabled: true } as any)
+
+        expect(socialMock).toHaveBeenCalledWith({ provider: 'github', callbackURL: '/en-US/profile' })
+    })
+
     it('reports social login failure', async () => {
         ;(authClient.signIn as any).social = vi.fn().mockResolvedValue({ error: { message: 'OAuth 失败' } })
 

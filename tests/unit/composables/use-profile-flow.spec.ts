@@ -72,7 +72,7 @@ const useFetchMock = vi.hoisted(() => vi.fn())
 const useRuntimeConfigMock = vi.hoisted(() => vi.fn())
 
 mockNuxtImport('useFetch', () => useFetchMock)
-mockNuxtImport('useLocalePath', () => () => (to: unknown) => to)
+mockNuxtImport('useLocalePath', () => () => (to: unknown) => (typeof to === 'string' ? `/en-US${to}` : to))
 vi.mock('#app/nuxt', async (importOriginal) => {
     const actual = await importOriginal<typeof import('#app/nuxt')>()
     return {
@@ -169,6 +169,20 @@ describe('useProfileFlow', () => {
                 provider: 'github',
             }))
             expect(mockUseToast.success).toHaveBeenCalled()
+        })
+
+        /* 阶段 33 M1.2：绑定回调走 localePath，非默认语言用户回到对应语言的个人页 */
+        it('uses the localized profile path as the link callback', async () => {
+            const { linkSocialAccount } = await useProfileFlow()
+            const provider = { provider: 'github', name: 'GitHub', enabled: true, social: true }
+            mockAuthClient.linkSocial.mockResolvedValue({ data: true })
+
+            await linkSocialAccount(provider as any)
+
+            expect(mockAuthClient.linkSocial).toHaveBeenCalledWith({
+                provider: 'github',
+                callbackURL: '/en-US/profile',
+            })
         })
 
         it('should link social account (oauth2: true)', async () => {
@@ -294,19 +308,19 @@ describe('useProfileFlow', () => {
         it('should navigate to change password', async () => {
             const { goChangePassword } = await useProfileFlow()
             goChangePassword()
-            expect(mockNavigateTo).toHaveBeenCalledWith('/change-password')
+            expect(mockNavigateTo).toHaveBeenCalledWith('/en-US/change-password')
         })
 
         it('should navigate to oauth clients', async () => {
             const { goOAuthClients } = await useProfileFlow()
             goOAuthClients()
-            expect(mockNavigateTo).toHaveBeenCalledWith('/oauth/clients')
+            expect(mockNavigateTo).toHaveBeenCalledWith('/en-US/oauth/clients')
         })
 
         it('should navigate to security', async () => {
             const { goSecurity } = await useProfileFlow()
             goSecurity()
-            expect(mockNavigateTo).toHaveBeenCalledWith('/security')
+            expect(mockNavigateTo).toHaveBeenCalledWith('/en-US/security')
         })
 
         it('should show failure toast and stay when signOut returns { error }', async () => {
@@ -320,7 +334,7 @@ describe('useProfileFlow', () => {
                 description: 'Logout failed',
             }))
             expect(mockUseToast.success).not.toHaveBeenCalled()
-            expect(mockNavigateTo).not.toHaveBeenCalledWith('/login')
+            expect(mockNavigateTo).not.toHaveBeenCalledWith('/en-US/login')
         })
 
         it('should handle logout', async () => {
@@ -332,7 +346,7 @@ describe('useProfileFlow', () => {
 
             expect(mockUseConfirm.open).toHaveBeenCalledWith(expect.objectContaining({ title: '确认退出' }))
             expect(mockAuthClient.signOut).toHaveBeenCalled()
-            expect(mockNavigateTo).toHaveBeenCalledWith('/login')
+            expect(mockNavigateTo).toHaveBeenCalledWith('/en-US/login')
         })
     })
 })

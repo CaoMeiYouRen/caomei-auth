@@ -425,7 +425,7 @@ export function useLoginFlow() {
         try {
             const result = await authClient.signIn.social({
                 provider,
-                callbackURL: `${window.location.origin}/profile`,
+                callbackURL: localePath('/profile'),
             })
             if (!result || result.error) {
                 throw new Error(result?.error?.message || t('auth.login.socialFailed', { name }))

@@ -3,7 +3,6 @@ import { useDark } from '@vueuse/core'
 import { useToast, useConfirm } from 'caomei-ui'
 import { authClient } from '@/lib/auth-client'
 import { nicknameValidator } from '@/utils/shared/validate'
-import { AUTH_BASE_URL } from '@/utils/shared/env'
 import { getSocialColor } from '@/utils/web/social-colors'
 import type { SocialProvider } from '@/types/social'
 import { useI18nText } from '@/composables/utils/use-i18n-text'
@@ -141,7 +140,7 @@ export async function useProfileFlow() {
         try {
             const result = await authClient.linkSocial({
                 provider,
-                callbackURL: `${AUTH_BASE_URL}/profile`,
+                callbackURL: localePath('/profile'),
             })
             if (!result || result.error) {
                 throw new Error(result?.error?.message || t('profile.flow.bindFailed', { name }))
