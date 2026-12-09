@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段。** 阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**阶段 34「文档站质量收口与 i18n 语言面收尾」已登记（未开始）**，范围见 [阶段 34 范围登记](../design/governance/2026-12-09-phase34-registration.md)。阶段 33 已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -452,6 +452,12 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
         ▼
 阶段 33（2026-12-09 收口）：i18n 回调修复与语言面治理
         │  回调语言修复 → 门禁与回归 → 收口
+        ▼
+阶段 34（2026-12-09 登记，未开始）：文档站质量收口与 i18n 语言面收尾
+        │  文档死链与门禁 → 渲染 / 命令口径 → i18n 代码 → 翻译流水线 → es-ES → 收口
+        ▼
+后续候选（未授权）：阶段 35 其余 4 语翻译与 10 语就绪度
+        │
         ▼
 后续方向（未授权）：审计检索 / 安全增强 / 开发者生态 / 企业级
         │
