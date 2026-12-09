@@ -25,7 +25,7 @@
 
 - `lint`（0 error；23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`（入口 CSS +6.53%）、`test`（273 文件 / 2043 用例）、`test:coverage`（statements 79.9% / branches 68.61% / functions 73.37% / lines 80.05%）、`lint:duplicate`（4.13%）、`locale-paths:check`（171 文件 / 0 处）、`planning:check`、`docs:anchors`（M3.1 时点 271 文件 / 收口后 274 文件，18 链接）、`lint:md:check` 全部通过。
 - 默认回调实测：`GET /` + `i18n_locale=en-US` 或 `Accept-Language: en-US` → `302 /en-US`；`GET /en-US` → `302 /en-US/login`。
-- CI：收口时本地 ahead 5 未推送，`Test`（含 Visual Regression）/ `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 待推送后复核并回填。
+- CI（head `768edc76`）：`Test`（含 Visual Regression）/ `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 全部 success。
 
 ## 4. Review Gate 轮次
 
@@ -36,7 +36,7 @@
 | M1.3 | R1 Pass → R2 Pass | 默认回调实测结论与配置断言被采信；W2（补 `redirectOn: 'root'` 配置锁定）在 R2 关闭。 |
 | M2.1 | R1 Pass → R2 Pass | 关闭 W1（`normalizeTemplateLiteral` 嵌套表达式漏报，改为括号深度扫描并补用例）。 |
 | M2.2 | R1 Pass → R2 Pass | 三路回调与「不双前缀」用例随 M1 提交评审。 |
-| M3.1 全量门禁与 CI | R1 Pass | 本地门禁证据通过；CI 待推送后回填。 |
+| M3.1 全量门禁与 CI | R1 Pass | 本地门禁通过；CI（head `768edc76`）Test / VitePress / Docker / TODO 全部 success。 |
 | M3.2 归档与状态同步 | R1 Reject → R2 Pass | R1 指出 `.session` 未同步、Review Gate 压缩、预写 Pass、CI 未运行四点；逐项修正后 R2 通过。 |
 
 ## 5. 提交清单
@@ -48,7 +48,6 @@
 
 ## 6. 未覆盖边界与后续
 
-- CI 待推送后回填（收口时本地 ahead 5 未推送）；推送后由 `Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 复核。
 - 2FA 挑战跳转仍无浏览器 / E2E 实证（现有覆盖为纯函数与 handler 两层），登记为已知边界；可在 dev server 用 `i18n_locale=en-US` 触发一次 SSO / SAML 挑战补证。
 - 停用语言前缀（如 `/es-ES/...`）作为 `callbackURL` 时 `stripLocalePrefix` 不剥离，路径原样保留；当前无可达入口，登记为已知边界。
 - 回跳语言以请求语言为准：`callbackURL` 自带其它已启用语言前缀时会被改写为请求语言版本，属 D171 既定口径。

@@ -5,9 +5,9 @@
 - **阶段**：阶段 33「i18n 回调修复与语言面治理」/ 2026-12-08 经用户选择立项（D170–D174）→ 2026-12-09 收口
 - **大条目**：M1 回调语言修复（已闭环）/ M2 门禁与回归（已闭环）/ M3 收口（已闭环）
 - **提交清单**：M1 `c221cf4`、`6dc27f6`、`0fc5d32`（M2.2 用例并入这三条）；M2 `54b0a9e`（M2.1）；M3.1 `f821690`；M3.2 收口提交单列
-- **质量门**：`lint`（0 error / 23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`、`test`（273 文件 / 2043 用例）、`test:coverage`（statements 79.9% / branches 68.61% / functions 73.37% / lines 80.05%）、`lint:duplicate`（4.13%）、`locale-paths:check`（171 文件 / 0 处）、`planning:check`、`docs:anchors`（M3.1 时点 271 文件 / 收口后 274 文件，18 链接）、`lint:md:check`、`docs:build` 全部通过。**CI 未运行**：收口时本地 ahead 5 未推送，`Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 待推送后回填（见收口记录 §3）。
+- **质量门**：`lint`（0 error / 23 条既有 warning）、`lint:css`、`ai:check`、`migration:check-imports`、`i18n:check`、`typecheck`、`build`、`migration:check-budget`、`test`（273 文件 / 2043 用例）、`test:coverage`（statements 79.9% / branches 68.61% / functions 73.37% / lines 80.05%）、`lint:duplicate`（4.13%）、`locale-paths:check`（171 文件 / 0 处）、`planning:check`、`docs:anchors`（M3.1 时点 271 文件 / 收口后 274 文件，18 链接）、`lint:md:check`、`docs:build` 全部通过。CI（head `768edc76`）：`Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 全部 success。
 - **Review Gate**：M1.1 R1 Pass → R2 Pass；M1.2 R1 Pass → R2 Pass；M1.3 R1 Pass → R2 Pass；M2.1 R1 Pass → R2 Pass；M2.2 R1 Pass → R2 Pass（回归用例随 M1 提交评审）；M3.1 R1 Pass（门禁证据；CI 待回填）；M3.2 R1 Reject → R2 Pass
-- **未覆盖边界**：CI 待推送后回填；2FA 挑战跳转无浏览器 / E2E 实证（单测覆盖纯函数与 handler 两层）；停用语言前缀作为 `callbackURL` 时原样保留；回跳语言以请求语言为准，`callbackURL` 自带其它语言前缀会被改写
+- **未覆盖边界**：2FA 挑战跳转无浏览器 / E2E 实证（单测覆盖纯函数与 handler 两层）；停用语言前缀作为 `callbackURL` 时原样保留；回跳语言以请求语言为准，`callbackURL` 自带其它语言前缀会被改写
 
 ---
 
