@@ -96,14 +96,14 @@ P3 / P4 路由按同一矩阵逐批扩展：每批迁移**之前**在迁移前�
 | 固定时钟 | `VISUAL_HARNESS=1` + `VISUAL_FIXED_NOW=2026-06-15T12:00:00+08:00` | 服务端 Nitro 插件 + 浏览器 `page.clock`；日期 / 相对时间 / 趋势图 / DatePicker 当前月不随运行日期漂移 |
 | 动态区域 | `[data-visual-mask]` 显式遮蔽 | 认证面用于 ID / 会话 token / IP / 时间；Admin 面使用固定夹具，无需遮蔽 |
 
-环境元数据与逐快照清单记录于 [`tests/visual/reference-manifest.json`](../../../tests/visual/reference-manifest.json)。
+环境元数据与逐快照清单记录于 [`tests/visual/reference-manifest.json`](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/tests/visual/reference-manifest.json)。
 
 ### 4.1 Admin 夹具与固定时钟
 
 - **确定性数据**：`scripts/testing/visual-fixtures.mjs` 写入 12 个用户（1 管理员 / 1 禁用）、3 个 OAuth 应用、2 个 SSO 提供商（OIDC + SAML）、25 条会话日志；ID / 名称 / 邮箱 / 时间 / IP / UA 全部固定。
 - **管理员会话**：预置固定 token 的 `session` 行，测试侧用 `AUTH_SECRET` 做 HMAC-SHA256 签名写 cookie（`tests/visual/helpers/admin-session.ts`），不调用 `/sign-in`、不新增会话行。
 - **固定时钟**：`server/plugins/visual-clock.ts` 在 `VISUAL_HARNESS=1` + `VISUAL_FIXED_NOW` 存在 + 视觉库路径同时成立时，把服务端时钟平移到锚点，并按真实速度前进（不冻结，限流 / 过期语义不变）；浏览器侧用 `page.clock.setFixedTime` 固定同一锚点。
-- **固定时钟下的对话框交互**：`setFixedTime` 冻结 `Date.now()` 后，Vue 3.5 的 invoker 会为首个触达的事件打 `_vts` 戳，后续监听器在 `_vts <= attached` 时直接返回，对话框内 Select 的鼠标 `pointerdown` 因此点不开下拉（真实时钟下正常，属测试环境假阳性）。交互态统一走 [`tests/visual/helpers/dialog.ts`](../../../tests/visual/helpers/dialog.ts) 的键盘路径：`selectDialogOption`（focus + Enter 打开再点选项）、`pressDialogButton`（focus + Enter 激活按钮）。`page.clock.install()` 不采用：实测接管定时器后 Admin 表格数据不再加载，60s 内无法达到可交互状态；它是否解除该守卫未验证。会话撤销用例只覆盖「键盘打开确认层」，不执行确认动作，避免改动共享夹具的会话数据。
+- **固定时钟下的对话框交互**：`setFixedTime` 冻结 `Date.now()` 后，Vue 3.5 的 invoker 会为首个触达的事件打 `_vts` 戳，后续监听器在 `_vts <= attached` 时直接返回，对话框内 Select 的鼠标 `pointerdown` 因此点不开下拉（真实时钟下正常，属测试环境假阳性）。交互态统一走 [`tests/visual/helpers/dialog.ts`](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/tests/visual/helpers/dialog.ts) 的键盘路径：`selectDialogOption`（focus + Enter 打开再点选项）、`pressDialogButton`（focus + Enter 激活按钮）。`page.clock.install()` 不采用：实测接管定时器后 Admin 表格数据不再加载，60s 内无法达到可交互状态；它是否解除该守卫未验证。会话撤销用例只覆盖「键盘打开确认层」，不执行确认动作，避免改动共享夹具的会话数据。
 - **暗色基座**：PrimeVue `darkModeSelector` 必须为 `.dark`（`html.dark` 会生成后代选择器，暗色变量不生效）；详见 [P4-0 决策记录](./2026-11-10-p4-0-decisions.md) §5。
 
 ### 4.2 Playwright 升级流程（版本联动）

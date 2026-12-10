@@ -1,6 +1,6 @@
 # 2026-12-02 阶段 25 M4.2：`tar` 告警豁免到期前复核
 
-> 对应阶段 25 M4.2 / D118；豁免清单见 [`.github/security-alert-exemptions.json`](../../../.github/security-alert-exemptions.json)。
+> 对应阶段 25 M4.2 / D118；豁免清单见 [`.github/security-alert-exemptions.json`](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/.github/security-alert-exemptions.json)。
 > 结论：**上游仍不支持 tar 8，19 条 `no-fix` 豁免继续有效（含 §4 的 2026-12-03 增量 #410 / #411 与 §5 的 2026-12-05 增量 #418），到期日维持 2026-12-31**。
 
 ## 1. 复核事实（2026-12-02）

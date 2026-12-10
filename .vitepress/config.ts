@@ -10,14 +10,11 @@ export default defineConfig({
     lastUpdated: true,
     // 删除 .html 后缀
     cleanUrls: true,
-    /* 站点级死链检查：中文存量相对死链已清零，但站点级 `ignoreDeadLinks` 仍在放行
-     * （阶段 34 M1.4a 已交付「批次 D + 中文门禁覆盖」，M1.4b「撤回本开关」待用户裁定）：
-     * - `pnpm docs:anchors` 已覆盖整个 `docs/`、`README.md`、`README.en-US.md` 的相对 / 站点绝对链接，
-     *   解析口径与本站一致（目录页必须带尾斜杠），围栏代码块与行内代码里的示例链接不参与判定；
-     * - `pnpm docs:build` 仍会报 8 处「非页面目标」链接（`./LICENSE`×2、`database/postgres/*.sql`×2、
-     *   `AGENTS.md` 里的 `./.github/copilot-instructions`、`.ai/overrides/**`、`http://localhost:3000`×2），
-     *   其中 `AGENTS.md` 的改动需用户授权，撤回 `ignoreDeadLinks` 前必须先裁定这些目标口径（见 todo M1.4）。 */
-    ignoreDeadLinks: true,
+    /* 站点级死链检查已收窄为阻断（阶段 34 M1.4b）：`ignoreDeadLinks` 不再放行任何链接。
+     * 站点只认「能生成页面的 md」——`./LICENSE`、`database/postgres/*.sql`、`.github/` 与 `.ai/`
+     * 下的点目录文件、`http://localhost:3000` 这类目标都会被判死，文档里改为 GitHub 外链或行内代码文本。
+     * 中文存量死链已在 M1.1–M1.4a 清零；`pnpm docs:anchors` 覆盖 `docs/`、`AGENTS.md`、`CLAUDE.md`
+     * 与两份 README，CI 双保险。 */
     /* artifacts/ 是本地审查记录（gitignored），不参与文档站构建：
      * 其中的尖括号占位（如 `<commit>`）会被当成 Vue 模板标签导致构建失败 */
     srcExclude: ['artifacts/**'],

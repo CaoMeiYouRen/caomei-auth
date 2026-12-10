@@ -191,8 +191,8 @@ describe('scripts/quality/check-doc-anchors 英文链接门禁', () => {
  * 围栏代码块里的示例链接（如分析集成示例里的 `<a href="/download">`）不是站点链接，不得判死链。
  */
 describe('scripts/quality/check-doc-anchors 中文链接门禁', () => {
-    it('门禁入口覆盖中文 docs 与两份 README', () => {
-        expect(LINK_CHECK_ROOTS).toEqual(['docs', 'README.md', 'README.en-US.md'])
+    it('门禁入口覆盖中文 docs、两份 README 与 AGENTS/CLAUDE', () => {
+        expect(LINK_CHECK_ROOTS).toEqual(['docs', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'README.en-US.md'])
     })
 
     it('报告中文文档里的相对死链，通过有效链接', () => {

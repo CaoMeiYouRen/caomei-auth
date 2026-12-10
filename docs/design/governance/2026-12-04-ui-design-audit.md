@@ -2,7 +2,7 @@
 
 > **状态**：审计完成，结论 `Reject`；本记录只登记问题与修复方向，不构成阶段启动或修复授权。
 > **范围**：生产构建（`.output`）+ `tests/visual` 确定性夹具库，Chromium；15 个页面 × light/dark × 390/768/1440，另做 320 窄屏溢出、en-US 长文案、显式主题与系统主题交叉、登录/安全页键盘与弹窗交互。
-> **判据**：全局 `ui-validator` 默认阈值 + 项目 [UI/UX 设计规范](../ui-ux.md)、[开发规范](../../standards/development.md)。项目覆盖层见 [`.ai/overrides/skills/ui-validator.md`](../../../.ai/overrides/skills/ui-validator.md)；审计周期与发版门禁见 [AGENTS.md §7.6](../../../AGENTS.md#76-审计策略)。
+> **判据**：全局 `ui-validator` 默认阈值 + 项目 [UI/UX 设计规范](../ui-ux.md)、[开发规范](../../standards/development.md)。项目覆盖层见 [`.ai/overrides/skills/ui-validator.md`](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/.ai/overrides/skills/ui-validator.md)；审计周期与发版门禁见 [AGENTS.md §7.6](../../../AGENTS.md#76-审计策略)。
 > **关联**：[backlog §3.4](../../plan/backlog.md#34-ui-与主题)、[移动端认证审计](./2026-11-25-mobile-auth-audit.md)。
 
 ## 1. 结论

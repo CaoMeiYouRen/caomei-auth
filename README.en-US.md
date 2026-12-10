@@ -108,7 +108,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open `http://localhost:3000` to view the application.
 
 ### Production deployment
 
@@ -301,7 +301,7 @@ For the full contribution guide, see [CONTRIBUTING.md](./CONTRIBUTING.md) (Chine
 
 **The project logo is not covered by the License. Image copyright is reserved by the project owner [CaoMeiYouRen](https://github.com/CaoMeiYouRen). Commercial use requires replacing the logo. Non-commercial use is allowed as long as it does not affect the owner's rights.**
 
-This project is licensed under the [MIT](./LICENSE) license.
+This project is licensed under the [MIT](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/LICENSE) license.
 
 ## 👤 Author
 

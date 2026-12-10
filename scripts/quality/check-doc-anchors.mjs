@@ -419,11 +419,11 @@ export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootD
  * 的批次 D 清理后，中文域一并纳入阻断，避免「清了又回流」。
  * `README.md` 与 `README.en-US.md` 同属站点源文件，一并校验。
  *
- * 不含 `AGENTS.md` / `CLAUDE.md`（阶段 34 R1 复审 S2）：两者的链接目标含
- * `.github/copilot-instructions` 这类「非页面目标」，收窄口径需要先经用户裁定
- * 修改 `AGENTS.md`（AGENTS.md §7.1），因此暂不纳入；锚点扫描仍覆盖这两份文件。
+ * 阶段 34 M1.4b 起把 `AGENTS.md`、`CLAUDE.md` 一并纳入（R3 复审 W3-5）：两者都是站点页面，
+ * 其「非页面目标」链接已按「外链 + 行内代码」口径改掉，纳入后不再有例外。
+ * 锚点扫描本已覆盖这两份文件，此处补齐文件级链接。
  */
-export const LINK_CHECK_ROOTS = ['docs', 'README.md', 'README.en-US.md']
+export const LINK_CHECK_ROOTS = ['docs', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'README.en-US.md']
 
 /** Prefix of the English locale routes, see `.vitepress/config.ts` locales.en */
 export const EN_LOCALE_PREFIX = '/en/'

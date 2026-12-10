@@ -462,7 +462,7 @@ After upgrading from better-auth 1.6 to 1.7, the table schemas of OAuth Provider
 - `column OAuthAccessToken.token does not exist`
 - `Property "failedVerificationCount" was not found in "TwoFactor"`
 
-Migration script: [`database/postgres/2026-11-06-better-auth-1-7-oauth.sql`](../../../database/postgres/2026-11-06-better-auth-1-7-oauth.sql).
+Migration script: `database/postgres/2026-11-06-better-auth-1-7-oauth.sql`.
 
 **Before running** (required):
 

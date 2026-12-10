@@ -1,6 +1,6 @@
 # 外部 Skills 准入清单
 
-本清单登记草梅 Auth 项目允许引用的**外部**（非项目内部维护）skills。完整字段与结构化事实源见 [external-skills-registry.json](../../.github/external-skills-registry.json)，本表是面向开发者的摘要视图。治理规则见 [AI 资产治理规范 - 2.2](./ai-governance.md#22-外部同步或平台提供资产)。
+本清单登记草梅 Auth 项目允许引用的**外部**（非项目内部维护）skills。完整字段与结构化事实源见 [external-skills-registry.json](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/.github/external-skills-registry.json)，本表是面向开发者的摘要视图。治理规则见 [AI 资产治理规范 - 2.2](./ai-governance.md#22-外部同步或平台提供资产)。
 
 | id | 采纳用途 | 来源路径 | 同步地址 | 更新节奏 | 失效处理 | 转内部化门槛 |
 | --- | --- | --- | --- | --- | --- | --- |

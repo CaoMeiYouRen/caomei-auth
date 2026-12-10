@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 34「文档站质量收口与 i18n 语言面收尾」进行中（M1 进行中 / M2 已交付待收口）。** 范围登记见 [2026-12-09-phase34-registration](../design/governance/2026-12-09-phase34-registration.md)。上一阶段 33 已于 2026-12-09 收口，归档见 [todo-archive-phases-33](./archive/todo-archive-phases-33.md)、[里程碑](./archive/roadmap-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)。
+**当前阶段：阶段 34「文档站质量收口与 i18n 语言面收尾」进行中（M1 / M2 已闭环，M3–M6 未开始）。** 范围登记见 [2026-12-09-phase34-registration](../design/governance/2026-12-09-phase34-registration.md)。上一阶段 33 已于 2026-12-09 收口，归档见 [todo-archive-phases-33](./archive/todo-archive-phases-33.md)、[里程碑](./archive/roadmap-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -18,7 +18,7 @@ _目标：清理文档站死链并收窄门禁，修复文档渲染与命令口�
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 文档死链清理与门禁 | 3/4 | 进行中 | M1.1 `87df21f5`、M1.2 `49fc103d`、M1.3 `d8cb4bd0`、M1.4a `e4c27810`、`59dce6d2` | R1 Reject（B1）→ R2 Pass（W2-1 / W2-2 已修，W2-3 见 M1.4 备注）；M1.4b 待用户裁定 | 4 → 4 |
+| M1 文档死链清理与门禁 | 4/4 | 已闭环 | M1.1 `87df21f5`、M1.2 `49fc103d`、M1.3 `d8cb4bd0`、M1.4a `e4c27810`、`59dce6d2`、M1.4b 本条 | R1 Reject（B1）→ R2 Pass（W2-1/W2-2 已修，W2-3 已补机检）→ M1.4b R3 Pass | 4 → 4 |
 | M2 文档渲染与命令口径 | 2/2 | 已闭环 | M2.1 `64b2b174`、M2.2 `915c515e` | R1 Pass（M2.1 / M2.2）→ R2 Pass | 2 → 2 |
 | M3 i18n 语言面收尾 | 0/3 | 未开始 | — | — | 3 → — |
 | M4 翻译基础设施 | 0/1 | 未开始 | — | — | 1 → — |
@@ -26,9 +26,9 @@ _目标：清理文档站死链并收窄门禁，修复文档渲染与命令口�
 | M6 收口 | 0/2 | 未开始 | — | — | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5 → M6；M1.2 / M1.3 / M1.4 依赖前一批清理完成，M1.4 的门禁收窄依赖前三批清零；M5 依赖 M4。
-- **实际顺序（2026-12-10）**：M1.4 的站点级收窄依赖 getting-started 的 5 处 `/docs/guides/*` 死链先清（属 M2.2），因此按 M1.1 → M1.2 → M1.3 → M2.1 → M2.2 → M1.4 落地；M1.4 只交付「批次 D + 中文门禁覆盖」，站点级 `ignoreDeadLinks` 撤回见该条备注。
+- **实际顺序（2026-12-10）**：M1.4 的站点级收窄依赖 getting-started 的 5 处 `/docs/guides/*` 死链先清（属 M2.2），因此按 M1.1 → M1.2 → M1.3 → M2.1 → M2.2 → M1.4 落地；M1.4 分 M1.4a（批次 D + 中文门禁覆盖）与 M1.4b（撤回 `ignoreDeadLinks`）两次交付，详见该条备注。
 - **不做范围**：其余 4 语翻译与母语审校、es-ES `seo-ready`、caomei-ui 17 语启用、Admin 数据表卡片化、日志过滤、`/sso-login` 暗色主题。
-- **阶段外**：`AGENTS.md` 无需变更；安全 / UI 周审计（`nextAudit=2026-12-11`）按 §7.6 节奏在阶段内照常执行，不单列条目。
+- **阶段外**：安全 / UI 周审计（`nextAudit=2026-12-11`）按 §7.6 节奏在阶段内照常执行，不单列条目。`AGENTS.md` 仅经用户授权改 1 行链接口径（第 207 行，规则正文不变），不作为本阶段的范围变更。
 
 ### M1 文档死链清理与门禁（P1）
 
@@ -56,12 +56,12 @@ _目标：清理文档站死链并收窄门禁，修复文档渲染与命令口�
 #### M1.4 死链批次 D 与门禁收窄
 
 - 目标：清理剩余 7 个归档文件的死链；移除 `ignoreDeadLinks`；`check-doc-anchors` 覆盖中文相对链接并补回归用例。
-- 验收标准：`artifacts/docs-dead-links.txt` 清零（**已达成**）；`pnpm docs:build` 零死链（**M1.4b，未达成**）；新增用例能命中坏链、放行合法相对链接（**已达成**）。
+- 验收标准：`artifacts/docs-dead-links.txt` 清零；`pnpm docs:build` 零死链；新增用例能命中坏链、放行合法相对链接（三项均已达成）。
 - 交付物：`docs/plan/archive/todo-archive-phases-17.md`、`docs/plan/archive/todo-archive-phases-18.md`、`docs/plan/archive/todo-archive-phases-19.md`、`docs/plan/archive/todo-archive-phases-20.md`、`docs/plan/archive/todo-archive-phases-25.md`、`docs/plan/archive/todo-archive-phases-26.md`、`docs/plan/archive/todo-archive-phases-27.md`、`docs/index.md`、`docs/design/index.md`、`docs/standards/documentation.md`、`.vitepress/config.ts`、`scripts/quality/check-doc-anchors.mjs`、`tests/unit/scripts/doc-anchors.spec.ts`、`scripts/quality/check-planning-docs.mjs`、`tests/unit/scripts/check-planning-docs.spec.ts`。
 - **超阈值说明**：15 个文件超过单小条目 10 个的建议上限，但其中 9 个是 1 行的路径层级修订（7 个归档分片 + 2 个目录页），其余为门禁（含「单小条目交付物 >10 文件必须写超阈值说明」的机检，防止本条复发）与条款；按 [规划规范](../standards/planning.md) §4「同一小条目可多次条目提交」分两次提交（死链与门禁 / 机检与条款），不拆分为新条目以免阶段小条目数超过 15 上限。
 - **进度（2026-12-10，分两次交付）**：
     - **M1.4a 已交付**：批次 D 的 7 个归档文件 + `docs/index.md`（3 处目录式链接）+ `docs/design/index.md`；`check-doc-anchors` 门禁由「仅英文域」扩为 `docs/` + 两份 README，解析口径对齐站点（目录页必须带尾斜杠；围栏代码块按列表缩进 / 引用块归一化识别，未闭合时回退为正文校验以避免静默漏报；行内代码按 CommonMark 反引号长度配对后再豁免），补 11 条回归用例；`check-planning-docs` 增「单小条目交付物 >10 文件必须写超阈值说明」机检（复审 W2-3 的约束载体）；`artifacts/docs-dead-links.txt` 按新口径重扫为 0 处。
-    - **M1.4b 未完成（阻塞）**：撤回 `ignoreDeadLinks` 后 `pnpm docs:build` 仍报 8 处「非页面目标」链接——`./LICENSE`×2、`database/postgres/2026-11-06-better-auth-1-7-oauth.sql`×2、`AGENTS.md` 的 `./.github/copilot-instructions`、`.ai/overrides/skills/ui-validator`、`http://localhost:3000`×2。其中 `AGENTS.md` 的改动受 [AGENTS.md §7.1](../../AGENTS.md) 约束需用户授权，故按「需用户裁定」跳过；M1.4b 完成前 **M1 不得标记已闭环**，M6.1 的门禁口径同样不把站点级死链算作已阻断。
+    - **M1.4b 已交付**：撤回 `ignoreDeadLinks` 后站点报的 8 处「非页面目标」按用户裁定口径（外链 + 文本）处理——`./LICENSE`×2 与 `.ai/overrides/skills/ui-validator.md` 改 GitHub 外链，`database/postgres/*.sql`×2 与 `http://localhost:3000`×2 改行内代码文本，`AGENTS.md` 的 Copilot 指令保留本地路径（行内代码，避免外链版本过期）；`.vitepress/config.ts` 移除 `ignoreDeadLinks`，`pnpm docs:build` 与 `pnpm docs:anchors` 双重阻断站点级与仓库级死链。
 - 依赖：M1.1–M1.3。
 
 ### M2 文档渲染与命令口径（P0）

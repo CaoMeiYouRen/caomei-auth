@@ -460,7 +460,7 @@ slow_query_log_file = /var/log/mysql/slow.log
 - `column OAuthAccessToken.token does not exist`
 - `Property "failedVerificationCount" was not found in "TwoFactor"`
 
-迁移脚本：[`database/postgres/2026-11-06-better-auth-1-7-oauth.sql`](../../database/postgres/2026-11-06-better-auth-1-7-oauth.sql)。
+迁移脚本：`database/postgres/2026-11-06-better-auth-1-7-oauth.sql`。
 
 **执行前**（必须）：
 

@@ -106,7 +106,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-访问 [http://localhost:3000](http://localhost:3000) 查看应用
+访问 `http://localhost:3000` 查看应用
 
 ### 生产部署
 
@@ -299,7 +299,7 @@ docker run -p 3000:3000 caomei-auth
 
 **本项目的 Logo 不在 License 协议范围内，图片版权由项目所有者 [CaoMeiYouRen](https://github.com/CaoMeiYouRen) 保留。如要进行商业化使用，需更换 Logo。非商业化使用的情况允许在不影响项目所有者权益的情况下使用。**
 
-本项目采用 [MIT](./LICENSE) 许可证。
+本项目采用 [MIT](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/LICENSE) 许可证。
 
 ## 👤 作者
 
