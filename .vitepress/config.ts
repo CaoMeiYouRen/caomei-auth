@@ -10,11 +10,13 @@ export default defineConfig({
     lastUpdated: true,
     // 删除 .html 后缀
     cleanUrls: true,
-    /* 站点级死链检查保持放行（阶段 32 M1.2 / D168 的「写明放行范围」）：
-     * 中文存量文档约有 67 处历史失效相对路径（2026-12-08 实测）（`docs/design/governance/*` 指向旧的
-     * `../plan/...`），一次性收窄会让整站构建失败，超出阶段 32 范围。
-     * 补偿门禁：`pnpm docs:anchors` 对 `docs/en/**`、`README.en-US.md` 做文件级死链检查，
-     * 并校验英文 nav / sidebar 条目都有对应页面；中文存量死链见 backlog §3.2 遗留项。 */
+    /* 站点级死链检查：中文存量相对死链已清零，但站点级 `ignoreDeadLinks` 仍在放行
+     * （阶段 34 M1.4a 已交付「批次 D + 中文门禁覆盖」，M1.4b「撤回本开关」待用户裁定）：
+     * - `pnpm docs:anchors` 已覆盖整个 `docs/`、`README.md`、`README.en-US.md` 的相对 / 站点绝对链接，
+     *   解析口径与本站一致（目录页必须带尾斜杠），围栏代码块与行内代码里的示例链接不参与判定；
+     * - `pnpm docs:build` 仍会报 8 处「非页面目标」链接（`./LICENSE`×2、`database/postgres/*.sql`×2、
+     *   `AGENTS.md` 里的 `./.github/copilot-instructions`、`.ai/overrides/**`、`http://localhost:3000`×2），
+     *   其中 `AGENTS.md` 的改动需用户授权，撤回 `ignoreDeadLinks` 前必须先裁定这些目标口径（见 todo M1.4）。 */
     ignoreDeadLinks: true,
     /* artifacts/ 是本地审查记录（gitignored），不参与文档站构建：
      * 其中的尖括号占位（如 `<commit>`）会被当成 Vue 模板标签导致构建失败 */

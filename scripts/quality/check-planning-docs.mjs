@@ -8,6 +8,7 @@ import process from 'node:process'
  *
  * 覆盖 [规划规范](../../docs/standards/planning.md) §6 中可自动核验的条目：
  * 1. `todo.md` 进度表行数 = 正文大条目数，状态值在四值内，已闭环必须有审计结论；
+ * 1.1 单小条目「交付物」超过 10 个文件时必须写明「超阈值说明」（阶段 34 R2 复审 W2-3）；
  * 2. `todo-archive.md` 索引覆盖全部 `todo-archive-phases-*` 分片、无重复、倒序、无正文；
  * 3. 归档分片命名匹配 `todo-archive-phases-<起>[-<止>].md` / `roadmap-phases-<起>[-<止>].md`；
  * 4. 归档分片含 6 项必填字段。
@@ -89,6 +90,58 @@ export function parseProgressTable(lines) {
     return rows
 }
 
+/** 单小条目交付物文件数上限（[规划规范](../../docs/standards/planning.md) §4） */
+export const SMALL_ITEM_FILE_LIMIT = 10
+
+/** 按 `#### M1.1` 级别标题切出小条目块，便于逐条机检 */
+export function splitSmallItemBlocks(lines) {
+    const blocks = []
+    let current = null
+    for (const line of lines) {
+        const heading = /^####\s+(M\d+\.\d+)/u.exec(line)
+        if (heading) {
+            current = { title: heading[1], lines: [] }
+            blocks.push(current)
+            continue
+        }
+        if (/^#{1,3}\s/u.test(line)) {
+            current = null
+            continue
+        }
+        if (current) {
+            current.lines.push(line)
+        }
+    }
+    return blocks
+}
+
+/** 小条目「交付物」行登记的文件数（去重后计数） */
+export function countDeliverableFiles(blockLines) {
+    const files = new Set()
+    for (const line of blockLines) {
+        if (!/^\s*-\s*交付物\s*[:：]/u.test(line)) {
+            continue
+        }
+        for (const match of line.matchAll(/`([^`]+)`/gu)) {
+            files.add(match[1])
+        }
+    }
+    return files.size
+}
+
+function checkSmallItemCapacity(section, errors) {
+    for (const block of splitSmallItemBlocks(section.lines)) {
+        const count = countDeliverableFiles(block.lines)
+        if (count <= SMALL_ITEM_FILE_LIMIT) {
+            continue
+        }
+        if (block.lines.some((line) => line.includes('超阈值说明'))) {
+            continue
+        }
+        errors.push(`${TODO_PATH}「${block.title}」交付物 ${count} 个文件超过单小条目上限 ${SMALL_ITEM_FILE_LIMIT}，需补「超阈值说明」`)
+    }
+}
+
 function checkTodoDocument(rootDir, errors) {
     const text = readText(rootDir, TODO_PATH)
     if (text === null) {
@@ -113,6 +166,7 @@ function checkTodoDocument(rootDir, errors) {
                 errors.push(`${TODO_PATH}「${row.milestone}」已闭环但审计列没有 Review Gate 轮次`)
             }
         }
+        checkSmallItemCapacity(section, errors)
     }
 }
 

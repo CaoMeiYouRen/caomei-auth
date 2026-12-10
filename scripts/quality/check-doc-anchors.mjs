@@ -48,6 +48,57 @@ export function collectMarkdownFiles(rootDir, entries = SCAN_ROOTS) {
     return files
 }
 
+/**
+ * 剥离行内代码片段（阶段 34 R1 复审 S3 / R2 复审 W2-2）。
+ *
+ * 「讨论链接语法」时会写成行内代码（如说明某段示例是死链），VitePress 不把它们当链接，
+ * 门禁剥离后再取目标，避免规范 / 说明类文档被自己写的内容判红。
+ *
+ * 反引号按 CommonMark 配对：开启串与关闭串长度必须相同，长度不同的反引号串是内容，
+ * 不能拿来配对——否则 ``a`b`` 会与相邻的 `[` 错配，把紧随其后的真实链接一起吞掉。
+ */
+export function stripInlineCode(line) {
+    let result = ''
+    let index = 0
+    while (index < line.length) {
+        if (line[index] !== '`') {
+            result += line[index]
+            index += 1
+            continue
+        }
+        let runLength = 0
+        while (line[index + runLength] === '`') {
+            runLength += 1
+        }
+        const fence = '`'.repeat(runLength)
+        let searchFrom = index + runLength
+        let closeIndex = -1
+        while (searchFrom < line.length) {
+            const found = line.indexOf(fence, searchFrom)
+            if (found === -1) {
+                break
+            }
+            let after = found + runLength
+            while (line[after] === '`') {
+                after += 1
+            }
+            /* 关闭串必须正好是同样长度的反引号串，更长的串是内容的一部分 */
+            if (after === found + runLength) {
+                closeIndex = found
+                break
+            }
+            searchFrom = after
+        }
+        if (closeIndex === -1) {
+            result += fence
+            index += runLength
+            continue
+        }
+        index = closeIndex + runLength
+    }
+    return result
+}
+
 /** 从一行里取出所有 markdown 链接目标：`[text](target)` 与 `[text]: target` */
 export function extractLinkTargets(line) {
     const targets = []
@@ -65,6 +116,55 @@ export function extractLinkTargets(line) {
 }
 
 /**
+ * 逐行产出「正文行」，跳过围栏代码块（阶段 34 M1.4）。
+ *
+ * 文档里的示例代码常包含 `<a href="/download">`、`[x](./missing.md)` 这类链接，
+ * 它们不是站点链接：VitePress 不校验代码块，门禁也不应把它们判成死链。
+ * 行号保持原始行号（`[index, line]`），便于报告定位。
+ *
+ * 围栏判定覆盖常见形态（阶段 34 R1 复审 W1 / W2，R2 复审 W2-1）：
+ * - 列表缩进（4+ 空格）与引用块（`> ```js`）里的围栏同样是代码块，判定前先剥掉引用标记与缩进；
+ * - 反引号围栏的 info string 不得再含反引号（CommonMark），否则该行不是围栏，不能让它吞掉后续正文。
+ *
+ * 已知近似：本实现不建模容器作用域（列表项宽度、引用块结束位置），
+ * 「孤立的 4 空格缩进围栏」在 markdown-it 里是单行缩进代码块、不会开启围栏。
+ * 为避免这种场景把后续正文静默当成代码处理（门禁是唯一防线，静默失败最危险），
+ * 文件末尾仍未闭合时回退为「全部行按正文校验」——宁可显式误报，也要求作者补上闭合围栏。
+ *
+ * @returns {[number, string][]}
+ */
+export function splitProseLines(content) {
+    const lines = []
+    let fenceChar = ''
+    let fenceLength = 0
+    content.split(/\r?\n/u).forEach((line, index) => {
+        /* 引用块前缀与缩进都不影响「这一行是不是围栏」 */
+        const normalized = line.replace(/^(?:\s*>)*\s*/u, '')
+        if (fenceChar === '') {
+            const opening = /^(`{3,}|~{3,})(.*)$/u.exec(normalized)
+            const isValidFence = opening !== null && !(opening[1][0] === '`' && opening[2].includes('`'))
+            if (opening && isValidFence) {
+                fenceChar = opening[1][0]
+                fenceLength = opening[1].length
+                return
+            }
+            lines.push([index, line])
+            return
+        }
+        const closing = /^(`{3,}|~{3,})\s*$/u.exec(normalized)
+        if (closing && closing[1][0] === fenceChar && closing[1].length >= fenceLength) {
+            fenceChar = ''
+            fenceLength = 0
+        }
+    })
+    if (fenceChar === '') {
+        return lines
+    }
+    /* 未闭合围栏：把静默漏报转成显式误报（见上面的「已知近似」） */
+    return content.split(/\r?\n/u).map((line, index) => [index, line])
+}
+
+/**
  * 校验单个文件里的锚点引用。
  *
  * @returns {{ file: string, line: number, target: string, reason: string }[]}
@@ -79,9 +179,9 @@ export function checkFile(rootDir, file, cache) {
         return cache.get(absolute)
     }
 
-    const lines = content.split(/\r?\n/u)
-    lines.forEach((line, index) => {
-        for (const target of [...extractLinkTargets(line), ...extractHtmlLinkTargets(line)]) {
+    splitProseLines(content).forEach(([index, line]) => {
+        const prose = stripInlineCode(line)
+        for (const target of [...extractLinkTargets(prose), ...extractHtmlLinkTargets(prose)]) {
             if (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('//')) {
                 continue
             }
@@ -194,10 +294,7 @@ export function resolveRouteSources(rootDir, pathPart, rewrites = readRouteRewri
         route += '.md'
     }
     const sources = new Set([route])
-    /* `/en` 这类省略尾斜杠的写法应等价于 `/en/` */
-    if (!route.endsWith('index.md')) {
-        sources.add(route.replace(/\.md$/u, '/index.md'))
-    }
+    /* 目录页必须写成 `/dir/`：站点不会把 `/dir` 当成 `/dir/`（阶段 34 R1 复审 W3） */
     for (const entry of rewrites) {
         const params = matchRoutePattern(route, entry.route)
         if (!params) {
@@ -240,8 +337,8 @@ function safeDecode(value) {
 /**
  * 目标文件是否真实存在（阶段 32 M1.2 / D168）。
  *
- * 站点开启 `cleanUrls`，且文档里同时存在 `./x.md`、`./x`、`./x/` 三种写法，
- * 因此按「原样 → 补 `.md` → 目录取 `index.md`」依次尝试。
+ * 站点开启 `cleanUrls`，且文档里同时存在 `./x.md`、`./x`、`./x/` 三种写法：
+ * 带尾斜杠按目录取 `index.md`，不带尾斜杠按「原样 → 补 `.md`」解析。
  *
  * @param {string} base 链接所在的绝对目录
  * @param {string} pathPart 去掉锚点 / 查询串后的相对链接路径
@@ -250,11 +347,14 @@ function safeDecode(value) {
 export function resolveLinkCandidates(base, pathPart) {
     const decoded = safeDecode(pathPart)
     const target = resolve(base, decoded)
+    /* 目录页必须写成 `./dir/`：站点不会把 `./dir` 当成 `./dir/`（阶段 34 R1 复审 W3） */
+    if (decoded.endsWith('/')) {
+        return [resolve(target, 'index.md')]
+    }
     const candidates = [target]
     if (extname(target) === '') {
         candidates.push(`${target}.md`)
     }
-    candidates.push(resolve(target, 'index.md'))
     return candidates
 }
 
@@ -283,9 +383,9 @@ export function extractHtmlLinkTargets(line) {
  */
 export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootDir)) {
     const problems = []
-    const lines = readFileSync(file, 'utf8').split(/\r?\n/u)
-    lines.forEach((line, index) => {
-        const targets = [...extractLinkTargets(line), ...extractHtmlLinkTargets(line)]
+    splitProseLines(readFileSync(file, 'utf8')).forEach(([index, line]) => {
+        const prose = stripInlineCode(line)
+        const targets = [...extractLinkTargets(prose), ...extractHtmlLinkTargets(prose)]
         for (const target of targets) {
             if (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('//') || target.startsWith('#')) {
                 continue
@@ -312,8 +412,18 @@ export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootD
     return problems
 }
 
-/** English docs that must keep their links resolvable (the rest of `docs/` has pre-existing debt). */
-export const LINK_CHECK_ROOTS = ['docs/en', 'README.en-US.md']
+/**
+ * 文档链接门禁的扫描入口。
+ *
+ * 阶段 32 M1.2 只覆盖英文域（中文存量约有 60 处历史死链）；阶段 34 M1.1–M1.3 与 M1.4
+ * 的批次 D 清理后，中文域一并纳入阻断，避免「清了又回流」。
+ * `README.md` 与 `README.en-US.md` 同属站点源文件，一并校验。
+ *
+ * 不含 `AGENTS.md` / `CLAUDE.md`（阶段 34 R1 复审 S2）：两者的链接目标含
+ * `.github/copilot-instructions` 这类「非页面目标」，收窄口径需要先经用户裁定
+ * 修改 `AGENTS.md`（AGENTS.md §7.1），因此暂不纳入；锚点扫描仍覆盖这两份文件。
+ */
+export const LINK_CHECK_ROOTS = ['docs', 'README.md', 'README.en-US.md']
 
 /** Prefix of the English locale routes, see `.vitepress/config.ts` locales.en */
 export const EN_LOCALE_PREFIX = '/en/'
@@ -387,7 +497,7 @@ function main() {
         process.exit(1)
     }
 
-    console.log(`[docs:anchors] 锚点与英文文档链接校验通过（锚点扫描 ${files} 个文件，链接扫描 ${links.files} 个文件）`)
+    console.log(`[docs:anchors] 锚点与文档链接校验通过（锚点扫描 ${files} 个文件，链接扫描 ${links.files} 个文件）`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {

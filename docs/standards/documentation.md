@@ -35,4 +35,5 @@
 -   **代码块**: 必须指明代码语言类型（如：```typescript）。
 -   **交叉引用**: 在文档内部引用其他文件时，使用相对路径（如：`[开发规范](../standards/development.md)`）。
 -   **模板插值需转义（阶段 34 M2.1）**: 文档站的 Markdown 先被当作 Vue 模板编译，因此行内代码里的双大括号插值仍会被求值，裸 HTML 标签也会被当成模板元素，导致构建期 `TypeError` 甚至静默构建失败。需要展示这类内容时改用围栏代码块（VitePress 会给代码块加 `v-pre`），或用文字描述代替；不要在行内代码里直接写模板插值或裸 HTML 标签。
+-   **链接必须可解析（阶段 34 M1.4a）**: `pnpm docs:anchors` 对 `docs/`、`README.md`、`README.en-US.md` 的相对链接与站点绝对链接一律阻断，解析口径与站点一致——目录页必须写成 `./dir/`，不带尾斜杠的 `./dir` 算死链；围栏代码块（含列表缩进与引用块内的围栏）和行内代码里的示例链接不参与判定。新增交叉引用时按所在目录换算层级（如 `docs/plan/archive/` 引 `docs/design/` 需 `../../design/...`），改路径后先跑 `pnpm docs:anchors`。**站点级 `ignoreDeadLinks` 仍为 `true`**（M1.4b 待裁定）：`pnpm docs:build` 不会拦 `./LICENSE`、`database/postgres/*.sql`、`.github/` 与 `.ai/` 下的配置、`http://localhost:3000` 这类「非页面目标」，新增这类链接前先看 `.vitepress/config.ts` 的说明，不要依赖构建期兜底。
 -   **锚点口径（阶段 18 D67）**: 站点与 GitHub 使用同一套标题 slug 规则（数字开头不补 `_`、逐个空白转连字符不折叠、标点剥离），因此 `#7-进度表` 这类 GitHub 形式锚点在文档站点同样可用。新增或改名标题后运行 `pnpm docs:anchors`（CI 已阻断），它会扫描 `docs/`、`AGENTS.md`、`README.md`、`CLAUDE.md` 的锚点引用并与目标标题比对；失效时逐条打印文件、行号与期望 slug。

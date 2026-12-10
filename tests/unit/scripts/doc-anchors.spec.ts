@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { extractHeadingSlugs, githubSlugify } from '../../../scripts/quality/doc-slug.mjs'
-import { checkAnchors, checkEnglishNavLinks, checkFileLinks, extractLinkTargets, resolveRouteSources } from '../../../scripts/quality/check-doc-anchors.mjs'
+import { checkAnchors, checkEnglishNavLinks, checkFileLinks, checkLinks, extractLinkTargets, resolveRouteSources, splitProseLines, LINK_CHECK_ROOTS } from '../../../scripts/quality/check-doc-anchors.mjs'
 
 /**
  * 阶段 18 M3.2：文档锚点 slug 与引用校验。
@@ -181,5 +181,216 @@ describe('scripts/quality/check-doc-anchors 英文链接门禁', () => {
 
         expect(problems).toHaveLength(1)
         expect(problems[0]).toMatchObject({ line: 4, target: './b#configure' })
+    })
+})
+
+/**
+ * 阶段 34 M1.4：中文域纳入死链阻断 + 围栏代码块豁免。
+ *
+ * 关键不变量：`docs/**` 的相对链接必须可解析（中文存量死链已清零）；
+ * 围栏代码块里的示例链接（如分析集成示例里的 `<a href="/download">`）不是站点链接，不得判死链。
+ */
+describe('scripts/quality/check-doc-anchors 中文链接门禁', () => {
+    it('门禁入口覆盖中文 docs 与两份 README', () => {
+        expect(LINK_CHECK_ROOTS).toEqual(['docs', 'README.md', 'README.en-US.md'])
+    })
+
+    it('报告中文文档里的相对死链，通过有效链接', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs', 'design', 'governance'), { recursive: true })
+        mkdirSync(join(root, 'docs', 'plan'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'plan', 'backlog.md'), '# 候选池\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'design', 'governance', 'a.md'),
+            [
+                '# A',
+                '',
+                '有效：[b](../../plan/backlog.md)',
+                '失效：[b](../plan/backlog.md)',
+            ].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'design', 'governance', 'a.md'))
+
+        expect(problems).toHaveLength(1)
+        expect(problems[0]).toMatchObject({ line: 4, target: '../plan/backlog.md' })
+    })
+
+    it('围栏代码块里的链接不参与判定，代码块外的链接照常校验', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'index.md'), '# 首页\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            [
+                '# A',
+                '',
+                '```vue',
+                '<a href="/download">下载</a>',
+                '```',
+                '',
+                '~~~html',
+                '[x](./missing-in-tilde.md)',
+                '~~~',
+                '',
+                '正文死链：[y](./really-missing.md)',
+            ].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./really-missing.md'])
+        expect(problems[0]).toMatchObject({ line: 11 })
+    })
+
+    it('未闭合围栏回退为正文校验，把静默漏报转成显式误报', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'a.md'), ['```md', '', '正文死链：[y](./really-missing.md)'].join('\n'), 'utf8')
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./really-missing.md'])
+    })
+
+    it('孤立的缩进围栏不会把后续正文静默当成代码', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['孤立缩进行：', '', '    ```', '', '正文死链：[y](./prose6-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./prose6-missing.md'])
+    })
+
+    it('引用块内未闭合的围栏不会吞掉块外正文', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['> ```js', '> const a = 1', '', '块外死链：[y](./outside-quote-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./outside-quote-missing.md'])
+    })
+
+    it('反引号串长度不同不配对，同行真实链接照常校验', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['写法示例：``a`b`` 与 [`code`](./inline-ok.md)，正文死链：[y](./prose5-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./inline-ok.md', './prose5-missing.md'])
+    })
+
+    it('列表缩进与引用块里的围栏同样是代码块', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            [
+                '1. 步骤',
+                '',
+                '    ```js',
+                '    // [x](./indented-missing.md)',
+                '    ```',
+                '',
+                '> ```js',
+                '> // [y](./quote-missing.md)',
+                '> ```',
+                '',
+                '正文死链：[z](./prose-missing.md)',
+            ].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./prose-missing.md'])
+    })
+
+    it('info string 含反引号的行不是围栏，后续正文照常校验', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['``` foo`bar', '', '正文死链：[y](./prose-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./prose-missing.md'])
+    })
+
+    it('四个反引号开启的围栏不能被三个反引号关闭', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['````md', '```', '正文死链：[y](./prose-missing.md)', '````', '', '正文死链：[z](./real-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./real-missing.md'])
+    })
+
+    it('行内代码里的链接不参与判定', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            ['写法示例：`[x](./inline-missing.md)`', '', '正文死链：[y](./prose-missing.md)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./prose-missing.md'])
+    })
+
+    it('目录式链接缺少尾斜杠时判死链（与 cleanUrls 站点一致）', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs', 'design', 'governance'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'design', 'governance', 'index.md'), '# 治理\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'design', 'index.md'),
+            ['# 设计', '', '有效：[g](./governance/)', '失效：[g](./governance)'].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'design', 'index.md'))
+
+        expect(problems.map((problem) => problem.target)).toEqual(['./governance'])
+    })
+
+    it('链接门禁入口缺失时直接抛错，不静默空转', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'a.md'), '# A\n', 'utf8')
+
+        expect(() => checkLinks(root, ['docs', 'missing-entry.md'])).toThrow('链接门禁入口不存在')
+    })
+
+    it('splitProseLines 保留原始行号并跳过围栏内容', () => {
+        const content = ['# 标题', '```js', 'const a = 1', '```', '正文'].join('\n')
+
+        expect(splitProseLines(content)).toEqual([[0, '# 标题'], [4, '正文']])
     })
 })

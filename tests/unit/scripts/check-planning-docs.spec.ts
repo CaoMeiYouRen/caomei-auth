@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest'
 import {
     checkArchiveBlock,
     checkPlanningDocs,
+    countDeliverableFiles,
     extractStageSections,
     parseProgressTable,
+    splitSmallItemBlocks,
 } from '../../../scripts/quality/check-planning-docs.mjs'
 
 function createRoot(files: Record<string, string>) {
@@ -121,6 +123,50 @@ describe('scripts/quality/check-planning-docs', () => {
             'docs/plan/archive/todo-archive-phases-10.md': SHARD_VALID,
         })
         expect(checkPlanningDocs(root).some((error) => error.includes('不应包含阶段正文'))).toBe(true)
+    })
+
+    it('单小条目交付物超过 10 个文件时必须写明超阈值说明', () => {
+        const files = Array.from({ length: 11 }, (_, index) => `\`docs/a-${index}.md\``).join('、')
+        const todo = `# 项目待办
+
+## 阶段 10：测试阶段
+
+| 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| M1 甲 | 1/2 | 进行中 | — | — | 2 → 2 |
+
+### M1 甲
+
+#### M1.1 超限
+
+- 交付物：${files}。
+
+#### M1.2 允许
+
+- 交付物：\`docs/b.md\`。
+
+## 阶段索引
+`
+        const index = `# 阶段归档索引
+
+| 阶段 | 主题 | 归档文件 | 归档日期 |
+| :--- | :--- | :--- | :--- |
+| 10 | 测试 | [分片](./archive/todo-archive-phases-10.md) | 2026-11-21 |
+`
+        const root = createRoot({ 'docs/plan/todo.md': todo, 'docs/plan/todo-archive.md': index })
+
+        const errors = checkPlanningDocs(root)
+
+        expect(errors.some((error) => error.includes('M1.1') && error.includes('超阈值说明'))).toBe(true)
+        expect(errors.some((error) => error.includes('M1.2'))).toBe(false)
+    })
+
+    it('写明超阈值说明后放行，并统计交付物文件数', () => {
+        const files = Array.from({ length: 11 }, (_, index) => `\`docs/a-${index}.md\``).join('、')
+        const block = ['#### M1.1 超限', `- 交付物：${files}。`, '- **超阈值说明**：均为 1 行路径修订。']
+
+        expect(countDeliverableFiles(block)).toBe(11)
+        expect(splitSmallItemBlocks(['### M1 甲', ...block]).map((item) => item.title)).toEqual(['M1.1'])
     })
 
     it('reports missing archive block fields', () => {
