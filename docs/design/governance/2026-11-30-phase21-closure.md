@@ -2,7 +2,7 @@
 
 > **状态**：已收口（2026-11-30）。
 > **范围来源**：[阶段 21 范围登记](./2026-11-29-phase21-registration.md)（D79–D88）。
-> **阶段正文**：[todo-archive-phases-21](../plan/archive/todo-archive-phases-21.md)；**里程碑**：[roadmap-phases-21](../plan/archive/roadmap-phases-21.md)。
+> **阶段正文**：[todo-archive-phases-21](../../plan/archive/todo-archive-phases-21.md)；**里程碑**：[roadmap-phases-21](../../plan/archive/roadmap-phases-21.md)。
 
 ## 1. 范围与决策
 
@@ -54,12 +54,12 @@
 
 ## 5. 未覆盖边界
 
-- `AGENTS.md` §7.3 / §7.3.4 与 `docs/standards/git.md` 的对齐未落地（M3.3 待用户授权）；差异已登记 [backlog §3.2](../plan/backlog.md#32-质量与测试)。
+- `AGENTS.md` §7.3 / §7.3.4 与 `docs/standards/git.md` 的对齐未落地（M3.3 待用户授权）；差异已登记 [backlog §3.2](../../plan/backlog.md#32-质量与测试)。
 - `better-auth` 1.7.20 → 1.7.29、Admin 数据表卡片化、10 语真实翻译与母语审校、视觉漂移可感知体系仍延后。
 - 1.5.0 新增的 20 个组件未迁移；`TimePicker` / `Cascader` 未在项目中使用，未做接入验证。
 - TODO-to-Issue 的完整 action 运行需推向 `master` 后触发；本地以 `IGNORE` 正则单测替代试运行。
 
 ## 6. 后续
 
-- 下一阶段须由用户授权后登记；候选见 [backlog.md](../plan/backlog.md)。
+- 下一阶段须由用户授权后登记；候选见 [backlog.md](../../plan/backlog.md)。
 - 如需完成 M3.3，只需用户对 `AGENTS.md` 的单独授权，改动为把 §7.3 / §7.3.4 收敛为对 Git 规范的一行引用。

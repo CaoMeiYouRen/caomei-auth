@@ -2,7 +2,7 @@
 
 > **状态**：已收口（2026-11-30）。
 > **范围来源**：[阶段 22 范围登记](./2026-11-30-phase22-registration.md)（D89–D96）。
-> **阶段正文**：[todo-archive-phases-22](../plan/archive/todo-archive-phases-22.md)；**里程碑**：[roadmap-phases-22](../plan/archive/roadmap-phases-22.md)。
+> **阶段正文**：[todo-archive-phases-22](../../plan/archive/todo-archive-phases-22.md)；**里程碑**：[roadmap-phases-22](../../plan/archive/roadmap-phases-22.md)。
 
 ## 1. 范围与决策
 

@@ -1,7 +1,7 @@
 # 2026-12-01 阶段 23 收口记录：依赖与 CI 供应链治理
 
 > **范围**：阶段 23「依赖与 CI 供应链治理」，2026-12-01 经用户选择方案 A 立项 → 2026-12-01 收口。
-> **载体**：[阶段正文归档](../plan/archive/todo-archive-phases-23.md)、[里程碑](../plan/archive/roadmap-phases-23.md)、[范围登记](./2026-12-01-phase23-registration.md)、[M2 复盘](./2026-12-01-phase23-m2-dependabot-recap.md)、[M3 根因](./2026-12-01-phase23-m3-nuxt47-rootcause.md)、[M4 归因](./2026-12-01-phase23-m4-vite-attribution.md)。
+> **载体**：[阶段正文归档](../../plan/archive/todo-archive-phases-23.md)、[里程碑](../../plan/archive/roadmap-phases-23.md)、[范围登记](./2026-12-01-phase23-registration.md)、[M2 复盘](./2026-12-01-phase23-m2-dependabot-recap.md)、[M3 根因](./2026-12-01-phase23-m3-nuxt47-rootcause.md)、[M4 归因](./2026-12-01-phase23-m4-vite-attribution.md)。
 
 ## 1. 结果
 
@@ -16,7 +16,7 @@
 
 **容量偏差说明**：`682c253` 同时承载 M3.1 根因与 M4.1 归因两个小条目，属历史偏差（当时按「取证类」合并提交）；容量按各自大条目分别计入，总量不可直接相加。
 
-**插队修复**（按 [AGENTS.md §5.1](../../AGENTS.md) 的高风险安全项）：`8db28a2` 升级 cross-spawn 到 7.1.2，修复 critical 告警 #387（CVE-2026-137199，Windows 批处理命令注入），告警已转 `fixed`。
+**插队修复**（按 [AGENTS.md §5.1](../../../AGENTS.md) 的高风险安全项）：`8db28a2` 升级 cross-spawn 到 7.1.2，修复 critical 告警 #387（CVE-2026-137199，Windows 批处理命令注入），告警已转 `fixed`。
 
 ## 2. Review Gate 轮次
 

@@ -1,7 +1,7 @@
 # 2026-12-03 阶段 26 收口记录：caomei-ui 高级组件替换与依赖收敛
 
 > **状态**：本地收口（推送与 CI 待执行）。
-> **归档**：[todo-archive-phases-26](../plan/archive/todo-archive-phases-26.md)、[roadmap-phases-26](../plan/archive/roadmap-phases-26.md)；范围与决策见 [阶段 26 范围登记](./2026-12-02-phase26-registration.md)，执行证据见 [执行记录](./2026-12-02-phase26-execution.md)。
+> **归档**：[todo-archive-phases-26](../../plan/archive/todo-archive-phases-26.md)、[roadmap-phases-26](../../plan/archive/roadmap-phases-26.md)；范围与决策见 [阶段 26 范围登记](./2026-12-02-phase26-registration.md)，执行证据见 [执行记录](./2026-12-02-phase26-execution.md)。
 
 ## 1. 交付结论
 
@@ -52,4 +52,4 @@
 
 ## 6. 后续候选
 
-- 无新增候选；`CaomeiRichTextEditor` 无使用落点，不引入（D124）。后续方向见 [backlog](../plan/backlog.md) 与 [roadmap](../plan/roadmap.md)。
+- 无新增候选；`CaomeiRichTextEditor` 无使用落点，不引入（D124）。后续方向见 [backlog](../../plan/backlog.md) 与 [roadmap](../../plan/roadmap.md)。

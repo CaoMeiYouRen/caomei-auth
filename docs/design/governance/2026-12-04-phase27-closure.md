@@ -1,7 +1,7 @@
 # 2026-12-04 阶段 27 收口记录：认证内核拆分与管理端体验收口
 
 > **状态**：已收口并推送，CI `9d1fe77` 全绿。
-> **归档**：[todo-archive-phases-27](../plan/archive/todo-archive-phases-27.md)、[roadmap-phases-27](../plan/archive/roadmap-phases-27.md)；范围与决策见 [阶段 27 范围登记](./2026-12-03-phase27-registration.md)。
+> **归档**：[todo-archive-phases-27](../../plan/archive/todo-archive-phases-27.md)、[roadmap-phases-27](../../plan/archive/roadmap-phases-27.md)；范围与决策见 [阶段 27 范围登记](./2026-12-03-phase27-registration.md)。
 
 ## 1. 交付结论
 
@@ -58,4 +58,4 @@
 
 ## 6. 后续候选
 
-- 上游 `manualSorting` 透传、SSO 响应脱敏、sortable 列 `cell` / 插槽守卫、captcha 视觉覆盖条件。详见 [backlog](../plan/backlog.md) 与 [roadmap](../plan/roadmap.md)。
+- 上游 `manualSorting` 透传、SSO 响应脱敏、sortable 列 `cell` / 插槽守卫、captcha 视觉覆盖条件。详见 [backlog](../../plan/backlog.md) 与 [roadmap](../../plan/roadmap.md)。

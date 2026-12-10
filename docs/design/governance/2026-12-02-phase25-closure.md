@@ -1,7 +1,7 @@
 # 2026-12-02 阶段 25 收口记录：安全凭据与 OAuth 边界收口
 
 > **状态**：本地收口（推送与 CI 待执行；`security:alerts` 本地缺 token 未跑）。
-> **归档**：[todo-archive-phases-25](../plan/archive/todo-archive-phases-25.md)、[roadmap-phases-25](../plan/archive/roadmap-phases-25.md)；范围与决策见 [阶段 25 范围登记](./2026-12-02-phase25-registration.md)。
+> **归档**：[todo-archive-phases-25](../../plan/archive/todo-archive-phases-25.md)、[roadmap-phases-25](../../plan/archive/roadmap-phases-25.md)；范围与决策见 [阶段 25 范围登记](./2026-12-02-phase25-registration.md)。
 
 ## 1. 交付结论
 
@@ -56,5 +56,5 @@
 
 ## 6. 后续候选
 
-- 管理端自身会话行禁用撤销按钮（RG-S1）、自撤销 409 语义（RG-S3）、日志与会话列表共享序列化函数（RG-S4）、会话列表分页（RG-W3 残余）——见 [backlog](../plan/backlog.md)。
+- 管理端自身会话行禁用撤销按钮（RG-S1）、自撤销 409 语义（RG-S3）、日志与会话列表共享序列化函数（RG-S4）、会话列表分页（RG-W3 残余）——见 [backlog](../../plan/backlog.md)。
 - 阶段 26 候选：caomei-ui 高级组件替换（图表 / 二维码，先建视觉基线），待用户授权后另行立项。

@@ -2,7 +2,7 @@
 
 > **状态**：已收口。阶段 29 于 2026-12-05 经用户明确授权立项，同日完成实现、两轮视觉基线重采与 R2 Review Gate。
 > **审计来源**：[2026-12-04 UI 设计质量审计](./2026-12-04-ui-design-audit.md)（9 blocker / 18 warning / 7 suggest）。
-> **归档**：[阶段正文](../plan/archive/todo-archive-phases-29.md)、[里程碑](../plan/archive/roadmap-phases-29.md)。
+> **归档**：[阶段正文](../../plan/archive/todo-archive-phases-29.md)、[里程碑](../../plan/archive/roadmap-phases-29.md)。
 
 ## 1. 交付结论
 
@@ -53,5 +53,5 @@
 
 ## 7. 后续
 
-- 7 条 audit suggest 留在 [backlog §3.4](../plan/backlog.md#34-ui-与主题)：标点、嵌套边框、按钮行高、视觉矩阵扩展、tabular-nums、overscroll、字体栈。
-- 下一阶段需用户决策；候选与阶段顺序见 [backlog.md](../plan/backlog.md) 与 [roadmap.md](../plan/roadmap.md)。
+- 7 条 audit suggest 留在 [backlog §3.4](../../plan/backlog.md#34-ui-与主题)：标点、嵌套边框、按钮行高、视觉矩阵扩展、tabular-nums、overscroll、字体栈。
+- 下一阶段需用户决策；候选与阶段顺序见 [backlog.md](../../plan/backlog.md) 与 [roadmap.md](../../plan/roadmap.md)。
