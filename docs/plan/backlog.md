@@ -122,7 +122,7 @@
 - **文档站质量收口（重要 3 / 紧急 2 · 已立项阶段 34，2026-12-09）**：汇总阶段 32 遗留的文档站缺陷——中文存量死链、`ignoreDeadLinks` 收窄、模板插值转义、docker / getting-started 结构、nodemailer 拼写与 README engines 口径；范围见 [阶段 34 范围登记](../design/governance/2026-12-09-phase34-registration.md)。可全自动验证，作为阶段 34 M1–M3 交付。
 - **文档站双语首期的遗留项（2026-12-08，已上收阶段 34）**：阶段 32 M1.1 / M1.2 审计与门禁发现，均不影响首期验收：
     - **语言切换的按页映射**：英文页与中文页目录结构不同（`/docs/**` vs `/en/**`），VitePress 默认「当前路径换前缀」会生成 `/en/docs/...` 死链（253 个中文页），M1.1 因此设 `themeConfig.i18nRouting: false`，语言菜单只跳各语言首页。后续若要「切到当前页的英文版」，需为每篇英文页维护中文源 + 英文路由映射（可落在 `docs/en/translation.md` 的滞后登记表扩展上）。
-    - **中文存量死链**：`docs/design/governance/**` 等约 67 处相对路径（2026-12-08 实测）指向已归档 / 移动的目标（如 `../plan/backlog.md`），当前由 `ignoreDeadLinks: true` 放行；清理后收窄为全局阻断，门禁脚本见 `scripts/quality/check-doc-anchors.mjs`。
+    - **中文存量死链（2026-12-10 已清零）**：`docs/design/governance/**` 等约 60 处相对路径（2026-12-09 基线）指向已归档 / 移动的目标（如 `../plan/backlog.md`），已随阶段 34 M1.1–M1.4a 按批次清理，门禁脚本 `scripts/quality/check-doc-anchors.mjs` 覆盖范围同步扩到 `docs/` + 两份 README（目录页要求尾斜杠、围栏与行内代码内的示例链接豁免）。**遗留**：站点级 `ignoreDeadLinks` 仍为 `true`，撤回前需裁定 8 处「非页面目标」链接（`./LICENSE`、`database/postgres/*.sql`、`AGENTS.md` 的 `./.github/copilot-instructions`、`.ai/overrides/**`、`http://localhost:3000`），其中 `AGENTS.md` 改动需用户授权；复核点为阶段 34 M1.4b。
     - **文档内模板插值未转义**：`docs/design/governance/2026-11-15-m2-locale-modules.md` 第 46 行在行内代码里写了双大括号 + `$t(...)` 的 Vue 模板插值，VitePress 构建期打印 `TypeError: _ctx.$t is not a function`（退出码 0，但该段内容不渲染）。修复方向：改用 `v-pre` / 转义占位，或在文档规范补「模板插值需转义」。
     - 复核点：阶段 32 已收口（2026-12-08），该组已上收阶段 34，按阶段内批次清理与复核；死链项收窄 `ignoreDeadLinks` 需同时补中文文档回归门禁。
     - **示例 API 拼写**：`docs/usage/troubleshooting.md` 与英文版均写 `nodemailer.createTransporter`（正确为 `createTransport`），读者照抄会报错；修复时中英同批改。

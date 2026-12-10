@@ -86,6 +86,7 @@ M1 → M2 → M3 → M4 → M5 → M6。M1.2 / M1.3 / M1.4 依赖前一批清理
 ## 9. 里程碑与验收
 
 - **M1**：`artifacts/docs-dead-links.txt` 清零；`ignoreDeadLinks` 移除；`pnpm docs:build` 零死链；`check-doc-anchors` 覆盖中文相对链接并有回归用例。
+    - **2026-12-10 执行偏差（M1.4 分两次交付）**：M1.1–M1.3 与 M1.4a（批次 D + 中文门禁覆盖 + 回归用例）已交付，死链基线按新口径重扫为 0；**M1.4b（撤回 `ignoreDeadLinks`）未完成**——撤回后站点仍报 8 处「非页面目标」链接（`./LICENSE`×2、`database/postgres/*.sql`×2、`AGENTS.md` 的 `./.github/copilot-instructions`、`.ai/overrides/**`、`http://localhost:3000`×2），其中 `AGENTS.md` 的改动需用户授权（AGENTS.md §7.1），属「需上游决策」。**复核条件**：用户裁定这 8 处目标的处理口径（改链接 / 改成非页面文本 / 显式白名单）后补做 M1.4b，再按 §4 记录实际交付物与文件数；在此之前 M1 保持「进行中」，不得标记已闭环。
 - **M2**：构建不再出现模板插值 `TypeError`；docker / getting-started 结构与链接中英一致；示例代码与 README 版本口径与 `engines` 一致。
 - **M3**：语言切换按页映射可用且无 404；Request 级 locale 解析位于 `server/utils/i18n.ts`；caomei-ui 对齐结论与差距登记。
 - **M4–M5**：es-ES 18 模块翻译完成、provenance 登记、`ui-ready` 启用；i18n §13 与 backlog 同步；`i18n:check` / `pnpm i18n:check-provenance` / `pnpm test` 全绿。
