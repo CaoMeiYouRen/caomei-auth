@@ -55,7 +55,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 #### M1.3 Playwright 升级流程口径
 
 - **目标**: 把「升级 Playwright 必须同批更新镜像并重采基线」写成可执行流程，避免下次靠事故发现。
-- **验收标准**: [测试规范](../standards/testing.md) 与视觉基建文档各一处口径，不重复抄写；写明镜像来源、重采范围、漂移归因与回滚方式。
+- **验收标准**: [测试规范](../../standards/testing.md) 与视觉基建文档各一处口径，不重复抄写；写明镜像来源、重采范围、漂移归因与回滚方式。
 - **交付物**: 规范与设计文档更新。
 - **依赖**: M1.2。
 
@@ -145,7 +145,7 @@ _目标：把「Dependabot 自动合并 → master 门禁失效」这条链路�
 
 - **目标**: 消除会导致锁文件重建失败或补丁静默失效的冲突；对无法在「仅 specifier / peer 元数据」范围内完成的漂移，保留现状并说明。
 - **验收标准**: `--frozen-lockfile` 与冷装通过；重建若触发传递依赖版本漂移必须逐条说明；`@nuxt/test-utils` 的 `patchedDependencies` 与版本声明一致；安装时长与包体无异常。
-- **验收口径调整（2026-12-01）**: 原标准「重建后差异仅限 specifier / peer 元数据」在全量重建下不可达——先删 `node_modules/.pnpm/lock.yaml` 会产生 5,854 行、数百个传递依赖漂移并命中 patch 失配，按 D103 回退重建，改为上述可机检口径；证据见 [M4 记录](../design/governance/2026-12-01-phase23-m4-vite-attribution.md) §5。
+- **验收口径调整（2026-12-01）**: 原标准「重建后差异仅限 specifier / peer 元数据」在全量重建下不可达——先删 `node_modules/.pnpm/lock.yaml` 会产生 5,854 行、数百个传递依赖漂移并命中 patch 失配，按 D103 回退重建，改为上述可机检口径；证据见 [M4 记录](../../design/governance/2026-12-01-phase23-m4-vite-attribution.md) §5。
 - **交付物**: `pnpm-lock.yaml`、比对记录。
 - **依赖**: M4.1（避免与依赖 PR 的锁文件改动冲突）。
 

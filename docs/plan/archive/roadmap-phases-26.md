@@ -11,4 +11,4 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 `CaomeiChart` / `Caom
 - **M3 二维码迁移与依赖清理**：`CaomeiQRCode` 替换、依赖与工具函数清理、扫码可用性。
 - **M4 阶段收口**：依赖守卫、文档同步、归档与收口记录。
 
-> 4 大条目 / 10 小条目；范围、决策 D120–D124 与证据见 [阶段 26 范围登记](../design/governance/2026-12-02-phase26-registration.md)。
+> 4 大条目 / 10 小条目；范围、决策 D120–D124 与证据见 [阶段 26 范围登记](../../design/governance/2026-12-02-phase26-registration.md)。

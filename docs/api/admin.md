@@ -958,7 +958,7 @@ curl -X POST https://auth.example.com/api/admin/oauth/applications \
   }'
 ```
 
-通过这些管理员 API，您可以完全控制草梅 Auth 系统的用户、应用和设置。如需更多帮助，请查看 [最佳实践](./best-practices.md) 或 [故障排除指南](./troubleshooting.md)。
+通过这些管理员 API，您可以完全控制草梅 Auth 系统的用户、应用和设置。如需更多帮助，请查看 [最佳实践](../development/best-practices.md) 或 [故障排除指南](../usage/troubleshooting.md)。
 
 ## 注册控制
 

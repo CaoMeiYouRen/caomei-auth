@@ -451,4 +451,4 @@ export function useFileUpload() {
 3. **缓存设置**: 为上传的文件设置适当的缓存头
 4. **异步处理**: 大文件上传可以考虑分片上传
 
-通过文件上传 API，您可以轻松地为用户提供头像上传功能。如需更多帮助，请查看 [最佳实践](../guides/best-practices.md) 或 [故障排除指南](../guides/troubleshooting.md)。
+通过文件上传 API，您可以轻松地为用户提供头像上传功能。如需更多帮助，请查看 [最佳实践](../development/best-practices.md) 或 [故障排除指南](../usage/troubleshooting.md)。

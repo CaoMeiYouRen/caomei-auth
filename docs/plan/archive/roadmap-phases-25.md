@@ -13,4 +13,4 @@ _目标：管理端不再下发会话 bearer 凭据；OAuth 重定向地址从�
 - **M4 依赖安全告警收敛**：terser / fast-xml-parser / node-forge 升级，`tar` 豁免到期复核。
 - **M5 整改留痕与阶段收口**：阶段外安全整改记录、结论同步、归档收口。
 
-> 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../design/governance/2026-12-02-phase25-registration.md)。
+> 5 大条目 / 14 小条目；范围、决策 D113–D119 与证据见 [阶段 25 范围登记](../../design/governance/2026-12-02-phase25-registration.md)。
