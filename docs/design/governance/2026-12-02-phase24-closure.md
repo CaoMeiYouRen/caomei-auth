@@ -1,7 +1,7 @@
 # 2026-12-02 阶段 24 收口记录：依赖收敛、Nuxt 4.7 迁移与覆盖补位
 
 > **状态**：本地收口（CI 待推送复核）。
-> **归档**：[todo-archive-phases-24](../plan/archive/todo-archive-phases-24.md)、[roadmap-phases-24](../plan/archive/roadmap-phases-24.md)；执行过程见 [执行记录](./2026-12-02-phase24-execution.md)。
+> **归档**：[todo-archive-phases-24](../../plan/archive/todo-archive-phases-24.md)、[roadmap-phases-24](../../plan/archive/roadmap-phases-24.md)；执行过程见 [执行记录](./2026-12-02-phase24-execution.md)。
 
 ## 1. 交付结论
 

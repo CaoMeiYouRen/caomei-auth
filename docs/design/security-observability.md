@@ -1,7 +1,7 @@
 # 安全可观测性与会话治理口径（阶段 12）
 
 > 状态：2026-11-23 随阶段 12 M5.1 落地；阶段 13 M1 追加查询与索引口径（§7），M2 追加聚合口径（§8）。
-> 依据：[阶段 12 范围登记](./2026-11-21-phase12-registration.md) D18–D25、[安全规范 §1.4](../standards/security.md#14-登录事件与可信设备访问矩阵-login-events--trusted-devices)、[登录事件登记 §2](./2026-11-21-phase12-registration.md#2-决策记录拟定2026-11-21)。
+> 依据：[阶段 12 范围登记](./governance/2026-11-21-phase12-registration.md) D18–D25、[安全规范 §1.4](../standards/security.md#14-登录事件与可信设备访问矩阵-login-events--trusted-devices)、[登录事件登记 §2](./governance/2026-11-21-phase12-registration.md#2-决策记录拟定2026-11-21)。
 
 ## 1. 数据源
 

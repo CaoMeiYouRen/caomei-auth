@@ -3,7 +3,7 @@
 > **状态**：2026-12-06 经用户明确选择立项：阶段 30 改为 `caomei-ui` 1.6.0 升级，并与阶段 29 的 UI suggest 一并收口；Jenkins / Cloudflare 暂不纳入本阶段。
 > **阶段编号**：**30**（按 [规划规范](../../standards/planning.md) §4「已有最大编号 + 1」分配）。
 > **规划模型**：4 大条目 / 14 小条目。
-> **范围来源**：[backlog §3.2 / §3.4](../plan/backlog.md)、[阶段 29 收口记录](./2026-12-05-phase29-closure.md)、[caomei-ui 1.6.0 评估](../plan/backlog.md#32-质量与测试)。
+> **范围来源**：[backlog §3.2 / §3.4](../../plan/backlog.md)、[阶段 29 收口记录](./2026-12-05-phase29-closure.md)、[caomei-ui 1.6.0 评估](../../plan/backlog.md#32-质量与测试)。
 
 ## 1. 目标
 

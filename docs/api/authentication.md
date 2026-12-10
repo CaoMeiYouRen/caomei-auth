@@ -240,8 +240,8 @@ if (session) {
 
 -   📖 [better-auth 完整文档](https://www.better-auth.com/docs)
 -   🎯 [better-auth 示例项目](https://github.com/better-auth/better-auth/tree/main/examples)
--   🚀 [快速开始指南](../getting-started)
--   🛠️ [最佳实践](../guides/best-practices)
--   🔧 [故障排除](../guides/troubleshooting)
+-   🚀 [快速开始指南](../usage/getting-started.md)
+-   🛠️ [最佳实践](../development/best-practices.md)
+-   🔧 [故障排除](../usage/troubleshooting.md)
 
 如果您需要了解草梅 Auth 的其他 API（如管理员功能、文件上传等），请查看相应的文档页面。

@@ -258,6 +258,6 @@ export default defineNitroErrorHandler((error, event) => {
 
 ## 下一步
 
--   查看 [项目架构](./architecture) 了解系统设计
+-   查看 [项目架构](../design/architecture.md) 了解系统设计
 -   阅读 [API 文档](/docs/api/) 了解接口规范
 -   参考 [最佳实践](./best-practices) 进行开发
