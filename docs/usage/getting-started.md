@@ -268,15 +268,15 @@ AUTH_BASE_URL=https://auth.example.com
 
 恭喜！您已经完成了基本集成。接下来可以：
 
-1. [配置更多登录方式](/docs/guides/social-login) - 添加社交媒体登录
-2. [实现多因子认证](/docs/guides/mfa) - 增强安全性
-3. [查看 API 文档](/docs/api) - 了解更多 API 功能
-4. [最佳实践](/docs/guides/best-practices) - 安全和性能优化
+1. [配置更多登录方式](/docs/login-config/) - 添加社交媒体登录
+2. [两步验证与安全设置](./user-management.md#两步验证) - 查看角色、修改密码与安全选项
+3. [查看 API 文档](/docs/api/) - 了解更多 API 功能
+4. [最佳实践](/docs/development/best-practices) - 安全和性能优化
 
 ## 遇到问题？
 
 如果您在集成过程中遇到问题：
 
-- 查看 [常见问题](/docs/guides/faq)
-- 查看 [故障排除指南](/docs/guides/troubleshooting)
+- 查看 [常见问题](./faq)
+- 查看 [故障排除指南](./troubleshooting)
 - 联系技术支持

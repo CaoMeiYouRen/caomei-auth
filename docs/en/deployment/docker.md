@@ -41,8 +41,6 @@ services:
             - ./database:/app/database
 ```
 
-### Production deployment (PostgreSQL + Redis)
-
 ### Using Docker Compose
 
 Create `docker-compose.yml`:
@@ -198,7 +196,6 @@ docker-compose logs db | grep "database system is ready to accept connections"
 
 Create a `.env` file:
 
-````env
 ```env
 # Basic configuration
 NUXT_PUBLIC_AUTH_BASE_URL=https://your-domain.com
@@ -240,9 +237,7 @@ LOG_DIR=logs
 NUXT_PUBLIC_USERNAME_ENABLED=true
 NUXT_PUBLIC_PHONE_ENABLED=true
 EMAIL_REQUIRE_VERIFICATION=false
-````
-
-````
+```
 
 Update `docker-compose.yml` to use the environment variable file:
 
@@ -264,7 +259,7 @@ services:
             - ./uploads:/app/uploads
 
     # ... other service configuration unchanged
-````
+```
 
 ## Production configuration
 

@@ -39,8 +39,6 @@ services:
             - ./database:/app/database
 ```
 
-### 生产部署（PostgreSQL + Redis）
-
 ### 使用 Docker Compose
 
 创建 `docker-compose.yml`：
@@ -196,7 +194,6 @@ docker-compose logs db | grep "database system is ready to accept connections"
 
 创建 `.env` 文件：
 
-````env
 ```env
 # 基础配置
 NUXT_PUBLIC_AUTH_BASE_URL=https://your-domain.com
@@ -238,9 +235,7 @@ LOG_DIR=logs
 NUXT_PUBLIC_USERNAME_ENABLED=true
 NUXT_PUBLIC_PHONE_ENABLED=true
 EMAIL_REQUIRE_VERIFICATION=false
-````
-
-````
+```
 
 更新 `docker-compose.yml` 使用环境变量文件：
 
@@ -262,7 +257,7 @@ services:
             - ./uploads:/app/uploads
 
     # ... 其他服务配置保持不变
-````
+```
 
 ## 生产环境配置
 

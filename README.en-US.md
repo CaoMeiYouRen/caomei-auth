@@ -86,7 +86,7 @@ Want to try social login powered by `Caomei Auth`?
 
 ### Requirements
 
--   Node.js >= 18
+-   Node.js `^22.22.3` / `^24.15.0` / `>=26.0.0`
 -   Database: PostgreSQL / MySQL / SQLite
 -   PNPM (recommended)
 
