@@ -23,7 +23,7 @@ _目标：① 把「站内跳转必须经 localePath()」变成门禁并收敛 4
 | M4 阶段收口 | 1/1 | 已闭环 | 收口提交 | R1 Pass（M4.1） | 1 → 1 commit |
 
 - **执行顺序**：M1 → M2 → M3 → M4。
-- **不做范围**：Admin 数据表卡片化（③）、真实翻译与母语审校、i18n 策略与路由改动、启用 `allowInsecureRedirectUri`、OAuth 流程改造（详见 [登记记录 §7](../design/governance/2026-11-29-phase20-registration.md#7-不做什么)）。
+- **不做范围**：Admin 数据表卡片化（③）、真实翻译与母语审校、i18n 策略与路由改动、启用 `allowInsecureRedirectUri`、OAuth 流程改造（详见 [登记记录 §7](../../design/governance/2026-11-29-phase20-registration.md#7-不做什么)）。
 
 ### M1 站内路径门禁与迁移（①）
 

@@ -23,7 +23,7 @@ _目标：把 Admin 趋势图与 2FA 绑定二维码迁到 caomei-ui 的 `Caomei
 | M4 阶段收口 | 1/1 | 已闭环 | `ec7c1de`、`3b5346c`、收口提交 | R1 Reject → R2 Pass | 1 → 1 |
 
 - **执行顺序**：M1 → M2 → M3 → M4；M1.1 与 M1.2 可并行，M3 依赖 M2 的包体测量口径。
-- **不做范围**：富文本编辑器、Admin 数据表卡片化、i18n 10 语、`lib/auth.ts` 拆分、2FA / captcha 视觉全覆盖（见 [阶段 26 登记](../design/governance/2026-12-02-phase26-registration.md) §7）。
+- **不做范围**：富文本编辑器、Admin 数据表卡片化、i18n 10 语、`lib/auth.ts` 拆分、2FA / captcha 视觉全覆盖（见 [阶段 26 登记](../../design/governance/2026-12-02-phase26-registration.md) §7）。
 
 ### M1 迁移前视觉基线
 

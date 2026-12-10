@@ -23,7 +23,7 @@ _目标：消除已观测的测试抖动，把覆盖率模块下限与文档锚�
 | M4 文档与阶段收口 | 2/2 | 已闭环 | `dbb87f8`、收口提交 | R1 Pass（M4.1 / M4.2） | 2 → 2 commits |
 
 - **执行顺序**：M1 → M2 → M3 → M4。
-- **不做范围**：不改生产逻辑、不做 localePath 收敛与 PKCE、不放宽既有质量门、不把 `ignoreDeadLinks` 改为 false（详见 [登记记录 §7](../design/governance/2026-11-28-phase18-registration.md#7-不做什么)）。
+- **不做范围**：不改生产逻辑、不做 localePath 收敛与 PKCE、不放宽既有质量门、不把 `ignoreDeadLinks` 改为 false（详见 [登记记录 §7](../../design/governance/2026-11-28-phase18-registration.md#7-不做什么)）。
 
 ### M1 时序型测试抖动治理
 

@@ -4,7 +4,7 @@
 
 ## 快速导航
 
-### 1. [项目计划 (Plan)](./plan/)
+### 1. [项目计划 (Plan)](./plan/roadmap.md)
 
 -   [项目路线图 (Roadmap)](./plan/roadmap.md)
 -   [待办事项 (Todo)](./plan/todo.md)
@@ -14,7 +14,7 @@
 -   [重构总结（归档）](./archive/refactor.md)
 -   [Zod 迁移记录（归档）](./archive/zod-migration.md)
 
-### 2. [项目规范 (Standards)](./standards/)
+### 2. [项目规范 (Standards)](./standards/planning.md)
 
 -   [规划规范 (Planning)](./standards/planning.md)
 -   [开发规范 (Development)](./standards/development.md)
@@ -41,6 +41,6 @@
 -   [本地开发环境搭建](./development/debug-build.md)
 -   [核心逻辑解析](./development/index.md)
 
-### 6. [历史归档 (Archive)](./archive/)
+### 6. [历史归档 (Archive)](./archive/completed-work.md)
 
 -   [已完成工作归档](./archive/completed-work.md)

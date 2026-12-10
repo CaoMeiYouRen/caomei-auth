@@ -23,7 +23,7 @@ _目标：把 `requirePKCE` 从硬编码改为可配置，新建机密客户端�
 | M4 阶段收口 | 1/1 | 已闭环 | 收口提交 | R1 Pass（M4.1） | 1 → 1 commit |
 
 - **执行顺序**：M1 → M2 → M3 → M4。
-- **不做范围**：不改 PKCE 校验逻辑、不回填存量客户端、不新增列表列 / 批量开关，不做 localePath 收敛与依赖升级（详见 [登记记录 §7](../design/governance/2026-11-28-phase19-registration.md#7-不做什么)）。
+- **不做范围**：不改 PKCE 校验逻辑、不回填存量客户端、不新增列表列 / 批量开关，不做 localePath 收敛与依赖升级（详见 [登记记录 §7](../../design/governance/2026-11-28-phase19-registration.md#7-不做什么)）。
 
 ### M1 契约与端点
 

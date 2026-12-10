@@ -23,7 +23,7 @@ _目标：把 `lib/auth.ts` 拆成可维护的装配模块并保持行为不变�
 | M4 DataTable 服务端排序口径 | 2/2 | 已闭环 | `a6d9867`、`729b152`、`7269673`、`92d094a`、`73390ab`、`73a48d2` | R4 Pass | 2 → 6 |
 
 - **执行顺序**：M1 → M2 → M3 → M4；M2.1 与 M2.2 可同批，M2.3 为 M2.1 的响应契约，M3.3 复用阶段 26 的视觉拦截方案，M4 可在 M2 后并行。
-- **不做范围**：Admin 数据表移动端卡片化、i18n 10 语、caomei-ui 上游候选（FormItem 必填增强、`manualSorting` 透传，待裁定）、`braces` 升级、多租户 / SDK（见 [阶段 27 登记](../design/governance/2026-12-03-phase27-registration.md) §7）。
+- **不做范围**：Admin 数据表移动端卡片化、i18n 10 语、caomei-ui 上游候选（FormItem 必填增强、`manualSorting` 透传，待裁定）、`braces` 升级、多租户 / SDK（见 [阶段 27 登记](../../design/governance/2026-12-03-phase27-registration.md) §7）。
 
 ### M1 认证内核拆分
 

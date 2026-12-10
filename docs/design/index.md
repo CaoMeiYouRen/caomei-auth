@@ -24,7 +24,7 @@
 
 有关演示模式 (Demo Mode) 的实现方案，包括数据拦截与仿真逻辑。
 
-### 6. [治理与规划 (Governance)](./governance)
+### 6. [治理与规划 (Governance)](./governance/)
 
 AI 基建、依赖治理、架构演进等决策与规划文档。
 
