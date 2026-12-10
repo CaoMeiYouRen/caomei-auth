@@ -43,7 +43,15 @@
 | 离开再返回 `/admin/logs` | 探针仍为 `ADMIN_LOGS_PROBE`（缓存命中，不重复合并） |
 | 直接访问 `/admin/logs`（SSR） | 探针同样命中，SSR 与客户端行为一致 |
 
-复现条件：`zh-CN/admin-logs.json` 临时写入 `{"admin":{"logs":{"__probe":"ADMIN_LOGS_PROBE"}}}`，`pages/admin/logs.vue` 模板加 `<div data-probe>{{ $t('admin.logs.__probe') }}</div>`；实验后两份文件均已还原（`admin-logs.json` 恢复 `{}`）。
+复现条件：`zh-CN/admin-logs.json` 临时写入探针，`pages/admin/logs.vue` 模板加一个探针元素；实验后两份文件均已还原（`admin-logs.json` 恢复 `{}`）。
+
+```json
+{"admin":{"logs":{"__probe":"ADMIN_LOGS_PROBE"}}}
+```
+
+```vue
+<div data-probe>{{ $t('admin.logs.__probe') }}</div>
+```
 
 ## 4. 包体与首屏
 
