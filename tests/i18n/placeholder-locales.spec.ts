@@ -14,7 +14,7 @@ import { loadLocaleRegistry } from '../../scripts/i18n/lib/locale-data.mjs'
 const ROOT = resolve(__dirname, '../..')
 const LOCALES_DIR = resolve(ROOT, 'i18n/locales')
 const DEFAULT_LOCALE = 'zh-CN'
-const PLACEHOLDER_LOCALES = ['es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR']
+const PLACEHOLDER_LOCALES = ['fr-FR', 'de-DE', 'ru-RU', 'pt-BR']
 const PLACEHOLDER_PREFIX = 'TODO: '
 
 function listModules(locale: string): string[] {

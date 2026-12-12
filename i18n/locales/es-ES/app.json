@@ -1,91 +1,91 @@
 {
     "app": {
-        "name": "TODO: Caomei Auth",
-        "title": "TODO: Caomei Auth Unified Sign-In Platform",
+        "name": "Caomei Auth",
+        "title": "Plataforma de inicio de sesión unificada Caomei Auth",
         "error": {
             "status": {
                 "400": {
-                    "title": "TODO: Bad request (400)",
-                    "description": "TODO: The request is invalid. Check the parameters and try again."
+                    "title": "Solicitud incorrecta (400)",
+                    "description": "La solicitud no es válida. Comprueba los parámetros."
                 },
                 "401": {
-                    "title": "TODO: Unauthorized (401)",
-                    "description": "TODO: You are not signed in, or your session has expired."
+                    "title": "No autorizado (401)",
+                    "description": "No has iniciado sesión o tu sesión ha caducado."
                 },
                 "403": {
-                    "title": "TODO: Forbidden (403)",
-                    "description": "TODO: You do not have permission to access this page."
+                    "title": "Acceso prohibido (403)",
+                    "description": "No tienes permiso para acceder a esta página."
                 },
                 "404": {
-                    "title": "TODO: Page not found (404)",
-                    "description": "TODO: The page you requested does not exist or has been removed."
+                    "title": "Página no encontrada (404)",
+                    "description": "La página que has solicitado no existe o se ha eliminado."
                 },
                 "500": {
-                    "title": "TODO: Server error (500)",
-                    "description": "TODO: Something went wrong on the server. Try again later."
+                    "title": "Error del servidor (500)",
+                    "description": "Se ha producido un error en el servidor. Inténtalo de nuevo más tarde."
                 },
                 "unknown": {
-                    "code": "TODO: Error",
-                    "title": "TODO: Something went wrong",
-                    "description": "TODO: An unexpected error occurred. Try again later."
+                    "code": "Error",
+                    "title": "Algo ha salido mal",
+                    "description": "Se ha producido un error desconocido. Inténtalo de nuevo más tarde."
                 }
             },
             "page": {
-                "ariaLabel": "TODO: Error page",
-                "leftSubtitle": "TODO: Secure, convenient sign-in for everything"
+                "ariaLabel": "Página de error",
+                "leftSubtitle": "Una experiencia de inicio de sesión segura y cómoda, todo en uno"
             },
             "actions": {
-                "home": "TODO: Back to home",
-                "back": "TODO: Go back"
+                "home": "Volver al inicio",
+                "back": "Volver a la página anterior"
             }
         },
         "admin": {
             "nav": {
-                "expand": "TODO: Expand sidebar",
-                "collapse": "TODO: Collapse sidebar",
-                "title": "TODO: Admin",
-                "users": "TODO: Users",
-                "applications": "TODO: Applications",
-                "sso": "TODO: SSO",
-                "registration": "TODO: Registration",
-                "logs": "TODO: Login stats",
-                "quickAccess": "TODO: Quick access",
-                "profile": "TODO: Profile",
-                "myApps": "TODO: My applications",
-                "docs": "TODO: Documentation",
-                "home": "TODO: Back to home"
+                "expand": "Expandir la barra lateral",
+                "collapse": "Contraer la barra lateral",
+                "title": "Administración",
+                "users": "Gestión de usuarios",
+                "applications": "Gestión de aplicaciones",
+                "sso": "Gestión de SSO",
+                "registration": "Control de registro",
+                "logs": "Estadísticas de inicio de sesión",
+                "quickAccess": "Acceso rápido",
+                "profile": "Perfil",
+                "myApps": "Mis aplicaciones",
+                "docs": "Documentación del proyecto",
+                "home": "Volver al inicio"
             }
         },
         "theme": {
-            "toLight": "TODO: Switch to light mode",
-            "toDark": "TODO: Switch to dark mode"
+            "toLight": "Cambiar al modo claro",
+            "toDark": "Cambiar al modo oscuro"
         }
     },
     "language": {
-        "label": "TODO: Language",
-        "short": "TODO: EN"
+        "label": "Idioma",
+        "short": "ES"
     },
     "footer": {
-        "tagline": "TODO: Unified sign-in platform · Secure, convenient, extensible",
-        "copyright": "TODO: Caomei Auth © 2025",
-        "ariaGithub": "TODO: GitHub",
-        "ariaHome": "TODO: Homepage",
-        "home": "TODO: Home",
-        "profile": "TODO: Profile",
-        "admin": "TODO: Admin console",
-        "forgotPassword": "TODO: Forgot password",
-        "privacy": "TODO: Privacy Policy",
-        "terms": "TODO: Terms of Service",
-        "about": "TODO: About",
-        "contact": "TODO: Contact",
-        "docs": "TODO: Documentation"
+        "tagline": "Plataforma de inicio de sesión unificada · Segura, cómoda y extensible",
+        "copyright": "Caomei Auth © 2025",
+        "ariaGithub": "GitHub",
+        "ariaHome": "Página principal",
+        "home": "Inicio",
+        "profile": "Perfil",
+        "admin": "Panel de administración",
+        "forgotPassword": "Recuperar contraseña",
+        "privacy": "Política de privacidad",
+        "terms": "Términos del servicio",
+        "about": "Acerca de",
+        "contact": "Contacto",
+        "docs": "Documentación del proyecto"
     },
     "feedback": {
-        "title": "TODO: Send feedback",
-        "text": "TODO: Report an issue"
+        "title": "Enviar comentarios",
+        "text": "Informar de un problema"
     },
     "github": {
-        "title": "TODO: Follow me on GitHub",
-        "ariaLabel": "TODO: Follow me on GitHub"
+        "title": "Sígueme en GitHub",
+        "ariaLabel": "Sígueme en GitHub"
     }
 }
