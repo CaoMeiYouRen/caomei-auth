@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, extname, relative, resolve } from 'node:path'
 import process from 'node:process'
+import { normalizePageMapPath, parsePageMap } from '../../.vitepress/i18n-page-map.mjs'
 import { extractHeadingSlugs, githubSlugify } from './doc-slug.mjs'
 
 /**
@@ -465,6 +466,124 @@ export function checkEnglishNavLinks(rootDir, configPath = '.vitepress/config.ts
     return problems
 }
 
+/**
+ * 文档站中英按页映射门禁（阶段 34 M3.1 / D179）。
+ *
+ * `docs/en/translation.md` 的页面映射表是语言切换器的唯一事实源；映射目标
+ * 若指向不存在的页面，切换器会在线上生成 404，而 `docs:build` 不会校验运行期 href。
+ *
+ * @param {string} rootDir
+ * @param {string} translationPath
+ * @returns {{ file: string, line: number, target: string, reason: string }[]}
+ */
+export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translation.md') {
+    const file = resolve(rootDir, translationPath)
+    if (!existsSync(file)) {
+        return [{ file: translationPath, line: 1, target: translationPath, reason: '页面映射源文件不存在' }]
+    }
+    const problems = []
+    let entries
+    try {
+        entries = parsePageMap(readFileSync(file, 'utf8'))
+    } catch (error) {
+        return [{
+            file: translationPath,
+            line: 1,
+            target: translationPath,
+            reason: error instanceof Error ? error.message : String(error),
+        }]
+    }
+    const sourceLines = readFileSync(file, 'utf8').split(/\r?\n/u)
+    const lineOf = (target) => {
+        const index = sourceLines.findIndex((line) => line.includes(`\`${target}\``))
+        return index === -1 ? 1 : index + 1
+    }
+    const mappedEnglish = new Set()
+    for (const entry of entries) {
+        if (entry.zh !== '/' && !entry.zh.startsWith('/docs/')) {
+            problems.push({
+                file: translationPath,
+                line: lineOf(entry.zh),
+                target: entry.zh,
+                reason: '中文源必须位于 `/` 或 `/docs/**`',
+            })
+        }
+        if (!entry.en.startsWith('/en/')) {
+            problems.push({
+                file: translationPath,
+                line: lineOf(entry.en),
+                target: entry.en,
+                reason: '英文页必须位于 `/en/**`',
+            })
+        }
+        if (normalizePageMapPath(entry.zh) === normalizePageMapPath(entry.en)) {
+            problems.push({
+                file: translationPath,
+                line: lineOf(entry.en),
+                target: entry.en,
+                reason: '中英文页面不能是同一条路径',
+            })
+        }
+        for (const target of [entry.zh, entry.en]) {
+            if (/\/index$/u.test(target)) {
+                problems.push({
+                    file: translationPath,
+                    line: lineOf(target),
+                    target,
+                    reason: '目录页必须写成带尾斜杠的路径',
+                })
+            }
+            const candidates = resolveRouteSources(rootDir, target).map((source) => resolve(rootDir, source))
+            if (candidates.some((candidate) => isFile(candidate))) {
+                continue
+            }
+            problems.push({
+                file: translationPath,
+                line: lineOf(target),
+                target,
+                reason: '页面映射目标没有对应文档',
+            })
+        }
+        mappedEnglish.add(normalizePageMapPath(entry.en))
+    }
+
+    /* 英文页集合必须全部有映射：新增英文页却忘了登记时，切换器会静默回退语言首页 */
+    const englishRoot = resolve(rootDir, 'docs/en')
+    const englishRoutes = []
+    const walk = (directory, prefix) => {
+        for (const entry of readdirSync(directory)) {
+            const absolute = resolve(directory, entry)
+            if (statSync(absolute).isDirectory()) {
+                walk(absolute, `${prefix}/${entry}`)
+                continue
+            }
+            if (!entry.endsWith('.md') || entry === 'translation.md') {
+                continue
+            }
+            if (entry === 'index.md') {
+                englishRoutes.push(prefix === '/en' ? '/en/' : `${prefix}/`)
+                continue
+            }
+            englishRoutes.push(`${prefix}/${entry.replace(/\.md$/u, '')}`)
+        }
+    }
+    if (existsSync(englishRoot)) {
+        walk(englishRoot, '/en')
+    }
+    for (const route of englishRoutes) {
+        if (!mappedEnglish.has(normalizePageMapPath(route))) {
+            problems.push({
+                file: translationPath,
+                line: 1,
+                target: route,
+                reason: '英文页缺少页面映射',
+            })
+        }
+    }
+
+    return problems
+}
+
 /** 英文文档链接门禁：文件级死链 + 英文导航 / 侧栏条目（阶段 32 M1.2） */
 export function checkLinks(rootDir, entries = LINK_CHECK_ROOTS) {
     /* 缺失入口不能让链接门禁静默空转（例如 README.en-US.md 被误删后仍全绿） */
@@ -480,7 +599,8 @@ export function checkLinks(rootDir, entries = LINK_CHECK_ROOTS) {
         problems.push(...checkFileLinks(rootDir, file, rewrites))
     }
     const navProblems = checkEnglishNavLinks(rootDir)
-    return { files: files.length, problems: [...problems, ...navProblems] }
+    const pageMapProblems = checkPageMapLinks(rootDir)
+    return { files: files.length, problems: [...problems, ...navProblems, ...pageMapProblems] }
 }
 
 function main() {

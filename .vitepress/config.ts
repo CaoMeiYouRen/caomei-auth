@@ -1,5 +1,10 @@
 import { defineConfig } from 'vitepress'
 import { githubSlugify } from '../scripts/quality/doc-slug.mjs'
+import { loadPageMap } from './i18n-page-map-node.mjs'
+
+/* 中英按页映射的唯一事实源是 docs/en/translation.md（阶段 34 M3.1 / D179）：
+ * 语言切换器读 `themeConfig.pageMap`，无映射时回退目标语言首页。 */
+const i18nPageMap = loadPageMap()
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -355,7 +360,10 @@ export default defineConfig({
 
         /* 英文页与中文页目录结构不同（`/docs/**` vs `/en/**`），VitePress 默认的「当前路径换前缀」
          * 会生成 `/en/docs/deployment/` 这类不存在的地址（阶段 32 M1.1 审计 W1）。
-         * 关闭后语言菜单只跳到各语言首页，等英文覆盖面扩大再按页面提供对应链接。 */
-        i18nRouting: false
+         * 关闭内置换页后由 `.vitepress/theme` 的切换器按 `pageMap` 跳转，无映射回退语言首页。 */
+        i18nRouting: false,
+
+        /* 由 docs/en/translation.md 的页面映射表生成（阶段 34 M3.1） */
+        pageMap: i18nPageMap
     }
 })

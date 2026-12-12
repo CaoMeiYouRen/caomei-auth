@@ -11,6 +11,8 @@ export default withNuxt(cmyrConfig,
         '.nuxt',
         '.output',
         '.vercel',
+        /* cmyr 共享配置还会全局忽略 `.vitepress/**`；文档站代码由 `pnpm lint:docs`
+         * 以 `--no-ignore` + 下方 `.vitepress/**` 规则块覆盖。 */
         '.vitepress',
         'dist',
         'public',
@@ -22,6 +24,15 @@ export default withNuxt(cmyrConfig,
         'artifacts',
         'artifacts',
     ]),
+    {
+        /* 文档站配置沿用 VitePress 的 2 空格 / 无尾逗号风格，不套用应用层的 4 空格规则 */
+        files: ['.vitepress/**/*.{ts,mjs,vue}'],
+        rules: {
+            '@stylistic/comma-dangle': 0,
+            '@stylistic/quote-props': 0,
+            '@stylistic/quotes': 0,
+        },
+    },
     {
         rules: {
             'no-console': 0,

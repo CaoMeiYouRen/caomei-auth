@@ -101,4 +101,31 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | Site build | `pnpm docs:build` | Both locales build; English pages render with `<html lang="en">` |
 | Planning / AI governance | `pnpm planning:check` / `pnpm ai:check` | Phase records and agent assets stay consistent |
 
+## 7. Page map
+
+The site language switcher must land on the translated counterpart of the current page. Because the Chinese tree (`/docs/**`) and the English tree (`/en/**`) do not share the same directory shape, the switcher uses this table instead of swapping the path prefix. A page that is not listed here falls back to the target language home (`/en/` or `/`); the switcher never guesses a `/en/docs/...` path.
+
+Add a row only when the English page exists; remove it when the English page is deleted. The table is parsed at build time and validated by `pnpm docs:anchors` (target existence, route shape, and coverage of every English page); the parser lives in `.vitepress/i18n-page-map.mjs`.
+
+<!-- i18n-page-map:start -->
+| Chinese page (zh-CN) | English page (en) |
+| :--- | :--- |
+| `/` | `/en/` |
+| `/docs/deployment/` | `/en/deployment/` |
+| `/docs/deployment/nodejs` | `/en/deployment/nodejs` |
+| `/docs/deployment/docker` | `/en/deployment/docker` |
+| `/docs/deployment/vercel` | `/en/deployment/vercel` |
+| `/docs/deployment/cloudflare` | `/en/deployment/cloudflare` |
+| `/docs/deployment/database` | `/en/deployment/database` |
+| `/docs/deployment/local-https` | `/en/deployment/local-https` |
+| `/docs/usage/` | `/en/usage/` |
+| `/docs/usage/comparison` | `/en/usage/comparison` |
+| `/docs/usage/getting-started` | `/en/usage/getting-started` |
+| `/docs/usage/user-management` | `/en/usage/user-management` |
+| `/docs/usage/app-integration` | `/en/usage/app-integration` |
+| `/docs/usage/demo` | `/en/usage/demo` |
+| `/docs/usage/faq` | `/en/usage/faq` |
+| `/docs/usage/troubleshooting` | `/en/usage/troubleshooting` |
+<!-- i18n-page-map:end -->
+
 The next translation step is listed in the project plan (`docs/plan/todo.md`, phase 32).
