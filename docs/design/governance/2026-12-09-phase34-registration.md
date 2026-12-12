@@ -91,3 +91,4 @@ M1 → M2 → M3 → M4 → M5 → M6。M1.2 / M1.3 / M1.4 依赖前一批清理
 - **M3**：语言切换按页映射可用且无 404；Request 级 locale 解析位于 `server/utils/i18n.ts`；caomei-ui 对齐结论与差距登记。
 - **M4–M5**：es-ES 18 模块翻译完成、provenance 登记、`ui-ready` 启用；i18n §13 与 backlog 同步；`i18n:check` / `pnpm i18n:check-provenance` / `pnpm test` 全绿。
 - **M6**：全量门禁与 CI 通过；阶段归档、索引、roadmap、backlog 与 `.session` 同步。
+    - **2026-12-12 执行记录**：M3–M6 的交付事实、提交 hash 与门禁证据统一见 [2026-12-12-phase34-closure](./2026-12-12-phase34-closure.md) 与 [门禁证据](./2026-12-12-phase34-gate-evidence.md)；本登记只保留里程碑指针。

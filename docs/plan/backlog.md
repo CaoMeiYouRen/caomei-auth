@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-09 登记（[范围登记](../design/governance/2026-12-09-phase34-registration.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）；当前无进行中阶段。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -13,7 +13,6 @@
 | :--- | :-: | :-: | :--- | :--- |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 6 major（Node 版本与 `pnpm commit` 适配需重验） |
-| [文档站质量收口](#32-质量与测试) | 3 | 2 | 已立项阶段 34 | 死链约 60 处（2026-12-09 复扫）、README engines、nodemailer 拼写、docker 结构与模板转义；可全自动验证 |
 | [i18n 10 语内容扩展](#32-质量与测试) | 3 | 3 | 阶段 34 已交付 es-ES；其余 4 语为阶段 35 候选 | 6 语已启用，其余 4 语各 18 模块 / 1810 个键；需翻译产能与 provenance 登记 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
@@ -119,21 +118,11 @@
 
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；`caomei-ui 1.7.0` 升级与视觉回归已于 **2026-12-12** 完成，记录见 [1.6.0 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md)、[阶段 30 收口记录](../design/governance/2026-12-06-phase30-closure.md) 与 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 
-- **文档站质量收口（重要 3 / 紧急 2 · 已立项阶段 34，2026-12-09）**：汇总阶段 32 遗留的文档站缺陷——中文存量死链、`ignoreDeadLinks` 收窄、模板插值转义、docker / getting-started 结构、nodemailer 拼写与 README engines 口径；范围见 [阶段 34 范围登记](../design/governance/2026-12-09-phase34-registration.md)。可全自动验证，作为阶段 34 M1–M3 交付。
-- **文档站双语首期的遗留项（2026-12-08，已上收阶段 34）**：阶段 32 M1.1 / M1.2 审计与门禁发现，均不影响首期验收：
-    - **语言切换的按页映射**：英文页与中文页目录结构不同（`/docs/**` vs `/en/**`），VitePress 默认「当前路径换前缀」会生成 `/en/docs/...` 死链（253 个中文页），M1.1 因此设 `themeConfig.i18nRouting: false`，语言菜单只跳各语言首页。后续若要「切到当前页的英文版」，需为每篇英文页维护中文源 + 英文路由映射（可落在 `docs/en/translation.md` 的滞后登记表扩展上）。
-    - **中文存量死链（2026-12-10 已清零）**：`docs/design/governance/**` 等约 60 处相对路径（2026-12-09 基线）指向已归档 / 移动的目标（如 `../plan/backlog.md`），已随阶段 34 M1.1–M1.4a 按批次清理，门禁脚本 `scripts/quality/check-doc-anchors.mjs` 覆盖范围同步扩到 `docs/` + 两份 README（目录页要求尾斜杠、围栏与行内代码内的示例链接豁免）。**站点级收口（2026-12-10）**：`ignoreDeadLinks` 已移除，8 处「非页面目标」按「外链 + 文本」口径处理（`LICENSE` / `.ai/**` 改 GitHub 外链，`*.sql` 与 `localhost` 改行内代码），`pnpm docs:build` 与 `pnpm docs:anchors` 双重阻断；该项已无遗留。
-    - **文档内模板插值未转义**：`docs/design/governance/2026-11-15-m2-locale-modules.md` 第 46 行在行内代码里写了双大括号 + `$t(...)` 的 Vue 模板插值，VitePress 构建期打印 `TypeError: _ctx.$t is not a function`（退出码 0，但该段内容不渲染）。修复方向：改用 `v-pre` / 转义占位，或在文档规范补「模板插值需转义」。
-    - 复核点：阶段 32 已收口（2026-12-08），该组已上收阶段 34 并按批次清零；`ignoreDeadLinks` 已移除、中文文档回归门禁已补。
-    - **站点可服务范围机检（2026-12-10 新登记，重要 2 / 紧急 1）**：`docs:build` 只校验「页面型目标」，`.json` / `.ts` / `.png` 等资源扩展名不在校验范围，`docs:anchors` 又只校验「文件是否存在」，因此仓库内非站点文件（`.github/*.json`、`tests/**`）的相对链接会渲染成线上 404 而无人拦截（2026-12-10 已清 4 处）。建议给 `check-doc-anchors` 补「相对链接目标必须落在站点可服务范围（`docs/`、根级页面或 `public/`）」的机检，并把 `checkEnglishNavLinks` 泛化到中文 nav / sidebar（当前 83 条无失效，仅缺守卫）。
-    - **示例 API 拼写**：`docs/usage/troubleshooting.md` 与英文版均写 `nodemailer.createTransporter`（正确为 `createTransport`），读者照抄会报错；修复时中英同批改。
-    - **中文源结构缺陷**：`docs/deployment/docker.md` 有一个空标题（`### 生产部署（PostgreSQL + Redis）` 下无内容）与一段四反引号 `env` / 内层 `yaml` 围栏嵌套错位，英文版忠实继承；修的时候源文与译文必须同批改。`docs/usage/getting-started.md` 有 5 处 `/docs/guides/*` 死链（英文版已改指存在的页面），中文源待清理。
-- **README 环境要求与 engines 不一致（2026-12-08，已上收阶段 34）**：中英文 README 的「环境要求」均写 `Node.js >= 18`，而 `package.json` 的 `engines.node` 为 `^22.22.3 || ^24.15.0 || >=26.0.0`，徽章为 `>=22.22.3`；照原文翻译会把该错误带进英文主入口。修复时两版一起改为与 `engines` 对齐，避免单边漂移。复核点：`pnpm lint:md:check` 与一次全量 `pnpm install` 的 engine 校验。
+- **站点可服务范围机检（2026-12-10 新登记，重要 2 / 紧急 1）**：`docs:build` 只校验「页面型目标」，`.json` / `.ts` / `.png` 等资源扩展名不在校验范围，`docs:anchors` 又只校验「文件是否存在」，因此仓库内非站点文件（`.github/*.json`、`tests/**`）的相对链接会渲染成线上 404 而无人拦截（2026-12-10 已清 4 处）。阶段 34 已补页面映射目标 / 英文页覆盖守卫，但「相对链接目标必须落在站点可服务范围（`docs/`、根级页面或 `public/`）」与中文 nav / sidebar 泛化仍未做，保留为本条剩余范围。
 - **语言选择器与语言包对齐（2026-12-12 更新）**：切换器当前显示 6 种语言；`es-ES` 已按 `ui-ready` + 机翻 + 术语表口径启用（阶段 34 M5，不进入索引）。`i18n/config/locale-registry.ts` 仍对 fr-FR / de-DE / ru-RU / pt-BR 设 `enabled: false`，这 4 个语言包的 1810 个键仍为 `TODO:` 占位，直接启用会显示占位文案；后续完成翻译后再逐语言启用并更新 `readiness`。复核点：翻译批次交付后逐语言开放，`i18n:check` 与语言切换视觉用例同步。
 - **caomei-ui 新增语言对齐（2026-12-12 评估完成，短期不扩面）**：caomei-ui 1.7.0 内置 17 种语言，项目 10 语是其子集；多出的 7 语（id-ID / it-IT / nl-NL / pl-PL / th-TH / tr-TR / vi-VN）没有项目文案，启用需按「语言 × 6 模块」补 18 模块翻译、Registry / 加载器 / provenance / 门禁五项，7 语共 21 个小条目，至少需要两个阶段。结论：阶段 34 不扩面、阶段 35 仍以 fr-FR / de-DE / ru-RU / pt-BR 四语为先，7 语留作语言面第二轮候选。证据与成本见 [2026-12-12 对齐评估](../design/governance/2026-12-12-caomei-ui-locale-surface-assessment.md)。复核点：每次 caomei-ui 大版本升级时重跑 `dist/locale` 清单对比。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
-- **Request 级 locale 解析归属（已并入阶段 34 M3.2，2026-12-09）**：2FA 覆盖挑战需要从 better-auth 的 `Request` 推断语言，当前复用 `server/utils/email/i18n.ts` 的 `getRequestLocaleFromRequest`，认证插件模块图因此带入 5 份邮件语言包。功能正确；后续把该函数与 Cookie / Accept-Language 解析上移到 `server/utils/i18n.ts`，邮件模块改为转调，避免认证面依赖邮件域资源。复核点：`getRequestLocale` 与 `getRequestLocaleFromRequest` 口径一致（query → cookie → Accept-Language → 默认），迁移后跑 2FA 与邮件两组单测。
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
@@ -225,7 +214,7 @@
 
 **2026-12-09 立项（阶段 34）**：用户先选「文档站质量收口」，并备注「应该继续推进 i18n」「推进到 10 语翻译」，最终确认合并范围 A+「文档站质量收口 + i18n 语言面收尾」。按容量拆为：阶段 34 交付文档站质量、i18n 语言面代码、翻译流水线与 es-ES 试点（6 大条目 / 15 小条目）；阶段 35 候选为 fr-FR / de-DE / ru-RU / pt-BR 四语翻译（12 小条目）与 10 语切换器 / SEO 就绪度验收。范围见 [阶段 34 范围登记](../design/governance/2026-12-09-phase34-registration.md)。
 
-后续建议顺序（阶段 34 已登记；其余未授权，只记录依赖与取舍）：阶段 34 收口后依次为「阶段 35：其余 4 语翻译与 10 语就绪度」→「Admin 数据表卡片化 / 日志过滤」→「caomei-ui 17 语言对齐」。英文 README 与 deployment/usage 文档已随阶段 32 交付；阶段 33 的 Request 级 locale 上移义务已并入阶段 34 M3.2。
+**2026-12-12 阶段 34 已收口**：文档站死链 / 渲染口径、按页语言映射、Request locale 上移、翻译基础设施与 es-ES（6 语）均已交付，记录见 [收口记录](../design/governance/2026-12-12-phase34-closure.md)。后续建议顺序（未授权，只记录依赖与取舍）：阶段 35「其余 4 语翻译与 10 语就绪度」→「Admin 数据表卡片化 / 日志过滤」→「caomei-ui 多出的 7 语评估」。英文 README 与 deployment/usage 文档已随阶段 32 交付；阶段 33 的 Request 级 locale 上移义务已随阶段 34 M3.2 完成。
 
 ---
 
