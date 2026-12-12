@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { provenancePath } from '../../../scripts/i18n/lib/locale-data.mjs'
 import { TRANSLATION_BATCH_MODULES, TRANSLATION_POLICY, validateTranslationProvenance } from '../../../scripts/i18n/lib/translation-provenance.mjs'
@@ -196,6 +197,14 @@ describe('译文台账校验', () => {
             localeModules: LOCALE_MESSAGE_MODULES,
             localeDefinitions: LOCALE_REGISTRY,
         })).toEqual([])
+    })
+})
+
+describe('翻译策略文档锚点', () => {
+    it('policy.glossaryPath 的标题存在于 translation.md', () => {
+        const markdown = readFileSync(resolve(__dirname, '../../../docs/en/translation.md'), 'utf8')
+        expect(markdown).toContain('## 8. Glossary for UI messages')
+        expect(TRANSLATION_POLICY.glossaryPath).toContain('#8-glossary-for-ui-messages')
     })
 })
 
