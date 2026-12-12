@@ -12,16 +12,18 @@
 | Stylelint | `pnpm lint:css` | ✅ | 含 docs 主题，0 error |
 | 类型检查 | `pnpm typecheck` | ✅ | `nuxt typecheck` + docs `vue-tsc` |
 | 单元测试 | `pnpm test` | ✅ | 277 文件 / 2071 用例 |
-| 覆盖率 | `pnpm test:coverage` | ✅ | Statements 79.94% / Branches 68.65% / Functions 73.47% / Lines 80.08% |
+| 覆盖率 | `pnpm test:coverage` / `pnpm coverage:check` | ✅ | Statements 79.94% / Branches 68.65% / Functions 73.47% / Lines 80.09%；`coverage:check` 门禁通过（pages 73.67% / plugins 94.62%，下限 40%） |
 | 构建 | `pnpm build` | ✅ | Nitro 70.75 MB |
 | i18n | `pnpm i18n:check` | ✅ | 8 语启用 / 10 目录 / 每语 1810 键；provenance / fallback / sync / hardcoded 通过 |
 | 站内路径 | `pnpm locale-paths:check` | ✅ | 0 处 |
-| 重复代码 | `pnpm lint:duplicate` | ✅ | 4.12% |
+| 重复代码 | `pnpm lint:duplicate` | ✅ | 4.12%；当前 jscpd 配置无强制上限，本值仅记录 |
 | 文档构建 | `pnpm docs:build` | ✅ | 双语站点；生成 `/en-US/**` 与 `docs/i18n/translation.html` |
-| 文档链接 | `pnpm docs:anchors` | ✅ | 285 文件 |
+| 文档链接 | `pnpm docs:anchors` | ✅ | 289 文件（含 M5 归档页；M1 时点 283 / M5.1 时点 286） |
 | 规划机检 | `pnpm planning:check` | ✅ | 阶段 35 进度表与归档索引一致 |
 | 文件规模 | `pnpm quality:file-size` | ✅ | 0 error / 0 提示 |
 | 包体预算 | `pnpm migration:check-budget` | ✅ | 入口 CSS 通过（上限 +10%） |
+| Markdown | `pnpm lint:md:check` | ✅ | 通过 |
+| 安全告警 | `GH_TOKEN=... DEPENDABOT_TOKEN=... pnpm security:alerts` | ✅ | 门禁通过：已豁免 high 22 个，非阻塞 5 个 |
 
 ## 2. 分阶段证据
 
