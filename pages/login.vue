@@ -340,6 +340,17 @@ const {
     margin-bottom: 1em;
 }
 
+/* 桌面下也允许登录方式 Tab 换行：es-ES / fr-FR 的长标签会把 450px 卡片撑出视口 */
+.login-btn .login-methods {
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.login-btn .login-methods .caomei-button {
+    flex: 1 1 7rem;
+    min-width: 0;
+}
+
 // 社交按钮：品牌色只用于图标，文字使用中性前景色以满足 4.5:1 对比度
 .social-login .social-btn {
     color: $secondary;
