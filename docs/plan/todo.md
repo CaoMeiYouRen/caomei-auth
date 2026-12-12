@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」进行中（M1 已闭环，M2–M5 未开始）。** 范围登记见 [2026-12-12-phase35-registration](../design/governance/2026-12-12-phase35-registration.md)。上一阶段 34 已于 2026-12-12 收口，归档见 [todo-archive-phases-34](./archive/todo-archive-phases-34.md)、[里程碑](./archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)。
+**当前阶段：阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」进行中（M1–M4 已闭环，M5 未开始）。** 范围登记见 [2026-12-12-phase35-registration](../design/governance/2026-12-12-phase35-registration.md)。上一阶段 34 已于 2026-12-12 收口，归档见 [todo-archive-phases-34](./archive/todo-archive-phases-34.md)、[里程碑](./archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -19,9 +19,9 @@ _目标：把文档站英文树迁到 `docs/i18n/en-US/**` 并统一 `/en-US/**`
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | M1 文档站 i18n 路径统一 | 3/3 | 已闭环 | `1351a674`、`96ce1c96`、`2fe36ac8` | R1 Pass | 3 → 3 |
-| M2 fr-FR 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
-| M3 de-DE 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
-| M4 8 语就绪度验收 | 0/1 | 未开始 | — | — | 1 → — |
+| M2 fr-FR 翻译与启用 | 3/3 | 已闭环 | `d5c43dcf`、`1b07d159`、`b48143e7` | R1 Reject → R2 Pass | 3 → 3 |
+| M3 de-DE 翻译与启用 | 3/3 | 已闭环 | `e25ee490`、`9257a7f7`、`1db0192f` | R1 Reject → R2 Pass | 3 → 3 |
+| M4 8 语就绪度验收 | 1/1 | 已闭环 | `e380fd33`、`92b46ffe` | R1 Pass | 1 → 1 |
 | M5 收口 | 0/2 | 未开始 | — | — | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5；每语言三批完成后启用，避免 TODO 暴露。
