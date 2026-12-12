@@ -19,7 +19,7 @@ describe('resolveOAuthEntryPath', () => {
     })
 
     it('未启用或非法语言回落默认语言', () => {
-        expect(resolveOAuthEntryPath('/login', 'http://localhost/api/oauth-entry/login', 'fr-FR')).toBe('/login')
+        expect(resolveOAuthEntryPath('/login', 'http://localhost/api/oauth-entry/login', 'ru-RU')).toBe('/login')
         expect(resolveOAuthEntryPath('/login', 'http://localhost/api/oauth-entry/login', '../x')).toBe('/login')
     })
 

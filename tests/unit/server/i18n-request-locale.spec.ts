@@ -34,14 +34,14 @@ describe('server/utils/i18n request locale', () => {
         }))).toBe('en-US')
         /* 多语言协商：跳过不受支持的语言，按 q 值取首个可用项 */
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'fr-FR,en-US;q=0.9,zh-CN;q=0.8' },
+            headers: { 'accept-language': 'ru-RU,en-US;q=0.9,zh-CN;q=0.8' },
         }))).toBe('en-US')
         /* zh-TW 启用后繁体（含 zh-Hant 别名）协商到 zh-TW，不再落到英文 */
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
             headers: { 'accept-language': 'zh-Hant,en-US;q=0.9' },
         }))).toBe('zh-TW')
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'fr-FR,de-DE' },
+            headers: { 'accept-language': 'ru-RU,pt-BR' },
         }))).toBeUndefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api'))).toBeUndefined()
         expect(getRequestLocaleFromRequest(null)).toBeUndefined()
