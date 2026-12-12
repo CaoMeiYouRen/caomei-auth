@@ -17,7 +17,7 @@
 | lastSecurityAudit | `2026-12-12` |
 | lastSecurityAuditStatus | `verified` |
 | lastSecurityAuditEvidence | `docs/design/governance/2026-12-12-security-audit.md` |
-| lastSecurityAuditCommit | `3a344e76` |
+| lastSecurityAuditCommit | `18d25c4c` |
 | lastUiAudit | `2026-12-12` |
 | lastUiAuditStatus | `verified` |
 | lastUiAuditEvidence | `docs/design/governance/2026-12-12-ui-audit.md` |
