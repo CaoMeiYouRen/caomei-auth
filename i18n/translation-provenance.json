@@ -124,6 +124,34 @@
                 "server-only"
             ],
             "note": "全量 18 模块机翻 + 术语表校订已上线（ui-ready：可切换、可访问、不进入索引）；未做母语审校，不得升级 seo-ready。pendingModules 表示待母语审校的模块。范围与批次见 docs/design/governance/2026-12-09-phase34-registration.md 与 docs/i18n/translation.md §9",
+            "updatedAt": "2026-12-12"        },
+        "de-DE": {
+            "source": "机器翻译 + 术语表校订（阶段 35 M3，按 core / business / admin 三批交付）",
+            "reviewLevel": "machine+glossary",
+            "nativeReview": false,
+            "readiness": "ui-ready",
+            "reviewedModules": [],
+            "pendingModules": [
+                "app",
+                "common",
+                "errors",
+                "validation",
+                "auth",
+                "profile",
+                "security",
+                "oauth",
+                "sso",
+                "static",
+                "admin",
+                "admin-users",
+                "admin-oauth",
+                "admin-sso",
+                "admin-logs",
+                "demo",
+                "email",
+                "server-only"
+            ],
+            "note": "全量 18 模块机翻 + 术语表校订已上线（ui-ready：可切换、可访问、不进入索引）；未做母语审校，不得升级 seo-ready。pendingModules 表示待母语审校的模块。范围与批次见 docs/design/governance/2026-12-12-phase35-registration.md 与 docs/i18n/translation.md §9",
             "updatedAt": "2026-12-12"
         }
     }

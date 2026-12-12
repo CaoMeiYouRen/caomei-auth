@@ -17,15 +17,15 @@ describe('i18n/config/locale-registry', () => {
     it('defines the ten target locales and only enables the current batch', () => {
         expect(LOCALE_CODES).toHaveLength(10)
         expect(LOCALE_REGISTRY.map((locale) => locale.code)).toEqual([...LOCALE_CODES])
-        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES'])
+        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'de-DE'])
         expect(ENABLED_LOCALES.every((locale) => locale.enabled)).toBe(true)
         expect(LOCALE_REGISTRY.filter((locale) => locale.default)).toHaveLength(1)
         expect(DEFAULT_LOCALE).toBe('zh-CN')
         expect(LOCALE_COOKIE_KEY).toBe('i18n_locale')
     })
 
-    it('ships ja-JP / ko-KR / es-ES as ui-ready: switchable, reachable, not indexable', () => {
-        for (const code of ['ja-JP', 'ko-KR', 'es-ES'] as const) {
+    it('ships ja-JP / ko-KR / es-ES / de-DE as ui-ready: switchable, reachable, not indexable', () => {
+        for (const code of ['ja-JP', 'ko-KR', 'es-ES', 'de-DE'] as const) {
             const locale = getLocaleDefinition(code)
             expect(locale?.enabled).toBe(true)
             expect(locale?.readiness).toBe('ui-ready')
@@ -76,6 +76,8 @@ describe('i18n/config/locale-registry', () => {
         /* es-ES 启用后按自身语言协商 */
         expect(matchDetectedLocale('es-ES')).toBe('es-ES')
         expect(matchDetectedLocale('es')).toBe('es-ES')
+        expect(matchDetectedLocale('de-DE')).toBe('de-DE')
+        expect(matchDetectedLocale('de')).toBe('de-DE')
         /* 已登记但未启用的语言按“不支持”处理 */
         expect(matchDetectedLocale('fr-FR')).toBeUndefined()
         /* zh-TW 启用后，繁体（含 zh-Hant / 港澳别名）协商到 zh-TW */
@@ -129,6 +131,8 @@ describe('i18n/config/locale-registry', () => {
         expect(stripLocalePrefix('/ko-KR')).toBe('/')
         expect(stripLocalePrefix('/es-ES/login')).toBe('/login')
         expect(stripLocalePrefix('/es-ES')).toBe('/')
+        expect(stripLocalePrefix('/de-DE/login')).toBe('/login')
+        expect(stripLocalePrefix('/de-DE')).toBe('/')
         /* 停用语言没有路由，不剥离前缀 */
         expect(stripLocalePrefix('/fr-FR/login')).toBe('/fr-FR/login')
     })

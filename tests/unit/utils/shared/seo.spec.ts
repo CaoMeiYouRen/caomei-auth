@@ -52,6 +52,12 @@ describe('utils/shared/seo', () => {
         expect(isIndexableHreflang('ko-KR')).toBe(false)
         expect(isIndexableOgLocale('ko_KR')).toBe(false)
 
+        /* de-DE 机翻 + 术语表 ui-ready：同样可访问但不入索引 */
+        expect(xml).not.toContain('/de-DE')
+        expect(xml).not.toContain('hreflang="de-DE"')
+        expect(isIndexableHreflang('de-DE')).toBe(false)
+        expect(isIndexableOgLocale('de_DE')).toBe(false)
+
         /* es-ES 机翻 + 术语表 ui-ready：同样可访问但不入索引 */
         expect(xml).not.toContain('/es-ES')
         expect(xml).not.toContain('hreflang="es-ES"')

@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "Anmeldestatistik",
+                "subtitle": "Anmeldeprotokolle, aktive Benutzer und auffällige Anmeldungen auswerten",
+                "refresh": "Daten aktualisieren"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "Benutzer insgesamt",
+                "totalSessions": "Anmeldungen insgesamt",
+                "activeSessions": "Aktive Sitzungen",
+                "activeUsers": "Aktive Benutzer (7 Tage)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "Anmeldungen nach Zeitraum",
+                "today": "Heute",
+                "yesterday": "Gestern",
+                "week": "Diese Woche",
+                "month": "Dieser Monat"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "Anmeldungen nach Methode",
+                "empty": "Noch keine Daten zu Anmeldemethoden",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "Methode",
+                    "count": "Anmeldungen",
+                    "share": "Anteil"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "Anmeldetrend (letzte 30 Tage)",
+                "series": "Anmeldungen",
+                "tooltipDate": "Datum: {date}",
+                "tooltipValue": "Anmeldungen: {count}",
+                "axisDate": "Datum",
+                "axisCount": "Anmeldungen"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "Anmeldeprotokolle",
+                "title": "Anmeldeprotokolle ({count})",
+                "searchPlaceholder": "Nach Benutzer oder IP-Adresse suchen",
+                "searchLabel": "Nach Benutzer oder IP-Adresse suchen",
+                "ipLabel": "Exakter IP-Filter",
+                "ipPlaceholder": "Vollständige IP eingeben, z. B. 203.0.113.10",
+                "statusPlaceholder": "Sitzungsstatus",
+                "statusLabel": "Sitzungsstatus",
+                "dateRangePlaceholder": "Datumsbereich auswählen",
+                "dateRangeLabel": "Datumsbereich auswählen",
+                "clearDateRange": "Datumsbereich zurücksetzen",
+                "refresh": "Aktualisieren",
+                "empty": "Noch keine Anmeldeprotokolle",
+                "revoke": "Sitzung widerrufen",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "Benutzer",
+                    "loginTime": "Anmeldezeit",
+                    "ipAddress": "IP-Adresse",
+                    "device": "Gerät",
+                    "status": "Status",
+                    "actions": "Aktionen"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "Alle Status",
+                    "active": "Aktiv",
+                    "expired": "Abgelaufen"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "Unbekanntes Gerät"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "Widerrufen",
+                "revokeSuccess": "Die Sitzung wurde widerrufen",
+                "revokeFailed": "Widerruf fehlgeschlagen",
+                "revokeFailedDescription": "Sitzung konnte nicht widerrufen werden",
+                "statsFailed": "Laden fehlgeschlagen",
+                "statsFailedDescription": "Statistiken konnten nicht geladen werden"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "Anmeldeereignisse",
+                "description": "Erfolgreiche und fehlgeschlagene Anmeldungen, 2FA-Herausforderungen und -Bestätigungen, Abmeldungen und weitere Sicherheitsereignisse",
+                "title": "Ereignisse: {count}",
+                "typeLabel": "Ereignistyp",
+                "typePlaceholder": "Alle Ereignistypen",
+                "resultLabel": "Ergebnis",
+                "resultPlaceholder": "Alle Ergebnisse",
+                "channelLabel": "Anmeldekanal",
+                "channelPlaceholder": "Alle Kanäle",
+                "ipLabel": "Exakte IP",
+                "ipPlaceholder": "Vollständige IP eingeben, z. B. 203.0.113.10",
+                "dateRangeLabel": "Zeitbereich",
+                "dateRangePlaceholder": "Zeitbereich auswählen",
+                "clearDateRange": "Zeitbereich zurücksetzen",
+                "refresh": "Ereignisse aktualisieren",
+                "retry": "Erneut versuchen",
+                "empty": "Keine Anmeldeereignisse",
+                "unknownUser": "Anonym / unbekannter Benutzer",
+                "unknownUserAgent": "Unbekannter User-Agent",
+                "unknownIp": "Unbekannte IP",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "Zeit",
+                    "type": "Ereignistyp",
+                    "result": "Ergebnis",
+                    "channel": "Kanal",
+                    "user": "Benutzer",
+                    "ip": "IP",
+                    "userAgent": "User-Agent"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "Erfolg",
+                    "failure": "Fehlgeschlagen"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "Anmeldung erfolgreich",
+                    "signInFailure": "Anmeldung fehlgeschlagen",
+                    "twoFactorChallenge": "2FA-Herausforderung",
+                    "twoFactorSuccess": "2FA bestätigt",
+                    "twoFactorFailure": "2FA fehlgeschlagen",
+                    "signOut": "Abmeldung",
+                    "sessionRevoked": "Sitzung widerrufen"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "E-Mail",
+                    "username": "Benutzername",
+                    "phone": "Telefon",
+                    "emailOtp": "E-Mail-Code",
+                    "phoneOtp": "Telefon-Code",
+                    "magicLink": "Magic Link",
+                    "emailVerification": "E-Mail-Bestätigung",
+                    "social": "Soziale Anmeldung",
+                    "sso": "SSO",
+                    "unknown": "Unbekannt"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "Anmeldeereignisse konnten nicht geladen werden"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "Ereignis-Heatmap",
+                "description": "Verteilung nach Zeit und Ereignistyp zur Erkennung zeitlicher Muster von Sicherheitsereignissen",
+                "days7": "Letzte 7 Tage (stündlich)",
+                "days30": "Letzte 30 Tage (täglich)",
+                "loading": "Heatmap wird geladen…",
+                "empty": "Keine Ereignisdaten",
+                "loadFailedDescription": "Ereignis-Heatmap konnte nicht geladen werden",
+                "retry": "Erneut versuchen",
+                "legendLow": "Wenig",
+                "legendHigh": "Viel",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count} Mal",
+                "groupLabel": "Heatmap der Anmeldeereignisse (Ereignistyp × Zeit)"
             }
         }
     }

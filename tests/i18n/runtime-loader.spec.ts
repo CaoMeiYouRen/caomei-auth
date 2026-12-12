@@ -47,6 +47,7 @@ describe('i18n 运行时模块装配', () => {
 
         expect(localeModuleImporters['../locales/en-US/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/es-ES/admin.json']).toBeTypeOf('function')
+        expect(localeModuleImporters['../locales/de-DE/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/en-US/auth.json']).toBeUndefined()
         expect(localeModuleImporters['../locales/en-US/server-only.json']).toBeUndefined()
     })
@@ -65,6 +66,7 @@ describe('i18n 运行时模块装配', () => {
     it('路径判定只放行已启用语言的模块路径', () => {
         expect(isEnabledLocaleModulePath('../locales/zh-CN/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/es-ES/admin-logs.json')).toBe(true)
+        expect(isEnabledLocaleModulePath('../locales/de-DE/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/en-US/nested/admin.json')).toBe(false)
         expect(isEnabledLocaleModulePath('locales/en-US/admin.json')).toBe(false)
     })

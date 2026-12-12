@@ -23,17 +23,18 @@ describe('plugins/caomei-locale', () => {
     it('按 Registry 的启用语言注册非预注册文案', async () => {
         await registerCaomeiLocales()
         const codes = registerLocale.mock.calls.map(([code]) => code).sort()
-        expect(codes).toEqual(['es-ES', 'ja-JP', 'ko-KR', 'zh-TW'])
+        expect(codes).toEqual(['de-DE', 'es-ES', 'ja-JP', 'ko-KR', 'zh-TW'])
     })
 
     it('只注册非预注册的启用语言', async () => {
         await registerCaomeiLocales([{ code: 'zh-CN' }, { code: 'en-US' }])
         expect(registerLocale).not.toHaveBeenCalled()
 
-        await registerCaomeiLocales([{ code: 'zh-CN' }, { code: 'zh-TW' }, { code: 'ja-JP' }, { code: 'ko-KR' }, { code: 'es-ES' }])
+        await registerCaomeiLocales([{ code: 'zh-CN' }, { code: 'zh-TW' }, { code: 'ja-JP' }, { code: 'ko-KR' }, { code: 'es-ES' }, { code: 'de-DE' }])
         expect(registerLocale).toHaveBeenCalledWith('zh-TW', expect.objectContaining({ pagination: expect.anything() }))
         expect(registerLocale).toHaveBeenCalledWith('ja-JP', expect.objectContaining({ pagination: expect.anything() }))
         expect(registerLocale).toHaveBeenCalledWith('ko-KR', expect.objectContaining({ pagination: expect.anything() }))
         expect(registerLocale).toHaveBeenCalledWith('es-ES', expect.objectContaining({ pagination: expect.anything() }))
+        expect(registerLocale).toHaveBeenCalledWith('de-DE', expect.objectContaining({ pagination: expect.anything() }))
     })
 })

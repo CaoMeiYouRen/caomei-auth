@@ -251,7 +251,7 @@ describe('语言目录级审计', () => {
             .map((locale: Record<string, unknown>) => String(locale.code))
         const baseLocale = await loadLocaleMessages(defaultLocale)
 
-        expect(disabledLocales).toEqual(['fr-FR', 'de-DE', 'ru-RU', 'pt-BR'])
+        expect(disabledLocales).toEqual(['fr-FR', 'ru-RU', 'pt-BR'])
 
         const result = await auditDisabledLocales({
             locales: disabledLocales,

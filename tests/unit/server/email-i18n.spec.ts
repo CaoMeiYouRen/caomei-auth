@@ -36,6 +36,11 @@ describe('server/utils/email/i18n', () => {
         expect(es('email.chrome.greeting')).toBe('¡Hola!')
         expect(es('email.verification.buttonText')).toBe('Verificar dirección de correo')
         expect(es('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* de-DE 已启用：邮件必须命中德语 */
+        const de = getEmailTranslator('de-DE')
+        expect(de('email.chrome.greeting')).toBe('Hallo!')
+        expect(de('email.verification.buttonText')).toBe('E-Mail-Adresse bestätigen')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {
