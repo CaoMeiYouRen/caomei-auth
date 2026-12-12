@@ -346,11 +346,6 @@ const {
     width: 100%;
 }
 
-.login-btn .login-methods .caomei-button {
-    flex: 1 1 7rem;
-    min-width: 0;
-}
-
 // 社交按钮：品牌色只用于图标，文字使用中性前景色以满足 4.5:1 对比度
 .social-login .social-btn {
     color: $secondary;
