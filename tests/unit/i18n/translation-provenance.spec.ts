@@ -202,7 +202,7 @@ describe('译文台账校验', () => {
 
 describe('翻译策略文档锚点', () => {
     it('policy.glossaryPath 的标题存在于 translation.md', () => {
-        const markdown = readFileSync(resolve(__dirname, '../../../docs/en/translation.md'), 'utf8')
+        const markdown = readFileSync(resolve(__dirname, '../../../docs/i18n/translation.md'), 'utf8')
         expect(markdown).toContain('## 8. Glossary for UI messages')
         expect(TRANSLATION_POLICY.glossaryPath).toContain('#8-glossary-for-ui-messages')
     })

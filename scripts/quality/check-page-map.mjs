@@ -6,14 +6,14 @@ import { isFile, resolveRouteSources } from './doc-routes.mjs'
 /**
  * 文档站中英按页映射门禁（阶段 34 M3.1 / D179）。
  *
- * `docs/en/translation.md` 的页面映射表是语言切换器的唯一事实源；映射目标
+ * `docs/i18n/translation.md` 的页面映射表是语言切换器的唯一事实源；映射目标
  * 若指向不存在的页面，切换器会在线上生成 404，而 `docs:build` 不会校验运行期 href。
  *
  * @param {string} rootDir
  * @param {string} translationPath
  * @returns {{ file: string, line: number, target: string, reason: string }[]}
  */
-export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translation.md') {
+export function checkPageMapLinks(rootDir, translationPath = 'docs/i18n/translation.md') {
     const file = resolve(rootDir, translationPath)
     if (!existsSync(file)) {
         return [{ file: translationPath, line: 1, target: translationPath, reason: '页面映射源文件不存在' }]
@@ -46,12 +46,12 @@ export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translatio
                 reason: '中文源必须位于 `/` 或 `/docs/**`',
             })
         }
-        if (!entry.en.startsWith('/en/')) {
+        if (!entry.en.startsWith('/en-US/')) {
             problems.push({
                 file: translationPath,
                 line: lineOf(entry.en),
                 target: entry.en,
-                reason: '英文页必须位于 `/en/**`',
+                reason: '英文页必须位于 `/en-US/**`',
             })
         }
         if (normalizePageMapPath(entry.zh) === normalizePageMapPath(entry.en)) {
@@ -86,7 +86,7 @@ export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translatio
     }
 
     /* 英文页集合必须全部有映射：新增英文页却忘了登记时，切换器会静默回退语言首页 */
-    const englishRoot = resolve(rootDir, 'docs/en')
+    const englishRoot = resolve(rootDir, 'docs/i18n/en-US')
     const englishRoutes = []
     const walk = (directory, prefix) => {
         for (const entry of readdirSync(directory)) {
@@ -99,14 +99,14 @@ export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translatio
                 continue
             }
             if (entry === 'index.md') {
-                englishRoutes.push(prefix === '/en' ? '/en/' : `${prefix}/`)
+                englishRoutes.push(prefix === '/en-US' ? '/en-US/' : `${prefix}/`)
                 continue
             }
             englishRoutes.push(`${prefix}/${entry.replace(/\.md$/u, '')}`)
         }
     }
     if (existsSync(englishRoot)) {
-        walk(englishRoot, '/en')
+        walk(englishRoot, '/en-US')
     }
     for (const route of englishRoutes) {
         if (!mappedEnglish.has(normalizePageMapPath(route))) {

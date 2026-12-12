@@ -35,7 +35,7 @@ export const TRANSLATION_POLICY = Object.freeze({
     batchOrder: Object.freeze(['core', 'business', 'admin']),
     uiReadyRequiresNativeReview: false,
     seoReadyRequiresNativeReview: true,
-    glossaryPath: 'docs/en/translation.md#8-glossary-for-ui-messages',
+    glossaryPath: 'docs/i18n/translation.md#8-glossary-for-ui-messages',
 })
 
 /**

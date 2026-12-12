@@ -20,7 +20,7 @@ import { extractHeadingSlugs, githubSlugify } from './doc-slug.mjs'
  * 支持：同文件 `(#x)`、跨文件 `y.md#x`（相对路径，含 `./` / `../`）。
  * 忽略：外部 URL、纯 anchor 但目标文件不在扫描范围内的引用（如 issue 链接）。
  *
- * 阶段 32 M1.2 追加：英文文档（`docs/en/**`、`README.en-US.md`）的文件级死链，
+ * 阶段 32 M1.2 追加：英文文档（`docs/i18n/en-US/**`、`README.en-US.md`）的文件级死链，
  * 以及 `.vitepress/config.ts` 里英文 nav / sidebar 条目的目标页面是否存在。
  */
 
@@ -233,8 +233,8 @@ export function checkAnchors(rootDir, entries = SCAN_ROOTS) {
 /**
  * 解析 `.vitepress/config.ts` 的 `rewrites`，得到「路由 → 源文件」映射（阶段 32 M1.2）。
  *
- * 站点把 `README.md` 等根文件映射成干净路由，并把英文源目录 `docs/en/**` 映射到 `/en/**`；
- * 校验站点绝对链接时必须走同一套映射，否则 `/security`、`/en/` 会被误判为死链。
+ * 站点把 `README.md` 等根文件映射成干净路由，并把英文源目录 `docs/i18n/en-US/**` 映射到 `/en-US/**`；
+ * 校验站点绝对链接时必须走同一套映射，否则 `/security`、`/en-US/` 会被误判为死链。
  *
  * @returns {{ source: string, route: string }[]}
  */
@@ -317,7 +317,7 @@ export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootD
             if (!pathPart) {
                 continue
             }
-            /* 站点绝对路径（`/docs/...`、`/en/...`）走 rewrite 映射，相对路径以当前文件所在目录为基准 */
+            /* 站点绝对路径（`/docs/...`、`/en-US/...`）走 rewrite 映射，相对路径以当前文件所在目录为基准 */
             const candidates = pathPart.startsWith('/')
                 ? resolveRouteSources(rootDir, pathPart, rewrites).map((source) => resolve(rootDir, source))
                 : resolveLinkCandidates(dirname(file), pathPart)
@@ -349,13 +349,13 @@ export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootD
 export const LINK_CHECK_ROOTS = ['docs', 'AGENTS.md', 'CLAUDE.md', 'README.md', 'README.en-US.md']
 
 /** Prefix of the English locale routes, see `.vitepress/config.ts` locales.en */
-export const EN_LOCALE_PREFIX = '/en/'
+export const EN_LOCALE_PREFIX = '/en-US/'
 
 /**
  * 校验 `.vitepress/config.ts` 里英文 locale 的 nav / sidebar 条目都指向已存在的英文页面
  * （阶段 32 M1.1 验收：英文侧栏无未翻译页面链接）。
  *
- * 配置是 TS，脚本不引入 TS 运行时，因此按文本提取 `/en/...` 形式的 `link` 字面量；
+ * 配置是 TS，脚本不引入 TS 运行时，因此按文本提取 `/en-US/...` 形式的 `link` 字面量；
  * 只用于死链守卫，不参与配置生成。
  *
  * @returns {{ file: string, line: number, target: string, reason: string }[]}

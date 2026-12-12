@@ -28,7 +28,7 @@ export function readRouteRewrites(rootDir, configPath = '.vitepress/config.ts') 
     }
     const block = /rewrites:\s*\{([\s\S]*?)\n\s*\}/u.exec(content)?.[1]
     if (block === undefined) {
-        /* 解析失败必须拦截：静默返回空映射会把 `/security`、`/en/**` 全判成死链（或漏检） */
+        /* 解析失败必须拦截：静默返回空映射会把 `/security`、`/en-US/**` 全判成死链（或漏检） */
         throw new Error('[docs:anchors] 无法解析 .vitepress/config.ts 的 rewrites 块，请检查配置写法')
     }
     /* 注释里可能出现带引号的示例，先剥离再解析 */
@@ -67,7 +67,7 @@ function matchRoutePattern(route, pattern) {
  * 站点绝对链接是否落到真实源文件：考虑 cleanUrls、目录取 `index.md` 与 `rewrites`。
  *
  * @param {string} rootDir
- * @param {string} pathPart 去掉锚点 / 查询串后的站点绝对路径（如 `/en/deployment/`）
+ * @param {string} pathPart 去掉锚点 / 查询串后的站点绝对路径（如 `/en-US/deployment/`）
  * @param {{ source: string, route: string }[]} [rewrites]
  * @returns {string[]} 源文件相对路径候选
  */
