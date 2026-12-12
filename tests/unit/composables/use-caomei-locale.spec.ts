@@ -28,8 +28,9 @@ describe('use-caomei-locale', () => {
 
     it('falls back to the default locale for unknown or empty input', () => {
         expect(toCaomeiLocale('es-ES')).toBe('es-ES')
-        /* fr-FR 已登记但未启用，按未识别处理 */
-        expect(toCaomeiLocale('fr-FR')).toBe(DEFAULT_LOCALE)
+        expect(toCaomeiLocale('fr-FR')).toBe('fr-FR')
+        /* ru-RU 已登记但未启用，按未识别处理 */
+        expect(toCaomeiLocale('ru-RU')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale('')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(null)).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(undefined)).toBe(DEFAULT_LOCALE)

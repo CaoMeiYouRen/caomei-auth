@@ -17,15 +17,15 @@ describe('i18n/config/locale-registry', () => {
     it('defines the ten target locales and only enables the current batch', () => {
         expect(LOCALE_CODES).toHaveLength(10)
         expect(LOCALE_REGISTRY.map((locale) => locale.code)).toEqual([...LOCALE_CODES])
-        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'de-DE'])
+        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE'])
         expect(ENABLED_LOCALES.every((locale) => locale.enabled)).toBe(true)
         expect(LOCALE_REGISTRY.filter((locale) => locale.default)).toHaveLength(1)
         expect(DEFAULT_LOCALE).toBe('zh-CN')
         expect(LOCALE_COOKIE_KEY).toBe('i18n_locale')
     })
 
-    it('ships ja-JP / ko-KR / es-ES / de-DE as ui-ready: switchable, reachable, not indexable', () => {
-        for (const code of ['ja-JP', 'ko-KR', 'es-ES', 'de-DE'] as const) {
+    it('ships ja-JP / ko-KR / es-ES / de-DE / fr-FR as ui-ready: switchable, reachable, not indexable', () => {
+        for (const code of ['ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE'] as const) {
             const locale = getLocaleDefinition(code)
             expect(locale?.enabled).toBe(true)
             expect(locale?.readiness).toBe('ui-ready')
@@ -60,13 +60,13 @@ describe('i18n/config/locale-registry', () => {
     it('falls back to the default locale for unknown input', () => {
         expect(normalizeDetectedLocale('')).toBe(DEFAULT_LOCALE)
         expect(normalizeDetectedLocale(null)).toBe(DEFAULT_LOCALE)
-        expect(normalizeDetectedLocale('fr-FR')).toBe(DEFAULT_LOCALE)
+        expect(normalizeDetectedLocale('ru-RU')).toBe(DEFAULT_LOCALE)
     })
 
     it('distinguishes unsupported or disabled locales from the default locale', () => {
         expect(matchDetectedLocale('en-US')).toBe('en-US')
         expect(matchDetectedLocale('zh-Hans')).toBe('zh-CN')
-        expect(matchDetectedLocale('fr-FR')).toBeUndefined()
+        expect(matchDetectedLocale('ru-RU')).toBeUndefined()
         /* ja-JP 启用后按自身语言协商 */
         expect(matchDetectedLocale('ja-JP')).toBe('ja-JP')
         expect(matchDetectedLocale('ja')).toBe('ja-JP')
@@ -78,8 +78,10 @@ describe('i18n/config/locale-registry', () => {
         expect(matchDetectedLocale('es')).toBe('es-ES')
         expect(matchDetectedLocale('de-DE')).toBe('de-DE')
         expect(matchDetectedLocale('de')).toBe('de-DE')
+        expect(matchDetectedLocale('fr-FR')).toBe('fr-FR')
+        expect(matchDetectedLocale('fr')).toBe('fr-FR')
         /* 已登记但未启用的语言按“不支持”处理 */
-        expect(matchDetectedLocale('fr-FR')).toBeUndefined()
+        expect(matchDetectedLocale('ru-RU')).toBeUndefined()
         /* zh-TW 启用后，繁体（含 zh-Hant / 港澳别名）协商到 zh-TW */
         expect(matchDetectedLocale('zh-TW')).toBe('zh-TW')
         expect(matchDetectedLocale('zh-Hant')).toBe('zh-TW')
@@ -99,7 +101,7 @@ describe('i18n/config/locale-registry', () => {
         expect(normalizeDetectedLocale('ko-KR')).toBe('ko-KR')
         expect(normalizeDetectedLocale('es-ES')).toBe('es-ES')
         /* 未启用语言回退默认语言 */
-        expect(normalizeDetectedLocale('fr-FR')).toBe(DEFAULT_LOCALE)
+        expect(normalizeDetectedLocale('ru-RU')).toBe(DEFAULT_LOCALE)
     })
 
     it('maps better-auth locales at the boundary', () => {
@@ -133,7 +135,9 @@ describe('i18n/config/locale-registry', () => {
         expect(stripLocalePrefix('/es-ES')).toBe('/')
         expect(stripLocalePrefix('/de-DE/login')).toBe('/login')
         expect(stripLocalePrefix('/de-DE')).toBe('/')
+        expect(stripLocalePrefix('/fr-FR/login')).toBe('/login')
+        expect(stripLocalePrefix('/fr-FR')).toBe('/')
         /* 停用语言没有路由，不剥离前缀 */
-        expect(stripLocalePrefix('/fr-FR/login')).toBe('/fr-FR/login')
+        expect(stripLocalePrefix('/ru-RU/login')).toBe('/ru-RU/login')
     })
 })

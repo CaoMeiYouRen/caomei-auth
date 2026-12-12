@@ -38,7 +38,7 @@ export const localeModuleImporters: Readonly<Record<string, () => Promise<Locale
     Object.entries(import.meta.glob([
         '../locales/**/*.json',
         '!../locales/**/{app,common,errors,validation,auth,email,server-only}.json',
-        '!../locales/{fr-FR,ru-RU,pt-BR}/**/*.json',
+        '!../locales/{ru-RU,pt-BR}/**/*.json',
     ], {
         import: 'default',
     }) as Record<string, () => Promise<LocaleMessages>>)

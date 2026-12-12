@@ -5,6 +5,7 @@ import jaEmail from '@/i18n/locales/ja-JP/email.json'
 import koEmail from '@/i18n/locales/ko-KR/email.json'
 import esEmail from '@/i18n/locales/es-ES/email.json'
 import deEmail from '@/i18n/locales/de-DE/email.json'
+import frEmail from '@/i18n/locales/fr-FR/email.json'
 import { DEFAULT_LOCALE, matchDetectedLocale, normalizeDetectedLocale, type LocaleCode } from '@/i18n/config/locale-registry'
 import { getRequestLocaleFromRequest, type RequestLike } from '@/server/utils/i18n'
 
@@ -24,6 +25,7 @@ const EMAIL_MESSAGES: Partial<Record<LocaleCode, EmailMessages>> = {
     'ko-KR': koEmail as EmailMessages,
     'es-ES': esEmail as EmailMessages,
     'de-DE': deEmail as EmailMessages,
+    'fr-FR': frEmail as EmailMessages,
 }
 
 /** 已登记邮件消息的语言；单测据此校验「启用语言全覆盖」，防止新语言漏补 import 静默回落 zh-CN */
