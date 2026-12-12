@@ -15,6 +15,7 @@
 | [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 6 major（Node 版本与 `pnpm commit` 适配需重验） |
 | [i18n 10 语内容扩展](#32-质量与测试) | 3 | 3 | 阶段 34 已交付 es-ES；其余 4 语为阶段 35 候选 | 6 语已启用，其余 4 语各 18 模块 / 1810 个键；需翻译产能与 provenance 登记 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
+| [文档站语言目录与前缀统一](#27-开发者生态长期方向) | 2 | 2 | 延后 | 当前 `/en/` 与 `en-US` 不一致；迁移 `docs/i18n/en-US/` 需同步 VitePress、映射、门禁与链接，宜在文档翻译扩容前完成 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
 
@@ -56,7 +57,7 @@
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
 - **文档国际化第 2 期（2026-12-08，未评估）**：首期已交付英文 README 与 `deployment/` 核心 7 篇 + `usage/` 8 篇（阶段 32）。剩余候选：`deployment/integrations/`（5 篇）与 `login-config/`（15 篇）的英文翻译、API / 设计 / 规范类文档的英文摘要、hreflang 与 sitemap；需先确认英文内容的人工校对产能与维护成本，再决定是否立项。
-- **文档站语言目录与前缀统一（2026-12-12，未评估）**：当前文档站英文路由前缀为 `/en/`、源目录为 `docs/en/**`，与应用 i18n 的 `en-US` 不一致。计划参考 momei / caomei-ui 的 `docs/i18n/<locale>/` 布局，迁移为 `docs/i18n/en-US/`，VitePress `locales` key 与 `rewrites` 同步改为 `en-US`，并更新页面映射、`check-doc-anchors` 的英文前缀、英文导航 / 侧栏、站内链接与相关测试。需与「文档国际化第 2 期」的翻译扩容一起评估，避免迁移与新增内容叠加；迁移前先确认 VitePress `srcDir` / `rewrites` 对 `docs/i18n/` 的解析口径。
+- **文档站语言目录与前缀统一（重要 2 / 紧急 2 · 延后）**：当前文档站英文路由前缀为 `/en/`、源目录为 `docs/en/**`，与应用 i18n 的 `en-US` 不一致。计划参考 momei / caomei-ui 的 `docs/i18n/<locale>/` 布局，迁移为 `docs/i18n/en-US/`，VitePress `locales` key 与 `rewrites` 同步改为 `en-US`，并更新页面映射、`check-doc-anchors` 的英文前缀、英文导航 / 侧栏、站内链接与相关测试。需与「文档国际化第 2 期」的翻译扩容一起评估，避免迁移与新增内容叠加；迁移前先确认 VitePress `srcDir` / `rewrites` 对 `docs/i18n/` 的解析口径。
 
 ### 2.8 安全增强（长期方向）
 
