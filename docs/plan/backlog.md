@@ -56,6 +56,7 @@
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
 - **文档国际化第 2 期（2026-12-08，未评估）**：首期已交付英文 README 与 `deployment/` 核心 7 篇 + `usage/` 8 篇（阶段 32）。剩余候选：`deployment/integrations/`（5 篇）与 `login-config/`（15 篇）的英文翻译、API / 设计 / 规范类文档的英文摘要、hreflang 与 sitemap；需先确认英文内容的人工校对产能与维护成本，再决定是否立项。
+- **文档站语言目录与前缀统一（2026-12-12，未评估）**：当前文档站英文路由前缀为 `/en/`、源目录为 `docs/en/**`，与应用 i18n 的 `en-US` 不一致。计划参考 momei / caomei-ui 的 `docs/i18n/<locale>/` 布局，迁移为 `docs/i18n/en-US/`，VitePress `locales` key 与 `rewrites` 同步改为 `en-US`，并更新页面映射、`check-doc-anchors` 的英文前缀、英文导航 / 侧栏、站内链接与相关测试。需与「文档国际化第 2 期」的翻译扩容一起评估，避免迁移与新增内容叠加；迁移前先确认 VitePress `srcDir` / `rewrites` 对 `docs/i18n/` 的解析口径。
 
 ### 2.8 安全增强（长期方向）
 
