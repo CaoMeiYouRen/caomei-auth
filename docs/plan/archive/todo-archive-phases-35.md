@@ -4,8 +4,8 @@
 
 - **阶段**：阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」/ 2026-12-12 经用户选择方案 C 立项（D183–D190）→ 2026-12-12 收口
 - **大条目**：M1 文档站 i18n 路径统一（已闭环）/ M2 fr-FR（已闭环）/ M3 de-DE（已闭环）/ M4 8 语就绪度（已闭环）/ M5 收口（已闭环）
-- **提交清单**：M1 `1351a674`、`96ce1c96`、`2fe36ac8`；M2 `d5c43dcf`、`1b07d159`、`b48143e7`（fr-FR static 随 `e25ee490` 交错提交）；M3 `e25ee490`、`9257a7f7`、`1db0192f`；M4 `e380fd33`、`92b46ffe`；M5.1 `9b0e8967`；M5.2 收口提交（SHA 由后续回填提交补齐）
-- **容量**：`git diff --shortstat 34680818..9b0e8967` = 88 files / +4297 / −3865（含两语 3620 行译文与文档迁移；`9b0e8967` 是 M5.2 之前的最后一个提交，归档提交另计）
+- **提交清单**：M1 `1351a674`、`96ce1c96`、`2fe36ac8`；M2 `d5c43dcf`、`1b07d159`、`b48143e7`（fr-FR static 随 `e25ee490` 交错提交）；M3 `e25ee490`、`9257a7f7`、`1db0192f`；M4 `e380fd33`、`92b46ffe`；M5.1 `9b0e8967`；M5.2 `ef4300d1`
+- **容量**：`git diff --shortstat 34680818..ef4300d1` = 92 files / +4394 / −3864（含两语 3620 行译文、文档迁移与归档提交）
 - **质量门**：`lint`（0 error / 23 既有 warning）、`lint:css`、`typecheck`、`test`（277 文件 / 2071 用例）、`test:coverage`（79.94% / 68.65% / 73.47% / 80.08%）、`build`、`i18n:check`（8 语 / 10 目录 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.12%）、`docs:build`、`docs:anchors`（286 文件）、`planning:check`、`quality:file-size`、`migration:check-budget` 全部通过；CI 待推送后回填
 - **Review Gate**：M1 R1 Pass；M2 R1 Reject → R2 Pass；M3 R1 Reject → R2 Pass；M4 R1 Pass；M5.1 R1 Pass（本地门禁证据）；M5.2 R1 Reject → R2 Pass
 - **未覆盖边界**：CI 未运行；fr-FR / de-DE 视觉长度未新增截图基线（`--list` 14 用例可解析）；两语保持 `machine+glossary` / `nativeReview=false`；M2/M3 因并行翻译交错提交，提交 SHA 顺序与条目编号不严格一致
@@ -24,7 +24,7 @@ _目标：把文档站英文树迁到 `docs/i18n/en-US/**` 并统一 `/en-US/**`
 | M2 fr-FR 翻译与启用 | 3/3 | 已闭环 | `d5c43dcf`、`1b07d159`、`b48143e7`（M2.1 static 交错 `e25ee490`） | R1 Reject → R2 Pass | 3 → 3 |
 | M3 de-DE 翻译与启用 | 3/3 | 已闭环 | `e25ee490`、`9257a7f7`、`1db0192f` | R1 Reject → R2 Pass | 3 → 3 |
 | M4 8 语就绪度验收 | 1/1 | 已闭环 | `e380fd33`、`92b46ffe` | R1 Pass | 1 → 1 |
-| M5 收口 | 2/2 | 已闭环 | M5.1 `9b0e8967`、M5.2 收口提交（SHA 后补） | M5.1 R1 Pass（本地门禁证据）；M5.2 R1 Reject → R2 Pass | 2 → 2 |
+| M5 收口 | 2/2 | 已闭环 | M5.1 `9b0e8967`、M5.2 `ef4300d1` | M5.1 R1 Pass（本地门禁证据）；M5.2 R1 Reject → R2 Pass | 2 → 2 |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5；每语言三批完成后启用，避免 TODO 暴露。
 - **不做范围**：ru-RU / pt-BR、母语审校与 `seo-ready`、文档国际化第 2 期正文扩容、caomei-ui 多出的 7 语。
