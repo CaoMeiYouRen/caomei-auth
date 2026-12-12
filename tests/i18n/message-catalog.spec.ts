@@ -96,6 +96,14 @@ describe('i18n 语言包运行时门禁', () => {
         expect(totalKeys).toBeGreaterThan(0)
     })
 
+    it('启用语言不得残留 TODO 占位', () => {
+        for (const locale of ENABLED_LOCALES) {
+            for (const [key, value] of flattenMessages(mergeModules(locale.code))) {
+                expect(value.startsWith('TODO: '), `${locale.code} 的 ${key} 仍是未翻译占位`).toBe(false)
+            }
+        }
+    })
+
     it('各语言与默认语言的键集合一致', () => {
         const baseKeys = flattenMessages(mergeModules(DEFAULT_LOCALE)).map(([key]) => key).sort()
         expect(baseKeys.length).toBeGreaterThan(0)

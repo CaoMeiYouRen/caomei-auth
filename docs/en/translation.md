@@ -181,7 +181,7 @@ Rules:
 -   Placeholders (`{name}`, `{count, number}`) are copied verbatim; they are never translated.
 -   Product names, OAuth/OIDC terms, HTTP methods, environment variables and configuration keys stay in English.
 -   Prefer the glossary over a literal translation. If a term is missing, add a row here in the same change that introduces it.
--   The Spanish UI uses the informal second person **tú** (`Inténtalo`, `Revisa tu correo`), not `usted` or `vosotros`; this matches the convention for consumer software interfaces.
+-   The Spanish UI uses the informal second person **tú** (`Inténtalo`, `Revisa tu correo`), not `usted` or `vosotros`; this applies to transactional emails and security prompts as well, and matches the convention for consumer software interfaces.
 
 ## 9. Translation batches and provenance
 

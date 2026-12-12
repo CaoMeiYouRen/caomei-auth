@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "Seguro · Sencillo · Identidad unificada",
+            "greeting": "¡Hola!",
+            "helpText": "¿Necesitas ayuda? Contacta con nuestro equipo de soporte",
+            "contact": "Contacto",
+            "privacy": "Política de privacidad",
+            "terms": "Términos del servicio",
+            "allRightsReserved": "Todos los derechos reservados.",
+            "footerNote": "Este es un mensaje automático; no respondas a este correo.",
+            "footerNoteCode": "Este es un mensaje automático con un código de verificación; no respondas a este correo.",
+            "cannotClick": "¿No puedes hacer clic en el botón?",
+            "copyLinkHint": "Copia el siguiente enlace en tu navegador:",
+            "importantReminder": "⚠️ Recordatorio importante:",
+            "securityTipTitle": "🛡️ Consejo de seguridad",
+            "codeExpiresInWithAt": "Usa este código en los próximos {minutes} minutos (caduca a las {time}, {timeZone})",
+            "codeExpiresIn": "Usa este código en los próximos {minutes} minutos",
+            "fallbackMessage": "Contenido del mensaje",
+            "fallbackButton": "Continuar",
+            "defaultSecurityTip": "• Usa este código solo para esta acción y no lo compartas con nadie\n• Si no has realizado esta acción, ignora este correo\n• Completa la verificación a tiempo o solicita un código nuevo",
+            "codeTitle": "Tu código de verificación"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "Verifica tu dirección de correo electrónico de {appName}",
+            "title": "Verifica tu dirección de correo electrónico de {appName}",
+            "preheader": "¡Te damos la bienvenida a {appName}! Verifica tu dirección de correo para completar el registro.",
+            "message": "¡Gracias por registrarte en <strong>{appName}</strong>! Para mantener tu cuenta segura, verifica tu dirección de correo con el botón de abajo.",
+            "buttonText": "Verificar dirección de correo",
+            "reminder": "• Este enlace caduca en <strong>24 horas</strong><br/>• Si no has creado una cuenta de {appName}, ignora este correo<br/>• No compartas este enlace con nadie para mantener tu cuenta segura",
+            "securityTip": "{appName} nunca te pedirá tu contraseña, código de verificación u otra información sensible por correo electrónico."
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "Tu código de inicio de sesión de {appName}",
+            "title": "Tu código de inicio de sesión de {appName}",
+            "preheader": "Tu código de inicio de sesión es {code}",
+            "message": "Estás iniciando sesión en <strong>{appName}</strong>. Usa el código de abajo para continuar:",
+            "securityTip": "Si no has sido tú, ignora este correo y revisa la seguridad de tu cuenta."
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "Verifica tu dirección de correo electrónico de {appName}",
+            "title": "Verifica tu dirección de correo electrónico de {appName}",
+            "preheader": "Tu código de verificación de correo electrónico es {code}",
+            "message": "¡Gracias por registrarte en <strong>{appName}</strong>! Usa el código de abajo para verificar tu dirección de correo:",
+            "securityTip": "Si no has creado esta cuenta, ignora este correo."
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "Restablece tu contraseña de {appName}",
+            "title": "Restablece tu contraseña de {appName}",
+            "preheader": "Tu código para restablecer la contraseña es {code}",
+            "message": "Alguien solicitó restablecer la contraseña de tu cuenta de <strong>{appName}</strong>. Usa el código de abajo para restablecerla:",
+            "securityTip": "Si no has sido tú, ignora este correo y revisa la seguridad de tu cuenta de inmediato."
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "Tu enlace de inicio de sesión de {appName}",
+            "title": "Tu enlace de inicio de sesión de {appName}",
+            "preheader": "Haz clic para iniciar sesión de forma segura sin contraseña.",
+            "message": "Usa el botón de abajo para iniciar sesión en tu cuenta de <strong>{appName}</strong> de forma segura, sin contraseña:",
+            "buttonText": "Iniciar sesión",
+            "reminder": "• Este enlace caduca en <strong>15 minutos</strong><br/>• El enlace solo se puede usar una vez<br/>• Si no has sido tú, ignora este correo",
+            "securityTip": "Por tu seguridad, no compartas este enlace con nadie."
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "Confirma el cambio de tu dirección de correo - {appName}",
+            "title": "Confirma el cambio de tu dirección de correo - {appName}",
+            "preheader": "Confirma el cambio de tu dirección de correo a {newEmail}",
+            "message": "Estás a punto de cambiar tu dirección de correo a <strong>{newEmail}</strong>.<br/><br/>Para confirmar, usa el botón de abajo:",
+            "buttonText": "Confirmar cambio de correo",
+            "reminder": "• Este enlace caduca en <strong>24 horas</strong><br/>• Después del cambio, inicia sesión con la nueva dirección de correo<br/>• Si no has sido tú, ignora este correo",
+            "securityTip": "Por tu seguridad, este enlace de confirmación se envió a tu dirección de correo actual."
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "Aviso de seguridad de la cuenta de {appName}",
+            "title": "Aviso de seguridad de la cuenta de {appName}",
+            "preheader": "Ha habido actividad de seguridad en tu cuenta.",
+            "message": "Hemos detectado la siguiente actividad de seguridad en tu cuenta de <strong>{appName}</strong>:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "Tu código de verificación de {appName}",
+            "title": "Código de verificación de dos factores",
+            "preheader": "Tu código de verificación de dos factores es {code}",
+            "message": "Estás iniciando sesión en <strong>{appName}</strong>. Usa el siguiente código para completar la verificación de dos factores:",
+            "securityTip": "El código es válido durante 1 minuto. Si no has sido tú, ignora este correo y cambia tu contraseña cuanto antes."
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "Aviso de cambio de contacto de {appName}",
+            "title": "Aviso de cambio de contacto de {appName}",
+            "preheader": "La información de contacto de tu cuenta ha cambiado.",
+            "message": "La información de contacto de tu cuenta de <strong>{appName}</strong> ha cambiado:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "Si no has sido tú, contacta con el administrador del sitio de inmediato."
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "Confirma el cambio de contacto de {appName}",
+            "title": "Confirmar cambio de contacto",
+            "preheader": "Tu código de verificación del cambio de contacto es {code}",
+            "message": "Estás cambiando la información de contacto de tu cuenta de <strong>{appName}</strong> a <strong>{target}</strong>. Usa el siguiente código para confirmar:",
+            "securityTip": "El código es válido durante 10 minutos. Si no has sido tú, ignora este correo."
         }
     }
 }
