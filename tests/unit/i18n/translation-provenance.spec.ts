@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { provenancePath } from '../../../scripts/i18n/lib/locale-data.mjs'
-import { validateTranslationProvenance } from '../../../scripts/i18n/lib/translation-provenance.mjs'
+import { TRANSLATION_POLICY, validateTranslationProvenance } from '../../../scripts/i18n/lib/translation-provenance.mjs'
 import { LOCALE_MESSAGE_MODULES } from '@/i18n/config/locale-modules'
 import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 
@@ -28,7 +28,22 @@ function entry(overrides: Record<string, unknown> = {}) {
     }
 }
 
+function policyFixture() {
+    return {
+        ...TRANSLATION_POLICY,
+        batchOrder: [...TRANSLATION_POLICY.batchOrder],
+    }
+}
+
 function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition) {
+    /* 每条用例默认带合法 policy，单独用 rawValidate 覆盖 policy 分支 */
+    const withPolicy = provenance && typeof provenance === 'object' && !Array.isArray(provenance) && !('policy' in provenance)
+        ? { policy: policyFixture(), ...provenance }
+        : provenance
+    return validateTranslationProvenance({ provenance: withPolicy, localeModules, localeDefinitions: definitions })
+}
+
+function rawValidate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition) {
     return validateTranslationProvenance({ provenance, localeModules, localeDefinitions: definitions })
 }
 
@@ -130,6 +145,26 @@ describe('译文台账校验', () => {
         expect(validate({})).toEqual(['台账缺少 locales 对象'])
         expect(validate(null)).toEqual(['台账缺少 locales 对象'])
         expect(validate({ locales: [] })).toEqual(['台账的 locales 必须是对象'])
+    })
+
+    it('缺少 policy 或策略值不一致时报错', () => {
+        expect(rawValidate({ locales: {} })).toEqual(['台账缺少 policy 对象（翻译批次与启用口径）'])
+        expect(rawValidate({ policy: { ...policyFixture(), batchSize: 4 }, locales: {} })).toEqual([
+            '台账 policy.batchSize 与策略不一致（应为 6）',
+        ])
+        expect(rawValidate({
+            policy: { ...policyFixture(), batchOrder: ['core', 'business'] },
+            locales: {},
+        })).toEqual([
+            '台账 policy.batchOrder 与策略不一致（应为 ["core","business","admin"]）',
+        ])
+        expect(rawValidate({
+            policy: { ...policyFixture(), uiReadyRequiresNativeReview: true, seoReadyRequiresNativeReview: false },
+            locales: {},
+        })).toEqual([
+            '台账 policy.uiReadyRequiresNativeReview 与策略不一致（应为 false）',
+            '台账 policy.seoReadyRequiresNativeReview 与策略不一致（应为 true）',
+        ])
     })
 
     it('当前台账与 Registry / 模块表一致', () => {

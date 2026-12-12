@@ -128,4 +128,98 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/usage/troubleshooting` | `/en/usage/troubleshooting` |
 <!-- i18n-page-map:end -->
 
-The next translation step is listed in the project plan (`docs/plan/todo.md`, phase 32).
+## 8. Glossary for UI messages
+
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish is the first machine-translated locale; the `fr-FR` / `de-DE` / `ru-RU` / `pt-BR` columns are added in phase 35 when those locales are translated.
+
+| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Notes |
+| :--- | :--- | :--- | :--- |
+| 登录 | login | inicio de sesión | Noun and page title; "sign in" as a verb |
+| 注册 | sign-up | registro | Registration flow |
+| 账号 | account | cuenta | |
+| 用户 | user | usuario | |
+| 密码 | password | contraseña | |
+| 邮箱 | email | correo electrónico | |
+| 手机号 | phone number | número de teléfono | |
+| 验证码 | verification code | código de verificación | Not "captcha" |
+| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | |
+| 备份码 | backup codes | códigos de respaldo | |
+| 会话 | session | sesión | |
+| 权限 | permission | permiso | |
+| 角色 | role | rol | |
+| 管理员 | administrator | administrador | "admin" only in code or UI labels |
+| 令牌 | token | token | |
+| 客户端 | client | cliente | OAuth client |
+| 应用 | application | aplicación | OAuth client application |
+| 回调地址 | redirect URI | URI de redirección | `callback URL` for provider consoles |
+| 授权码 | authorization code | código de autorización | |
+| 密钥 | secret / key | secreto / clave | `client secret`, `signing key` by context |
+| 限流 | rate limiting | limitación de frecuencia | |
+| 审计日志 | audit log | registro de auditoría | |
+| 演示模式 | demo mode | modo de demostración | |
+| 个人资料 | profile | perfil | |
+| 安全设置 | security settings | configuración de seguridad | |
+| 空状态 | empty state | estado vacío | |
+| 分页 | pagination | paginación | |
+| 排序 | sorting | ordenación | |
+| 启用 | enabled | habilitado | Status label |
+| 禁用 | disabled | deshabilitado | Status label |
+| 已过期 | expired | caducado | Status label |
+| 未知 | unknown | desconocido | |
+| 加载中 | loading | cargando | |
+| 保存 | save | guardar | |
+| 取消 | cancel | cancelar | |
+| 确认 | confirm | confirmar | |
+| 删除 | delete | eliminar | |
+| 编辑 | edit | editar | |
+| 搜索 | search | buscar | |
+| 复制 | copy | copiar | |
+| 重试 | retry | reintentar | |
+
+Rules:
+
+-   Placeholders (`{name}`, `{count, number}`) are copied verbatim; they are never translated.
+-   Product names, OAuth/OIDC terms, HTTP methods, environment variables and configuration keys stay in English.
+-   Prefer the glossary over a literal translation. If a term is missing, add a row here in the same change that introduces it.
+-   Formal register ("usted") is not used; the UI uses the neutral second person, matching the Spanish convention for software interfaces.
+
+## 9. Translation batches and provenance
+
+A batch is **one locale × six modules**. Every locale always has three batches, in this order:
+
+| Batch | Modules | Notes |
+| :--- | :--- | :--- |
+| core | `app`, `common`, `errors`, `validation`, `auth`, `static` | Required for the first screen and auth flows |
+| business | `profile`, `security`, `oauth`, `sso`, `demo`, `email` | User-facing business areas |
+| admin | `admin`, `admin-users`, `admin-oauth`, `admin-sso`, `admin-logs`, `server-only` | Admin console and server-only messages |
+
+Each batch must match `zh-CN` on keys, placeholders and value types, and must contain no `TODO:` values before it is considered done. Progress before a locale is enabled is tracked in `docs/plan/todo.md` and the phase records; `i18n/translation-provenance.json` is written once the locale is enabled (the ledger only accepts enabled non-`seo-ready` locales).
+
+The ledger entry for a locale contains:
+
+| Field | Meaning |
+| :--- | :--- |
+| `source` | How the translation was produced (tool, glossary, manual pass) |
+| `reviewLevel` | `machine` or `machine+glossary` |
+| `nativeReview` | Whether a native speaker has reviewed the locale |
+| `readiness` | Must equal the Registry value (`draft` / `ui-ready` / `seo-ready`) |
+| `reviewedModules` | Modules with completed native review |
+| `pendingModules` | Modules translated but awaiting native review |
+| `note` | Free-form context and the phase record link |
+| `updatedAt` | Real calendar date (`YYYY-MM-DD`) |
+
+`reviewedModules ∪ pendingModules` must cover all 18 modules exactly once, and the entry set must equal the enabled non-`seo-ready` locales in the Registry. The top-level `policy` block mirrors `TRANSLATION_POLICY` in `scripts/i18n/lib/translation-provenance.mjs`: batch size 6, batch order `core → business → admin`, `uiReadyRequiresNativeReview=false`, `seoReadyRequiresNativeReview=true`, and this glossary path.
+
+Gates for a batch and for enabling a locale:
+
+```bash
+pnpm i18n:check-sync          # keys, placeholders and value types
+pnpm i18n:check-provenance    # ledger fields and policy
+pnpm i18n:check-fallback      # fallback chains and enabled locales
+pnpm i18n:check               # full i18n gate
+pnpm test:i18n                # runtime loader, catalog and provenance tests
+```
+
+`ui-ready` may be enabled with `nativeReview=false` after a `machine+glossary` pass; `seo-ready` still requires native review and a separate commit. The full policy is in [i18n §13](/docs/standards/i18n#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181).
+
+The next translation step is listed in the project plan (`docs/plan/todo.md`, phase 34).

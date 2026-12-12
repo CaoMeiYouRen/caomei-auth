@@ -1,4 +1,15 @@
 {
+    "policy": {
+        "batchSize": 6,
+        "batchOrder": [
+            "core",
+            "business",
+            "admin"
+        ],
+        "uiReadyRequiresNativeReview": false,
+        "seoReadyRequiresNativeReview": true,
+        "glossaryPath": "docs/en/translation.md#8-glossary-for-ui-messages"
+    },
     "locales": {
         "zh-TW": {
             "source": "opencc（cn→twp）简繁转换 + 台湾用语人工校订",

@@ -14,6 +14,20 @@
  */
 export const REVIEW_LEVELS = ['machine', 'machine+glossary']
 
+/**
+ * 翻译批次与启用口径（阶段 34 M4.1 / D181）。
+ *
+ * 台账与文档共用同一份策略常量：`ui-ready` 允许机翻 + 术语表、`nativeReview=false` 启用；
+ * `seo-ready` 仍要求母语审校。批次按「语言 × 6 模块」推进，顺序为 core → business → admin。
+ */
+export const TRANSLATION_POLICY = Object.freeze({
+    batchSize: 6,
+    batchOrder: Object.freeze(['core', 'business', 'admin']),
+    uiReadyRequiresNativeReview: false,
+    seoReadyRequiresNativeReview: true,
+    glossaryPath: 'docs/en/translation.md#8-glossary-for-ui-messages',
+})
+
 /** `updatedAt` 的严格日历校验：拒绝 2026-02-30 这类格式正确但不存在的日期 */
 export function isValidIsoDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
@@ -37,6 +51,23 @@ export function validateTranslationProvenance({ provenance, localeModules, local
     }
     if (Array.isArray(provenance.locales)) {
         return ['台账的 locales 必须是对象']
+    }
+    if (!provenance.policy || typeof provenance.policy !== 'object' || Array.isArray(provenance.policy)) {
+        return ['台账缺少 policy 对象（翻译批次与启用口径）']
+    }
+
+    const policyErrors = []
+    for (const [key, expected] of Object.entries(TRANSLATION_POLICY)) {
+        const actual = provenance.policy[key]
+        const same = Array.isArray(expected)
+            ? Array.isArray(actual) && actual.length === expected.length && actual.every((item, index) => item === expected[index])
+            : actual === expected
+        if (!same) {
+            policyErrors.push(`台账 policy.${key} 与策略不一致（应为 ${JSON.stringify(expected)}）`)
+        }
+    }
+    if (policyErrors.length > 0) {
+        return policyErrors
     }
 
     const moduleSet = new Set(localeModules)
