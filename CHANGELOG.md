@@ -1,5 +1,42 @@
 # caomei-auth
 
+# [1.21.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.20.0...v1.21.0) (2026-12-12)
+
+
+### ✨ 新功能
+
+* **admin:** 注册控制页新增规则改为对话框并补充列表筛选 ([1d3197a](https://github.com/CaoMeiYouRen/caomei-auth/commit/1d3197a))
+* **chart:** 注入 vue-echarts 内核并补齐 Chart 契约 ([86a4219](https://github.com/CaoMeiYouRen/caomei-auth/commit/86a4219))
+* **docs:** 文档站语言切换按页映射 ([7d3f28f](https://github.com/CaoMeiYouRen/caomei-auth/commit/7d3f28f))
+* **i18n:** 交付 es-ES business 六个模块翻译 ([cadccb0](https://github.com/CaoMeiYouRen/caomei-auth/commit/cadccb0))
+* **i18n:** 交付 es-ES core 六个模块翻译 ([3b1a3f0](https://github.com/CaoMeiYouRen/caomei-auth/commit/3b1a3f0))
+* **i18n:** 启用 es-ES 并交付 admin 六个模块翻译 ([3aadee7](https://github.com/CaoMeiYouRen/caomei-auth/commit/3aadee7))
+* **i18n:** 建立 10 语翻译批次与 ui-ready 启用口径 ([19f3c8a](https://github.com/CaoMeiYouRen/caomei-auth/commit/19f3c8a))
+* **i18n:** 补充 SSO 密钥清除与已配置提示文案 ([fd900bd](https://github.com/CaoMeiYouRen/caomei-auth/commit/fd900bd))
+* **profile:** 个人资料头部导航组与隐私开关拆分 ([059f9a8](https://github.com/CaoMeiYouRen/caomei-auth/commit/059f9a8))
+* **ui:** 升级 caomei-ui 至 1.7.0 并修复嵌套弹窗层级 ([c9aac3d](https://github.com/CaoMeiYouRen/caomei-auth/commit/c9aac3d))
+* **ui:** 回收按钮行高 workaround 并记录 1.6.0 升级验证 ([37a8a83](https://github.com/CaoMeiYouRen/caomei-auth/commit/37a8a83))
+
+
+### 🐛 Bug 修复
+
+* **admin:** SSO 编辑留空保留密钥并支持显式清除 ([455e923](https://github.com/CaoMeiYouRen/caomei-auth/commit/455e923))
+* **ci:** demo 部署改用 Docker Hub 镜像 ([06d5623](https://github.com/CaoMeiYouRen/caomei-auth/commit/06d5623))
+* **i18n:** 社交登录与绑定回调改用 localePath ([6dc27f6](https://github.com/CaoMeiYouRen/caomei-auth/commit/6dc27f6))
+* **i18n:** 补齐翻译批次覆盖与就绪度校验口径 ([108b2e5](https://github.com/CaoMeiYouRen/caomei-auth/commit/108b2e5))
+* **quality:** 文档死链门禁覆盖中文域并收紧解析口径 ([59dce6d](https://github.com/CaoMeiYouRen/caomei-auth/commit/59dce6d))
+* **quality:** 语言前缀门禁覆盖回调模板字面量 ([54b0a9e](https://github.com/CaoMeiYouRen/caomei-auth/commit/54b0a9e))
+* **security:** 修复 SSO 凭据打码值回写覆盖 ([e4be9e7](https://github.com/CaoMeiYouRen/caomei-auth/commit/e4be9e7))
+* **two-factor:** 挑战重定向保留请求语言 ([c221cf4](https://github.com/CaoMeiYouRen/caomei-auth/commit/c221cf4))
+* **ui:** 修正 S07 字体覆盖特异性并同步引号断言 ([31a081d](https://github.com/CaoMeiYouRen/caomei-auth/commit/31a081d))
+* **ui:** 页脚底部链接允许换行 ([a97f2c6](https://github.com/CaoMeiYouRen/caomei-auth/commit/a97f2c6))
+
+
+### 📦 代码重构
+
+* **i18n:** Request 级 locale 解析上移到共享工具 ([9d7693b](https://github.com/CaoMeiYouRen/caomei-auth/commit/9d7693b))
+* **quality:** 拆分文档路由与页面映射门禁 ([859645c](https://github.com/CaoMeiYouRen/caomei-auth/commit/859645c))
+
 # [1.20.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.19.0...v1.20.0) (2026-12-05)
 
 
