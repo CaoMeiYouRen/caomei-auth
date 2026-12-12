@@ -82,3 +82,4 @@ M1 → M2 → M3 → M4 → M5。M1.2 / M1.3 依赖 M1.1 完成；M2 / M3 各自
 - **M3**：de-DE 同 M2。
 - **M4**：8 语启用；切换器 8 项、运行时 loader / 邮件覆盖 8 语；仅 zh-CN / en-US 可索引；全量 i18n 与定向测试通过。
 - **M5**：全量门禁与 CI 通过；阶段归档、索引、roadmap、backlog 与 `.session` 同步；ru-RU / pt-BR 候选留在 backlog。
+    - **2026-12-12 执行记录**：M1–M5 全部交付，事实、提交 hash 与 Review Gate 见 [收口记录](./2026-12-12-phase35-closure.md) 与 [门禁证据](./2026-12-12-phase35-gate-evidence.md)；CI 未运行（未推送）。

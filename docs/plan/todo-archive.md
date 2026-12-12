@@ -1,6 +1,7 @@
 # 阶段归档索引 (Todo Archive)
 
 > 当前阶段见 [todo.md](./todo.md)；未排期候选见 [backlog.md](./backlog.md)。
+> 同日多阶段按阶段号倒序。
 > 本文件只保留阶段索引与分片规则，阶段正文按阶段存放于 `docs/plan/archive/` 的分片；命名、索引与归档块字段以 [规划规范](../standards/planning.md) §8 为唯一事实源。
 > 阶段 1–9 按「不回填历史」处理：权威记录以 [规划规范](../standards/planning.md) §4 的「前向统一」为准，摘要仍见 [已完成工作归档](../archive/completed-work.md) 与 [roadmap.md](./roadmap.md)，不登记本索引。自阶段 10 起逐阶段登记。
 
@@ -8,6 +9,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 35 | 文档站 i18n 路径统一与 fr-FR / de-DE 翻译 | [todo-archive-phases-35.md](./archive/todo-archive-phases-35.md) | 2026-12-12 |
 | 34 | 文档站质量收口与 i18n 语言面收尾 | [todo-archive-phases-34.md](./archive/todo-archive-phases-34.md) | 2026-12-12 |
 | 33 | i18n 回调修复与语言面治理 | [todo-archive-phases-33.md](./archive/todo-archive-phases-33.md) | 2026-12-09 |
 | 32 | 文档国际化首期 | [todo-archive-phases-32.md](./archive/todo-archive-phases-32.md) | 2026-12-08 |
