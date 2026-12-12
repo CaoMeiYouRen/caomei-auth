@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const PROJECT_ROOT = path.resolve(__dirname, '..', '..')
 
-export const AGENTS_PATH = 'AGENTS.md'
+export const AUDIT_STATUS_PATH = 'docs/design/governance/audit-status.md'
 export const DEFAULT_EVIDENCE_PATH = 'docs/design/governance/'
 
 export const REQUIRED_FIELDS = [
@@ -159,7 +159,7 @@ function stripCodeTicks(value) {
 }
 
 /**
- * 从 AGENTS.md 的「审计策略」标题下提取键值表。
+ * 从审计状态文档的「审计策略」标题下提取键值表。
  * 只认 Markdown 表格，避免正文里的同名文字被误判。
  */
 export function parseAuditStrategy(text) {
@@ -401,16 +401,16 @@ export function getAuditChanges(fields, { cwd = PROJECT_ROOT } = {}) {
 }
 
 export function readAuditStrategy(rootDir = PROJECT_ROOT) {
-    const agentsFile = path.resolve(rootDir, AGENTS_PATH)
+    const auditStatusFile = path.resolve(rootDir, AUDIT_STATUS_PATH)
 
-    if (!existsSync(agentsFile)) {
-        return { parsed: null, error: `未找到 ${AGENTS_PATH}` }
+    if (!existsSync(auditStatusFile)) {
+        return { parsed: null, error: `未找到 ${AUDIT_STATUS_PATH}` }
     }
 
-    const parsed = parseAuditStrategy(readFileSync(agentsFile, 'utf8'))
+    const parsed = parseAuditStrategy(readFileSync(auditStatusFile, 'utf8'))
 
     if (!parsed) {
-        return { parsed: null, error: `未在 ${AGENTS_PATH} 找到「审计策略」表` }
+        return { parsed: null, error: `未在 ${AUDIT_STATUS_PATH} 找到「审计策略」表` }
     }
 
     return { parsed, error: null }

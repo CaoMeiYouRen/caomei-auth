@@ -163,34 +163,14 @@ AI 代理在遇到以下情况时，**必须优先使用搜索工具获取一手
 
 ### 7.6 审计策略
 
-审计等级、周期、触发与发版门禁以上游 [audit-cadence](https://github.com/CaoMeiYouRen/cmyr-skills-agents/blob/master/standards/audit-cadence.md) 为政策源；项目只声明参数、证据路径与调度入口，不重抄政策正文。项目参数以下表为唯一事实源，`scripts/quality/check-audit-cadence.mjs` 机检字段、证据文件与逾期状态。
-
-| 项 | 值 |
-| :--- | :--- |
-| tier | `important` |
-| externalExposure | `public-web` |
-| securityCadence | `weekly` |
-| uiCadence | `weekly + release` |
-| lastAudit | `2026-12-07` |
-| lastSecurityAudit | `2026-12-07` |
-| lastSecurityAuditStatus | `verified` |
-| lastSecurityAuditEvidence | `docs/design/governance/2026-12-07-auth-surface-security-audit.md` |
-| lastUiAudit | `2026-12-04` |
-| lastUiAuditStatus | `verified` |
-| lastUiAuditEvidence | `docs/design/governance/2026-12-04-ui-design-audit.md` |
-| nextAudit | `2026-12-11` |
-| confirmedBy | `CaoMeiYouRen` |
-| confirmedAt | `2026-12-07` |
-| evidencePath | `docs/design/governance/` |
-
-> `lastAudit` 是 `lastSecurityAudit` / `lastUiAudit` 的派生快照（取较晚者）；机检要求两者一致。
+审计等级、周期、触发与发版门禁以上游 [audit-cadence](https://github.com/CaoMeiYouRen/cmyr-skills-agents/blob/master/standards/audit-cadence.md) 为政策源；项目只声明参数、证据路径与调度入口，不重抄政策正文。项目参数、最近审计日期、状态、证据路径与下一次审计日期见 [审计状态与证据](./docs/design/governance/audit-status.md)，本文件只保留策略；`scripts/quality/check-audit-cadence.mjs` 读取该文件并机检字段、证据文件与逾期状态。
 
 -   **安全触发**：登录 / 会话 / 权限 / 角色 / 2FA / OAuth / SSO / 输入校验 / 数据写入 / 密钥 / 日志脱敏 / 外部请求 / 安全配置改动；Dependabot、Code Scanning 或安全公告；外部访问面变化；安全修复落地。
 -   **UI 触发**：页面 / 组件 / 布局 / 表单 / 弹窗 / 表格 / 导航新建或修改；排版 / 间距 / 响应式 / 暗色 / i18n / 动效 / 组件语义变化；设计 token、组件库、主题、字体、图标体系变化；每次发版。
 -   **节奏**：每周为轻量巡检 + 本周变更定向审计；每月至少一次 `deep`；发版前按改动面至少 `standard`，涉及布局 / 排版 / i18n / 主题时 `deep`。纯视觉回归只证明“没漂移”，不算 UI 审计。
 -   **发版门禁分阶段**：当前 `release.yml` 生成审计证据报告（`pnpm audit:release`；审计缺口非阻断，但策略 / 证据结构错误或变更采集失败仍阻断）；下一阶段切换为 `--strict` 硬阻断。blocker 必须修复并 `verified`，warning 登记后可放行，blocker 不得 `deferred`。
--   **证据与闭环**：审计摘要提交到 `docs/design/governance/`，原始截图 / 大 JSON 放 gitignored `artifacts/`；findings 状态为 `open` / `fixed` / `verified` / `deferred`；审计摘要与 `todo.md` / `backlog.md` 同步，未同步视为未闭环。`lastSecurityAuditStatus` / `lastUiAuditStatus` 为 `verified` / `closed` 才视为可发布；`open` 不得按无遗留处理。2026-12-07 认证面 `deep` 审计完成，SF-01 / SF-02 已修复并通过全量门禁与 CI 复验，安全状态为 `verified`。状态是人工声明，必须与证据文档和 Review Gate 核验；`nextAudit` 应等于按各自 cadence 从 `lastSecurityAudit` / `lastUiAudit` 推算的最早日期，机检不一致时提示。
--   **补审优先**：最近一次安全审计是 2026-12-07 的认证面 `deep` 审计；下一次月度 `deep` 优先复核 SSO 凭据写回、认证面审计移交项与告警豁免。审计逾期时应尽快补审，不以“本周无变更”替代。
+-   **证据与闭环**：审计摘要提交到 `docs/design/governance/`，原始截图 / 大 JSON 放 gitignored `artifacts/`；findings 状态为 `open` / `fixed` / `verified` / `deferred`；审计摘要与 `todo.md` / `backlog.md` 同步，未同步视为未闭环。`lastSecurityAuditStatus` / `lastUiAuditStatus` 为 `verified` / `closed` 才视为可发布；`open` 不得按无遗留处理。状态是人工声明，必须与证据文档和 Review Gate 核验；`nextAudit` 应等于按各自 cadence 从 `lastSecurityAudit` / `lastUiAudit` 推算的最早日期，机检不一致时提示。
+-   **补审优先**：最近一次安全审计、下一次月度 `deep` 的优先复核项与逾期处理见审计状态文档；审计逾期时应尽快补审，不以“本周无变更”替代。
 
 ## 8. 其他要求
 

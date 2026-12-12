@@ -43,8 +43,8 @@ function createRoot() {
     return root
 }
 
-function toAgentsTable(fields: Record<string, string>) {
-    return `### 7.6 审计策略
+function toAuditStatusTable(fields: Record<string, string>) {
+    return `## 审计策略参数
 
 | 项 | 值 |
 | :--- | :--- |
@@ -53,10 +53,10 @@ ${Object.entries(fields).map(([key, value]) => `| ${key} | \`${value}\` |`).join
 }
 
 describe('scripts/quality/check-audit-cadence', () => {
-    it('parses the audit strategy table from AGENTS.md', () => {
+    it('parses the audit strategy table from audit-status.md', () => {
         const parsed = parseAuditStrategy(`# 项目
 
-### 7.6 审计策略
+## 审计策略参数
 
 | 项 | 值 |
 | :--- | :--- |
@@ -245,7 +245,7 @@ describe('scripts/quality/check-audit-cadence', () => {
 
     it('fails closed when git history cannot be read', () => {
         const root = createRoot()
-        writeFileSync(join(root, 'AGENTS.md'), toAgentsTable(VALID_FIELDS))
+        writeFileSync(join(root, 'docs/design/governance/audit-status.md'), toAuditStatusTable(VALID_FIELDS))
 
         const exitCode = run({
             argv: ['--release', '--today', '2026-12-05'],

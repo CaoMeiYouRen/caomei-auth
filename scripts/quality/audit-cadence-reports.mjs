@@ -55,7 +55,7 @@ export function buildWeeklyReport({ fields, validation, changes, today = new Dat
 
     return `# 周审计提醒（${todayText}）
 
-> 由 Weekly Regression 生成。策略事实源：\`AGENTS.md\` §7.6；执行后请把结论回复到本 Issue，并更新审计策略表与审计摘要。
+> 由 Weekly Regression 生成。策略事实源：\`docs/design/governance/audit-status.md\`；执行后请把结论回复到本 Issue，并更新审计策略表与审计摘要。
 
 ## 当前策略
 
@@ -85,7 +85,7 @@ ${formatFileList(changes.ui)}
 - [ ] UI：若本周有页面 / 组件 / 样式 / i18n 变更，按 \`ui-validator\` 做定向审计；无变更则记录“不适用”。
 - [ ] 每月首个周五：完成一次 \`deep\` 审计（安全 / UI 至少覆盖一项）。
 - [ ] 发版前：按 \`pnpm audit:release\` 生成证据；有 blocker 时先修复并 \`verified\`。
-- [ ] 更新 \`AGENTS.md\` §7.6 的 \`lastAudit\` / \`lastSecurityAudit\` / \`lastSecurityAuditStatus\` / \`lastUiAudit\` / \`lastUiAuditStatus\` / \`nextAudit\`，审计摘要提交到 \`${fields.evidencePath ?? DEFAULT_EVIDENCE_PATH}\`。
+- [ ] 更新 \`docs/design/governance/audit-status.md\` 的 \`lastAudit\` / \`lastSecurityAudit\` / \`lastSecurityAuditStatus\` / \`lastUiAudit\` / \`lastUiAuditStatus\` / \`nextAudit\`，审计摘要提交到 \`${fields.evidencePath ?? DEFAULT_EVIDENCE_PATH}\`。
 
 ## 命令
 
@@ -107,7 +107,7 @@ export function buildReleaseReport({ fields, validation, changes, today = new Da
     const actions = []
 
     if (hasStructuralErrors) {
-        actions.push('- ❌ 审计策略或证据不完整，门禁不可判定；先修复 `AGENTS.md` §7.6 或证据文件。')
+        actions.push('- ❌ 审计策略或证据不完整，门禁不可判定；先修复 `docs/design/governance/audit-status.md` 或证据文件。')
     }
 
     if (hasChangeErrors) {
@@ -133,7 +133,7 @@ export function buildReleaseReport({ fields, validation, changes, today = new Da
     return `# 发版审计证据（${todayText}）
 
 > 当前阶段为“先证据、后硬阻断”：本报告默认不阻断发布；下一阶段将使用 \`--strict\` 作为硬门禁。
-> 策略事实源：\`AGENTS.md\` §7.6。
+> 策略事实源：\`docs/design/governance/audit-status.md\`。
 
 ## 当前策略
 

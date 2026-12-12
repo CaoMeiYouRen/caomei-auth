@@ -1,7 +1,7 @@
 # ui-validator 项目覆盖
 
 > 只写与全局 `ui-validator` 默认值的差异；核心判据与工作流以全局技能为准。
-> 审计策略、周期与发版门禁见 `AGENTS.md` §7.6；发版前按 `pnpm audit:release` 生成证据（当前为非阻断阶段）。
+> 审计策略、周期与发版门禁见 `AGENTS.md` §7.6；最近 UI 审计日期、状态与证据见 `docs/design/governance/audit-status.md`；发版前按 `pnpm audit:release` 生成证据（当前为非阻断阶段）。
 
 - 事实源：`docs/design/ui-ux.md`（主题色 / 布局 / 响应式）、`docs/standards/development.md`（caomei-ui 组件约束）、`styles/_theme.scss`（token）、`i18n/config/locale-registry.ts`（语言清单）。
 - 断点：768 / 1024；视口矩阵使用 320 / 360 / 390 / 768 / 1024 / 1440 / 1920。

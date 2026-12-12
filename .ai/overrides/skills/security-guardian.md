@@ -6,7 +6,7 @@
 - **等级与暴露面**：`tier=important`，`externalExposure=public-web`。本项目是公网认证平台，涉及登录、会话、OAuth / SSO、2FA 与敏感数据，禁止按“内部系统”或“普通项目”降级。
 - **敏感面**：better-auth 登录 / 会话 / 账号恢复、2FA / 恢复码 / 可信设备、OAuth / SSO / 社交登录、管理员角色与权限、密码重置、邮箱 / 短信 / 验证码、文件上传、外部 webhook、加密与密钥、日志脱敏。
 - **审计触发**：修改上述敏感面、路径鉴权、Zod 输入校验、数据写入、密钥 / 环境变量、外部请求、安全配置；Dependabot / Code Scanning / 安全公告；外部访问面变化；安全修复落地。
-- **周期**：安全每周至少一次轻量巡检 + 本周敏感 diff 定向；每月至少一次 `deep`；发版前按 `AGENTS.md` §7.6 生成审计证据。最近一次安全记录是 2026-12-02 的整改复盘，不是全量安全审计；下一次 `deep` 优先补认证面。
+- **周期**：安全每周至少一次轻量巡检 + 本周敏感 diff 定向；每月至少一次 `deep`；发版前按 `AGENTS.md` §7.6 生成审计证据。最近审计日期、状态与证据见 [审计状态与证据](../../../docs/design/governance/audit-status.md)；下一次 `deep` 优先复核 SSO 凭据写回、认证面移交项与告警豁免。
 - **发布门禁**：`pnpm security:alerts`（`scripts/security/check-alerts.mjs`）扫描 `open` + `dismissed`；`critical` 不可豁免；`high` 仅按 `no-fix` / `hard-fix` / `false-positive` 且与告警状态匹配时登记；豁免台账 `.github/security-alert-exemptions.json`；扫描失败 fail closed。
 - **漏洞研判**：按 `docs/standards/security.md` §5.1.4，公告 / 私下报告只落本地 `.session/security-triage/<YYYY-MM-DD>.md`，不得写入 issue / PR / 评论 / 远端分支；人工批准前不修复、不发布。
 - **运行时 CVE**：以线上 / 镜像实际版本为准，不以 `package.json` / lockfile 声明代替；拿不到部署版本时写“需核对部署版本”；版本区间查不到不等于安全。

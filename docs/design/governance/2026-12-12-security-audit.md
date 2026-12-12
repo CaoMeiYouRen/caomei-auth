@@ -56,4 +56,4 @@
 
 - **Pass**：告警门禁通过、Code Scanning 0 open、敏感 diff 未引入鉴权 / 写入 / 密钥变更、定向与全量测试通过。
 - **未覆盖边界**：未做线上部署版本核对（按覆盖要求需核对实际镜像 / 运行时版本）；未重新执行 deep 认证面向量扫描（上次 2026-12-07，月度 deep 未到期）。
-- **AGENTS §7.6 回填**：`lastSecurityAudit` / `lastAudit` / `nextAudit` 属于 `AGENTS.md` 受保护内容，本轮未获单独授权，保持原值；需用户确认后再把本次审计写入 §7.6 表。
+- **审计状态回填**：`lastSecurityAudit` / `lastAudit` / `nextAudit` 已写入 [审计状态与证据](./audit-status.md)；`AGENTS.md` §7.6 只保留策略。

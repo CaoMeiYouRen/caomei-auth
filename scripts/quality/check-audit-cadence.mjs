@@ -11,7 +11,7 @@ import {
 import { buildReleaseReport, buildWeeklyReport } from './audit-cadence-reports.mjs'
 
 export {
-    AGENTS_PATH,
+    AUDIT_STATUS_PATH,
     DEFAULT_EVIDENCE_PATH,
     EXPOSURE_VALUES,
     REQUIRED_FIELDS,
