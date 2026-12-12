@@ -80,17 +80,28 @@ for (const theme of ['light', 'dark'] as const) {
     })
 }
 
-test.describe('5 语切换', () => {
-    test('切换器列出 5 个启用语言并可切到 한국어', async ({ page }) => {
+test.describe('6 语切换', () => {
+    test('切换器列出 6 个启用语言并可切到 한국어', async ({ page }) => {
         await page.goto('/login', { waitUntil: 'domcontentloaded' })
         await expect(page.locator('.auth-card')).toBeVisible()
 
         await page.locator('.language-switcher__trigger').click()
         const labels = await page.locator('.language-switcher__option-label').allTextContents()
-        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어'])
+        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어', 'Español'])
 
         await page.locator('.language-switcher__option', { hasText: '한국어' }).click()
         await page.waitForURL(/\/ko-KR\/login$/u)
         await expect(page.locator('html')).toHaveAttribute('lang', 'ko-KR')
+    })
+
+    test('可切到 es-ES 且保持 noindex', async ({ page }) => {
+        await page.goto('/login', { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('.auth-card')).toBeVisible()
+
+        await page.locator('.language-switcher__trigger').click()
+        await page.locator('.language-switcher__option', { hasText: 'Español' }).click()
+        await page.waitForURL(/\/es-ES\/login$/u)
+        await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES')
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/u)
     })
 })

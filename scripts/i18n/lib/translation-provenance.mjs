@@ -20,6 +20,16 @@ export const REVIEW_LEVELS = ['machine', 'machine+glossary']
  * 台账与文档共用同一份策略常量：`ui-ready` 允许机翻 + 术语表、`nativeReview=false` 启用；
  * `seo-ready` 仍要求母语审校。批次按「语言 × 6 模块」推进，顺序为 core → business → admin。
  */
+/**
+ * @typedef {object} TranslationPolicy
+ * @property {number} batchSize
+ * @property {readonly string[]} batchOrder
+ * @property {boolean} uiReadyRequiresNativeReview
+ * @property {boolean} seoReadyRequiresNativeReview
+ * @property {string} glossaryPath
+ */
+
+/** @type {TranslationPolicy} */
 export const TRANSLATION_POLICY = Object.freeze({
     batchSize: 6,
     batchOrder: Object.freeze(['core', 'business', 'admin']),
@@ -55,7 +65,7 @@ export function isValidIsoDate(value) {
  * @param {unknown} options.provenance 解析后的台账对象
  * @param {readonly string[]} options.localeModules `LOCALE_MESSAGE_MODULES`
  * @param {readonly { code: string, readiness: string, enabled: boolean }[]} options.localeDefinitions Registry 语言定义
- * @param {typeof TRANSLATION_POLICY} [options.policy] 覆盖策略（单测用；默认脚本权威常量）
+ * @param {TranslationPolicy} [options.policy] 覆盖策略（单测用；默认脚本权威常量）
  * @returns {string[]} 错误清单（空表示通过）
  */
 export function validateTranslationProvenance({ provenance, localeModules, localeDefinitions, policy = TRANSLATION_POLICY }) {

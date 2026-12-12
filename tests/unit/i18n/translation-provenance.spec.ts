@@ -12,6 +12,13 @@ import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 
 const localeModules = ['app', 'common']
 type LocaleDefinition = { code: string, readiness: string, enabled: boolean }
+type TranslationPolicyFixture = {
+    batchSize: number
+    batchOrder: readonly string[]
+    uiReadyRequiresNativeReview: boolean
+    seoReadyRequiresNativeReview: boolean
+    glossaryPath: string
+}
 
 const jaDefinition: LocaleDefinition[] = [{ code: 'ja-JP', readiness: 'ui-ready', enabled: true }]
 
@@ -28,14 +35,14 @@ function entry(overrides: Record<string, unknown> = {}) {
     }
 }
 
-function policyFixture() {
+function policyFixture(): TranslationPolicyFixture {
     return {
         ...TRANSLATION_POLICY,
         batchOrder: [...TRANSLATION_POLICY.batchOrder],
     }
 }
 
-function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy = policyFixture()) {
+function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy: TranslationPolicyFixture = policyFixture()) {
     /* 每条用例默认带合法 policy，单独用 rawValidate 覆盖 policy 分支 */
     const withPolicy = provenance && typeof provenance === 'object' && !Array.isArray(provenance) && !('policy' in provenance)
         ? { policy: policyFixture(), ...provenance }
@@ -43,7 +50,7 @@ function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefin
     return validateTranslationProvenance({ provenance: withPolicy, localeModules, localeDefinitions: definitions, policy })
 }
 
-function rawValidate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy = policyFixture()) {
+function rawValidate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy: TranslationPolicyFixture = policyFixture()) {
     return validateTranslationProvenance({ provenance, localeModules, localeDefinitions: definitions, policy })
 }
 

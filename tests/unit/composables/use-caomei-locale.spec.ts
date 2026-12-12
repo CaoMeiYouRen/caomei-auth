@@ -16,6 +16,7 @@ describe('use-caomei-locale', () => {
         expect(toCaomeiLocale('zh-TW')).toBe('zh-TW')
         expect(toCaomeiLocale('ja-JP')).toBe('ja-JP')
         expect(toCaomeiLocale('ko-KR')).toBe('ko-KR')
+        expect(toCaomeiLocale('es-ES')).toBe('es-ES')
     })
 
     it('accepts better-auth boundary aliases', () => {
@@ -26,8 +27,9 @@ describe('use-caomei-locale', () => {
     })
 
     it('falls back to the default locale for unknown or empty input', () => {
-        /* es-ES 已登记但未启用，按未识别处理 */
-        expect(toCaomeiLocale('es-ES')).toBe(DEFAULT_LOCALE)
+        expect(toCaomeiLocale('es-ES')).toBe('es-ES')
+        /* fr-FR 已登记但未启用，按未识别处理 */
+        expect(toCaomeiLocale('fr-FR')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale('')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(null)).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(undefined)).toBe(DEFAULT_LOCALE)

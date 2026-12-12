@@ -30,6 +30,12 @@ describe('server/utils/email/i18n', () => {
         const ko = getEmailTranslator('ko-KR')
         expect(ko('email.chrome.greeting')).toBe('안녕하세요!')
         expect(ko('email.verification.buttonText')).toBe('이메일 주소 확인')
+
+        /* es-ES 已启用：邮件必须命中西班牙语，而不是静默回退 zh-CN */
+        const es = getEmailTranslator('es-ES')
+        expect(es('email.chrome.greeting')).toBe('¡Hola!')
+        expect(es('email.verification.buttonText')).toBe('Verificar dirección de correo')
+        expect(es('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {

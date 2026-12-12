@@ -51,6 +51,12 @@ describe('utils/shared/seo', () => {
         expect(xml).not.toContain('hreflang="ko-KR"')
         expect(isIndexableHreflang('ko-KR')).toBe(false)
         expect(isIndexableOgLocale('ko_KR')).toBe(false)
+
+        /* es-ES 机翻 + 术语表 ui-ready：同样可访问但不入索引 */
+        expect(xml).not.toContain('/es-ES')
+        expect(xml).not.toContain('hreflang="es-ES"')
+        expect(isIndexableHreflang('es-ES')).toBe(false)
+        expect(isIndexableOgLocale('es_ES')).toBe(false)
     })
 
     it('marks only seo-ready locales as indexable', () => {
