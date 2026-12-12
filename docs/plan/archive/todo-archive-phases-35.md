@@ -6,9 +6,9 @@
 - **大条目**：M1 文档站 i18n 路径统一（已闭环）/ M2 fr-FR（已闭环）/ M3 de-DE（已闭环）/ M4 8 语就绪度（已闭环）/ M5 收口（已闭环）
 - **提交清单**：M1 `1351a674`、`96ce1c96`、`2fe36ac8`；M2 `d5c43dcf`、`1b07d159`、`b48143e7`（fr-FR static 随 `e25ee490` 交错提交）；M3 `e25ee490`、`9257a7f7`、`1db0192f`；M4 `e380fd33`、`92b46ffe`；M5.1 `9b0e8967`；M5.2 `ef4300d1`
 - **容量**：`git diff --shortstat 34680818..ef4300d1` = 92 files / +4394 / −3864（含两语 3620 行译文、文档迁移与归档提交）
-- **质量门**：`lint`（0 error / 23 既有 warning）、`lint:css`、`typecheck`、`test`（277 文件 / 2071 用例）、`test:coverage`（79.94% / 68.65% / 73.47% / 80.08%）、`build`、`i18n:check`（8 语 / 10 目录 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.12%）、`docs:build`、`docs:anchors`（286 文件）、`planning:check`、`quality:file-size`、`migration:check-budget` 全部通过；CI 待推送后回填
+- **质量门**：`lint`（0 error / 23 既有 warning）、`lint:css`、`typecheck`、`test`（277 文件 / 2071 用例）、`test:coverage`（79.94% / 68.65% / 73.47% / 80.08%）、`build`、`i18n:check`（8 语 / 10 目录 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.12%）、`docs:build`、`docs:anchors`（289 文件）、`planning:check`、`quality:file-size`、`migration:check-budget` 全部通过；CI 在 `f9b6beeb` 全绿
 - **Review Gate**：M1 R1 Pass；M2 R1 Reject → R2 Pass；M3 R1 Reject → R2 Pass；M4 R1 Pass；M5.1 R1 Pass（本地门禁证据）；M5.2 R1 Reject → R2 Pass
-- **未覆盖边界**：CI 未运行；fr-FR / de-DE 视觉长度未新增截图基线（`--list` 14 用例可解析）；两语保持 `machine+glossary` / `nativeReview=false`；M2/M3 因并行翻译交错提交，提交 SHA 顺序与条目编号不严格一致
+- **未覆盖边界**：CI 已在 `f9b6beeb` 全绿；fr-FR / de-DE 视觉长度未新增截图基线（`--list` 14 用例可解析）；两语保持 `machine+glossary` / `nativeReview=false`；M2/M3 因并行翻译交错提交，提交 SHA 顺序与条目编号不严格一致
 
 ---
 

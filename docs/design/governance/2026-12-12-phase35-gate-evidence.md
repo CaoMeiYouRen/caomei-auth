@@ -1,6 +1,6 @@
 # 2026-12-12 阶段 35 M5.1 门禁证据
 
-> **状态**：本地全量门禁通过；CI 未运行（本地提交未推送，推送后回填）。
+> **状态**：本地全量门禁通过；CI 已在 `f9b6beeb` 全绿（Test 含 Visual Regression / Deploy VitePress / Publish Docker Image / Run TODO to Issue / CodeQL）。
 > **范围**：阶段 35 M1–M4 的文档路径迁移、fr-FR / de-DE 翻译与 8 语就绪度。
 > **命令时间**：2026-12-12 21:30–21:55（CST）。
 
@@ -35,7 +35,7 @@
 
 ## 3. 未覆盖边界
 
-- **CI 未运行**：本地提交未推送；推送后需回填 `Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue`。
+- **CI**：`be680e4b` 首轮 Test 因 8 语切换器标签顺序失败；`f9b6beeb` 修正顺序后 Test / Deploy VitePress / Publish Docker Image / Run TODO to Issue / CodeQL 全绿。
 - **视觉长度**：fr-FR / de-DE 未新增专属截图基线；`playwright test --list` 已确认 14 用例可解析，fr/de 长度需发版前人工核对 375 / 1440。
 - **母语审校**：fr-FR / de-DE 仍 `machine+glossary` / `nativeReview=false`，不得升级 `seo-ready`。
 - **M2/M3 交错**：de-DE core 因并行翻译先于 fr-FR core 提交；归档「提交」列按时间排序，条目编号与提交顺序会错位，属预期。

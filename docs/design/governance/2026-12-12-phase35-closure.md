@@ -1,6 +1,6 @@
 # 2026-12-12 阶段 35 收口记录：文档站 i18n 路径统一与 fr-FR / de-DE 翻译
 
-> **状态**：已收口。阶段 35 于 2026-12-12 立项，2026-12-12 完成 M1–M5 与本地全量门禁；CI 待推送后回填。
+> **状态**：已收口。阶段 35 于 2026-12-12 立项，2026-12-12 完成 M1–M5 与本地全量门禁；CI 已在 `f9b6beeb` 全绿。
 > **范围登记**：[2026-12-12-phase35-registration](./2026-12-12-phase35-registration.md)（D183–D190）。
 > **归档**：[阶段正文](../../plan/archive/todo-archive-phases-35.md)、[里程碑](../../plan/archive/roadmap-phases-35.md)、[索引](../../plan/todo-archive.md)。
 > **门禁证据**：[本地质量门与实测](./2026-12-12-phase35-gate-evidence.md)。
@@ -29,7 +29,7 @@
 - `test:coverage`（Statements 79.94% / Branches 68.65% / Functions 73.47% / Lines 80.08%）。
 - `build`、`i18n:check`（8 语 / 10 目录 / 1810 键）、`locale-paths:check`（0 处）、`lint:duplicate`（4.12%）。
 - `docs:build`、`docs:anchors`（286 文件）、`planning:check`、`quality:file-size`、`migration:check-budget`。
-- **CI 未运行**：本地提交未推送，`Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 待回填。
+- **CI**：`be680e4b` 首轮 Test 因 8 语切换器标签顺序失败；`f9b6beeb` 修正后 `Test`（含 Visual Regression）/ `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` / `CodeQL` 全绿。
 
 ## 4. Review Gate 轮次
 
@@ -53,7 +53,7 @@
 
 ## 6. 未覆盖边界与后续
 
-- **CI 未运行**：推送后回填四个 workflow 结论；**首次 CI 全绿前不得触发发布**。
+- **CI**：已在 `f9b6beeb` 全绿；首次绿前不触发发布，当前条件已满足。
 - **视觉长度**：fr-FR / de-DE 未新增专属截图基线；`playwright test --list` 14 用例可解析，发版前人工核对 375 / 1440 的登录、注册、2FA、Admin 表格与切换器。
 - **母语审校**：fr-FR / de-DE 仍 `machine+glossary` / `nativeReview=false`，不得升级 `seo-ready`。
 - **交错提交**：M2/M3 并行翻译，de-DE core 先于 fr-FR core 提交，归档 SHA 顺序与条目编号不严格一致，属预期；M2.1 的 `static.json` 因并行写入被并入 `e25ee490`。
