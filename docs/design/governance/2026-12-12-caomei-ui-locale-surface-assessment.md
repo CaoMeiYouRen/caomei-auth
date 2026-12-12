@@ -22,7 +22,7 @@ pnpm i18n:check-fallback   # 输出「10 个语言 / 6 个启用」
 | :--- | :-: | :-: | :--- | :--- |
 | `zh-CN` | ✅ 预注册 | ✅ | 默认语言，`enabled` / `seo-ready` | 对齐 |
 | `en-US` | ✅ 预注册 | ✅ | `enabled` / `seo-ready` | 对齐 |
-| `zh-TW` | ✅ | ✅ | `enabled` / `ui-ready` | 对齐（项目文案为自有译文） |
+| `zh-TW` | ✅ | ✅ | `enabled` / `ui-ready` | 对齐（项目自有译文，台账 `machine+glossary`） |
 | `ja-JP` | ✅ | ✅ | `enabled` / `ui-ready` | 对齐 |
 | `ko-KR` | ✅ | ✅ | `enabled` / `ui-ready` | 对齐 |
 | `es-ES` | ✅ | ✅ | 阶段 34 M5 已按 `ui-ready` 启用 | 对齐 |
