@@ -5,6 +5,7 @@ This page defines how the English documentation under `docs/i18n/en-US/` is writ
 ## 1. Scope
 
 -   Translated: `README.en-US.md`, the core guides under `docs/i18n/en-US/deployment/**` and `docs/i18n/en-US/usage/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
+-   Served under `/en-US/**`; the legacy `/en/**` routes are not served after phase 35 (D185). External links to the old prefix should be updated.
 -   Not translated in the first installment: `docs/design/**`, `docs/plan/**`, `docs/standards/**`, `docs/archive/**`, `docs/development/**`, `docs/api/**`, `docs/deployment/integrations/**` and `docs/login-config/**`. Those pages stay Chinese-only and are linked from English pages with a `(Chinese)` marker.
 -   Never translated: commands, code blocks, environment variables, configuration keys, identifiers, file paths, API paths and URLs.
 
@@ -130,58 +131,58 @@ Add a row only when the English page exists; remove it when the English page is 
 
 ## 8. Glossary for UI messages
 
-The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish is the first machine-translated locale; the `fr-FR` / `de-DE` / `ru-RU` / `pt-BR` columns are added in phase 35 when those locales are translated.
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns are added in phase 35, and `ru-RU` / `pt-BR` remain for phase 36.
 
-| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Notes |
-| :--- | :--- | :--- | :--- |
-| 登录 | login | inicio de sesión | Noun and page title; "sign in" as a verb |
-| 注册 | sign-up | registro | Registration flow |
-| 账号 | account | cuenta | |
-| 用户 | user | usuario | |
-| 密码 | password | contraseña | |
-| 邮箱 | email | correo electrónico | |
-| 手机号 | phone number | número de teléfono | |
-| 验证码 | verification code | código de verificación | Not "captcha" |
-| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | |
-| 备份码 | backup codes | códigos de respaldo | |
-| 会话 | session | sesión | |
-| 权限 | permission | permiso | |
-| 角色 | role | rol | |
-| 管理员 | administrator | administrador | "admin" only in code or UI labels |
-| 令牌 | token | token | |
-| 客户端 | client | cliente | OAuth client |
-| 应用 | application | aplicación | OAuth client application |
-| 回调地址 | redirect URI | URI de redirección | `callback URL` for provider consoles |
-| 授权码 | authorization code | código de autorización | |
-| 密钥 | secret / key | secreto / clave | `client secret`, `signing key` by context |
-| 限流 | rate limiting | limitación de frecuencia | |
-| 审计日志 | audit log | registro de auditoría | |
-| 演示模式 | demo mode | modo de demostración | |
-| 个人资料 | profile | perfil | |
-| 安全设置 | security settings | configuración de seguridad | |
-| 空状态 | empty state | estado vacío | |
-| 分页 | pagination | paginación | |
-| 排序 | sorting | ordenación | |
-| 启用 | enabled | habilitado | Status label |
-| 禁用 | disabled | deshabilitado | Status label |
-| 已过期 | expired | caducado | Status label |
-| 未知 | unknown | desconocido | |
-| 加载中 | loading | cargando | |
-| 保存 | save | guardar | |
-| 取消 | cancel | cancelar | |
-| 确认 | confirm | confirmar | |
-| 删除 | delete | eliminar | |
-| 编辑 | edit | editar | |
-| 搜索 | search | buscar | |
-| 复制 | copy | copiar | |
-| 重试 | retry | reintentar | |
+| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 登录 | login | inicio de sesión | connexion | Anmeldung | Noun and page title; "sign in" as a verb |
+| 注册 | sign-up | registro | inscription | Registrierung | Registration flow |
+| 账号 | account | cuenta | compte | Konto |  |
+| 用户 | user | usuario | utilisateur | Benutzer |  |
+| 密码 | password | contraseña | mot de passe | Passwort |  |
+| 邮箱 | email | correo electrónico | adresse e-mail | E-Mail-Adresse |  |
+| 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer |  |
+| 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Not "captcha" |
+| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) |  |
+| 备份码 | backup codes | códigos de respaldo | codes de secours | Backup-Codes |  |
+| 会话 | session | sesión | session | Sitzung |  |
+| 权限 | permission | permiso | autorisation | Berechtigung |  |
+| 角色 | role | rol | rôle | Rolle |  |
+| 管理员 | administrator | administrador | administrateur | Administrator | "admin" only in code or UI labels |
+| 令牌 | token | token | jeton | Token |  |
+| 客户端 | client | cliente | client | Client | OAuth client |
+| 应用 | application | aplicación | application | Anwendung | OAuth client application |
+| 回调地址 | redirect URI | URI de redirección | URI de redirection | Redirect-URI | `callback URL` for provider consoles |
+| 授权码 | authorization code | código de autorización | code d'autorisation | Autorisierungscode |  |
+| 密钥 | secret / key | secreto / clave | secret / clé | Secret / Schlüssel | `client secret`, `signing key` by context |
+| 限流 | rate limiting | limitación de frecuencia | limitation de débit | Ratenbegrenzung |  |
+| 审计日志 | audit log | registro de auditoría | journal d'audit | Audit-Protokoll |  |
+| 演示模式 | demo mode | modo de demostración | mode démo | Demo-Modus |  |
+| 个人资料 | profile | perfil | profil | Profil |  |
+| 安全设置 | security settings | configuración de seguridad | paramètres de sécurité | Sicherheitseinstellungen |  |
+| 空状态 | empty state | estado vacío | état vide | Leerer Zustand |  |
+| 分页 | pagination | paginación | pagination | Paginierung |  |
+| 排序 | sorting | ordenación | tri | Sortierung |  |
+| 启用 | enabled | habilitado | activé | aktiviert | Status label |
+| 禁用 | disabled | deshabilitado | désactivé | deaktiviert | Status label |
+| 已过期 | expired | caducado | expiré | abgelaufen | Status label |
+| 未知 | unknown | desconocido | inconnu | unbekannt |  |
+| 加载中 | loading | cargando | chargement en cours | Wird geladen |  |
+| 保存 | save | guardar | enregistrer | Speichern |  |
+| 取消 | cancel | cancelar | annuler | Abbrechen |  |
+| 确认 | confirm | confirmar | confirmer | Bestätigen |  |
+| 删除 | delete | eliminar | supprimer | Löschen |  |
+| 编辑 | edit | editar | modifier | Bearbeiten |  |
+| 搜索 | search | buscar | rechercher | Suchen |  |
+| 复制 | copy | copiar | copier | Kopieren |  |
+| 重试 | retry | reintentar | réessayer | Erneut versuchen |  |
 
 Rules:
 
 -   Placeholders (`{name}`, `{count, number}`) are copied verbatim; they are never translated.
 -   Product names, OAuth/OIDC terms, HTTP methods, environment variables and configuration keys stay in English.
 -   Prefer the glossary over a literal translation. If a term is missing, add a row here in the same change that introduces it.
--   The Spanish UI uses the informal second person **tú** (`Inténtalo`, `Revisa tu correo`), not `usted` or `vosotros`; this applies to transactional emails and security prompts as well, and matches the convention for consumer software interfaces.
+-   French uses **vous**, German uses **du**, and Spanish uses **tú**. The Spanish UI uses the informal second person **tú** (`Inténtalo`, `Revisa tu correo`), not `usted` or `vosotros`; this applies to transactional emails and security prompts as well, and matches the convention for consumer software interfaces.
 
 ## 9. Translation batches and provenance
 
