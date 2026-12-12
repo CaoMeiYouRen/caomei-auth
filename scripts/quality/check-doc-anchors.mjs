@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, extname, relative, resolve } from 'node:path'
 import process from 'node:process'
-import { normalizePageMapPath, parsePageMap } from '../../.vitepress/i18n-page-map.mjs'
+import { checkPageMapLinks } from './check-page-map.mjs'
+import { isFile, readRouteRewrites, resolveRouteSources } from './doc-routes.mjs'
+
+/* 保持既有导入方（测试 / 其他脚本）可用 */
+export { readRouteRewrites, resolveRouteSources } from './doc-routes.mjs'
 import { extractHeadingSlugs, githubSlugify } from './doc-slug.mjs'
 
 /**
@@ -234,79 +238,6 @@ export function checkAnchors(rootDir, entries = SCAN_ROOTS) {
  *
  * @returns {{ source: string, route: string }[]}
  */
-export function readRouteRewrites(rootDir, configPath = '.vitepress/config.ts') {
-    const configFile = resolve(rootDir, configPath)
-    if (!existsSync(configFile)) {
-        return []
-    }
-    const content = readFileSync(configFile, 'utf8')
-    if (!content.includes('rewrites')) {
-        return []
-    }
-    const block = /rewrites:\s*\{([\s\S]*?)\n\s*\}/u.exec(content)?.[1]
-    if (block === undefined) {
-        /* 解析失败必须拦截：静默返回空映射会把 `/security`、`/en/**` 全判成死链（或漏检） */
-        throw new Error('[docs:anchors] 无法解析 .vitepress/config.ts 的 rewrites 块，请检查配置写法')
-    }
-    /* 注释里可能出现带引号的示例，先剥离再解析 */
-    const withoutComments = block
-        .replace(/\/\*[\s\S]*?\*\//gu, '')
-        .replace(/^\s*\/\/.*$/gmu, '')
-    const entries = []
-    const pairPattern = /['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/gu
-    for (const match of withoutComments.matchAll(pairPattern)) {
-        entries.push({ source: match[1], route: match[2] })
-    }
-    if (entries.length === 0) {
-        throw new Error('[docs:anchors] rewrites 块中没有解析到任何映射，请检查配置写法')
-    }
-    return entries
-}
-
-/** 把 `:name` / `:name*` 形式的 rewrite 模式套到具体路由上，返回参数表或 `null` */
-function matchRoutePattern(route, pattern) {
-    const names = []
-    const regexSource = pattern.split(/(:[a-zA-Z]+\*?)/u).map((part) => {
-        if (part.startsWith(':')) {
-            names.push(part.slice(1).replace(/\*$/u, ''))
-            return part.endsWith('*') ? '(.*)' : '([^/]+)'
-        }
-        return part.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
-    }).join('')
-    const match = new RegExp(`^${regexSource}$`, 'u').exec(route)
-    if (!match) {
-        return null
-    }
-    return names.map((name, index) => [name, match[index + 1] ?? ''])
-}
-
-/**
- * 站点绝对链接是否落到真实源文件：考虑 cleanUrls、目录取 `index.md` 与 `rewrites`。
- *
- * @param {string} pathPart 去掉锚点 / 查询串后的站点绝对路径（如 `/en/deployment/`）
- * @returns {string[]} 源文件相对路径候选
- */
-export function resolveRouteSources(rootDir, pathPart, rewrites = readRouteRewrites(rootDir)) {
-    const cleaned = safeDecode(pathPart.split('#')[0]?.split('?')[0] ?? '')
-    let route = cleaned.replace(/^\//u, '')
-    if (route === '' || route.endsWith('/')) {
-        route += 'index.md'
-    } else if (extname(route) === '') {
-        route += '.md'
-    }
-    const sources = new Set([route])
-    /* 目录页必须写成 `/dir/`：站点不会把 `/dir` 当成 `/dir/`（阶段 34 R1 复审 W3） */
-    for (const entry of rewrites) {
-        const params = matchRoutePattern(route, entry.route)
-        if (!params) {
-            continue
-        }
-        const valueOf = (token) => params.find(([name]) => token === `:${name}` || token === `:${name}*`)?.[1]
-        sources.add(entry.source.replace(/(:[a-zA-Z]+\*?)/gu, (token) => valueOf(token) ?? token))
-    }
-    return [...sources]
-}
-
 /** 锚点所在目标文件候选：相对路径按文件目录、站点绝对路径按 rewrites 解析 */
 function resolveAnchorTargets(rootDir, file, pathPart) {
     if (!pathPart) {
@@ -315,15 +246,6 @@ function resolveAnchorTargets(rootDir, file, pathPart) {
     return pathPart.startsWith('/')
         ? resolveRouteSources(rootDir, pathPart).map((source) => resolve(rootDir, source))
         : resolveLinkCandidates(dirname(file), pathPart)
-}
-
-/** 候选路径必须是真实文件：目录（如 `./dir#x`）不能当成命中 */
-function isFile(candidate) {
-    try {
-        return statSync(candidate).isFile()
-    } catch {
-        return false
-    }
 }
 
 /** 畸形百分号转义不应让门禁抛堆栈 */
@@ -463,124 +385,6 @@ export function checkEnglishNavLinks(rootDir, configPath = '.vitepress/config.ts
             reason: '英文导航 / 侧栏条目没有对应的英文页面',
         })
     })
-    return problems
-}
-
-/**
- * 文档站中英按页映射门禁（阶段 34 M3.1 / D179）。
- *
- * `docs/en/translation.md` 的页面映射表是语言切换器的唯一事实源；映射目标
- * 若指向不存在的页面，切换器会在线上生成 404，而 `docs:build` 不会校验运行期 href。
- *
- * @param {string} rootDir
- * @param {string} translationPath
- * @returns {{ file: string, line: number, target: string, reason: string }[]}
- */
-export function checkPageMapLinks(rootDir, translationPath = 'docs/en/translation.md') {
-    const file = resolve(rootDir, translationPath)
-    if (!existsSync(file)) {
-        return [{ file: translationPath, line: 1, target: translationPath, reason: '页面映射源文件不存在' }]
-    }
-    const problems = []
-    let entries
-    try {
-        entries = parsePageMap(readFileSync(file, 'utf8'))
-    } catch (error) {
-        return [{
-            file: translationPath,
-            line: 1,
-            target: translationPath,
-            reason: error instanceof Error ? error.message : String(error),
-        }]
-    }
-    const sourceLines = readFileSync(file, 'utf8').split(/\r?\n/u)
-    const lineOf = (target) => {
-        const index = sourceLines.findIndex((line) => line.includes(`\`${target}\``))
-        return index === -1 ? 1 : index + 1
-    }
-    const mappedEnglish = new Set()
-    for (const entry of entries) {
-        if (entry.zh !== '/' && !entry.zh.startsWith('/docs/')) {
-            problems.push({
-                file: translationPath,
-                line: lineOf(entry.zh),
-                target: entry.zh,
-                reason: '中文源必须位于 `/` 或 `/docs/**`',
-            })
-        }
-        if (!entry.en.startsWith('/en/')) {
-            problems.push({
-                file: translationPath,
-                line: lineOf(entry.en),
-                target: entry.en,
-                reason: '英文页必须位于 `/en/**`',
-            })
-        }
-        if (normalizePageMapPath(entry.zh) === normalizePageMapPath(entry.en)) {
-            problems.push({
-                file: translationPath,
-                line: lineOf(entry.en),
-                target: entry.en,
-                reason: '中英文页面不能是同一条路径',
-            })
-        }
-        for (const target of [entry.zh, entry.en]) {
-            if (/\/index$/u.test(target)) {
-                problems.push({
-                    file: translationPath,
-                    line: lineOf(target),
-                    target,
-                    reason: '目录页必须写成带尾斜杠的路径',
-                })
-            }
-            const candidates = resolveRouteSources(rootDir, target).map((source) => resolve(rootDir, source))
-            if (candidates.some((candidate) => isFile(candidate))) {
-                continue
-            }
-            problems.push({
-                file: translationPath,
-                line: lineOf(target),
-                target,
-                reason: '页面映射目标没有对应文档',
-            })
-        }
-        mappedEnglish.add(normalizePageMapPath(entry.en))
-    }
-
-    /* 英文页集合必须全部有映射：新增英文页却忘了登记时，切换器会静默回退语言首页 */
-    const englishRoot = resolve(rootDir, 'docs/en')
-    const englishRoutes = []
-    const walk = (directory, prefix) => {
-        for (const entry of readdirSync(directory)) {
-            const absolute = resolve(directory, entry)
-            if (statSync(absolute).isDirectory()) {
-                walk(absolute, `${prefix}/${entry}`)
-                continue
-            }
-            if (!entry.endsWith('.md') || entry === 'translation.md') {
-                continue
-            }
-            if (entry === 'index.md') {
-                englishRoutes.push(prefix === '/en' ? '/en/' : `${prefix}/`)
-                continue
-            }
-            englishRoutes.push(`${prefix}/${entry.replace(/\.md$/u, '')}`)
-        }
-    }
-    if (existsSync(englishRoot)) {
-        walk(englishRoot, '/en')
-    }
-    for (const route of englishRoutes) {
-        if (!mappedEnglish.has(normalizePageMapPath(route))) {
-            problems.push({
-                file: translationPath,
-                line: 1,
-                target: route,
-                reason: '英文页缺少页面映射',
-            })
-        }
-    }
-
     return problems
 }
 
