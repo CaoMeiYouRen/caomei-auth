@@ -87,7 +87,7 @@ test.describe('8 语切换', () => {
 
         await page.locator('.language-switcher__trigger').click()
         const labels = await page.locator('.language-switcher__option-label').allTextContents()
-        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어', 'Español', 'Deutsch', 'Français'])
+        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어', 'Español', 'Français', 'Deutsch'])
 
         await page.locator('.language-switcher__option', { hasText: '한국어' }).click()
         await page.waitForURL(/\/ko-KR\/login$/u)
