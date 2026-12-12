@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）；当前无进行中阶段。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 登记（[范围登记](../design/governance/2026-12-12-phase35-registration.md)）；当前阶段进行中。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -13,9 +13,8 @@
 | :--- | :-: | :-: | :--- | :--- |
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 6 major（Node 版本与 `pnpm commit` 适配需重验） |
-| [i18n 10 语内容扩展](#32-质量与测试) | 3 | 3 | 阶段 34 已交付 es-ES；其余 4 语为阶段 35 候选 | 6 语已启用，其余 4 语各 18 模块 / 1810 个键；需翻译产能与 provenance 登记 |
+| [i18n 10 语内容扩展](#32-质量与测试) | 3 | 3 | 阶段 35 已上收 fr-FR / de-DE；ru-RU / pt-BR 为阶段 36 候选 | 6 语已启用；fr-FR / de-DE 已进入阶段 35，ru-RU / pt-BR 仍为 TODO 占位 |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
-| [文档站语言目录与前缀统一](#27-开发者生态长期方向) | 2 | 2 | 延后 | 当前 `/en/` 与 `en-US` 不一致；迁移 `docs/i18n/en-US/` 需同步 VitePress、映射、门禁与链接，宜在文档翻译扩容前完成 |
 | [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
 
@@ -57,7 +56,6 @@
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
 - **文档国际化第 2 期（2026-12-08，未评估）**：首期已交付英文 README 与 `deployment/` 核心 7 篇 + `usage/` 8 篇（阶段 32）。剩余候选：`deployment/integrations/`（5 篇）与 `login-config/`（15 篇）的英文翻译、API / 设计 / 规范类文档的英文摘要、hreflang 与 sitemap；需先确认英文内容的人工校对产能与维护成本，再决定是否立项。
-- **文档站语言目录与前缀统一（重要 2 / 紧急 2 · 延后）**：当前文档站英文路由前缀为 `/en/`、源目录为 `docs/en/**`，与应用 i18n 的 `en-US` 不一致。计划参考 momei / caomei-ui 的 `docs/i18n/<locale>/` 布局，迁移为 `docs/i18n/en-US/`，VitePress `locales` key 与 `rewrites` 同步改为 `en-US`，并更新页面映射、`check-doc-anchors` 的英文前缀、英文导航 / 侧栏、站内链接与相关测试。需与「文档国际化第 2 期」的翻译扩容一起评估，避免迁移与新增内容叠加；迁移前先确认 VitePress `srcDir` / `rewrites` 对 `docs/i18n/` 的解析口径。
 
 ### 2.8 安全增强（长期方向）
 
@@ -129,7 +127,7 @@
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
 - **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 上游已在 1.7.0 提供）：消费方已用 `controlledSortAccessor` 消除当前页二次排序。**阶段 28 M3.2 裁定（2026-12-04）**：维持现状——不 fork caomei-ui、不做页面内客户端绕过，排序结果以服务端为准，展示由 `cell` / `#cell-*` 承担；`sortable` 列必须有 `cell` 或同名插槽（守卫见 `tests/unit/pages/admin/admin-sort-contract.spec.ts`）。**2026-12-12 更新**：caomei-ui 1.7.0 已新增 `manualSorting`；后续评估服务端排序页显式传 `manual-sorting`、移除中性 accessor，并处理受控排序第三次点击的空排序（当前 handler 忽略空值，表头回到未排序而数据仍按旧排序）。
-- **国际化 10 语内容扩展**（重要 3 / 紧急 3 · es-ES 已于阶段 34 交付，阶段 35 其余 4 语）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 最初仅登记在 Registry 且 `enabled=false`；阶段 20 ② 补齐 5 语的占位骨架，**阶段 34 M5（2026-12-12）完成 es-ES 全量翻译并按 `ui-ready` 启用**，剩余 fr-FR / de-DE / ru-RU / pt-BR 仍为占位。**2026-12-12 流程口径（阶段 34 M4.1）**：批次固定为「语言 × 6 模块」，顺序 core → business → admin；`ui-ready` 允许 `machine+glossary` + `nativeReview=false` 启用，`seo-ready` 仍要求母语终审。术语表、批次与 provenance 字段见 [translation.md §8–§9](../en/translation.md#8-glossary-for-ui-messages)，门禁清单与台账策略见 [i18n 规范 §13](../standards/i18n.md#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181)。
+- **国际化 10 语内容扩展**（重要 3 / 紧急 3 · es-ES 已于阶段 34 交付；fr-FR / de-DE 已上收阶段 35，ru-RU / pt-BR 留阶段 36）：阶段 8 只启用 5 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR），es-ES / fr-FR / de-DE / ru-RU / pt-BR 最初仅登记在 Registry 且 `enabled=false`；阶段 20 ② 补齐 5 语的占位骨架，**阶段 34 M5（2026-12-12）完成 es-ES 全量翻译并按 `ui-ready` 启用**，剩余 fr-FR / de-DE / ru-RU / pt-BR 仍为占位。**2026-12-12 流程口径（阶段 34 M4.1）**：批次固定为「语言 × 6 模块」，顺序 core → business → admin；`ui-ready` 允许 `machine+glossary` + `nativeReview=false` 启用，`seo-ready` 仍要求母语终审。术语表、批次与 provenance 字段见 [translation.md §8–§9](../en/translation.md#8-glossary-for-ui-messages)，门禁清单与台账策略见 [i18n 规范 §13](../standards/i18n.md#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181)。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR / es-ES 为机器翻译 + 术语表校订的 `ui-ready`（`nativeReview=false`，不索引；阶段 34 D181 明确 `ui-ready` 允许机翻 + 术语表启用）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
 - **caomei-ui FormItem 必填 / label 语义**（2026-12-12 更新）：1.7.0 已实现 label 点击聚焦内部控件，并把 `required` / `aria-required` 暴露到插槽；项目旧的全局 `plugins/form-label-focus.client.ts` + `utils/web/focus-form-label.ts` 成为冗余（双击同控件，当前无可见副作用）。后续清理时删除插件、工具与单测；必填仍由字段族显式绑定 `required` / `aria-required`，表单校验归 `useForm` + Zod。直接 `CaomeiFormItem` + `CaomeiSelect` 的字段（如 SSO 协议类型）尚未消费 `field.required` / `field['aria-required']`，需补可访问性接线。
@@ -216,7 +214,7 @@
 
 **2026-12-09 立项（阶段 34）**：用户先选「文档站质量收口」，并备注「应该继续推进 i18n」「推进到 10 语翻译」，最终确认合并范围 A+「文档站质量收口 + i18n 语言面收尾」。按容量拆为：阶段 34 交付文档站质量、i18n 语言面代码、翻译流水线与 es-ES 试点（6 大条目 / 15 小条目）；阶段 35 候选为 fr-FR / de-DE / ru-RU / pt-BR 四语翻译（12 小条目）与 10 语切换器 / SEO 就绪度验收。范围见 [阶段 34 范围登记](../design/governance/2026-12-09-phase34-registration.md)。
 
-**2026-12-12 阶段 34 已收口**：文档站死链 / 渲染口径、按页语言映射、Request locale 上移、翻译基础设施与 es-ES（6 语）均已交付，记录见 [收口记录](../design/governance/2026-12-12-phase34-closure.md)。后续建议顺序（未授权，只记录依赖与取舍）：阶段 35「其余 4 语翻译与 10 语就绪度」→「Admin 数据表卡片化 / 日志过滤」→「caomei-ui 多出的 7 语评估」。英文 README 与 deployment/usage 文档已随阶段 32 交付；阶段 33 的 Request 级 locale 上移义务已随阶段 34 M3.2 完成。
+**2026-12-12 阶段 34 已收口**：文档站死链 / 渲染口径、按页语言映射、Request locale 上移、翻译基础设施与 es-ES（6 语）均已交付，记录见 [收口记录](../design/governance/2026-12-12-phase34-closure.md)。**2026-12-12 阶段 35 已登记**：文档站 i18n 路径统一 + fr-FR / de-DE 翻译（5 大 / 12 小条目），范围见 [阶段 35 范围登记](../design/governance/2026-12-12-phase35-registration.md)。后续候选：阶段 36「ru-RU / pt-BR 翻译与 10 语就绪度」→「Admin 数据表卡片化 / 日志过滤」→「caomei-ui 多出的 7 语评估」。英文 README 与 deployment/usage 文档已随阶段 32 交付；阶段 33 的 Request 级 locale 上移义务已随阶段 34 M3.2 完成。
 
 ---
 
