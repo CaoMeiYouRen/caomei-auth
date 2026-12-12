@@ -1,5 +1,6 @@
 import logger from '../logger'
-import { getRequestLocaleFromRequest, resolveEmailLocale, type RequestLike } from './i18n'
+import { getRequestLocaleFromRequest, type RequestLike } from '../i18n'
+import { resolveEmailLocale } from './i18n'
 import { matchDetectedLocale, type LocaleCode } from '@/i18n/config/locale-registry'
 
 /**

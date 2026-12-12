@@ -2,7 +2,7 @@ import { createAuthMiddleware, isAPIError } from 'better-auth/api'
 import type { BetterAuthPlugin } from 'better-auth'
 import { buildChallengeRedirect, isTwoFactorCoverageChannelEnabled, TWO_FACTOR_COVERAGE_CHANNELS } from './channels'
 import { buildTwoFactorChallenge } from './challenge'
-import { getRequestLocaleFromRequest } from '@/server/utils/email/i18n'
+import { getRequestLocaleFromRequest } from '@/server/utils/i18n'
 import { requestAuditMeta, writeAuditEvent } from '@/server/utils/audit-log'
 
 const TWO_FACTOR_VERIFY_PREFIX = '/two-factor/verify-'

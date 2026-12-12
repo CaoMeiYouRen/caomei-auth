@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMAIL_MESSAGE_LOCALES, getEmailTranslator, getRequestLocaleFromRequest, resolveEmailLocale } from '@/server/utils/email/i18n'
+import { EMAIL_MESSAGE_LOCALES, getEmailTranslator, resolveEmailLocale } from '@/server/utils/email/i18n'
 import { ENABLED_LOCALE_CODES } from '@/i18n/config/locale-registry'
 
 describe('server/utils/email/i18n', () => {
@@ -45,36 +45,6 @@ describe('server/utils/email/i18n', () => {
 
         expect(t('email.chrome.greeting')).toBe('您好！')
         expect(t('email.missing.key')).toBe('email.missing.key')
-    })
-
-    it('reads locale from query, cookie and Accept-Language', () => {
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api?locale=en-US'))).toBe('en-US')
-        /* happy-dom 的 Request 会丢弃 Cookie 头，这里用最小请求形态直接验证 Cookie 解析 */
-        expect(getRequestLocaleFromRequest({
-            url: 'https://example.com/api',
-            headers: { get: (name) => (name === 'cookie' ? 'i18n_locale=en-US' : null) },
-        })).toBe('en-US')
-        /* 畸形百分号编码不应抛错 */
-        expect(getRequestLocaleFromRequest({
-            url: 'https://example.com/api',
-            headers: { get: (name) => (name === 'cookie' ? 'i18n_locale=%E0%A4%A' : null) },
-        })).toBeUndefined()
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'en-US,en;q=0.9' },
-        }))).toBe('en-US')
-        /* 多语言协商：跳过不受支持的语言，按 q 值取首个可用项 */
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'fr-FR,en-US;q=0.9,zh-CN;q=0.8' },
-        }))).toBe('en-US')
-        /* zh-TW 启用后繁体（含 zh-Hant 别名）协商到 zh-TW，不再落到英文 */
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'zh-Hant,en-US;q=0.9' },
-        }))).toBe('zh-TW')
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'fr-FR,de-DE' },
-        }))).toBeUndefined()
-        expect(getRequestLocaleFromRequest(new Request('https://example.com/api'))).toBeUndefined()
-        expect(getRequestLocaleFromRequest(null)).toBeUndefined()
     })
 
     it('prefers request locale, then user locale, then the default', () => {

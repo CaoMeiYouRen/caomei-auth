@@ -1,5 +1,11 @@
 import { createError, getResponseHeader, setResponseHeader, type H3Error, type H3Event } from 'h3'
-import { DEFAULT_LOCALE, LOCALE_COOKIE_KEY, normalizeDetectedLocale, type LocaleCode } from '@/i18n/config/locale-registry'
+import {
+    DEFAULT_LOCALE,
+    LOCALE_COOKIE_KEY,
+    matchDetectedLocale,
+    normalizeDetectedLocale,
+    type LocaleCode,
+} from '@/i18n/config/locale-registry'
 import { getDefaultErrorMessage } from '@/utils/shared/error-messages'
 import { normalizeAuthPath } from '@/utils/shared/auth-paths'
 
@@ -24,6 +30,101 @@ export interface LocalizedErrorOptions {
 
 /** 同一请求内复用翻译器，避免重复加载消息与重复设置响应头 */
 const serverI18nCache = new WeakMap<H3Event, Promise<ServerI18n>>()
+
+/**
+ * 只需要 `url` 与 `headers.get` 的最小请求形态，供 better-auth 回调与单测构造。
+ * 浏览器 / Fetch 的 `Request` 同样满足。
+ */
+export interface RequestLike {
+    url: string
+    headers: { get: (name: string) => string | null }
+}
+
+/** 解析 Cookie 头，取出现代 / 旧版 locale cookie */
+function readCookieLocale(cookieHeader: string | null): string | undefined {
+    if (!cookieHeader) {
+        return undefined
+    }
+    const cookies = new Map<string, string>()
+    for (const part of cookieHeader.split(';')) {
+        const index = part.indexOf('=')
+        if (index <= 0) {
+            continue
+        }
+        const rawValue = part.slice(index + 1).trim()
+        try {
+            cookies.set(part.slice(0, index).trim(), decodeURIComponent(rawValue))
+        } catch {
+            /* 畸形百分号编码不应打断请求处理 */
+            cookies.set(part.slice(0, index).trim(), rawValue)
+        }
+    }
+    for (const name of [LOCALE_COOKIE_KEY, 'locale', 'language', 'lang']) {
+        const value = cookies.get(name)
+        if (value) {
+            return value
+        }
+    }
+    return undefined
+}
+
+/** 按 q 值降序取第一个受支持的语言；与 `getRequestLocale` 走同一套 alias 归一化 */
+function matchAcceptLanguage(header: string | null): LocaleCode | undefined {
+    if (!header) {
+        return undefined
+    }
+    const candidates = header
+        .split(',')
+        .map((item) => {
+            const [tag, ...params] = item.trim().split(';')
+            const q = params.find((param) => param.trim().startsWith('q='))
+            return { tag: (tag ?? '').trim(), quality: q ? Number(q.split('=')[1]) : 1 }
+        })
+        .filter((item) => item.tag && Number.isFinite(item.quality))
+        .sort((a, b) => b.quality - a.quality)
+
+    for (const candidate of candidates) {
+        const matched = matchDetectedLocale(candidate.tag)
+        if (matched) {
+            return matched
+        }
+    }
+    return undefined
+}
+
+/**
+ * 从 better-auth 回调拿到的 Fetch `Request` 推断请求语言。
+ *
+ * 优先级与 `getRequestLocale` 一致（query → cookie → Accept-Language → undefined），
+ * 没有 H3 event 时只能读 Query / Cookie 与 Accept-Language；返回值保留「未识别」
+ * 语义，由调用方决定是否回退默认语言。
+ */
+export function getRequestLocaleFromRequest(request?: Request | RequestLike | null): LocaleCode | undefined {
+    if (!request) {
+        return undefined
+    }
+
+    const url = (() => {
+        try {
+            return new URL(request.url)
+        } catch {
+            return null
+        }
+    })()
+
+    const queryLocale = url?.searchParams.get('locale')
+    const matchedQuery = matchDetectedLocale(queryLocale)
+    if (matchedQuery) {
+        return matchedQuery
+    }
+
+    const matchedCookie = matchDetectedLocale(readCookieLocale(request.headers.get('cookie')))
+    if (matchedCookie) {
+        return matchedCookie
+    }
+
+    return matchAcceptLanguage(request.headers.get('accept-language'))
+}
 
 /**
  * 判断请求是否属于本地化 API（全部 `/api/**`）。
