@@ -6,18 +6,20 @@
 
 ## 1. 语言矩阵
 
-| 语言 | enabled | readiness | switchable | indexable | fallback |
-| :--- | :-: | :--- | :-: | :-: | :--- |
-| zh-CN | ✅ | `seo-ready` | ✅ | ✅ | zh-CN |
-| en-US | ✅ | `seo-ready` | ✅ | ✅ | en-US → zh-CN |
-| zh-TW | ✅ | `ui-ready` | ✅ | ❌ | zh-TW → zh-CN → en-US |
-| ja-JP | ✅ | `ui-ready` | ✅ | ❌ | ja-JP → en-US → zh-CN |
-| ko-KR | ✅ | `ui-ready` | ✅ | ❌ | ko-KR → en-US → zh-CN |
-| es-ES | ✅ | `ui-ready` | ✅ | ❌ | es-ES → en-US → zh-CN |
-| fr-FR | ✅ | `ui-ready` | ✅ | ❌ | fr-FR → en-US → zh-CN |
-| de-DE | ✅ | `ui-ready` | ✅ | ❌ | de-DE → en-US → zh-CN |
-| ru-RU | ❌ | `draft` | ❌ | ❌ | ru-RU → en-US → zh-CN |
-| pt-BR | ❌ | `draft` | ❌ | ❌ | pt-BR → en-US → zh-CN |
+| 语言 | enabled | readiness | switchable | indexable | fallback | reviewLevel | nativeReview |
+| :--- | :-: | :--- | :-: | :-: | :--- | :--- | :-: |
+| zh-CN | ✅ | `seo-ready` | ✅ | ✅ | zh-CN | —（不登记台账） | — |
+| en-US | ✅ | `seo-ready` | ✅ | ✅ | en-US → zh-CN | —（不登记台账） | — |
+| zh-TW | ✅ | `ui-ready` | ✅ | ❌ | zh-TW → zh-CN → en-US | `machine+glossary` | false |
+| ja-JP | ✅ | `ui-ready` | ✅ | ❌ | ja-JP → en-US → zh-CN | `machine` | false |
+| ko-KR | ✅ | `ui-ready` | ✅ | ❌ | ko-KR → en-US → zh-CN | `machine` | false |
+| es-ES | ✅ | `ui-ready` | ✅ | ❌ | es-ES → en-US → zh-CN | `machine+glossary` | false |
+| fr-FR | ✅ | `ui-ready` | ✅ | ❌ | fr-FR → en-US → zh-CN | `machine+glossary` | false |
+| de-DE | ✅ | `ui-ready` | ✅ | ❌ | de-DE → en-US → zh-CN | `machine+glossary` | false |
+| ru-RU | ❌ | `draft` | ❌ | ❌ | ru-RU → en-US → zh-CN | —（未登记） | — |
+| pt-BR | ❌ | `draft` | ❌ | ❌ | pt-BR → en-US → zh-CN | —（未登记） | — |
+
+> 台账字段以 `i18n/translation-provenance.json` 为准：ui-ready 语言 18 模块均在 `pendingModules`，`reviewedModules=[]`。
 
 ## 2. 验证项
 
@@ -33,8 +35,12 @@
 | message catalog | 启用语言不得残留 `TODO:`；8 语全部通过 |
 | 单测 | locale-registry / use-caomei-locale / caomei-locale / runtime-loader / email / seo / locale-parity 定向通过 |
 
-## 3. 已知边界
+## 3. 后续启用清单（ru-RU / pt-BR）
 
-- **视觉长度**：fr-FR / de-DE 复合词明显长于英语；未新增专属截图基线。发版前应至少人工核对 375px / 1440px 的登录、注册、2FA、Admin 表格与语言切换器；CI 的 `localized-core` 仅覆盖切换器列表与 noindex。
+启用下一语言时必须同步：① `tests/i18n/placeholder-locales.spec.ts` 与 `scripts/i18n/scaffold-placeholder-locales.mjs`；② `tests/unit/server/i18n-request-locale.spec.ts` / `oauth-entry.spec.ts` 的未启用样本（已改为从 Registry 派生，无需手改）；③ 切换器 / loader / 邮件 / SEO / caomei locale 测试；④ `i18n/translation-provenance.json` 条目；⑤ `docs/standards/i18n.md` 与 `ui-validator` 语言清单；⑥ 视觉长度补验。
+
+## 4. 已知边界
+
+- **视觉长度**：fr-FR / de-DE 复合词明显长于英语；未新增专属截图基线。发版前应至少人工核对 375px / 1440px 的登录、注册、2FA、Admin 表格与语言切换器；CI 的 `localized-core` 仅覆盖切换器列表与 noindex。`playwright test --list` 已确认 spec 可解析（14 用例，含 8 语切换器）。
 - **母语审校**：fr-FR / de-DE 仍为 `machine+glossary`、`nativeReview=false`，不得升级 `seo-ready`。
 - **ru-RU / pt-BR**：保持 `TODO:` 占位与 `draft`，阶段 36 处理。

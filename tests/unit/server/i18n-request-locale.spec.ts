@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { H3Event } from 'h3'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 import { getRequestLocale, getRequestLocaleFromRequest } from '@/server/utils/i18n'
+
+const unsupportedLocale = LOCALE_REGISTRY.find((locale) => !locale.enabled)?.code
 
 /**
  * 阶段 34 M3.2：Request 级 locale 解析归属。
@@ -18,6 +21,7 @@ afterEach(() => {
 
 describe('server/utils/i18n request locale', () => {
     it('reads locale from query, cookie and Accept-Language', () => {
+        expect(unsupportedLocale).toBeDefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api?locale=en-US'))).toBe('en-US')
         /* happy-dom 的 Request 会丢弃 Cookie 头，这里用最小请求形态直接验证 Cookie 解析 */
         expect(getRequestLocaleFromRequest({
@@ -34,14 +38,14 @@ describe('server/utils/i18n request locale', () => {
         }))).toBe('en-US')
         /* 多语言协商：跳过不受支持的语言，按 q 值取首个可用项 */
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'ru-RU,en-US;q=0.9,zh-CN;q=0.8' },
+            headers: { 'accept-language': `${unsupportedLocale},en-US;q=0.9,zh-CN;q=0.8` },
         }))).toBe('en-US')
         /* zh-TW 启用后繁体（含 zh-Hant 别名）协商到 zh-TW，不再落到英文 */
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
             headers: { 'accept-language': 'zh-Hant,en-US;q=0.9' },
         }))).toBe('zh-TW')
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': 'ru-RU,pt-BR' },
+            headers: { 'accept-language': `${unsupportedLocale},pt-BR` },
         }))).toBeUndefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api'))).toBeUndefined()
         expect(getRequestLocaleFromRequest(null)).toBeUndefined()
