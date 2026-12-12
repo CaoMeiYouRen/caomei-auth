@@ -7,7 +7,7 @@
 - **M3 i18n 语言面收尾**：文档站语言切换改为按页映射（`docs/en/translation.md` 唯一事实源 + 自定义主题切换器，无映射回退语言首页）；`getRequestLocaleFromRequest` 与 Cookie / Accept-Language 解析上移到 `server/utils/i18n.ts`，认证插件不再静态依赖邮件语言包；完成 caomei-ui 17 语与项目 10 语对齐评估（不扩面）。
 - **M4 翻译基础设施**：新增 10 语 UI 术语表与「语言 × 6 模块」三批流程；provenance 顶层 `policy` 与 `TRANSLATION_POLICY` 绑定，批次并集与模块表机检；i18n 规范 §13 明确 `ui-ready` 允许 `machine` / `machine+glossary` + `nativeReview=false`，`seo-ready` 仍要求母语终审。
 - **M5 es-ES 试点**：18 模块 / 1810 键全量机翻 + 术语表校订，以 `ui-ready` 启用（可切换、可访问、不索引）；邮件语言表、运行时 loader、provenance、测试与语言清单同步到 6 语。
-- **M6 收口**：本地全量门禁（277 文件 / 2076 用例；statements 79.93% / lines 80.07%）与文档构建通过；归档、索引、roadmap、backlog 与 `.session` 同步；CI 待推送后回填。
+- **M6 收口**：本地全量门禁（277 文件 / 2077 用例；statements 79.93% / lines 80.07%）与文档构建通过；归档、索引、roadmap、backlog 与 `.session` 同步；CI 待推送后回填。
 
 ## 关键取舍
 

@@ -31,7 +31,7 @@
 
 - `lint`（0 error / 23 既有 warning，含 `lint:docs` 6 文件 0/0）、`lint:css`（含 docs 主题）、`ai:check`、`typecheck`（nuxt + docs vue-tsc）。
 - `i18n:check`（6 语 / 10 目录 / 1810 键）、`test:i18n` 44/44、`locale-paths:check`（172 文件 / 0 处）。
-- `test`（277 文件 / 2076 用例）、`test:coverage`（statements 79.93% / branches 68.65% / functions 73.42% / lines 80.07%）、`lint:duplicate`（4.12%）。
+- `test`（277 文件 / 2077 用例）、`test:coverage`（statements 79.93% / branches 68.65% / functions 73.42% / lines 80.07%）、`lint:duplicate`（4.12%）。
 - `build`、`migration:check-budget`（入口 CSS +6.87%，上限 +10%）、`docs:build`、`docs:anchors`（279 文件）、`planning:check`、`lint:md:check`、`quality:file-size`（0 error / 0 提示）。
 - 浏览器核对：文档站切换器 1440 / 1024 / 820 / 768 / 375 五档；中文 / 英文 / 未映射页 href 与默认语言入口隐藏符合 D179。
 - **CI 未运行**：本地提交未推送，`Test` / `Deploy VitePress` / `Publish Docker Image` / `Run TODO to Issue` 待推送后回填。

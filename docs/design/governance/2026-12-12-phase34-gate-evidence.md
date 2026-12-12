@@ -11,7 +11,7 @@
 | ESLint | `pnpm lint` | ✅ | 0 error / 23 既有 warning；`lint:docs` 覆盖 `.vitepress` 6 文件 0/0 |
 | Stylelint | `pnpm lint:css` | ✅ | 含 `.vitepress/theme` 两个 Vue 文件，0 error |
 | 类型检查 | `pnpm typecheck` | ✅ | `nuxt typecheck` + `vue-tsc -p tsconfig.vitepress.json` |
-| 单元测试 | `pnpm test` | ✅ | 277 文件 / 2076 用例 |
+| 单元测试 | `pnpm test` | ✅ | 277 文件 / 2077 用例 |
 | 覆盖率 | `pnpm test:coverage` | ✅ | Statements 79.93% / Branches 68.65% / Functions 73.42% / Lines 80.07% |
 | 构建 | `pnpm build` | ✅ | Client 9.23 MB / Server 7.79 MB / Nitro 70.48 MB |
 | i18n | `pnpm i18n:check` | ✅ | 6 语启用 / 10 目录；es-ES 1810 键；provenance / fallback / sync / hardcoded 全绿 |
