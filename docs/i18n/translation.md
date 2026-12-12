@@ -1,10 +1,10 @@
 # English translation guide
 
-This page defines how the English documentation under `docs/en/` is written, kept in sync with the Chinese source, and validated. It is a maintenance page for translators and reviewers; it is not part of the end-user documentation tree.
+This page defines how the English documentation under `docs/i18n/en-US/` is written, kept in sync with the Chinese source, and validated. It is a maintenance page for translators and reviewers; it is not part of the end-user documentation tree.
 
 ## 1. Scope
 
--   Translated: `README.en-US.md`, the core guides under `docs/en/deployment/**` and `docs/en/usage/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
+-   Translated: `README.en-US.md`, the core guides under `docs/i18n/en-US/deployment/**` and `docs/i18n/en-US/usage/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
 -   Not translated in the first installment: `docs/design/**`, `docs/plan/**`, `docs/standards/**`, `docs/archive/**`, `docs/development/**`, `docs/api/**`, `docs/deployment/integrations/**` and `docs/login-config/**`. Those pages stay Chinese-only and are linked from English pages with a `(Chinese)` marker.
 -   Never translated: commands, code blocks, environment variables, configuration keys, identifiers, file paths, API paths and URLs.
 
@@ -27,7 +27,7 @@ This page defines how the English documentation under `docs/en/` is written, kep
 -   Use the glossary in section 4 for recurring terms; introduce a new term here first if it is not listed.
 -   Use second person ("you") and present tense. Prefer short sentences over literal translations.
 -   Headings are translated, so their anchors differ from the Chinese page. Cross-page links must use the English anchors.
--   Relative links inside `docs/en/**` must resolve to existing files. Links to Chinese-only pages are written as `/docs/...` and labelled `(Chinese)`.
+-   Relative links inside `docs/i18n/en-US/**` must resolve to existing files. Links to Chinese-only pages are written as `/docs/...` and labelled `(Chinese)`.
 -   This page quotes Chinese source terms in the glossary, so it is not part of any English-only text scan.
 -   The language switcher label (`简体中文`) on `README.en-US.md` and in the site nav is the only CJK allowed outside code blocks in English pages.
 
@@ -78,19 +78,19 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | English page | Chinese source | Chinese change (date / commit) | Status |
 | :--- | :--- | :--- | :--- |
 | `README.en-US.md` | `README.md` | 2026-12-08 phase 32 M2.1 | in sync |
-| `docs/en/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-08 phase 32 M3.2 | in sync |
-| `docs/en/deployment/database.md` | `docs/deployment/database.md` | 2026-12-08 phase 32 M3.3 | in sync |
-| `docs/en/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
-| `docs/en/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
-| `docs/en/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-08 phase 32 M4.1 | in sync (5 dead `/docs/guides/*` links redirected; Chinese source pending) |
-| `docs/en/usage/index.md` | `docs/usage/index.md` | 2026-12-08 phase 32 M4.1 | in sync |
-| `docs/en/usage/app-integration.md` | `docs/usage/app-integration.md` | 2026-12-08 phase 32 M4.2 | in sync |
-| `docs/en/usage/user-management.md` | `docs/usage/user-management.md` | 2026-12-08 phase 32 M4.3 | in sync |
-| `docs/en/usage/demo.md` | `docs/usage/demo.md` | 2026-12-08 phase 32 M4.3 | in sync (source had no H1; English adds `# Demo mode`) |
-| `docs/en/usage/comparison.md` | `docs/usage/comparison.md` | 2026-12-08 phase 32 M4.3 | in sync |
-| `docs/en/usage/faq.md` | `docs/usage/faq.md` | 2026-12-08 phase 32 M4.4 | in sync |
-| `docs/en/usage/troubleshooting.md` | `docs/usage/troubleshooting.md` | 2026-12-08 phase 32 M4.5 | in sync |
-| `docs/en/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
+| `docs/i18n/en-US/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-08 phase 32 M3.2 | in sync |
+| `docs/i18n/en-US/deployment/database.md` | `docs/deployment/database.md` | 2026-12-08 phase 32 M3.3 | in sync |
+| `docs/i18n/en-US/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
+| `docs/i18n/en-US/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
+| `docs/i18n/en-US/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-08 phase 32 M4.1 | in sync (5 dead `/docs/guides/*` links redirected; Chinese source pending) |
+| `docs/i18n/en-US/usage/index.md` | `docs/usage/index.md` | 2026-12-08 phase 32 M4.1 | in sync |
+| `docs/i18n/en-US/usage/app-integration.md` | `docs/usage/app-integration.md` | 2026-12-08 phase 32 M4.2 | in sync |
+| `docs/i18n/en-US/usage/user-management.md` | `docs/usage/user-management.md` | 2026-12-08 phase 32 M4.3 | in sync |
+| `docs/i18n/en-US/usage/demo.md` | `docs/usage/demo.md` | 2026-12-08 phase 32 M4.3 | in sync (source had no H1; English adds `# Demo mode`) |
+| `docs/i18n/en-US/usage/comparison.md` | `docs/usage/comparison.md` | 2026-12-08 phase 32 M4.3 | in sync |
+| `docs/i18n/en-US/usage/faq.md` | `docs/usage/faq.md` | 2026-12-08 phase 32 M4.4 | in sync |
+| `docs/i18n/en-US/usage/troubleshooting.md` | `docs/usage/troubleshooting.md` | 2026-12-08 phase 32 M4.5 | in sync |
+| `docs/i18n/en-US/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
 
 ## 6. Gates
 
@@ -103,29 +103,29 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 
 ## 7. Page map
 
-The site language switcher must land on the translated counterpart of the current page. Because the Chinese tree (`/docs/**`) and the English tree (`/en/**`) do not share the same directory shape, the switcher uses this table instead of swapping the path prefix. A page that is not listed here falls back to the target language home (`/en/` or `/`); the switcher never guesses a `/en/docs/...` path.
+The site language switcher must land on the translated counterpart of the current page. Because the Chinese tree (`/docs/**`) and the English tree (`/en-US/**`) do not share the same directory shape, the switcher uses this table instead of swapping the path prefix. A page that is not listed here falls back to the target language home (`/en-US/` or `/`); the switcher never guesses a `/en-US/docs/...` path.
 
 Add a row only when the English page exists; remove it when the English page is deleted. The table is parsed at build time and validated by `pnpm docs:anchors` (target existence, route shape, and coverage of every English page); the parser lives in `.vitepress/i18n-page-map.mjs`.
 
 <!-- i18n-page-map:start -->
-| Chinese page (zh-CN) | English page (en) |
+| Chinese page (zh-CN) | English page (en-US) |
 | :--- | :--- |
-| `/` | `/en/` |
-| `/docs/deployment/` | `/en/deployment/` |
-| `/docs/deployment/nodejs` | `/en/deployment/nodejs` |
-| `/docs/deployment/docker` | `/en/deployment/docker` |
-| `/docs/deployment/vercel` | `/en/deployment/vercel` |
-| `/docs/deployment/cloudflare` | `/en/deployment/cloudflare` |
-| `/docs/deployment/database` | `/en/deployment/database` |
-| `/docs/deployment/local-https` | `/en/deployment/local-https` |
-| `/docs/usage/` | `/en/usage/` |
-| `/docs/usage/comparison` | `/en/usage/comparison` |
-| `/docs/usage/getting-started` | `/en/usage/getting-started` |
-| `/docs/usage/user-management` | `/en/usage/user-management` |
-| `/docs/usage/app-integration` | `/en/usage/app-integration` |
-| `/docs/usage/demo` | `/en/usage/demo` |
-| `/docs/usage/faq` | `/en/usage/faq` |
-| `/docs/usage/troubleshooting` | `/en/usage/troubleshooting` |
+| `/` | `/en-US/` |
+| `/docs/deployment/` | `/en-US/deployment/` |
+| `/docs/deployment/nodejs` | `/en-US/deployment/nodejs` |
+| `/docs/deployment/docker` | `/en-US/deployment/docker` |
+| `/docs/deployment/vercel` | `/en-US/deployment/vercel` |
+| `/docs/deployment/cloudflare` | `/en-US/deployment/cloudflare` |
+| `/docs/deployment/database` | `/en-US/deployment/database` |
+| `/docs/deployment/local-https` | `/en-US/deployment/local-https` |
+| `/docs/usage/` | `/en-US/usage/` |
+| `/docs/usage/comparison` | `/en-US/usage/comparison` |
+| `/docs/usage/getting-started` | `/en-US/usage/getting-started` |
+| `/docs/usage/user-management` | `/en-US/usage/user-management` |
+| `/docs/usage/app-integration` | `/en-US/usage/app-integration` |
+| `/docs/usage/demo` | `/en-US/usage/demo` |
+| `/docs/usage/faq` | `/en-US/usage/faq` |
+| `/docs/usage/troubleshooting` | `/en-US/usage/troubleshooting` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages

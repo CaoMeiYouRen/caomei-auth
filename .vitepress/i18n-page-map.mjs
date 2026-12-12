@@ -1,10 +1,10 @@
 /**
  * 文档站中英按页映射（阶段 34 M3.1 / D179）。
  *
- * 映射的唯一事实源是 `docs/en/translation.md` 的 `## 7. Page map` 表格：
+ * 映射的唯一事实源是 `docs/i18n/translation.md` 的 `## 7. Page map` 表格：
  * - 表格由 `parsePageMap` 解析，配置在构建期把结果注入 `themeConfig.pageMap`；
  * - 语言切换器据此跳到「当前页的对应语言页」；
- * - 没有映射的页面回退到目标语言首页，不猜测路径（避免 `/en/docs/...` 死链）。
+ * - 没有映射的页面回退到目标语言首页，不猜测路径（避免 `/en-US/docs/...` 死链）。
  *
  * 本模块保持纯函数、不依赖 `node:fs`，浏览器主题代码与 Node 构建脚本共用。
  */
@@ -14,7 +14,7 @@ export const PAGE_MAP_END = '<!-- i18n-page-map:end -->'
 
 /** 站点首页（语言根） */
 export const ZH_HOME = '/'
-export const EN_HOME = '/en/'
+export const EN_HOME = '/en-US/'
 
 /**
  * @typedef {{ zh: string, en: string }} PageMapEntry
@@ -101,7 +101,7 @@ export function parsePageMap(markdown) {
  *
  * `docs/deployment/docker.md` → `/docs/deployment/docker`
  * `docs/deployment/index.md` → `/docs/deployment/`
- * `en/index.md` → `/en/`
+ * `en-US/index.md` → `/en-US/`
  * `index.md` → `/`
  *
  * @param {string} relativePath

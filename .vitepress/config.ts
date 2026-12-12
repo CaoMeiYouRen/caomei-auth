@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { githubSlugify } from '../scripts/quality/doc-slug.mjs'
 import { loadPageMap } from './i18n-page-map-node.mjs'
 
-/* 中英按页映射的唯一事实源是 docs/en/translation.md（阶段 34 M3.1 / D179）：
+/* 中英按页映射的唯一事实源是 docs/i18n/translation.md（阶段 35 D189）：
  * 语言切换器读 `themeConfig.pageMap`，无映射时回退目标语言首页。 */
 const i18nPageMap = loadPageMap()
 
@@ -55,10 +55,10 @@ export default defineConfig({
         'CONTRIBUTING.md': 'contributing.md',
         'SECURITY.md': 'security.md',
         'CODE_OF_CONDUCT.md': 'code-of-conduct.md',
-        /* 英文站源文件放 docs/en/**（阶段 32 D166），路由前缀对齐 VitePress 的 locale key：/en/** */
-        'docs/en/:path*': 'en/:path*'
+        /* 英文站源文件放 docs/i18n/en-US/**（阶段 35 D184），路由前缀对齐应用 locale：/en-US/** */
+        'docs/i18n/en-US/:path*': 'en-US/:path*'
     },
-    /* 双语站点（阶段 32 D166）：root = 简体中文，en = 英文首期。
+    /* 双语站点：root = 简体中文，en-US = 英文（阶段 35 与应用 locale 对齐）。
      * 英文只收录已翻译页面，未翻译页面不得进入英文导航 / 侧栏 */
     locales: {
         root: {
@@ -274,52 +274,52 @@ export default defineConfig({
                 }
             }
         },
-        en: {
+        'en-US': {
             label: 'English',
-            lang: 'en',
-            link: '/en/',
+            lang: 'en-US',
+            link: '/en-US/',
             title: 'Caomei Auth Docs',
             description: 'Caomei Auth is a unified login platform built on the Nuxt full-stack framework, supporting OAuth 2.0, email, username, phone, verification code and social login.',
             themeConfig: {
                 nav: [
-                    { text: 'Home', link: '/en/' },
-                    { text: 'Deployment', link: '/en/deployment/' },
-                    { text: 'Usage', link: '/en/usage/' },
+                    { text: 'Home', link: '/en-US/' },
+                    { text: 'Deployment', link: '/en-US/deployment/' },
+                    { text: 'Usage', link: '/en-US/usage/' },
                     { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
                 ],
 
                 /* 英文侧栏只列已翻译页面：未翻译页面不得出现在此处（阶段 32 M1.1 验收标准） */
                 sidebar: {
-                    '/en/': [
+                    '/en-US/': [
                         {
                             text: 'Documentation',
                             items: [
-                                { text: 'Documentation Home', link: '/en/' }
+                                { text: 'Documentation Home', link: '/en-US/' }
                             ]
                         },
                         {
                             text: 'Usage',
                             items: [
-                                { text: 'Usage overview', link: '/en/usage/' },
-                                { text: 'Comparison', link: '/en/usage/comparison' },
-                                { text: 'Quick start', link: '/en/usage/getting-started' },
-                                { text: 'User management', link: '/en/usage/user-management' },
-                                { text: 'Application integration', link: '/en/usage/app-integration' },
-                                { text: 'Demo mode', link: '/en/usage/demo' },
-                                { text: 'Frequently asked questions', link: '/en/usage/faq' },
-                                { text: 'Troubleshooting', link: '/en/usage/troubleshooting' }
+                                { text: 'Usage overview', link: '/en-US/usage/' },
+                                { text: 'Comparison', link: '/en-US/usage/comparison' },
+                                { text: 'Quick start', link: '/en-US/usage/getting-started' },
+                                { text: 'User management', link: '/en-US/usage/user-management' },
+                                { text: 'Application integration', link: '/en-US/usage/app-integration' },
+                                { text: 'Demo mode', link: '/en-US/usage/demo' },
+                                { text: 'Frequently asked questions', link: '/en-US/usage/faq' },
+                                { text: 'Troubleshooting', link: '/en-US/usage/troubleshooting' }
                             ]
                         },
                         {
                             text: 'Deployment',
                             items: [
-                                { text: 'Deployment overview', link: '/en/deployment/' },
-                                { text: 'Database configuration', link: '/en/deployment/database' },
-                                { text: 'Node.js deployment', link: '/en/deployment/nodejs' },
-                                { text: 'Docker deployment', link: '/en/deployment/docker' },
-                                { text: 'Vercel deployment', link: '/en/deployment/vercel' },
-                                { text: 'Cloudflare Workers deployment', link: '/en/deployment/cloudflare' },
-                                { text: 'Local HTTPS debugging', link: '/en/deployment/local-https' }
+                                { text: 'Deployment overview', link: '/en-US/deployment/' },
+                                { text: 'Database configuration', link: '/en-US/deployment/database' },
+                                { text: 'Node.js deployment', link: '/en-US/deployment/nodejs' },
+                                { text: 'Docker deployment', link: '/en-US/deployment/docker' },
+                                { text: 'Vercel deployment', link: '/en-US/deployment/vercel' },
+                                { text: 'Cloudflare Workers deployment', link: '/en-US/deployment/cloudflare' },
+                                { text: 'Local HTTPS debugging', link: '/en-US/deployment/local-https' }
                             ]
                         }
                     ]
@@ -358,12 +358,12 @@ export default defineConfig({
             provider: 'local'
         },
 
-        /* 英文页与中文页目录结构不同（`/docs/**` vs `/en/**`），VitePress 默认的「当前路径换前缀」
-         * 会生成 `/en/docs/deployment/` 这类不存在的地址（阶段 32 M1.1 审计 W1）。
+        /* 英文页与中文页目录结构不同（`/docs/**` vs `/en-US/**`），VitePress 默认的「当前路径换前缀」
+         * 会生成 `/en-US/docs/deployment/` 这类不存在的地址（阶段 32 M1.1 审计 W1）。
          * 关闭内置换页后由 `.vitepress/theme` 的切换器按 `pageMap` 跳转，无映射回退语言首页。 */
         i18nRouting: false,
 
-        /* 由 docs/en/translation.md 的页面映射表生成（阶段 34 M3.1） */
+        /* 由 docs/i18n/translation.md 的页面映射表生成（阶段 35） */
         pageMap: i18nPageMap
     }
 })

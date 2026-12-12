@@ -9,10 +9,10 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parsePageMap } from './i18n-page-map.mjs'
 
-const TRANSLATION_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '../docs/en/translation.md')
+const TRANSLATION_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '../docs/i18n/translation.md')
 
 /**
- * 读取并解析 `docs/en/translation.md` 的页面映射表。
+ * 读取并解析 `docs/i18n/translation.md` 的页面映射表。
  *
  * 解析失败时直接抛出，让 `docs:build` 在构建期失败，而不是把错误留到运行期。
  *
