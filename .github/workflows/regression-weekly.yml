@@ -117,7 +117,7 @@ jobs:
           gh issue comment "${existing}" --body "安全告警门禁已恢复通过（$(date -u +%Y-%m-%dT%H:%M:%SZ)），自动关闭。"
           gh issue close "${existing}"
 
-  # ── 周审计提醒：读取 AGENTS.md 审计策略，生成/更新周审计追踪 Issue ────────────
+  # ── 周审计提醒：读取 audit-status.md，生成/更新周审计追踪 Issue ────────────
   audit-reminder:
     name: Weekly Audit Reminder
     runs-on: ubuntu-latest
@@ -135,23 +135,36 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts
+          node scripts/quality/check-audit-cadence.mjs --weekly --json > artifacts/audit-reminder.json
           node scripts/quality/check-audit-cadence.mjs --weekly | tee artifacts/audit-reminder.md
           cat artifacts/audit-reminder.md >> "${GITHUB_STEP_SUMMARY}"
 
-      - name: Open or update audit tracking issue
+      - name: Open, update, or close audit tracking issue
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           set -euo pipefail
           title="审计追踪：周审计（安全 / UI）"
+          needs_audit="$(jq -r '(.overdue or .needsSecurityAudit or .needsUiAudit) | tostring' artifacts/audit-reminder.json)"
           existing="$(gh issue list --state open --search "审计追踪 in:title" \
             --json number,title --jq '.[] | select(.title == "'"${title}"'") | .number' | head -n 1)"
 
+          if [ "${needs_audit}" = "true" ]; then
+            if [ -n "${existing}" ]; then
+              gh issue edit "${existing}" --body-file artifacts/audit-reminder.md
+              echo "已更新审计追踪 Issue #${existing}"
+            else
+              gh issue create --title "${title}" --body-file artifacts/audit-reminder.md
+            fi
+            exit 0
+          fi
+
           if [ -n "${existing}" ]; then
-            gh issue edit "${existing}" --body-file artifacts/audit-reminder.md
-            echo "已更新审计追踪 Issue #${existing}"
+            gh issue comment "${existing}" --body "审计已恢复：最近审计状态为 verified，nextAudit 未逾期，且无待审变更（$(date -u +%Y-%m-%dT%H:%M:%SZ)）。自动关闭。"
+            gh issue close "${existing}"
+            echo "已关闭审计追踪 Issue #${existing}"
           else
-            gh issue create --title "${title}" --body-file artifacts/audit-reminder.md
+            echo "无需审计追踪：无逾期、无待审变更"
           fi
 
   # ── 周级回归：与 release.yml 发布前质量门一致，另补静态检查与文档构建 ──────────

@@ -3,6 +3,7 @@
 > 本文件是项目审计参数、最近审计日期、状态、证据路径与下一次审计日期的唯一事实源。
 > `AGENTS.md` §7.6 只保留安全 / UI 审计的触发、节奏、发版门禁与闭环策略；`scripts/quality/check-audit-cadence.mjs` 读取本文件并机检字段、证据文件与逾期状态。
 > `lastAudit` 是 `lastSecurityAudit` / `lastUiAudit` 的派生快照（取较晚者）；`nextAudit` 是两者按各自 cadence 推算的最早日期。
+> `lastSecurityAuditCommit` / `lastUiAuditCommit` 是可选基线：存在时按 `commit..HEAD` 采集待审变更，用于精确排除已审提交；缺省时回退到 `--since=<lastAudit>`。
 
 ## 审计策略参数
 
@@ -16,9 +17,11 @@
 | lastSecurityAudit | `2026-12-12` |
 | lastSecurityAuditStatus | `verified` |
 | lastSecurityAuditEvidence | `docs/design/governance/2026-12-12-security-audit.md` |
+| lastSecurityAuditCommit | `3a344e76` |
 | lastUiAudit | `2026-12-12` |
 | lastUiAuditStatus | `verified` |
 | lastUiAuditEvidence | `docs/design/governance/2026-12-12-ui-audit.md` |
+| lastUiAuditCommit | `d18aa2d7` |
 | nextAudit | `2026-12-19` |
 | confirmedBy | `CaoMeiYouRen` |
 | confirmedAt | `2026-12-12` |

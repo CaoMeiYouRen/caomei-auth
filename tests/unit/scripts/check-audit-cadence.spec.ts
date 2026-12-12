@@ -99,6 +99,20 @@ describe('scripts/quality/check-audit-cadence', () => {
         expect(result.errors).toContain('外部暴露项目降为 normal 时缺少字段：downgradeExpiresAt')
     })
 
+    it('validates optional audit commit baselines', () => {
+        const invalidFormat = checkAuditStrategy({
+            ...VALID_FIELDS,
+            lastUiAuditCommit: 'not-a-sha',
+        }, { rootDir: createRoot(), today: TODAY })
+        expect(invalidFormat.errors).toContain('lastUiAuditCommit 必须是 7–40 位十六进制 commit SHA，实际为「not-a-sha」')
+
+        const missingCommit = checkAuditStrategy({
+            ...VALID_FIELDS,
+            lastSecurityAuditCommit: 'deadbee',
+        }, { rootDir: createRoot(), today: TODAY })
+        expect(missingCommit.errors).toContain('lastSecurityAuditCommit 指向的 commit 不存在：deadbee')
+    })
+
     it('rejects impossible calendar dates', () => {
         const result = checkAuditStrategy({
             ...VALID_FIELDS,

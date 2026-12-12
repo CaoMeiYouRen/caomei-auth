@@ -266,6 +266,21 @@ export function checkAuditStrategy(fields, { rootDir = PROJECT_ROOT, today = new
         }
     }
 
+    for (const field of ['lastSecurityAuditCommit', 'lastUiAuditCommit']) {
+        if (!fields[field]) {
+            continue
+        }
+        if (!/^[0-9a-f]{7,40}$/iu.test(fields[field])) {
+            errors.push(`${field} 必须是 7–40 位十六进制 commit SHA，实际为「${fields[field]}」`)
+            continue
+        }
+        try {
+            execFileSync('git', ['cat-file', '-e', `${fields[field]}^{commit}`], { cwd: rootDir, stdio: 'ignore' })
+        } catch {
+            errors.push(`${field} 指向的 commit 不存在：${fields[field]}`)
+        }
+    }
+
     for (const field of ['lastSecurityAuditStatus', 'lastUiAuditStatus']) {
         if (fields[field] && !AUDIT_STATUS_VALUES.has(fields[field])) {
             errors.push(`${field} 必须是 open / verified / closed，实际为「${fields[field]}」`)
@@ -386,10 +401,32 @@ export function getChangedFilesSince(date, { cwd = PROJECT_ROOT } = {}) {
     }
 }
 
-/** 安全 / UI 分别从各自最近一次审计日期采集，避免把已审变更重复计入。 */
+/** 从指定 commit 之后采集变更文件；用于精确排除审计已覆盖的提交。 */
+export function getChangedFilesSinceCommit(commit, { cwd = PROJECT_ROOT } = {}) {
+    if (!commit) {
+        return { files: [], error: '缺少起始 commit' }
+    }
+
+    try {
+        const output = execFileSync(
+            'git',
+            ['diff', '--name-only', `${commit}..HEAD`],
+            { cwd, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
+        )
+        return { files: output.split(/\r?\n/u).map((line) => line.trim()).filter(Boolean), error: null }
+    } catch (error) {
+        return { files: [], error: error.message }
+    }
+}
+
+/** 安全 / UI 分别从各自最近一次审计日期（或 commit 基线）采集，避免把已审变更重复计入。 */
 export function getAuditChanges(fields, { cwd = PROJECT_ROOT } = {}) {
-    const security = getChangedFilesSince(fields.lastSecurityAudit, { cwd })
-    const ui = getChangedFilesSince(fields.lastUiAudit, { cwd })
+    const security = fields.lastSecurityAuditCommit
+        ? getChangedFilesSinceCommit(fields.lastSecurityAuditCommit, { cwd })
+        : getChangedFilesSince(fields.lastSecurityAudit, { cwd })
+    const ui = fields.lastUiAuditCommit
+        ? getChangedFilesSinceCommit(fields.lastUiAuditCommit, { cwd })
+        : getChangedFilesSince(fields.lastUiAudit, { cwd })
     const securityClassified = classifyAuditChanges(security.files)
     const uiClassified = classifyAuditChanges(ui.files)
 
