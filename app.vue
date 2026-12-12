@@ -3,7 +3,7 @@
         <CaomeiConfigProvider :locale="caomeiLocale">
             <CaomeiTooltipProvider>
                 <CaomeiToastProvider>
-                    <CaomeiConfirmDialog>
+                    <CaomeiConfirmDialog :z-index="CONFIRM_DIALOG_Z_INDEX">
                         <NuxtLayout>
                             <NuxtPage />
                         </NuxtLayout>
@@ -17,6 +17,7 @@
 <script setup lang="ts">
 import { useCaomeiLocale } from '@/composables/utils/use-caomei-locale'
 import { isIndexableHreflang, isIndexableLocale, isIndexableOgLocale } from '@/utils/shared/seo'
+import { CONFIRM_DIALOG_Z_INDEX } from '@/utils/web/dialog-layers'
 
 const runtimeConfig = useRuntimeConfig()
 const publicConfig = runtimeConfig.public

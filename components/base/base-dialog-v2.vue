@@ -3,6 +3,7 @@
         :open="visible"
         :title="title"
         :size="size"
+        :z-index="zIndex"
         :breakpoints="breakpoints"
         :closable="closable"
         :close-on-esc="closeOnEsc"
@@ -30,6 +31,11 @@ withDefaults(defineProps<{
     title?: string
     /** 宽度档位（sm 360 / md 480 / lg 640），按内容密度选择 */
     size?: DialogSize
+    /**
+     * 实例级层级（内容层，遮罩取 `zIndex - 1`）：从已打开的弹窗上再开一层时显式抬升，
+     * 避免同层时被 Portal 挂载顺序压住；未传时沿用组件库固定档位（遮罩 1000 / 内容 1001）。
+     */
+    zIndex?: number
     /** 按视口宽度上限覆盖面板宽度（命中多个时最窄档生效）；用于表格类弹窗放宽桌面宽度 */
     breakpoints?: Record<string, string>
     /** 是否显示右上角关闭按钮（撤销 / 提交中由调用方置为 false） */
@@ -41,6 +47,7 @@ withDefaults(defineProps<{
 }>(), {
     title: '',
     size: 'md',
+    zIndex: undefined,
     breakpoints: undefined,
     closable: true,
     closeOnEsc: true,

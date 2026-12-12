@@ -3,6 +3,7 @@
         :visible="visible"
         :title="t('admin.users.ban.title')"
         size="sm"
+        :z-index="DIALOG_Z_INDEX_SECONDARY"
         @update:visible="$emit('update:visible', $event)"
     >
         <div v-if="user" class="ban-user-form">
@@ -73,6 +74,7 @@ import { useToast } from 'caomei-ui'
 import { authClient } from '@/lib/auth-client'
 import type { AdminUserProfile } from '@/types/admin'
 import { getApiErrorMessage, throwIfAuthError } from '@/utils/shared/api-error'
+import { DIALOG_Z_INDEX_SECONDARY } from '@/utils/web/dialog-layers'
 
 const props = defineProps<{
     visible: boolean

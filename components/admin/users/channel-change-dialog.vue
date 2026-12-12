@@ -3,6 +3,7 @@
         :visible="visible"
         :title="channel === 'email' ? t('admin.users.channelChange.emailTitle') : t('admin.users.channelChange.phoneTitle')"
         size="sm"
+        :z-index="DIALOG_Z_INDEX_SECONDARY"
         @update:visible="$emit('update:visible', $event)"
     >
         <div class="channel-change-form">
@@ -65,6 +66,7 @@ import { ref, watch } from 'vue'
 import { useToast } from 'caomei-ui'
 import type { AdminUserProfile } from '@/types/admin'
 import { getApiErrorMessage } from '@/utils/shared/api-error'
+import { DIALOG_Z_INDEX_SECONDARY } from '@/utils/web/dialog-layers'
 
 const props = defineProps<{
     visible: boolean

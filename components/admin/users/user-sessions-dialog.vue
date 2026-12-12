@@ -3,6 +3,7 @@
         :visible="visible"
         :title="t('admin.users.sessions.title')"
         size="lg"
+        :z-index="DIALOG_Z_INDEX_SECONDARY"
         :breakpoints="{'1920px': '860px'}"
         @update:visible="$emit('update:visible', $event)"
     >
@@ -161,6 +162,7 @@ import { formatDevice } from '@/utils/web/device'
 import type { AdminUserProfile, AdminUserSession } from '@/types/admin'
 import { getApiErrorMessage } from '@/utils/shared/api-error'
 import { useLocaleDate } from '@/composables/use-locale-date'
+import { DIALOG_Z_INDEX_SECONDARY } from '@/utils/web/dialog-layers'
 
 const props = defineProps<{
     visible: boolean

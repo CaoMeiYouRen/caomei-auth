@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { useI18nText } from '@/tests/mocks/i18n-text'
 import BanUserDialog from '@/components/admin/users/ban-user-dialog.vue'
+import ChannelChangeDialog from '@/components/admin/users/channel-change-dialog.vue'
 import CreateUserDialog from '@/components/admin/users/create-user-dialog.vue'
 import UserDetailDialog from '@/components/admin/users/user-detail-dialog.vue'
 import UserSessionsDialog from '@/components/admin/users/user-sessions-dialog.vue'
@@ -55,7 +56,8 @@ const ButtonStub = {
 }
 
 const DialogStub = {
-    template: '<div><slot /></div>',
+    props: ['zIndex'],
+    template: '<div :data-z-index="zIndex"><slot /></div>',
 }
 
 const DataTableStub = {
@@ -90,6 +92,26 @@ function findButtonByText(wrapper: ReturnType<typeof mount>, text: string) {
 }
 
 describe('admin 用户对话框', () => {
+    it('会话 / 禁用 / 渠道变更弹窗使用二级层级，避免被详情弹窗压住', () => {
+        const sessions = mount(UserSessionsDialog, {
+            props: { visible: true, user },
+            ...mountOptions,
+        })
+        expect(sessions.find('[data-z-index="1003"]').exists()).toBe(true)
+
+        const ban = mount(BanUserDialog, {
+            props: { visible: true, user },
+            ...mountOptions,
+        })
+        expect(ban.find('[data-z-index="1003"]').exists()).toBe(true)
+
+        const channel = mount(ChannelChangeDialog, {
+            props: { visible: true, user, channel: 'email' },
+            ...mountOptions,
+        })
+        expect(channel.find('[data-z-index="1003"]').exists()).toBe(true)
+    })
+
     beforeEach(() => {
         sessionState.value = { data: null }
         fetchMock.mockReset()

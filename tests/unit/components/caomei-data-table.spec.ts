@@ -147,9 +147,10 @@ describe('CaomeiDataTable spike', () => {
 
         expect(wrapper.findAll('tbody tr')).toHaveLength(rows.length)
         /* 1 基 page 1 + totalRecords 25 / rows 10 => 3 页（1 2 3） */
-        expect(wrapper.find('.caomei-paginator').text()).toBe('123')
-        /* 关键差异：没有 PrimeVue 的「x 到 y 共 n 条」报告，总数需留在页面标题 */
-        expect(wrapper.find('.caomei-paginator').text()).not.toContain('25')
+        const labels = wrapper.findAll('.caomei-paginator button').map((button) => button.attributes('aria-label'))
+        expect(labels).toEqual(['上一页', '第 1 页', '第 2 页', '第 3 页', '下一页'])
+        /* 1.7.0 起内建「x 到 y 共 n 条」区间文案；lazy 模式仍按 totalRecords 计算页数 */
+        expect(wrapper.find('.caomei-paginator').text()).toContain('1 到 10 共 25 条')
     })
 
     it('非 lazy 模式按 page / rows 切片', async () => {
