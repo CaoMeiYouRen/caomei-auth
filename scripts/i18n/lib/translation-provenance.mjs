@@ -28,6 +28,18 @@ export const TRANSLATION_POLICY = Object.freeze({
     glossaryPath: 'docs/en/translation.md#8-glossary-for-ui-messages',
 })
 
+/**
+ * 三批模块清单（阶段 34 M4.1 / §13.2）。
+ *
+ * 与 `LOCALE_MESSAGE_MODULES` 的并集必须正好覆盖 18 个模块、批次内不重复；
+ * 由 `tests/unit/i18n/translation-provenance.spec.ts` 绑定校验，防止文档批次清单与模块注册表漂移。
+ */
+export const TRANSLATION_BATCH_MODULES = Object.freeze({
+    core: Object.freeze(['app', 'common', 'errors', 'validation', 'auth', 'static']),
+    business: Object.freeze(['profile', 'security', 'oauth', 'sso', 'demo', 'email']),
+    admin: Object.freeze(['admin', 'admin-users', 'admin-oauth', 'admin-sso', 'admin-logs', 'server-only']),
+})
+
 /** `updatedAt` 的严格日历校验：拒绝 2026-02-30 这类格式正确但不存在的日期 */
 export function isValidIsoDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
@@ -43,9 +55,10 @@ export function isValidIsoDate(value) {
  * @param {unknown} options.provenance 解析后的台账对象
  * @param {readonly string[]} options.localeModules `LOCALE_MESSAGE_MODULES`
  * @param {readonly { code: string, readiness: string, enabled: boolean }[]} options.localeDefinitions Registry 语言定义
+ * @param {typeof TRANSLATION_POLICY} [options.policy] 覆盖策略（单测用；默认脚本权威常量）
  * @returns {string[]} 错误清单（空表示通过）
  */
-export function validateTranslationProvenance({ provenance, localeModules, localeDefinitions }) {
+export function validateTranslationProvenance({ provenance, localeModules, localeDefinitions, policy = TRANSLATION_POLICY }) {
     if (!provenance || typeof provenance !== 'object' || !provenance.locales || typeof provenance.locales !== 'object') {
         return ['台账缺少 locales 对象']
     }
@@ -57,7 +70,7 @@ export function validateTranslationProvenance({ provenance, localeModules, local
     }
 
     const policyErrors = []
-    for (const [key, expected] of Object.entries(TRANSLATION_POLICY)) {
+    for (const [key, expected] of Object.entries(policy)) {
         const actual = provenance.policy[key]
         const same = Array.isArray(expected)
             ? Array.isArray(actual) && actual.length === expected.length && actual.every((item, index) => item === expected[index])
@@ -129,6 +142,14 @@ export function validateTranslationProvenance({ provenance, localeModules, local
         }
         if (typeof entry.nativeReview !== 'boolean') {
             errors.push(`${code} 的 nativeReview 必须为布尔值`)
+        }
+        if (entry.nativeReview === true && Array.isArray(entry.pendingModules) && entry.pendingModules.length > 0) {
+            errors.push(`${code} 的 nativeReview=true 要求 pendingModules 为空（待审校模块不应标为已审校）`)
+        }
+        if (definition.readiness === 'ui-ready'
+            && policy.uiReadyRequiresNativeReview === true
+            && entry.nativeReview !== true) {
+            errors.push(`${code} 的 policy.uiReadyRequiresNativeReview=true 要求 nativeReview=true`)
         }
         if (entry.readiness !== definition.readiness) {
             errors.push(`${code} 的 readiness（${String(entry.readiness)}）与 Registry（${definition.readiness}）不一致`)

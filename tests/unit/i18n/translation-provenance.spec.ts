@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { provenancePath } from '../../../scripts/i18n/lib/locale-data.mjs'
-import { TRANSLATION_POLICY, validateTranslationProvenance } from '../../../scripts/i18n/lib/translation-provenance.mjs'
+import { TRANSLATION_BATCH_MODULES, TRANSLATION_POLICY, validateTranslationProvenance } from '../../../scripts/i18n/lib/translation-provenance.mjs'
 import { LOCALE_MESSAGE_MODULES } from '@/i18n/config/locale-modules'
 import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 
@@ -35,16 +35,16 @@ function policyFixture() {
     }
 }
 
-function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition) {
+function validate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy = policyFixture()) {
     /* 每条用例默认带合法 policy，单独用 rawValidate 覆盖 policy 分支 */
     const withPolicy = provenance && typeof provenance === 'object' && !Array.isArray(provenance) && !('policy' in provenance)
         ? { policy: policyFixture(), ...provenance }
         : provenance
-    return validateTranslationProvenance({ provenance: withPolicy, localeModules, localeDefinitions: definitions })
+    return validateTranslationProvenance({ provenance: withPolicy, localeModules, localeDefinitions: definitions, policy })
 }
 
-function rawValidate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition) {
-    return validateTranslationProvenance({ provenance, localeModules, localeDefinitions: definitions })
+function rawValidate(provenance: unknown, definitions: LocaleDefinition[] = jaDefinition, policy = policyFixture()) {
+    return validateTranslationProvenance({ provenance, localeModules, localeDefinitions: definitions, policy })
 }
 
 describe('译文台账校验', () => {
@@ -167,6 +167,20 @@ describe('译文台账校验', () => {
         ])
     })
 
+    it('policy 要求 ui-ready 母语审校时，nativeReview=false 必须失败', () => {
+        const policy = { ...policyFixture(), uiReadyRequiresNativeReview: true }
+        expect(rawValidate({
+            policy,
+            locales: { 'ja-JP': entry() },
+        }, jaDefinition, policy)).toEqual(['ja-JP 的 policy.uiReadyRequiresNativeReview=true 要求 nativeReview=true'])
+    })
+
+    it('nativeReview=true 与待审校模块同时存在时报错', () => {
+        expect(validate({ locales: { 'ja-JP': entry({ nativeReview: true }) } })).toEqual([
+            'ja-JP 的 nativeReview=true 要求 pendingModules 为空（待审校模块不应标为已审校）',
+        ])
+    })
+
     it('当前台账与 Registry / 模块表一致', () => {
         const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'))
 
@@ -175,5 +189,19 @@ describe('译文台账校验', () => {
             localeModules: LOCALE_MESSAGE_MODULES,
             localeDefinitions: LOCALE_REGISTRY,
         })).toEqual([])
+    })
+})
+
+describe('翻译批次模块清单', () => {
+    it('三批并集覆盖全部模块且每批 6 个、批次内不重复', () => {
+        const batches = TRANSLATION_POLICY.batchOrder.map((name) => TRANSLATION_BATCH_MODULES[name as keyof typeof TRANSLATION_BATCH_MODULES])
+        const all = batches.flat()
+
+        expect(batches.map((batch) => batch.length)).toEqual([6, 6, 6])
+        expect(all).toHaveLength(LOCALE_MESSAGE_MODULES.length)
+        expect(new Set(all)).toEqual(new Set(LOCALE_MESSAGE_MODULES))
+        for (const batch of batches) {
+            expect(new Set(batch).size).toBe(batch.length)
+        }
     })
 })
