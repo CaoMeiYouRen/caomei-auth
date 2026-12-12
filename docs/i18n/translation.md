@@ -144,7 +144,7 @@ The docs glossary in section 4 covers English documentation. The table below is 
 | 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer |  |
 | 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Not "captcha" |
 | 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) |  |
-| 备份码 | backup codes | códigos de respaldo | codes de secours | Backup-Codes |  |
+| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes |  |
 | 会话 | session | sesión | session | Sitzung |  |
 | 权限 | permission | permiso | autorisation | Berechtigung |  |
 | 角色 | role | rol | rôle | Rolle |  |
