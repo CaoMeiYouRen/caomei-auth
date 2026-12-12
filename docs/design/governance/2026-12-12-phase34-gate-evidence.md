@@ -1,7 +1,7 @@
 # 2026-12-12 阶段 34 M6.1 门禁证据
 
 > **状态**：本地全量门禁通过；CI 未运行（本地提交尚未推送，推送后回填）。
-> **范围**：阶段 34 M3–M5 的代码、翻译、文档与门禁改动，head `3aadee7e`。
+> **范围**：阶段 34 M3–M5 的代码、翻译、文档与门禁改动；代码门禁在 head `3aadee7e` 运行，收口文档提交后复跑 `planning:check` / `docs:anchors` / `lint:md:check`（最终 head `60ac4538`）。
 > **命令时间**：2026-12-12 19:32–19:40（CST）。
 
 ## 1. 门禁矩阵
@@ -18,7 +18,7 @@
 | 站内路径 | `pnpm locale-paths:check` | ✅ | 172 文件 / 0 处 |
 | 重复代码 | `pnpm lint:duplicate` | ✅ | 4.12% |
 | 文档构建 | `pnpm docs:build` | ✅ | 双语站点构建成功 |
-| 文档链接 | `pnpm docs:anchors` | ✅ | 278 文件；含页面映射目标与英文页覆盖 |
+| 文档链接 | `pnpm docs:anchors` | ✅ | 282 文件（收口后）；含页面映射目标与英文页覆盖 |
 | 规划机检 | `pnpm planning:check` | ✅ | 规划文档一致 |
 | 文件规模 | `pnpm quality:file-size` | ✅ | 0 error / 0 提示（`check-doc-anchors` 已拆到 429 行） |
 | 包体预算 | `pnpm migration:check-budget` | ✅ | 入口 CSS +6.87%（上限 +10%） |
