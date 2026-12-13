@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "Статистика входов",
+                "subtitle": "Сводные отчёты по журналу входов, активным пользователям и подозрительным входам",
+                "refresh": "Обновить данные"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "Всего пользователей",
+                "totalSessions": "Всего входов",
+                "activeSessions": "Активные сеансы",
+                "activeUsers": "Активные пользователи (за 7 дней)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "Статистика по периодам",
+                "today": "Сегодня",
+                "yesterday": "Вчера",
+                "week": "На этой неделе",
+                "month": "В этом месяце"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "Статистика по способам входа",
+                "empty": "Данных о способах входа пока нет",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "Способ входа",
+                    "count": "Входы",
+                    "share": "Доля"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "Динамика входов (за 30 дней)",
+                "series": "Входы",
+                "tooltipDate": "Дата: {date}",
+                "tooltipValue": "Входы: {count}",
+                "axisDate": "Дата",
+                "axisCount": "Входы"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "Журнал входов",
+                "title": "Журнал входов ({count})",
+                "searchPlaceholder": "Поиск по пользователю или IP-адресу",
+                "searchLabel": "Поиск по пользователю или IP-адресу",
+                "ipLabel": "Точный фильтр по IP",
+                "ipPlaceholder": "Введите полный IP, например 203.0.113.10",
+                "statusPlaceholder": "Статус сеанса",
+                "statusLabel": "Статус сеанса",
+                "dateRangePlaceholder": "Выберите диапазон дат",
+                "dateRangeLabel": "Выберите диапазон дат",
+                "clearDateRange": "Сбросить диапазон дат",
+                "refresh": "Обновить",
+                "empty": "Записей в журнале входов пока нет",
+                "revoke": "Отозвать сеанс",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "Пользователь",
+                    "loginTime": "Время входа",
+                    "ipAddress": "IP-адрес",
+                    "device": "Устройство",
+                    "status": "Статус",
+                    "actions": "Действия"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "Все статусы",
+                    "active": "Активные сеансы",
+                    "expired": "Истекло"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "Неизвестное устройство"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "Успешно",
+                "revokeSuccess": "Сеанс отозван",
+                "revokeFailed": "Неудачно",
+                "revokeFailedDescription": "Не удалось отозвать сеанс",
+                "statsFailed": "Неудачно",
+                "statsFailedDescription": "Не удалось загрузить статистику"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "События входа",
+                "description": "Успешные и неудачные входы, запросы и подтверждения 2FA, выходы из системы и другие события безопасности",
+                "title": "Всего событий: {count}",
+                "typeLabel": "Тип события",
+                "typePlaceholder": "Все типы событий",
+                "resultLabel": "Результат",
+                "resultPlaceholder": "Все результаты",
+                "channelLabel": "Канал входа",
+                "channelPlaceholder": "Все каналы",
+                "ipLabel": "Точный фильтр по IP",
+                "ipPlaceholder": "Введите полный IP, например 203.0.113.10",
+                "dateRangeLabel": "Период времени",
+                "dateRangePlaceholder": "Выберите период",
+                "clearDateRange": "Сбросить период",
+                "refresh": "Обновить события",
+                "retry": "Повторить",
+                "empty": "Событий входа пока нет",
+                "unknownUser": "Анонимный / неизвестный пользователь",
+                "unknownUserAgent": "Неизвестный User-Agent",
+                "unknownIp": "Неизвестный IP",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "Время",
+                    "type": "Тип события",
+                    "result": "Результат",
+                    "channel": "Канал",
+                    "user": "Пользователь",
+                    "ip": "IP",
+                    "userAgent": "User-Agent"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "Успешно",
+                    "failure": "Неудачно"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "Успешный вход",
+                    "signInFailure": "Неудачный вход",
+                    "twoFactorChallenge": "Запрос 2FA",
+                    "twoFactorSuccess": "2FA подтверждена",
+                    "twoFactorFailure": "2FA не подтверждена",
+                    "signOut": "Выход",
+                    "sessionRevoked": "Сеанс отозван"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "Электронная почта",
+                    "username": "Имя пользователя",
+                    "phone": "Номер телефона",
+                    "emailOtp": "Код по электронной почте",
+                    "phoneOtp": "Код по SMS",
+                    "magicLink": "Магическая ссылка",
+                    "emailVerification": "Подтверждение почты",
+                    "social": "Социальный вход",
+                    "sso": "SSO",
+                    "unknown": "Неизвестно"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "Не удалось загрузить события входа"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "Тепловая карта событий",
+                "description": "Распределение событий по времени и типу помогает выявить часы, когда события безопасности происходят чаще всего",
+                "days7": "За 7 дней (по часам)",
+                "days30": "За 30 дней (по дням)",
+                "loading": "Загрузка тепловой карты…",
+                "empty": "Данных о событиях пока нет",
+                "loadFailedDescription": "Не удалось загрузить тепловую карту событий",
+                "retry": "Повторить",
+                "legendLow": "Меньше",
+                "legendHigh": "Больше",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count}",
+                "groupLabel": "Тепловая карта событий входа (тип события × время)"
             }
         }
     }

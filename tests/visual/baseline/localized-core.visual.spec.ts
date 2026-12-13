@@ -80,14 +80,14 @@ for (const theme of ['light', 'dark'] as const) {
     })
 }
 
-test.describe('8 语切换', () => {
-    test('切换器列出 8 个启用语言并可切到 한국어', async ({ page }) => {
+test.describe('9 语切换', () => {
+    test('切换器列出 9 个启用语言并可切到 한국어', async ({ page }) => {
         await page.goto('/login', { waitUntil: 'domcontentloaded' })
         await expect(page.locator('.auth-card')).toBeVisible()
 
         await page.locator('.language-switcher__trigger').click()
         const labels = await page.locator('.language-switcher__option-label').allTextContents()
-        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어', 'Español', 'Français', 'Deutsch'])
+        expect(labels).toEqual(['简体中文', 'English', '繁體中文', '日本語', '한국어', 'Español', 'Français', 'Deutsch', 'Русский'])
 
         await page.locator('.language-switcher__option', { hasText: '한국어' }).click()
         await page.waitForURL(/\/ko-KR\/login$/u)

@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 36「10 语收尾（ru-RU / pt-BR）」进行中（M1 ru-RU 2/3，9 小条目）。** 范围登记见 [2026-12-13-phase36-registration](../design/governance/2026-12-13-phase36-registration.md)。上一阶段 35 已于 2026-12-12 收口，归档见 [todo-archive-phases-35](./archive/todo-archive-phases-35.md)、[里程碑](./archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)。
+**当前阶段：阶段 36「10 语收尾（ru-RU / pt-BR）」进行中（M1 ru-RU 已闭环，M2 pt-BR 待开工，9 小条目）。** 范围登记见 [2026-12-13-phase36-registration](../design/governance/2026-12-13-phase36-registration.md)。上一阶段 35 已于 2026-12-12 收口，归档见 [todo-archive-phases-35](./archive/todo-archive-phases-35.md)、[里程碑](./archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -18,7 +18,7 @@ _目标：交付 ru-RU / pt-BR 两语（各 18 模块 / 1810 键），以 `ui-re
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 ru-RU 翻译与启用 | 2/3 | 进行中 | — | R1 Pass | 3 → — |
+| M1 ru-RU 翻译与启用 | 3/3 | 已闭环 | — | R1 Pass | 3 → — |
 | M2 pt-BR 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
 | M3 10 语就绪度验收 | 0/1 | 未开始 | — | — | 1 → — |
 | M4 收口 | 0/2 | 未开始 | — | — | 2 → — |

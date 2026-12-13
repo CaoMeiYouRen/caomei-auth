@@ -49,6 +49,7 @@ describe('i18n 运行时模块装配', () => {
         expect(localeModuleImporters['../locales/es-ES/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/de-DE/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/fr-FR/admin.json']).toBeTypeOf('function')
+        expect(localeModuleImporters['../locales/ru-RU/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/en-US/auth.json']).toBeUndefined()
         expect(localeModuleImporters['../locales/en-US/server-only.json']).toBeUndefined()
     })
@@ -69,6 +70,9 @@ describe('i18n 运行时模块装配', () => {
         expect(isEnabledLocaleModulePath('../locales/es-ES/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/de-DE/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/fr-FR/admin-logs.json')).toBe(true)
+        expect(isEnabledLocaleModulePath('../locales/ru-RU/admin-logs.json')).toBe(true)
+        /* pt-BR 仍停用：懒加载路径不得放行 */
+        expect(isEnabledLocaleModulePath('../locales/pt-BR/admin-logs.json')).toBe(false)
         expect(isEnabledLocaleModulePath('../locales/en-US/nested/admin.json')).toBe(false)
         expect(isEnabledLocaleModulePath('locales/en-US/admin.json')).toBe(false)
     })

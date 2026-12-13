@@ -69,6 +69,12 @@ describe('utils/shared/seo', () => {
         expect(xml).not.toContain('hreflang="es-ES"')
         expect(isIndexableHreflang('es-ES')).toBe(false)
         expect(isIndexableOgLocale('es_ES')).toBe(false)
+
+        /* ru-RU 机翻 + 术语表 ui-ready：同样可访问但不入索引 */
+        expect(xml).not.toContain('/ru-RU')
+        expect(xml).not.toContain('hreflang="ru-RU"')
+        expect(isIndexableHreflang('ru-RU')).toBe(false)
+        expect(isIndexableOgLocale('ru_RU')).toBe(false)
     })
 
     it('marks only seo-ready locales as indexable', () => {
@@ -77,6 +83,7 @@ describe('utils/shared/seo', () => {
         expect(isIndexableLocale('zh-TW')).toBe(false)
         expect(isIndexableLocale('ja-JP')).toBe(false)
         expect(isIndexableLocale('ko-KR')).toBe(false)
+        expect(isIndexableLocale('ru-RU')).toBe(false)
         expect(isIndexableLocale('')).toBe(false)
         expect(isIndexableLocale(null)).toBe(false)
     })

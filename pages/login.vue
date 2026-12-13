@@ -340,12 +340,13 @@ const {
     margin-bottom: 1em;
 }
 
-/* 仅长语言允许登录方式 Tab 换行：es-ES / fr-FR / de-DE 的标签会把 450px 卡片撑出视口；
+/* 仅长语言允许登录方式 Tab 换行：es-ES / fr-FR / de-DE / ru-RU 的标签会把 450px 卡片撑出视口；
  * 既有 zh / en / zh-TW / ja / ko 桌面布局保持不变，避免视觉基线漂移。
- * 后续启用 ru-RU / pt-BR 时按同样方式追加语言选择器。 */
+ * 后续启用 pt-BR 时按同样方式追加语言选择器。 */
 :global(html:lang(es) .login-btn .login-methods),
 :global(html:lang(fr) .login-btn .login-methods),
-:global(html:lang(de) .login-btn .login-methods) {
+:global(html:lang(de) .login-btn .login-methods),
+:global(html:lang(ru) .login-btn .login-methods) {
     flex-wrap: wrap;
     width: 100%;
 }
