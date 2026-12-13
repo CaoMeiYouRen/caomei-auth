@@ -131,51 +131,56 @@ Add a row only when the English page exists; remove it when the English page is 
 
 ## 8. Glossary for UI messages
 
-The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns are added in phase 35, and `ru-RU` / `pt-BR` remain for phase 36.
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1, and Portuguese follows in M2.1.
 
-| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 登录 | login | inicio de sesión | connexion | Anmeldung | Noun and page title; "sign in" as a verb |
-| 注册 | sign-up | registro | inscription | Registrierung | Registration flow |
-| 账号 | account | cuenta | compte | Konto |  |
-| 用户 | user | usuario | utilisateur | Benutzer |  |
-| 密码 | password | contraseña | mot de passe | Passwort |  |
-| 邮箱 | email | correo electrónico | adresse e-mail | E-Mail-Adresse |  |
-| 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer |  |
-| 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Not "captcha" |
-| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) |  |
-| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes |  |
-| 会话 | session | sesión | session | Sitzung |  |
-| 权限 | permission | permiso | autorisation | Berechtigung |  |
-| 角色 | role | rol | rôle | Rolle |  |
-| 管理员 | administrator | administrador | administrateur | Administrator | "admin" only in code or UI labels |
-| 令牌 | token | token | jeton | Token |  |
-| 客户端 | client | cliente | client | Client | OAuth client |
-| 应用 | application | aplicación | application | Anwendung | OAuth client application |
-| 回调地址 | redirect URI | URI de redirección | URI de redirection | Redirect-URI | `callback URL` for provider consoles |
-| 授权码 | authorization code | código de autorización | code d'autorisation | Autorisierungscode |  |
-| 密钥 | secret / key | secreto / clave | secret / clé | Secret / Schlüssel | `client secret`, `signing key` by context |
-| 限流 | rate limiting | limitación de frecuencia | limitation de débit | Ratenbegrenzung |  |
-| 审计日志 | audit log | registro de auditoría | journal d'audit | Audit-Protokoll |  |
-| 演示模式 | demo mode | modo de demostración | mode démo | Demo-Modus |  |
-| 个人资料 | profile | perfil | profil | Profil |  |
-| 安全设置 | security settings | configuración de seguridad | paramètres de sécurité | Sicherheitseinstellungen |  |
-| 空状态 | empty state | estado vacío | état vide | Leerer Zustand |  |
-| 分页 | pagination | paginación | pagination | Paginierung |  |
-| 排序 | sorting | ordenación | tri | Sortierung |  |
-| 启用 | enabled | habilitado | activé | aktiviert | Status label |
-| 禁用 | disabled | deshabilitado | désactivé | deaktiviert | Status label |
-| 已过期 | expired | caducado | expiré | abgelaufen | Status label |
-| 未知 | unknown | desconocido | inconnu | unbekannt |  |
-| 加载中 | loading | cargando | chargement en cours | Wird geladen |  |
-| 保存 | save | guardar | enregistrer | Speichern |  |
-| 取消 | cancel | cancelar | annuler | Abbrechen |  |
-| 确认 | confirm | confirmar | confirmer | Bestätigen |  |
-| 删除 | delete | eliminar | supprimer | Löschen |  |
-| 编辑 | edit | editar | modifier | Bearbeiten |  |
-| 搜索 | search | buscar | rechercher | Suchen |  |
-| 复制 | copy | copiar | copier | Kopieren |  |
-| 重试 | retry | reintentar | réessayer | Erneut versuchen |  |
+| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Русский (ru-RU) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 登录 | login | inicio de sesión | connexion | Anmeldung | Вход | Noun and page title; "sign in" as a verb |
+| 注册 | sign-up | registro | inscription | Registrierung | Регистрация | Registration flow |
+| 账号 | account | cuenta | compte | Konto | Аккаунт |  |
+| 用户 | user | usuario | utilisateur | Benutzer | Пользователь |  |
+| 用户名 | username | nombre de usuario | nom d'utilisateur | Benutzername | Имя пользователя | Login handle, not display name |
+| 昵称 | nickname | apodo | pseudonyme | Spitzname | Псевдоним | Display name |
+| 密码 | password | contraseña | mot de passe | Passwort | Пароль |  |
+| 邮箱 | email | correo electrónico | adresse e-mail | E-Mail-Adresse | Электронная почта |  |
+| 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer | Номер телефона |  |
+| 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Код подтверждения | Not "captcha"; captcha uses «капча» |
+| 一次性验证码 | one-time code | código de un solo uso | code à usage unique | Einmalcode | Одноразовый код | Email / SMS OTP |
+| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) | Двухфакторная аутентификация (2FA) |  |
+| 身份验证器 | authenticator app | aplicación de autenticación | application d'authentification | Authenticator-App | Приложение-аутентификатор | TOTP app |
+| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes | Резервные коды |  |
+| 恢复码 | recovery code | código de recuperación | code de récupération | Wiederherstellungscode | Код восстановления | Account recovery, distinct from backup codes |
+| 会话 | session | sesión | session | Sitzung | Сеанс |  |
+| 权限 | permission | permiso | autorisation | Berechtigung | Разрешение |  |
+| 角色 | role | rol | rôle | Rolle | Роль |  |
+| 管理员 | administrator | administrador | administrateur | Administrator | Администратор | "admin" only in code or UI labels |
+| 令牌 | token | token | jeton | Token | Токен |  |
+| 客户端 | client | cliente | client | Client | Клиент | OAuth client |
+| 应用 | application | aplicación | application | Anwendung | Приложение | OAuth client application |
+| 回调地址 | redirect URI | URI de redirección | URI de redirection | Redirect-URI | URI перенаправления | `callback URL` for provider consoles |
+| 授权码 | authorization code | código de autorización | code d'autorisation | Autorisierungscode | Код авторизации |  |
+| 密钥 | secret / key | secreto / clave | secret / clé | Secret / Schlüssel | Секрет / ключ | `client secret`, `signing key` by context |
+| 限流 | rate limiting | limitación de frecuencia | limitation de débit | Ratenbegrenzung | Ограничение частоты |  |
+| 审计日志 | audit log | registro de auditoría | journal d'audit | Audit-Protokoll | Журнал аудита |  |
+| 演示模式 | demo mode | modo de demostración | mode démo | Demo-Modus | Демонстрационный режим |  |
+| 个人资料 | profile | perfil | profil | Profil | Профиль |  |
+| 安全设置 | security settings | configuración de seguridad | paramètres de sécurité | Sicherheitseinstellungen | Настройки безопасности |  |
+| 空状态 | empty state | estado vacío | état vide | Leerer Zustand | Пустое состояние |  |
+| 分页 | pagination | paginación | pagination | Paginierung | Постраничная навигация |  |
+| 排序 | sorting | ordenación | tri | Sortierung | Сортировка |  |
+| 启用 | enabled | habilitado | activé | aktiviert | Включено | Status label |
+| 禁用 | disabled | deshabilitado | désactivé | deaktiviert | Отключено | Status label |
+| 已过期 | expired | caducado | expiré | abgelaufen | Истекло | Status label |
+| 未知 | unknown | desconocido | inconnu | unbekannt | Неизвестно |  |
+| 加载中 | loading | cargando | chargement en cours | Wird geladen | Загрузка |  |
+| 保存 | save | guardar | enregistrer | Speichern | Сохранить |  |
+| 取消 | cancel | cancelar | annuler | Abbrechen | Отмена |  |
+| 确认 | confirm | confirmar | confirmer | Bestätigen | Подтвердить |  |
+| 删除 | delete | eliminar | supprimer | Löschen | Удалить |  |
+| 编辑 | edit | editar | modifier | Bearbeiten | Изменить |  |
+| 搜索 | search | buscar | rechercher | Suchen | Поиск |  |
+| 复制 | copy | copiar | copier | Kopieren | Копировать |  |
+| 重试 | retry | reintentar | réessayer | Erneut versuchen | Повторить |  |
 
 Rules:
 
@@ -183,6 +188,7 @@ Rules:
 -   Product names, OAuth/OIDC terms, HTTP methods, environment variables and configuration keys stay in English.
 -   Prefer the glossary over a literal translation. If a term is missing, add a row here in the same change that introduces it.
 -   French uses **vous**, German uses **du**, and Spanish uses **tú**. The Spanish UI uses the informal second person **tú** (`Inténtalo`, `Revisa tu correo`), not `usted` or `vosotros`; this applies to transactional emails and security prompts as well, and matches the convention for consumer software interfaces.
+-   Russian uses the formal **вы** (plural verb forms), never **ты**. Buttons and actions use the infinitive (`Сохранить`), titles use nouns (`Вход`), and status labels use short participles or adjectives (`Включено`).
 
 ## 9. Translation batches and provenance
 
