@@ -18,6 +18,7 @@
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
 | [昵称字符集提示与校验不一致](#32-质量与测试) | 2 | 2 | 延后 | pt-BR 重音昵称被 `nicknameSchema` 拒绝，en / es 同措辞（2026-12-13 复审） |
 | [2FA 备份码 / 恢复码命名混用](#32-质量与测试) | 2 | 1 | 延后 | zh-CN 源文混用，ru / de / en 继承；需跨 10 语批次（2026-12-13 复审） |
+| [TODO-to-Issue 忽略漏就绪度测试](#32-质量与测试) | 1 | 1 | 延后 | 误报 #784（2026-12-13T06:52Z 自动开出）；`IGNORE` 未覆盖 `tests/i18n/locale-readiness.spec.ts`，仅 CI 通知噪声 |
 | [文档前门与任务分层（issue #783）](#36-文档与信息架构) | 4 | 3 | 排期 | 290 篇 / 42k 行；首页 6 段中前 3 段为内部目录；README 345 行；`getting-started` 职责错位；无前门 / 行数门禁；文档债随每次发版增长（2026-12-13 快照 `2ea151e0`） |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
@@ -129,6 +130,7 @@
     - 详见 [测试规范](../standards/testing.md)。
 - **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 上游已在 1.7.0 提供）：消费方已用 `controlledSortAccessor` 消除当前页二次排序。**阶段 28 M3.2 裁定（2026-12-04）**：维持现状——不 fork caomei-ui、不做页面内客户端绕过，排序结果以服务端为准，展示由 `cell` / `#cell-*` 承担；`sortable` 列必须有 `cell` 或同名插槽（守卫见 `tests/unit/pages/admin/admin-sort-contract.spec.ts`）。**2026-12-12 更新**：caomei-ui 1.7.0 已新增 `manualSorting`；后续评估服务端排序页显式传 `manual-sorting`、移除中性 accessor，并处理受控排序第三次点击的空排序（当前 handler 忽略空值，表头回到未排序而数据仍按旧排序）。
 - **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU / pt-BR 为机器翻译 + 术语表校订的 `ui-ready`（`nativeReview=false`，不索引；阶段 34 D181 明确 `ui-ready` 允许机翻 + 术语表启用）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
+- **TODO-to-Issue 忽略范围漏掉就绪度测试（2026-12-13 新登记，重要 1 / 紧急 1 · 延后）**：阶段 36 新增的 `tests/i18n/locale-readiness.spec.ts` 含 4 处 `TODO` 字样（L12 头部注释「无 TODO / 无中文残留」、L64 测试名、L70 正则字面量、L71 断言消息），`alstr/todo-to-issue-action` 按其前缀忽略口径未覆盖该文件，收口推送后自动开出误报 issue [#784](https://github.com/CaoMeiYouRen/caomei-auth/issues/784)（2026-12-13T06:52Z，晚于 `52577ff2` 推送）。因注释不是唯一来源，修复按**文件整体忽略**：`.github/workflows/todo.yml` 的 `IGNORE` 增加 `tests/i18n/locale-readiness[.]spec[.]ts`，`tests/unit/scripts/todo-workflow.spec.ts` 的忽略断言补一条（与 issue #750 / #752 同口径，该测试同时锁「真实源码不被忽略」），并同步 `todo.yml` 注释里「两个 i18n 测试」的措辞；修复合入后关闭 #784。不阻塞交付，仅 CI 通知噪声。
 - **昵称字符集提示与校验不一致（2026-12-13 阶段 36 复审发现，重要 2 / 紧急 2 · 延后）**：pt-BR `profile.flow.nicknameInvalid` 写「letras, números e pontuação comum」，但 `utils/shared/validators.ts` 的 `nicknameSchema` 排除 `U+00A0–U+00FF`，葡语重音字母（João / Conceição）会被拒；en-US / es-ES 同措辞。修复需先定字符集策略（允许重音或明确提示），再同步 10 语提示与校验测试。
 - **2FA 备份码 / 恢复码命名混用（2026-12-13 阶段 36 复审发现，重要 2 / 紧急 1 · 延后）**：zh-CN `security.json` 在 `twoFactor.*` 内混用「备份码 / 恢复码」，ru-RU 直译后出现 «резервные коды» 与 «коды восстановления» 两套名字，且与独立 `recoveryCodes` 功能同名；en / de 同样继承。修复需改 zh-CN / en-US 源文并同步 10 语，属跨语言文案批次。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
