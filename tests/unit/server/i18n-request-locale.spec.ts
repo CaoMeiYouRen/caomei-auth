@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { H3Event } from 'h3'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 import { getRequestLocale, getRequestLocaleFromRequest } from '@/server/utils/i18n'
 
-const unsupportedLocale = LOCALE_REGISTRY.find((locale) => !locale.enabled)?.code
+/* 10 语全部启用后不再有「已登记但停用」的样本，改用未登记语言验证回退 */
+const unsupportedLocale = 'it-IT'
 
 /**
  * 阶段 34 M3.2：Request 级 locale 解析归属。
@@ -21,7 +21,6 @@ afterEach(() => {
 
 describe('server/utils/i18n request locale', () => {
     it('reads locale from query, cookie and Accept-Language', () => {
-        expect(unsupportedLocale).toBeDefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api?locale=en-US'))).toBe('en-US')
         /* happy-dom 的 Request 会丢弃 Cookie 头，这里用最小请求形态直接验证 Cookie 解析 */
         expect(getRequestLocaleFromRequest({
@@ -45,7 +44,7 @@ describe('server/utils/i18n request locale', () => {
             headers: { 'accept-language': 'zh-Hant,en-US;q=0.9' },
         }))).toBe('zh-TW')
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': `${unsupportedLocale},pt-BR` },
+            headers: { 'accept-language': `${unsupportedLocale},nl-NL` },
         }))).toBeUndefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api'))).toBeUndefined()
         expect(getRequestLocaleFromRequest(null)).toBeUndefined()

@@ -49,8 +49,30 @@ export function dynamicMask(page: Page): Locator[] {
 
 /** 断言页面没有横向溢出：各视口基线的通用验收项。 */
 export async function expectNoHorizontalOverflow(page: Page, message = '页面出现横向溢出'): Promise<void> {
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-    expect(overflow, message).toBeLessThanOrEqual(1)
+    const result = await page.evaluate(() => {
+        const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth
+        if (overflow <= 1) {
+            return { overflow, offenders: [] as string[] }
+        }
+        const limit = document.documentElement.clientWidth
+        const offenders = [...document.querySelectorAll('body *')]
+            .map((element) => {
+                const rect = element.getBoundingClientRect()
+                const className = typeof element.className === 'string' ? element.className : ''
+                return {
+                    tag: element.tagName.toLowerCase(),
+                    className,
+                    text: (element.textContent ?? '').trim().replace(/\s+/gu, ' ').slice(0, 40),
+                    right: Math.round(rect.right),
+                    width: Math.round(rect.width),
+                }
+            })
+            .filter((item) => item.width > 0 && item.right > limit + 1)
+            .slice(0, 8)
+            .map((item) => `${item.tag}.${item.className} right=${item.right} width=${item.width} text="${item.text}"`)
+        return { overflow, offenders }
+    })
+    expect(result.overflow, `${message}${result.offenders.length ? `；越界元素：${result.offenders.join(' | ')}` : ''}`).toBeLessThanOrEqual(1)
 }
 
 /** 对整页（viewport）截图并比对，自动应用动态区域掩码。 */

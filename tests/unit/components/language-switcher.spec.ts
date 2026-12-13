@@ -3,6 +3,7 @@ import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { ref } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import LanguageSwitcher from '@/components/base/language-switcher.vue'
+import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 import { useI18nText } from '@/tests/mocks/i18n-text'
 
 const setLocale = vi.fn()
@@ -47,5 +48,17 @@ describe('language-switcher', () => {
         await wrapper.findAll('.language-switcher__option')[1]!.trigger('click')
         expect(setLocale).toHaveBeenCalledWith('en-US')
         expect(updateUser).toHaveBeenCalledWith({ locale: 'en-US' })
+    })
+
+    it('10 语全部启用时列出全部语言', async () => {
+        localesRef.value = LOCALE_REGISTRY.map((locale) => ({ code: locale.code, name: locale.nativeName }))
+        localeRef.value = 'zh-CN'
+        const wrapper = mount(LanguageSwitcher, {
+            global: { stubs: { BaseTooltip: TooltipStub } },
+        })
+
+        await wrapper.find('.language-switcher__trigger').trigger('click')
+        const labels = wrapper.findAll('.language-switcher__option-label').map((item) => item.text())
+        expect(labels).toEqual(LOCALE_REGISTRY.map((locale) => locale.nativeName))
     })
 })

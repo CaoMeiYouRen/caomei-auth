@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 import { resolveOAuthEntryPath } from '@/server/utils/oauth-entry'
 
-const unsupportedLocale = LOCALE_REGISTRY.find((locale) => !locale.enabled)?.code
+/* 10 语全部启用后不再有「已登记但停用」的样本，改用未登记语言验证回退 */
+const unsupportedLocale = 'it-IT'
 
 describe('resolveOAuthEntryPath', () => {
     it('默认语言不加前缀', () => {
@@ -22,7 +22,6 @@ describe('resolveOAuthEntryPath', () => {
     })
 
     it('未启用或非法语言回落默认语言', () => {
-        expect(unsupportedLocale).toBeDefined()
         expect(resolveOAuthEntryPath('/login', 'http://localhost/api/oauth-entry/login', unsupportedLocale)).toBe('/login')
         expect(resolveOAuthEntryPath('/login', 'http://localhost/api/oauth-entry/login', '../x')).toBe('/login')
     })

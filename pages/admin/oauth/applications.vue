@@ -510,6 +510,7 @@ function onTableSort(event: DataTableSortEvent) {
 
         .header-actions {
             width: 100%;
+            flex-wrap: wrap;
 
             .caomei-button {
                 flex: 1;
