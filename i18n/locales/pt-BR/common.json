@@ -1,18 +1,18 @@
 {
     "common": {
-        "listSeparator": "TODO: ; ",
+        "listSeparator": "; ",
         "status": {
-            "enabled": "TODO: Enabled",
-            "disabled": "TODO: Disabled",
-            "banned": "TODO: Disabled",
-            "normal": "TODO: Active",
-            "active": "TODO: Active",
-            "expired": "TODO: Expired",
-            "yes": "TODO: Yes",
-            "no": "TODO: No",
+            "enabled": "Ativado",
+            "disabled": "Desativado",
+            "banned": "Desativado",
+            "normal": "Normal",
+            "active": "Ativo",
+            "expired": "Expirado",
+            "yes": "Sim",
+            "no": "Não",
             "role": {
-                "admin": "TODO: Admin",
-                "user": "TODO: User"
+                "admin": "Administrador",
+                "user": "Usuário"
             }
         }
     }
