@@ -1,6 +1,6 @@
 # 2026-12-13 阶段 36 收口记录：10 语收尾（ru-RU / pt-BR）
 
-> **状态**：阶段 36 已收口（本地门禁通过；CI 待推送后回填）。
+> **状态**：阶段 36 已收口（本地门禁与 CI 均通过，`25969113`）。
 > **范围登记**：[2026-12-13-phase36-registration](./2026-12-13-phase36-registration.md)。
 > **阶段正文**：[todo-archive-phases-36](../../plan/archive/todo-archive-phases-36.md)；里程碑：[roadmap-phases-36](../../plan/archive/roadmap-phases-36.md)。
 > **就绪度证据**：[2026-12-13-phase36-readiness](./2026-12-13-phase36-readiness.md)；门禁证据：[2026-12-13-phase36-gates](./2026-12-13-phase36-gates.md)。
@@ -25,7 +25,7 @@
 - `test` 278 文件 / 2073 用例；`test:coverage` 79.96% / 68.63% / 73.54% / 80.11%。
 - `build`、`i18n:check`（10 语 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.19%）、`docs:build`、`docs:anchors`（296 文件）、`planning:check` 全部通过。
 - 视觉定向 `pnpm test:visual --grep "admin-applications|长文案溢出"`：30/30（6 个既有基线零漂移 + 24 个 ru / pt 溢出用例）。
-- **CI 未执行**：默认不推送；推送后需回填 GitHub Actions 结果。
+- **CI 已通过**：`25969113` 的 Test / Publish Docker / Deploy VitePress / Run TODO / Push on master 全绿（run `49078860679` / `49078860736` / `49078860697` / `49078860674` / `49078859231`）。
 
 ## 3. Review Gate
 
@@ -44,7 +44,7 @@
 
 - ru-RU / pt-BR 保持 `machine+glossary` / `nativeReview=false` / `ui-ready`；未做母语审校，不升级 `seo-ready`。
 - 未新增 ru / pt 像素基线；本次只保证可访问、可切换、不索引、无页面级横向溢出。
-- CI 与发布门禁待推送后回填；本阶段未改运行时认证逻辑、默认语言、路由前缀与 SEO 索引口径。
+- 发布门禁（semantic-release / 镜像发布）未在本阶段触发；本阶段未改运行时认证逻辑、默认语言、路由前缀与 SEO 索引口径。
 - 复审发现两条跨语言候选已登记 backlog：昵称字符集提示与校验不一致、2FA 备份码 / 恢复码命名混用。
 - 文档前门与任务分层（issue #783）仍为候选，用户已裁定阶段 36 收口后立项；本轮不写 `todo.md`。
-- **CI 回填落点**：推送后在本文 §2 追加 GitHub Actions run URL；若 CI 失败，阶段状态回退为「阻塞」并在 `backlog.md` 登记修复项，不以 `.session` 作为唯一记录。
+- **CI 回填已完成**：推送后在本文 §2 记录了 GitHub Actions run；若后续 CI 失败，阶段状态回退为「阻塞」并在 `backlog.md` 登记修复项。

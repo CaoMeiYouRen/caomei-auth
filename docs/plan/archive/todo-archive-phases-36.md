@@ -6,9 +6,9 @@
 - **大条目**：M1 ru-RU（已闭环）/ M2 pt-BR（已闭环）/ M3 10 语就绪度（已闭环）/ M4 收口（已闭环）
 - **提交清单**：登记 `5462651f`；M1 `0d03934c`、`8880f270`、`151038ac`；M2 `23ae6a76`、`4e85f6a1`、`4d9e7e38`；M3 `81cc5f61`；M4.1 `c5015c41`；M4.2 `52577ff2`
 - **容量**：4 大条目 / 9 小条目；条目提交 9 个（含收口提交）+ 登记 / 回填提交；新增译文约 3,600 行（替换占位骨架，净增约 600 行）
-- **质量门**：`lint`（0 error / 23 既有 warning）、`lint:css`、`typecheck`、`test`（278 文件 / 2073 用例）、`test:coverage`（79.96% / 68.63% / 73.54% / 80.11%）、`build`、`i18n:check`（10 语 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.19%）、`docs:build`、`docs:anchors`（296 文件）、`planning:check` 全部通过；视觉定向 30/30；CI 待推送后回填
+- **质量门**：`lint`（0 error / 23 既有 warning）、`lint:css`、`typecheck`、`test`（278 文件 / 2073 用例）、`test:coverage`（79.96% / 68.63% / 73.54% / 80.11%）、`build`、`i18n:check`（10 语 / 1810 键）、`locale-paths:check`、`lint:duplicate`（4.19%）、`docs:build`、`docs:anchors`（296 文件）、`planning:check` 全部通过；视觉定向 30/30；CI 在 `25969113` 全绿（Test `49078860679` / Docker `49078860736` / Docs `49078860697` / TODO `49078860674`）
 - **Review Gate**：M1.1 R1 Pass；M1.2 R1 Pass → R2 Pass；M1.3 R1 Pass；M2.1 R1 Pass → R2 Pass；M2.2 R1 Pass；M2.3 R1 Pass；M3.1 R1 Reject → R2 Pass；M4 R1 Pass（门禁 + 归档）
-- **未覆盖边界**：ru-RU / pt-BR 保持 `machine+glossary` / `nativeReview=false` / `ui-ready`，不进入索引；未新增 ru / pt 像素基线；CI 未在本地运行；母语审校与 `seo-ready` 升级留后续批次
+- **未覆盖边界**：ru-RU / pt-BR 保持 `machine+glossary` / `nativeReview=false` / `ui-ready`，不进入索引；未新增 ru / pt 像素基线；CI 已在 `25969113` 全绿；母语审校与 `seo-ready` 升级留后续批次
 
 ---
 
