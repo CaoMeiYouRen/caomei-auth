@@ -9,6 +9,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 36 | 10 语收尾（ru-RU / pt-BR） | [todo-archive-phases-36.md](./archive/todo-archive-phases-36.md) | 2026-12-13 |
 | 35 | 文档站 i18n 路径统一与 fr-FR / de-DE 翻译 | [todo-archive-phases-35.md](./archive/todo-archive-phases-35.md) | 2026-12-12 |
 | 34 | 文档站质量收口与 i18n 语言面收尾 | [todo-archive-phases-34.md](./archive/todo-archive-phases-34.md) | 2026-12-12 |
 | 33 | i18n 回调修复与语言面治理 | [todo-archive-phases-33.md](./archive/todo-archive-phases-33.md) | 2026-12-09 |
