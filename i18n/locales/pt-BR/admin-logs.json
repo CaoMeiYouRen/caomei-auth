@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "Estatísticas de login",
+                "subtitle": "Consulte registros de login, usuários ativos, logins anômalos e outros relatórios estatísticos",
+                "refresh": "Atualizar dados"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "Total de usuários",
+                "totalSessions": "Total de logins",
+                "activeSessions": "Sessões ativas",
+                "activeUsers": "Usuários ativos (7 dias)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "Estatísticas por período",
+                "today": "Logins hoje",
+                "yesterday": "Logins ontem",
+                "week": "Logins esta semana",
+                "month": "Logins este mês"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "Estatísticas por método de login",
+                "empty": "Ainda não há dados de métodos de login",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "Método de login",
+                    "count": "Logins",
+                    "share": "Proporção"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "Tendência de logins (últimos 30 dias)",
+                "series": "Logins",
+                "tooltipDate": "Data: {date}",
+                "tooltipValue": "Logins: {count}",
+                "axisDate": "Data",
+                "axisCount": "Logins"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "Registros de login",
+                "title": "Registros de login ({count})",
+                "searchPlaceholder": "Pesquisar usuário ou endereço IP",
+                "searchLabel": "Pesquisar usuário ou endereço IP",
+                "ipLabel": "Filtro exato de IP",
+                "ipPlaceholder": "Digite o IP completo, como 203.0.113.10",
+                "statusPlaceholder": "Status da sessão",
+                "statusLabel": "Status da sessão",
+                "dateRangePlaceholder": "Selecionar intervalo de datas",
+                "dateRangeLabel": "Selecionar intervalo de datas",
+                "clearDateRange": "Limpar intervalo de datas",
+                "refresh": "Atualizar",
+                "empty": "Ainda não há registros de login",
+                "revoke": "Revogar sessão",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "Usuário",
+                    "loginTime": "Hora do login",
+                    "ipAddress": "Endereço IP",
+                    "device": "Dispositivo",
+                    "status": "Status",
+                    "actions": "Ações"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "Todos os status",
+                    "active": "Sessões ativas",
+                    "expired": "Expirado"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "Dispositivo desconhecido"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "Revogação bem-sucedida",
+                "revokeSuccess": "Sessão revogada",
+                "revokeFailed": "Falha ao revogar",
+                "revokeFailedDescription": "Não foi possível revogar a sessão",
+                "statsFailed": "Falha ao carregar",
+                "statsFailedDescription": "Não foi possível carregar as estatísticas"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "Eventos de login",
+                "description": "Consulte logins bem-sucedidos e com falha, desafios e verificações 2FA, saídas da conta e outros eventos de segurança",
+                "title": "{count} eventos",
+                "typeLabel": "Tipo de evento",
+                "typePlaceholder": "Todos os tipos de evento",
+                "resultLabel": "Resultado",
+                "resultPlaceholder": "Todos os resultados",
+                "channelLabel": "Canal de login",
+                "channelPlaceholder": "Todos os canais",
+                "ipLabel": "Filtro exato de IP",
+                "ipPlaceholder": "Digite o IP completo, como 203.0.113.10",
+                "dateRangeLabel": "Intervalo de tempo",
+                "dateRangePlaceholder": "Selecionar intervalo de tempo",
+                "clearDateRange": "Limpar intervalo de tempo",
+                "refresh": "Atualizar eventos",
+                "retry": "Tentar novamente",
+                "empty": "Ainda não há eventos de login",
+                "unknownUser": "Usuário anônimo / desconhecido",
+                "unknownUserAgent": "UA desconhecido",
+                "unknownIp": "IP desconhecido",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "Hora",
+                    "type": "Tipo de evento",
+                    "result": "Resultado",
+                    "channel": "Canal",
+                    "user": "Usuário",
+                    "ip": "IP",
+                    "userAgent": "User-Agent"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "Sucesso",
+                    "failure": "Falha"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "Login bem-sucedido",
+                    "signInFailure": "Falha no login",
+                    "twoFactorChallenge": "Desafio 2FA",
+                    "twoFactorSuccess": "Verificação 2FA bem-sucedida",
+                    "twoFactorFailure": "Falha na verificação 2FA",
+                    "signOut": "Saída da conta",
+                    "sessionRevoked": "Sessão revogada"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "E-mail",
+                    "username": "Nome de usuário",
+                    "phone": "Telefone",
+                    "emailOtp": "Código por e-mail",
+                    "phoneOtp": "Código por SMS",
+                    "magicLink": "Link mágico",
+                    "emailVerification": "Verificação de e-mail",
+                    "social": "Login social",
+                    "sso": "SSO",
+                    "unknown": "Desconhecido"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "Não foi possível carregar os eventos de login"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "Mapa de calor de eventos",
+                "description": "Distribuição por hora e tipo de evento, para identificar padrões de horário nos eventos de segurança",
+                "days7": "Últimos 7 dias (por hora)",
+                "days30": "Últimos 30 dias (por dia)",
+                "loading": "Carregando o mapa de calor…",
+                "empty": "Ainda não há dados de eventos",
+                "loadFailedDescription": "Não foi possível carregar o mapa de calor de eventos",
+                "retry": "Tentar novamente",
+                "legendLow": "Poucos",
+                "legendHigh": "Muitos",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count}",
+                "groupLabel": "Mapa de calor de eventos de login (tipo de evento × hora)"
             }
         }
     }

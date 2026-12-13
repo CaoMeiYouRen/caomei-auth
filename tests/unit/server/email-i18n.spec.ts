@@ -52,6 +52,12 @@ describe('server/utils/email/i18n', () => {
         expect(ru('email.chrome.greeting')).toBe('Здравствуйте!')
         expect(ru('email.verification.buttonText')).toBe('Подтвердить адрес электронной почты')
         expect(ru('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* pt-BR 已启用：邮件必须命中巴西葡萄牙语 */
+        const pt = getEmailTranslator('pt-BR')
+        expect(pt('email.chrome.greeting')).toBe('Olá!')
+        expect(pt('email.verification.buttonText')).toBe('Verificar endereço de e-mail')
+        expect(pt('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {

@@ -94,11 +94,16 @@ describe('i18n/config/locale-runtime-loader', () => {
         /* 启用新语言时必须同步负向清单，否则该语言的懒加载模块会被静默排除 */
         const source = readFileSync(path.resolve(process.cwd(), 'i18n/config/locale-runtime-loader.ts'), 'utf8')
         const excluded = source.match(/!\.\.\/locales\/\{([^}]+)\}\//u)?.[1]
+        const disabled = LOCALE_REGISTRY.filter((locale) => locale.enabled !== true).map((locale) => locale.code).sort()
+
+        if (disabled.length === 0) {
+            /* 10 语全部启用：不应残留任何语言负向清单 */
+            expect(excluded).toBeUndefined()
+            return
+        }
 
         expect(excluded).toBeTruthy()
-        expect(excluded?.split(',').sort()).toEqual(
-            LOCALE_REGISTRY.filter((locale) => locale.enabled !== true).map((locale) => locale.code).sort(),
-        )
+        expect(excluded?.split(',').sort()).toEqual(disabled)
     })
 
     it('ignores instances without a mergeLocaleMessage API', async () => {

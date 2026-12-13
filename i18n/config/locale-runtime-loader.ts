@@ -30,15 +30,13 @@ export function isEnabledLocaleModulePath(filePath: string): boolean {
  * 业务侧请走 `ensureLocaleMessageModules`。
  *
  * 只覆盖客户端懒加载模块（排除 core 与 server）：core 由 `files[]` 预装，server 模块在服务端装配。
- * 未启用语言目录同样用负向模式排除，避免补数据期间的半成品被编入客户端产物；运行期再按
- * Registry 的启用判定过滤一次，作为反向兜底（只剔除多余键，补不回漏排除项）。新增停用语言目录
- * 或启用语言时，须同步负向清单与 `tests/i18n/runtime-loader.spec.ts` 的守卫。
+ * 当前 10 语全部启用，无需按语言负向排除；若将来新增停用语言目录，须恢复语言级负向 glob
+ * 并同步 `tests/i18n/runtime-loader.spec.ts` 与单测守卫。
  */
 export const localeModuleImporters: Readonly<Record<string, () => Promise<LocaleMessages>>> = Object.freeze(Object.fromEntries(
     Object.entries(import.meta.glob([
         '../locales/**/*.json',
         '!../locales/**/{app,common,errors,validation,auth,email,server-only}.json',
-        '!../locales/{pt-BR}/**/*.json',
     ], {
         import: 'default',
     }) as Record<string, () => Promise<LocaleMessages>>)

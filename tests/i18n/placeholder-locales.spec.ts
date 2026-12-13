@@ -108,4 +108,13 @@ describe('未启用语言的分批翻译状态', () => {
             expect(definition!.enabled, `${locale} 不应被启用`).not.toBe(true)
         }
     })
+
+    it('未启用语言清单与 Registry 保持同步', () => {
+        /* 10 语全部启用时清单为空，门禁休眠；新增停用语言目录会重新激活上面的分批断言 */
+        const disabled = LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)
+        expect(PARTIAL_LOCALES).toEqual(disabled)
+        if (disabled.length === 0) {
+            console.info('[i18n] 当前无未启用语言，占位骨架门禁休眠')
+        }
+    })
 })

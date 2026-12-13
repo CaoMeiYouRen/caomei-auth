@@ -251,7 +251,7 @@ describe('语言目录级审计', () => {
             .map((locale: Record<string, unknown>) => String(locale.code))
         const baseLocale = await loadLocaleMessages(defaultLocale)
 
-        expect(disabledLocales).toEqual(['pt-BR'])
+        expect(disabledLocales).toEqual([])
 
         const result = await auditDisabledLocales({
             locales: disabledLocales,
@@ -260,7 +260,7 @@ describe('语言目录级审计', () => {
             baseLocale: defaultLocale,
         })
 
-        /* 阶段 36：pt-BR 仍未启用，占位骨架键同构；ru-RU 已随 M1.3 启用，不再进入本清单。
+        /* 阶段 36：10 语全部启用，未启用清单为空；占位骨架门禁保留，供后续新增语言复用。
          * 因此不再出现在「待建」清单里，也不应有结构错误 */
         expect(result.errors).toEqual([])
         expect(result.pending).toEqual([])
