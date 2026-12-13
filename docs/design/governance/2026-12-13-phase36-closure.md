@@ -12,7 +12,7 @@
 | M1 ru-RU 翻译与启用 | 18 模块 / 1810 键清零；`ui-ready` 启用（不索引）；core / business / admin 三批 | `0d03934c`、`8880f270`、`151038ac` |
 | M2 pt-BR 翻译与启用 | 同上；`você` 口径；10 语全部启用 | `23ae6a76`、`4e85f6a1`、`4d9e7e38` |
 | M3 10 语就绪度 | 切换器 / loader / 邮件 / fallback / noindex / SEO；ru / pt 溢出矩阵 24 例 | `81cc5f61` |
-| M4 收口 | 全量门禁、归档、索引、roadmap、backlog、`.session` 同步 | `c5015c41`、收口提交 |
+| M4 收口 | 全量门禁、归档、索引、roadmap、backlog、`.session` 同步 | `c5015c41`、`52577ff2` |
 
 - **语言面**：10 语（zh-CN / en-US / zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU / pt-BR）全部 `enabled` / `switchable`；仅 zh-CN / en-US 可索引。
 - **术语表**：`docs/i18n/translation.md` §8 新增 Русский / Português (Brasil) 列、`вы` / `você` 人称规则与 7 条高频术语（用户名 / 昵称 / 一次性验证码 / 身份验证器 / 恢复码 / 服务条款 / 隐私政策）。
