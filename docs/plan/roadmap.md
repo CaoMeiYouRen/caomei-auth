@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段。** 阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[里程碑](./archive/roadmap-phases-36.md)、[阶段正文](./archive/todo-archive-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)），范围见 [阶段 36 范围登记](../design/governance/2026-12-13-phase36-registration.md)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-35.md)、[阶段正文](./archive/todo-archive-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-34.md)、[阶段正文](./archive/todo-archive-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33 已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**当前阶段 37「文档前门与任务分层」已于 2026-12-14 登记（未开始，5 大条目 / 11 小条目）**（[范围登记](../design/governance/2026-12-14-phase37-registration.md)）。阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[里程碑](./archive/roadmap-phases-36.md)、[阶段正文](./archive/todo-archive-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)），范围见 [阶段 36 范围登记](../design/governance/2026-12-13-phase36-registration.md)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-35.md)、[阶段正文](./archive/todo-archive-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-34.md)、[阶段正文](./archive/todo-archive-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33 已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -317,6 +317,18 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 > 4 大条目 / 11 小条目；范围与决策 D161–D164 见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)，交付摘要见 [roadmap-phases-31](./archive/roadmap-phases-31.md)，阶段正文见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)，收口记录见 [2026-12-07-phase31-closure](../design/governance/2026-12-07-phase31-closure.md)。`lastSecurityAuditStatus` 已转为 `verified`。
 
+## 阶段 37: 文档前门与任务分层（已登记，未开始，2026-12-14）
+
+_目标：把文档站前门从目录改为任务入口——README 中英 ≤200 行、首页四入口、getting-started 接入最短路径、导航 5 项 + 「项目」下拉、6 长页页首最短路径；把页面类型 / 预算 / 前门结构写入规范与 warning-only 门禁。不改产品运行时与 i18n 语言包。_
+
+- **M1 前门**：README 中英裁剪；`docs/index.md` 任务入口；`getting-started` 接入最短路径。
+- **M2 导航与项目入口**：root nav 5 项 + GitHub；「项目」纯下拉。
+- **M3 长页最短路径**：`api/admin` + `sms-login`；`docker` + `database` + `faq` + `app-integration`。
+- **M4 合同与门禁**：文档规范补页面类型与预算；`docs:front-door` warning-only。
+- **M5 收口**：全量门禁与 CI；归档与状态同步。
+
+> 5 大条目 / 11 小条目；范围、决策 D197–D204 与证据见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)，阶段正文见 [todo.md](./todo.md)。阶段 38 候选组合（质量与安全小额收口）见 [backlog §4.1](./backlog.md#41-候选组合状态未授权)，未授权。
+
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -462,7 +474,10 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 阶段 36（2026-12-13 收口）：10 语收尾（ru-RU / pt-BR）
         │  ru-RU → pt-BR → 10 语就绪度 → 收口
         ▼
-后续方向（未授权）：文档前门重构 / 母语审校 / 安全增强 / 开发者生态 / 企业级
+阶段 37（已登记，未开始，2026-12-14）：文档前门与任务分层
+        │  前门 → 导航 → 长页最短路径 → 合同与门禁 → 收口
+        ▼
+后续方向（未授权）：母语审校 / 安全增强 / 开发者生态 / 企业级
         │
         └─ 候选详情：backlog.md
 ```

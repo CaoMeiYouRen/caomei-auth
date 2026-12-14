@@ -1,13 +1,13 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）；当前无进行中阶段。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）；当前阶段 37「文档前门与任务分层」已于 2026-12-14 登记（未开始，11 小条目，[范围登记](../design/governance/2026-12-14-phase37-registration.md)），阶段 38 候选组合见 [§4.1](#41-候选组合状态未授权)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
 
 ## 0. 优先级评分视图（当前期）
 
-> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核；2026-12-05 新登记候选按登记日评分；2026-12-06 阶段 30 立项时复核；2026-12-13 新登记候选按登记日评分），季度或状态变化时复评。
+> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核；2026-12-05 新登记候选按登记日评分；2026-12-06 阶段 30 立项时复核；2026-12-13 新登记候选按登记日评分；2026-12-14 阶段 37 立项时复核并补入 css-what / SF-09），季度或状态变化时复评。
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
@@ -19,12 +19,15 @@
 | [昵称字符集提示与校验不一致](#32-质量与测试) | 2 | 2 | 延后 | pt-BR 重音昵称被 `nicknameSchema` 拒绝，en / es 同措辞（2026-12-13 复审） |
 | [2FA 备份码 / 恢复码命名混用](#32-质量与测试) | 2 | 1 | 延后 | zh-CN 源文混用，ru / de / en 继承；需跨 10 语批次（2026-12-13 复审） |
 | [TODO-to-Issue 忽略漏就绪度测试](#32-质量与测试) | 1 | 1 | 延后 | 误报 #784（2026-12-13T06:52Z 自动开出）；`IGNORE` 未覆盖 `tests/i18n/locale-readiness.spec.ts`，仅 CI 通知噪声 |
-| [文档前门与任务分层（issue #783）](#36-文档与信息架构) | 4 | 3 | 排期 | 290 篇 / 42k 行；首页 6 段中前 3 段为内部目录；README 345 行；`getting-started` 职责错位；无前门 / 行数门禁；文档债随每次发版增长（2026-12-13 快照 `2ea151e0`） |
+| [站点可服务范围机检](#32-质量与测试) | 2 | 1 | 延后 | `docs:build` 只校验页面型目标，`.json` / `.ts` / `.png` 等资源扩展名不在范围；相对链接目标需落在 `docs/`、根级页面或 `public/` |
+| [css-what 8.1.0 override](#31-安全与合规) | 2 | 1 | 延后 | medium 告警 #421–423（2026-12-12 新增，2026-12-14 复核无变化）；`cheerio-select → css-select@5` 仍锁 `^6`；隔离冒烟已过，需 `pnpm build` + 邮件渲染回归 |
+| [SF-09 上传 key 随机段非密码学](#31-安全与合规) | 2 | 1 | 延后 | `server/api/file/upload.post.ts:202` 用 `Math.random`；无外部触发路径，随上传 / 存储改动修复 |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 > 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
 > 2026-12-08：路径前缀 i18n 的三处语言丢失已上收**阶段 33**（[范围登记](../design/governance/2026-12-08-phase33-registration.md)），从候选池移出。
 > 2026-12-09：阶段 33 已收口（[收口记录](../design/governance/2026-12-09-phase33-closure.md)）；2FA 挑战、社交登录 / 绑定与注册默认回调的语言保持已交付，门禁与回归用例同批落地。
+> 2026-12-14：文档前门与任务分层（#783，4/3）已上收**阶段 37**，从 §3.6 与视图移出（[范围登记](../design/governance/2026-12-14-phase37-registration.md)）；本轮新登记 css-what override 与 SF-09 两条候选并按登记日评分进入视图；阶段 38 候选组合见 [§4.1](#41-候选组合状态未授权)。
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -106,13 +109,14 @@
 - **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen`（2026-12-07 复核最新为 `6.0.0`，已不再依赖 glob；引擎要求 `^22.23.5 || ^24.22.3 || >=26.13.1`，高于项目当前 engines，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
 - **SSO 凭据打码值回写**：2026-12-07 已上收**阶段 31** M2（D162：留空/打码值=保留，显式清除用独立动作），从候选池移出；记录见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。
 - **medium `tar #406`**（`GHSA-p96f-8xj2-g85p`）：与 19 条 high 同因（仅构建期、上游未支持 tar 8），按 medium 不阻塞发布、不登记豁免；tracking = [tar 豁免复核](../design/governance/2026-12-07-tar-exemption-review.md)，随 tar 8 升级修复。
+- **`css-what` medium #421–423 override**（重要 2 / 紧急 1 · 延后，2026-12-12 首次出现，2026-12-14 入池评分）：首个修复版本 8.1.0，但 `cheerio@1.2.0` 仍锁 `cheerio-select ^2.1.0` → `css-select@5` → `css-what@6`（运行期邮件渲染 `mjml → juice → cheerio`），无直接升级路径；`svgo → css-select@6 → css-what@7` 为构建期。两处消费者只解析项目自控选择器，用户数据只进文本节点，**无法由外部请求触发**；GitHub medium 不阻塞发布。可行修复为 `pnpm.overrides` 强制 8.1.0（隔离探针通过，证据见 [阶段 37 登记 §3 DOC-18](../design/governance/2026-12-14-phase37-registration.md#3-现状取证2026-12-14)），风险是 css-what 8 纯 ESM（依赖 Node ≥22.12 与打包器 CJS→ESM 互操作），落地需 `pnpm build` + 邮件渲染回归；待人工审查后实施（2026-12-14 本地安全研判与告警 #421–423）。
 - **认证面审计移交**（2026-12-07，未评估，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)）：
     - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。
     - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。
     - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。
     - **SSO 凭据明文入库（SF-07）**：`clientSecret` / `oidcConfig` / SAML 私钥建议静态加密或接 KMS。复核点：接入需要额外密钥的 IdP 或做合规审计时重评。
     - **OAuth 客户端密钥无轮换（SF-08）**：`client_secret_expires_at: 0`，需补轮换端点与过期策略。复核点：新增客户端管理能力或安全公告涉及凭据轮换时。
-    - **上传 key 随机段非密码学（SF-09）**：`Math.random()` 改为 `crypto.randomUUID()`。复核点：下一次上传 / 存储相关改动时顺带修复。
+    - **上传 key 随机段非密码学（SF-09）**（重要 2 / 紧急 1 · 延后，2026-12-14 补分）：`server/api/file/upload.post.ts` 用 `Math.random().toString(36)` 生成随机段；无外部触发路径，随上传 / 存储改动改为 `crypto.randomUUID()` 并补测试。复核点：下一次上传 / 存储相关改动时顺带修复。
     - **指纹信息（SF-10）**：`/api` 返回版本号、`includeDisabled` 匿名可枚举未启用社交渠道。复核点：对外暴露面审计或安全巡检时重评。
     - **CSP 覆盖不足（SF-11）**：仅 `frame-ancestors` / `base-uri`，script / style 待推进。复核点：引入构建期 nonce / hash 或新增内联脚本时。
     - **外部请求无显式超时（SF-13）**：邮件 / 短信 / 存储 SDK 依赖库默认值。复核点：出现请求挂起告警或供应商 SDK 升级时。
@@ -166,7 +170,7 @@
 
 ### 3.6 文档与信息架构
 
-- **文档前门与任务分层（issue #783）**（重要 4 / 紧急 3 · 排期，2026-12-13 新登记）：`docs/index.md` 仍是 6 段目录，前 3 段为项目计划 / 规范 / 架构，用户手册排第 4 段；README 345 行把特性 / 技术栈 / 功能列表 / 开发命令 / 部署混在一起，站点首页即 README；用户手册约 10.4k 行、内部文档约 22k 行，但前门没有按任务组织入口。阶段 34 已收敛死链与渲染口径（阶段 35 完成 i18n 路径统一），本候选只做前门与分层，不重写设计 / 规划正文。范围：P0 改 README / 文档首页 / `getting-started` / root 导航；P1 补 6 个长 reference 页的页首最短路径；P2 只加 1 个 `docs:front-door` 门禁（先 warning-only，稳定后切 `--strict`）。已修正的事实：`getting-started` 实为应用接入页而非安装页。2026-12-13 用户裁定：**阶段 36 收口后立项**；「项目」入口用纯下拉；`README.en-US.md` 并入 P0 同批裁剪；README 预算 ≤200 行。研判与验收口径见 [2026-12-13 文档前门研判](../design/governance/2026-12-13-docs-front-door-triage.md)。复核点：阶段 36 收口后立项并写阶段登记；期间若出现新的前门结构变更，先更新研判再动工。
+暂无剩余候选：文档前门与任务分层（issue #783）已于 2026-12-14 上收**阶段 37**（[范围登记](../design/governance/2026-12-14-phase37-registration.md)），原研判见 [2026-12-13 文档前门研判](../design/governance/2026-12-13-docs-front-door-triage.md)。
 
 ---
 
@@ -224,9 +228,9 @@
 
 **2026-12-12 阶段 34 已收口**：文档站死链 / 渲染口径、按页语言映射、Request locale 上移、翻译基础设施与 es-ES（6 语）均已交付，记录见 [收口记录](../design/governance/2026-12-12-phase34-closure.md)。**2026-12-12 阶段 35 已收口**：文档站 i18n 路径统一 + fr-FR / de-DE 翻译交付，记录见 [收口记录](../design/governance/2026-12-12-phase35-closure.md)。**2026-12-13 阶段 36 已登记**：10 语收尾（ru-RU / pt-BR + 就绪度，4 大 / 9 小条目），范围见 [阶段 36 范围登记](../design/governance/2026-12-13-phase36-registration.md)。后续候选：「Admin 数据表卡片化 / 日志过滤」→「caomei-ui 多出的 7 语评估」。英文 README 与 deployment/usage 文档已随阶段 32 交付；阶段 33 的 Request 级 locale 上移义务已随阶段 34 M3.2 完成。
 
-**2026-12-13 候选登记（issue #783）**：文档前门与任务分层（4/3 排期）已入 [§3.6](#36-文档与信息架构)。用户已裁定**阶段 36 收口后立项**；「项目」入口用纯下拉，`README.en-US.md` 并入 P0，README 预算 ≤200。阶段 36 期间不与 i18n 键批次混提。
+**2026-12-13 阶段 36 已收口**：ru-RU / pt-BR 各 18 模块 / 1810 键交付并以 `ui-ready` 启用，10 语全部启用；就绪度、溢出矩阵与全量门禁通过，记录见 [收口记录](../design/governance/2026-12-13-phase36-closure.md)。10 语翻译候选已从 backlog 移出；后续候选：母语审校 / `seo-ready`，以及下方阶段 38 候选组合。
 
-**2026-12-13 阶段 36 已收口**：ru-RU / pt-BR 各 18 模块 / 1810 键交付并以 `ui-ready` 启用，10 语全部启用；就绪度、溢出矩阵与全量门禁通过，记录见 [收口记录](../design/governance/2026-12-13-phase36-closure.md)。10 语翻译候选已从 backlog 移出；后续候选：文档前门（issue #783，阶段 36 后立项）、母语审校 / `seo-ready`、昵称字符集提示、2FA 备份码命名。
+**2026-12-14 立项（阶段 37）**：用户确认「文档前门与任务分层」，上收 issue #783（原 4/3 排期）并按规划规范增列 M5 收口，登记 5 大 / 11 小条目；P0 / P1 仅动 README / `docs/**` / `.vitepress/config.ts`，P2 动 `scripts/` / `package.json` / CI，`docs:front-door` 先 warning-only。范围、决策 D197–D204 与证据见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)。同批登记**阶段 38 候选组合（未授权）**：质量与安全小额收口——#784 忽略修复（1/1）、css-what 8.1.0 override（2/1）、昵称字符集提示与校验（2/2）、2FA 备份码 / 恢复码命名（2/1）、站点可服务范围机检（2/1）、caomei-ui `manualSorting` 采纳（2/1）、SF-09 上传 key 随机段（2/1）；估算 5–6 大 / 11–12 小条目（7 条候选各计 1–3 小条目，立项时按规范复核），启动须另行授权。
 
 ---
 
