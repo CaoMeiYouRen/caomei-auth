@@ -68,36 +68,32 @@ export default defineConfig({
                 langMenuLabel: '切换语言',
 
                 nav: [
-                    { text: '首页', link: '/' },
-                    { text: '部署指南', link: '/docs/deployment/' },
                     { text: '使用文档', link: '/docs/usage/' },
+                    { text: '部署指南', link: '/docs/deployment/' },
                     { text: '登录配置', link: '/docs/login-config/' },
                     {
-                        text: '开发设计',
+                        text: '开发',
                         items: [
                             { text: '开发指南', link: '/docs/development/' },
-                            { text: '项目设计', link: '/docs/design/' },
-                            { text: '规范标准', link: '/docs/standards/development' },
-                            { text: 'API 参考', link: '/docs/api/' }
+                            { text: 'API 参考', link: '/docs/api/' },
+                            { text: '架构设计', link: '/docs/design/architecture' },
+                            { text: '数据库设计', link: '/docs/design/database' },
+                            { text: 'UI/UX 设计', link: '/docs/design/ui-ux' }
                         ]
                     },
                     {
-                        text: '项目计划',
+                        text: '项目',
                         items: [
                             { text: '待办事项', link: '/docs/plan/todo' },
-                            { text: '路线图', link: '/docs/plan/roadmap' }
-                        ]
-                    },
-                    {
-                        text: '更多',
-                        items: [
+                            { text: '路线图', link: '/docs/plan/roadmap' },
                             { text: '更新日志', link: 'https://github.com/CaoMeiYouRen/caomei-auth/blob/master/CHANGELOG.md' },
                             { text: '历史归档', link: '/docs/archive/completed-work' },
                             { text: '贡献指南', link: '/contributing' },
                             { text: '安全政策', link: '/security' },
                             { text: '行为准则', link: '/code-of-conduct' }
                         ]
-                    }
+                    },
+                    { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
                 ],
 
                 sidebar: {
