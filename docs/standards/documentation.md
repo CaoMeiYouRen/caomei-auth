@@ -39,3 +39,28 @@
     - **站点级 `ignoreDeadLinks` 已移除**（M1.4b），`pnpm docs:build` 与 `pnpm docs:anchors` 双重阻断。站点只认「能生成页面的 md」，因此仓库内非页面目标的写法有约定：需要保留仓库入口的说明性引用（`LICENSE`、`.ai/**` 覆盖层等）写 GitHub 外链（`https://github.com/CaoMeiYouRen/caomei-auth/blob/master/…`）；出现在命令 / 本地地址语境的本仓路径（迁移脚本 `*.sql`、`http://localhost:3000`）与需要避免线上版本过期的路径（`AGENTS.md` 里的 Copilot 指令）写行内代码，不加链接。
     - **`docs:build` 的覆盖边界**：它只校验「页面型目标」（无扩展名、`.md`、`.sql` 等），`.json`、`.ts`、`.png` 这类已知资源扩展名不在校验范围内——引用这些文件时按上面的约定处理，不要指望构建报错（站点可服务范围的机检见 backlog §3.2）。
 -   **锚点口径（阶段 18 D67）**: 站点与 GitHub 使用同一套标题 slug 规则（数字开头不补 `_`、逐个空白转连字符不折叠、标点剥离），因此 `#7-进度表` 这类 GitHub 形式锚点在文档站点同样可用。新增或改名标题后运行 `pnpm docs:anchors`（CI 已阻断），它会扫描 `docs/`、`AGENTS.md`、`README.md`、`CLAUDE.md` 的锚点引用并与目标标题比对；失效时逐条打印文件、行号与期望 slug。
+
+## 5. 页面类型与长度预算
+
+站点内容按用途分为三类；前门三页另有硬预算，其余页面不设行数硬线。
+
+| 类型 | 判定 | 编辑口径 | 例子 |
+| :--- | :--- | :--- | :--- |
+| 任务页 | 目标是让读者按一条最短路径完成一件事 | 只保留主链，完整细节链到参考页 | `usage/getting-started.md` |
+| 参考页 | 目标是查参数、流程、示例或排障 | 正文可长，新增或改造时页首必须给 ≤10 行最短路径块 | `deployment/*`、`login-config/*`、`api/*`、`usage/app-integration.md`、`usage/faq.md` |
+| 决策记录 | 记录某一时点的取舍、证据与结论 | 按各自载体规范维护（规划归档见 [规划规范](./planning.md) §8）；不作为前门内容 | `design/governance/*`、`plan/archive/*` |
+
+判定冲突时以「页面主任务」为准：一页只做一条最短路径且无需查表的归任务页，否则归参考页。
+
+前门三页的硬预算只适用于这三页，预算项由 `pnpm docs:front-door` 机检（先 warning-only）：
+
+-   `README.md` 与 `README.en-US.md`：≤200 行；快速开始在前 80 行内；H2 章节不含技术栈 / 详细功能列表 / 开发命令（特性亮点 ≤12 条）。
+-   `docs/index.md`：≤80 行；含部署 / 应用接入 / 登录配置 / 选型参考四个任务入口；不列 plan / standards / design / archive 目录或直链。
+-   `docs/usage/getting-started.md`：≤160 行；第一个代码块 ≤25 行。标题与首段须明确是应用接入（人工与 Review Gate，不机检）。
+
+## 6. 前门结构与内容去向
+
+-   root（简体中文）顶部导航固定 5 项 + GitHub：使用文档 / 部署指南 / 登录配置 / 开发 / 项目；「项目」下拉是维护者文档的唯一入口（待办事项 / 路线图 / 规范标准 / 设计治理 / 历史归档 / 贡献指南 / 安全政策）。en-US 导航保持不动，待英文页面补齐后再统一。
+-   内容去向按读者与用途决定：安装与接入步骤进 `usage` / `deployment` / `login-config`；接口契约进 `api`；开发与调试进 `development`；决策、规范与历史进 `plan` / `standards` / `design`。
+-   长内容优先放进参考页并在页首给最短路径，不把整页教程塞进首页或 README；重复内容先合并到单一事实源，再从前门链接。
+-   前门改动后跑 `pnpm docs:build` 与 `pnpm docs:anchors`；预算项由 `pnpm docs:front-door` 机检。切换到 `--strict` 需 P0 / P1 收口后连续两轮 CI 绿且无新增白名单项（阶段 37 D202），本阶段保持 warning-only。
