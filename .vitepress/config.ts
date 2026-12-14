@@ -86,11 +86,11 @@ export default defineConfig({
                         items: [
                             { text: '待办事项', link: '/docs/plan/todo' },
                             { text: '路线图', link: '/docs/plan/roadmap' },
-                            { text: '更新日志', link: 'https://github.com/CaoMeiYouRen/caomei-auth/blob/master/CHANGELOG.md' },
+                            { text: '规范标准', link: '/docs/standards/development' },
+                            { text: '设计治理', link: '/docs/design/governance/' },
                             { text: '历史归档', link: '/docs/archive/completed-work' },
                             { text: '贡献指南', link: '/contributing' },
-                            { text: '安全政策', link: '/security' },
-                            { text: '行为准则', link: '/code-of-conduct' }
+                            { text: '安全政策', link: '/security' }
                         ]
                     },
                     { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
