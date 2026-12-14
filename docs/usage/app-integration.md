@@ -304,18 +304,28 @@ class TokenManager {
                 await this.loadUser();
             },
             methods: {
-                login() {
-                    const state = Math.random().toString(36);
+                async login() {
+                    const random = (length) => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(length))))
+                        .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+                    const state = random(16);
+                    const codeVerifier = random(32);
+                    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+                    const codeChallenge = btoa(String.fromCharCode(...new Uint8Array(digest)))
+                        .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+
                     localStorage.setItem('oauth_state', state);
-                    
+                    localStorage.setItem('pkce_verifier', codeVerifier);
+
                     const params = new URLSearchParams({
                         response_type: 'code',
                         client_id: this.clientId,
                         redirect_uri: window.location.origin + '/callback',
                         scope: 'openid profile email',
-                        state: state
+                        state: state,
+                        code_challenge: codeChallenge,
+                        code_challenge_method: 'S256'
                     });
-                    
+
                     window.location.href = `${this.baseURL}/api/auth/oauth2/authorize?${params}`;
                 },
                 
@@ -347,7 +357,8 @@ class TokenManager {
                             grant_type: 'authorization_code',
                             code: code,
                             redirect_uri: window.location.origin + '/callback',
-                            client_id: this.clientId
+                            client_id: this.clientId,
+                            code_verifier: localStorage.getItem('pkce_verifier')
                         })
                     });
                     
@@ -380,6 +391,157 @@ class TokenManager {
                 }
             }
         }).mount('#app');
+    </script>
+</body>
+</html>
+```
+
+### 完整 HTML 示例（单文件）
+
+以下示例不依赖框架，演示登录、回调、换取令牌与拉取用户信息。浏览器侧按公共客户端处理，不携带 `client_secret`；机密客户端请把换取令牌的请求放到服务端。
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>草梅 Auth 集成示例</title>
+</head>
+<body>
+    <div id="app">
+        <div id="login-section">
+            <h2>登录</h2>
+            <button onclick="login()">使用草梅 Auth 登录</button>
+        </div>
+
+        <div id="user-section" style="display: none;">
+            <h2>用户信息</h2>
+            <div id="user-info"></div>
+            <button onclick="logout()">退出登录</button>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            clientId: 'YOUR_CLIENT_ID',
+            redirectUri: window.location.origin + '/callback',
+            authBaseUrl: 'https://auth.example.com'
+        };
+
+        const base64url = (bytes) => btoa(String.fromCharCode(...bytes))
+            .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+
+        // 登录：生成 state 与 PKCE verifier / challenge，授权端点只接受已登记的回调地址
+        async function login() {
+            const state = base64url(crypto.getRandomValues(new Uint8Array(16)));
+            const codeVerifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+            const codeChallenge = base64url(new Uint8Array(digest));
+            sessionStorage.setItem('oauth_state', state);
+            sessionStorage.setItem('pkce_verifier', codeVerifier);
+
+            const authUrl = `${CONFIG.authBaseUrl}/api/auth/oauth2/authorize?` +
+                `client_id=${CONFIG.clientId}&` +
+                `response_type=code&` +
+                `redirect_uri=${encodeURIComponent(CONFIG.redirectUri)}&` +
+                `scope=openid profile email&` +
+                `state=${state}&` +
+                `code_challenge=${codeChallenge}&` +
+                `code_challenge_method=S256`;
+
+            window.location.href = authUrl;
+        }
+
+        // 处理回调：校验 state 后换取令牌
+        async function handleCallback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+            const state = urlParams.get('state');
+
+            if (!code) return;
+
+            const savedState = sessionStorage.getItem('oauth_state');
+            if (!savedState || state !== savedState) {
+                alert('安全验证失败');
+                return;
+            }
+
+            try {
+                const tokenResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        grant_type: 'authorization_code',
+                        client_id: CONFIG.clientId,
+                        code: code,
+                        redirect_uri: CONFIG.redirectUri,
+                        code_verifier: sessionStorage.getItem('pkce_verifier'),
+                    }),
+                });
+
+                if (!tokenResponse.ok) {
+                    throw new Error(`换取令牌失败：${tokenResponse.status}`);
+                }
+
+                const tokenData = await tokenResponse.json();
+                sessionStorage.setItem('access_token', tokenData.access_token);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (error) {
+                console.error('登录失败:', error);
+                alert('登录失败，请重试');
+            }
+        }
+
+        // 拉取用户信息
+        async function loadUserInfo() {
+            const accessToken = sessionStorage.getItem('access_token');
+            if (!accessToken) return;
+
+            try {
+                const userResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/userinfo`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                    },
+                });
+
+                if (!userResponse.ok) {
+                    throw new Error('获取用户信息失败');
+                }
+
+                const userInfo = await userResponse.json();
+                displayUserInfo(userInfo);
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+                logout();
+            }
+        }
+
+        function displayUserInfo(userInfo) {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('user-section').style.display = 'block';
+            document.getElementById('user-info').innerHTML = `
+                <p><strong>用户名:</strong> ${userInfo.name || userInfo.username}</p>
+                <p><strong>邮箱:</strong> ${userInfo.email}</p>
+                <p><strong>头像:</strong> <img src="${userInfo.picture}" alt="头像" style="width: 50px; height: 50px; border-radius: 50%;"></p>
+            `;
+        }
+
+        function logout() {
+            sessionStorage.removeItem('access_token');
+            sessionStorage.removeItem('oauth_state');
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('user-section').style.display = 'none';
+        }
+
+        window.addEventListener('load', async () => {
+            await handleCallback();
+
+            if (sessionStorage.getItem('access_token')) {
+                await loadUserInfo();
+            }
+        });
     </script>
 </body>
 </html>
@@ -494,7 +656,7 @@ app.listen(3000, () => {
 A: 默认为 1 小时（3600 秒），可以通过刷新令牌获取新的访问令牌。
 
 ### Q: 如何在移动应用中使用 OAuth2.0？
-A: 移动应用建议使用授权码流程，草梅 Auth 暂不支持 PKCE 扩展，但仍可安全使用。
+A: 移动应用建议使用授权码流程 + PKCE（S256）。公开客户端由服务端强制 PKCE，机密客户端默认要求，可在应用设置中调整；`native` 类型客户端（放开 http 回环回调）目前需通过管理 API 创建，详见 [PKCE 支持情况](/docs/api/oauth#pkce-支持情况)。
 
 ### Q: 如何撤销访问令牌？
 A: 草梅 Auth 目前没有专门的令牌撤销端点，但用户可以在个人中心撤销应用授权。

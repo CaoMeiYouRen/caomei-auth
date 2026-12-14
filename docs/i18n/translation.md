@@ -83,9 +83,9 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/i18n/en-US/deployment/database.md` | `docs/deployment/database.md` | 2026-12-08 phase 32 M3.3 | in sync |
 | `docs/i18n/en-US/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
 | `docs/i18n/en-US/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
-| `docs/i18n/en-US/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-08 phase 32 M4.1 | in sync (5 dead `/docs/guides/*` links redirected; Chinese source pending) |
+| `docs/i18n/en-US/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-14 phase 37 M1.3 | pending (Chinese source rewritten as app-integration quick path) |
 | `docs/i18n/en-US/usage/index.md` | `docs/usage/index.md` | 2026-12-08 phase 32 M4.1 | in sync |
-| `docs/i18n/en-US/usage/app-integration.md` | `docs/usage/app-integration.md` | 2026-12-08 phase 32 M4.2 | in sync |
+| `docs/i18n/en-US/usage/app-integration.md` | `docs/usage/app-integration.md` | 2026-12-14 phase 37 M1.3 | pending (Chinese source added full HTML example) |
 | `docs/i18n/en-US/usage/user-management.md` | `docs/usage/user-management.md` | 2026-12-08 phase 32 M4.3 | in sync |
 | `docs/i18n/en-US/usage/demo.md` | `docs/usage/demo.md` | 2026-12-08 phase 32 M4.3 | in sync (source had no H1; English adds `# Demo mode`) |
 | `docs/i18n/en-US/usage/comparison.md` | `docs/usage/comparison.md` | 2026-12-08 phase 32 M4.3 | in sync |
