@@ -6,7 +6,7 @@ For VPS, cloud servers and similar environments, with full control and customiza
 
 ## System requirements
 
--   **Node.js**: >= 18.0.0
+-   **Node.js**: ^22.22.3 / ^24.15.0 / >=26.0.0
 -   **Database**: PostgreSQL / MySQL / SQLite
 -   **Memory**: at least 512 MB RAM
 -   **Storage**: at least 1 GB free space

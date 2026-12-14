@@ -47,7 +47,7 @@
 
 ## 环境要求
 
--   Node.js >= 18
+-   Node.js ^22.22.3 / ^24.15.0 / >=26.0.0
 -   支持的数据库：PostgreSQL、MySQL、SQLite
 -   包管理器：PNPM（推荐）
 

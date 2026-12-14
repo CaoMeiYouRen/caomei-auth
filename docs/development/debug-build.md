@@ -189,7 +189,7 @@ export default defineNuxtConfig({
 
 如果调试构建失败，请检查：
 
-1. Node.js 版本是否满足要求（>= 18）
+1. Node.js 版本是否满足 `package.json` 的 `engines` 要求（`^22.22.3 || ^24.15.0 || >=26.0.0`）
 2. 依赖是否完整安装：`pnpm install`
 3. TypeScript 配置是否正确
 4. 内存是否充足（调试构建需要更多内存）
