@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 37「文档前门与任务分层」进行中（11 小条目，M1–M3 已闭环）。** 范围登记见 [2026-12-14-phase37-registration](../design/governance/2026-12-14-phase37-registration.md)。上一阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口，归档见 [todo-archive-phases-36](./archive/todo-archive-phases-36.md)、[里程碑](./archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)。
+**当前阶段：阶段 37「文档前门与任务分层」进行中（11 小条目，M1–M4 已闭环）。** 范围登记见 [2026-12-14-phase37-registration](../design/governance/2026-12-14-phase37-registration.md)。上一阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口，归档见 [todo-archive-phases-36](./archive/todo-archive-phases-36.md)、[里程碑](./archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -22,7 +22,7 @@ _目标：把文档站前门从目录改为任务入口——README 中英 ≤20
 | M2 导航与项目入口 | 2/2 | 已闭环 | `ad830316` | R1 Pass（M2.1）；R1 Pass（M2.2） | 2 → 2 commits |
 | M3 长页最短路径 | 2/2 | 已闭环 | `656e2e55` | R1 Pass → R2 Pass（M3.1）；R1 Reject → R2 Pass（M3.2） | 2 → 2 commits |
 | M4 合同与门禁 | 2/2 | 已闭环 | `586b7e67` | R1 Reject → R2 Pass（M4.1）；R1 Pass → R2 Pass（M4.2） | 2 → 2 commits |
-| M5 收口 | 0/2 | 未开始 | — | — | 2 → — |
+| M5 收口 | 1/2 | 进行中 | — | R1 Reject → R2 Pass（M5.1） | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5。M4.2 依赖 M1–M3 的最终结构与预算；M5.1 依赖全部交付条目。
 - **容量说明**：11 小条目处于 10–15 建议区间；交付条目按前门 / 导航 / 长页 / 合同四组各可独立验收与回滚，M5 收口按惯例单列。

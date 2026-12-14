@@ -17,10 +17,13 @@ export const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.mts', '.cts', '.vue',
 /** 忽略目录须与 `eslint.config.js` 的 `globalIgnores` 保持同步 */
 export const IGNORED_DIRECTORIES = new Set([
     '.git',
+    '.husky',
     '.nuxt',
     '.output',
+    '.session',
     '.vercel',
     '.vitepress',
+    'artifacts',
     'coverage',
     'dist',
     'jscpd-report',

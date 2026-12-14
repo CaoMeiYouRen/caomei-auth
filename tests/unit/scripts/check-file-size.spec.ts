@@ -49,6 +49,21 @@ describe('scripts/quality/check-file-size', () => {
     })
 
     describe('collectSourceFiles', () => {
+        it('skips local and generated directories', () => {
+            const root = mkdtempSync(join(tmpdir(), 'file-size-scan-'))
+            temporaryRoots.push(root)
+            mkdirSync(join(root, '.session', 'tmp'), { recursive: true })
+            mkdirSync(join(root, '.husky'))
+            mkdirSync(join(root, 'artifacts'))
+            mkdirSync(join(root, 'src'))
+            writeFileSync(join(root, '.session', 'tmp', 'probe.ts'), 'x\n'.repeat(1000))
+            writeFileSync(join(root, '.husky', 'hook.ts'), 'x\n'.repeat(1000))
+            writeFileSync(join(root, 'artifacts', 'report.ts'), 'x\n'.repeat(1000))
+            writeFileSync(join(root, 'src', 'app.ts'), 'const a = 1\n')
+
+            expect(collectSourceFiles(root)).toEqual([{ path: 'src/app.ts', lines: 1 }])
+        })
+
         it('walks nested directories, filters extensions and skips ignored directories', () => {
             const root = mkdtempSync(join(tmpdir(), 'file-size-scan-'))
             temporaryRoots.push(root)
