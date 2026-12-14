@@ -78,7 +78,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 
 | English page | Chinese source | Chinese change (date / commit) | Status |
 | :--- | :--- | :--- | :--- |
-| `README.en-US.md` | `README.md` | 2026-12-08 phase 32 M2.1 | in sync |
+| `README.en-US.md` | `README.md` | 2026-12-14 phase 37 M1.1 | in sync |
 | `docs/i18n/en-US/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-08 phase 32 M3.2 | in sync |
 | `docs/i18n/en-US/deployment/database.md` | `docs/deployment/database.md` | 2026-12-08 phase 32 M3.3 | in sync |
 | `docs/i18n/en-US/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
@@ -91,7 +91,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/i18n/en-US/usage/comparison.md` | `docs/usage/comparison.md` | 2026-12-08 phase 32 M4.3 | in sync |
 | `docs/i18n/en-US/usage/faq.md` | `docs/usage/faq.md` | 2026-12-08 phase 32 M4.4 | in sync |
 | `docs/i18n/en-US/usage/troubleshooting.md` | `docs/usage/troubleshooting.md` | 2026-12-08 phase 32 M4.5 | in sync |
-| `docs/i18n/en-US/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-07 phase 32 kickoff | in sync |
+| `docs/i18n/en-US/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-14 phase 37 M1.2 | pending (Chinese source redesigned; English hub not updated) |
 
 ## 6. Gates
 
