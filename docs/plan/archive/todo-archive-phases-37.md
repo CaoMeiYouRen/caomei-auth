@@ -3,12 +3,12 @@
 > 归档日期：2026-12-14；阶段正文自 [todo.md](../todo.md) 迁入，索引见 [todo-archive.md](../todo-archive.md)，里程碑见 [roadmap-phases-37](./roadmap-phases-37.md)，收口记录见 [2026-12-14-phase37-closure](../../design/governance/2026-12-14-phase37-closure.md)，范围登记见 [2026-12-14-phase37-registration](../../design/governance/2026-12-14-phase37-registration.md)。
 
 - **阶段**：阶段 37「文档前门与任务分层」/ 2026-12-14 登记 → 2026-12-14 收口
-- **大条目**：M1 前门（已闭环）/ M2 导航与项目入口（已闭环）/ M3 长页最短路径（已闭环）/ M4 合同与门禁（已闭环）/ M5 收口（**已阻塞**：M5.1 本地门禁通过、CI 未运行；M5.2 已闭环）
+- **大条目**：M1 前门（已闭环）/ M2 导航与项目入口（已闭环）/ M3 长页最短路径（已闭环）/ M4 合同与门禁（已闭环）/ M5 收口（已闭环）
 - **提交清单**：登记 `f80a220a`；M1 `ea45ad34`、`7ca2b9ae`、`cf066495`；M2 `ad830316`、`abf6aff4`；M3 `656e2e55`、`4701d840`；M4 `586b7e67`、`f2eb2b22`；M5.1 `677da9ab`；M5.2 收口提交
 - **容量**：5 大条目 / 11 小条目；`git diff --shortstat f80a220a^..677da9ab` = 29 files / +1186 / −766（含两个新增门禁 / 单测文件与全部文档重构）
-- **质量门**：`eslint`（0 error / 23 既有 warning）、`stylelint`、`typecheck`、`test`（279 文件 / 2089 用例）、`build`、`lint:md`、`docs:build`、`docs:anchors`（304 文件）、`docs:front-door`（warning-only）、`planning:check`、`quality:file-size`、`i18n:check`、`locale-paths:check`、`ai:check`、`audit:check`、`lint:duplicate`（4.17%）、`migration:check-budget` 全部通过；`test:coverage` 与 CI 未运行（未推送）
+- **质量门**：`eslint`（0 error / 23 既有 warning）、`stylelint`、`typecheck`、`test`（279 文件 / 2089 用例）、`build`、`lint:md`、`docs:build`、`docs:anchors`（304 文件）、`docs:front-door`（warning-only）、`planning:check`、`quality:file-size`、`i18n:check`、`locale-paths:check`、`ai:check`、`audit:check`、`lint:duplicate`（4.17%）、`migration:check-budget` 全部通过；本地 `test:coverage` 未跑（CI Test 已覆盖）；CI 在 `dc5048d3` 全绿（Test `49325304454` / Docker `49325304381` / Docs `49325304216` / TODO `49325304550` / CodeQL `49325301920`；Docker manifest 因阿里云 registry 两次 30 分钟超时，第 3 次重跑通过）
 - **Review Gate**：M1.1 R1 Reject → R2 Pass；M1.2 R1 Pass；M1.3 R1 Reject → R2 Pass；M2.1 R1 Pass；M2.2 R1 Pass；M3.1 R1 Pass → R2 Pass；M3.2 R1 Reject → R2 Pass；M4.1 R1 Reject → R2 Pass；M4.2 R1 Pass → R2 Pass；M5.1 R1 Reject → R2 Pass；M5.2 R1 Reject → R2 Pass（收口提交）
-- **未覆盖边界**：`docs:front-door` 仍为 warning-only，切 `--strict` 前需关闭「顶层导航项计数」「复用 anchors 解析（reference-style / 未闭合围栏）」与「复合禁用标题 / 列表标记 / GitHub 绝对直链」三组问题（D202）；M5.1 的 CI 验收未完成（未推送），阶段以 M5 已阻塞归档，复核条件：推送后 CI 全绿并回填收口记录与归档块；`README.en-US.md` 已同批裁剪，但 `docs/i18n/en-US/` 首页与 5 个英文页按 D200 标为待同步、未重译；`test:coverage` 未运行（由 CI 覆盖）；issue #784（TODO-to-Issue 误报）与 #783（本源提案）未关闭；阶段 38 候选组合已登记但未授权
+- **未覆盖边界**：`docs:front-door` 仍为 warning-only，切 `--strict` 前需关闭「顶层导航项计数」「复用 anchors 解析（reference-style / 未闭合围栏）」与「复合禁用标题 / 列表标记 / GitHub 绝对直链」三组问题（D202）；`README.en-US.md` 已同批裁剪，但 `docs/i18n/en-US/` 首页与 5 个英文页按 D200 标为待同步、未重译；本地 `test:coverage` 未跑（CI Test 已覆盖）；issue #784（TODO-to-Issue 误报）与 #783（本源提案）未关闭；阶段 38 候选组合已登记但未授权
 
 ---
 
@@ -24,7 +24,7 @@ _目标：把文档站前门从目录改为任务入口——README 中英 ≤20
 | M2 导航与项目入口 | 2/2 | 已闭环 | `ad830316`、`abf6aff4` | R1 Pass（M2.1）；R1 Pass（M2.2） | 2 → 2 commits |
 | M3 长页最短路径 | 2/2 | 已闭环 | `656e2e55`、`4701d840` | R1 Pass → R2 Pass（M3.1）；R1 Reject → R2 Pass（M3.2） | 2 → 2 commits |
 | M4 合同与门禁 | 2/2 | 已闭环 | `586b7e67`、`f2eb2b22` | R1 Reject → R2 Pass（M4.1）；R1 Pass → R2 Pass（M4.2） | 2 → 2 commits |
-| M5 收口 | 1/2 | 已阻塞 | `677da9ab`、收口提交 | R1 Reject → R2 Pass（M5.1）；R1 Reject → R2 Pass（M5.2，收口提交） | 2 → 2 commits（M5.1 / M5.2） |
+| M5 收口 | 2/2 | 已闭环 | `677da9ab`、`dc5048d3` | R1 Reject → R2 Pass（M5.1）；R1 Reject → R2 Pass（M5.2，收口提交） | 2 → 2 commits（M5.1 / M5.2） |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5。M4.2 依赖 M1–M3 的最终结构与预算；M5.1 依赖全部交付条目。
 - **容量说明**：11 小条目处于 10–15 建议区间；交付条目按前门 / 导航 / 长页 / 合同四组各可独立验收与回滚，M5 收口按惯例单列。

@@ -1,6 +1,6 @@
 # 2026-12-14 阶段 37 收口：文档前门与任务分层
 
-> **状态**：阶段 37 的 M1–M4 与 M5.2 已闭环，**M5.1 因未推送、CI 未运行标为已阻塞**（复核条件：推送后 CI 全绿并回填本记录）；阶段于 2026-12-14 归档。
+> **状态**：阶段 37 的 M1–M5 全部 11 个小条目已闭环，CI 在 `dc5048d3` 全绿，阶段于 2026-12-14 归档。
 > **范围**：[阶段 37 范围登记](./2026-12-14-phase37-registration.md)（D197–D204）｜**研判**：[2026-12-13 文档前门研判](./2026-12-13-docs-front-door-triage.md)
 > **归档**：[阶段正文](../../plan/archive/todo-archive-phases-37.md)｜[里程碑](../../plan/archive/roadmap-phases-37.md)｜[索引](../../plan/todo-archive.md)
 
@@ -48,8 +48,8 @@
 | `quality:file-size` | 通过（0 错误） |
 | `i18n:check` / `locale-paths:check` | 通过 |
 | `ai:check` / `audit:check` / `lint:duplicate` / `migration:check-budget` | 通过（重复率 4.17%） |
-| `test:coverage` | 未运行（由 CI 覆盖） |
-| CI | **未运行（未推送）** |
+| `test:coverage` | 本地未跑（CI Test 已覆盖） |
+| CI | **全绿**（`dc5048d3`：Test `49325304454` / Docker `49325304381` / Docs `49325304216` / TODO `49325304550` / CodeQL `49325301920`；Docker manifest 因阿里云 registry 两次 30 分钟超时，第 3 次重跑通过） |
 
 ## 4. Review Gate
 
@@ -76,18 +76,18 @@
 - **M3.2 范围小幅扩展**：按研判 §2 的「前门漂移」一并修正部署概览 / Node.js 部署 / debug-build 的 Node 版本，中英文同批同步，避免同一事实在四处漂移。
 - **M5.1 插入修复**：`quality:file-size` 因本地 `.session` 探针误报，按 AGENTS §5.1.2「阻塞当前交付」补 `.husky` / `.session` / `artifacts` 忽略，未改阈值与基线。
 - **容量偏差**：登记估算「commits 11–14 / files 约 20 / 净增 ≤300 行」；实际 12 个提交、29 个文件、+1186/−766（净增 420 行）。偏差来自 M4 未预估的门禁脚本（328 行）与单测（199 行）及收口文档，README 与 getting-started 的删减只抵消了一部分。
+- **Docker manifest 重跑**：`dc5048d3` 的 Publish Docker Image 首次与第 2 次尝试都在推送阿里云 tag 时无进度直至 30 分钟超时（ghcr.io 的 tag 已成功），第 3 次重跑在 5 分钟内完成；属 registry 侧瞬时不可用，非 workflow 或代码缺陷。
 
 ## 6. 未覆盖边界
 
 - `docs:front-door` 仍为 **warning-only**；切 `--strict` 前须关闭三组审计问题：顶层导航项计数（当前只查标签与项目链接）、复用 `check-doc-anchors` 的解析（reference-style 链接 / 未闭合围栏等边界）、复合禁用标题 / 列表标记 / GitHub 绝对直链的匹配。
 - `docs/i18n/en-US/` 首页与 getting-started、app-integration、faq、docker、database 五个英文页按 D200 标为 **待同步**，未重译。
-- **M5.1 已阻塞**：`test:coverage` 与 CI 未运行（本地未推送）；复核条件为推送后在 master 上确认 CI 全绿，并回填本记录与归档块。
+- 本地未跑 `test:coverage`（CI Test 已覆盖）；CI 已在 `dc5048d3` 全绿。
 - issue #784（TODO-to-Issue 误报）与 #783（本源提案）未关闭；#784 的修复合入后关闭。
 - 阶段 38 候选组合（#784、css-what override、昵称字符集、2FA 命名、站点可服务范围机检、manualSorting、SF-09）已登记但**未授权**。
 
 ## 7. 后续动作
 
-1. 推送本地提交并确认 CI 全绿（Test / Deploy VitePress / Publish Docker / Run TODO / CodeQL），回填第 3 节与归档块。
-2. 阶段 38 候选组合需用户授权后立项。
-3. `docs:front-door` 的三组 strict 前置（顶层导航计数、解析复用、复合禁用标题 / 列表标记 / GitHub 直链）在下一阶段或独立分支收口。
-4. `docs/i18n/en-US/` 的 6 个待同步页面按翻译批次处理。
+1. 阶段 38 候选组合需用户授权后立项。
+2. `docs:front-door` 的三组 strict 前置（顶层导航计数、解析复用、复合禁用标题 / 列表标记 / GitHub 直链）在下一阶段或独立分支收口。
+3. `docs/i18n/en-US/` 的 6 个待同步页面按翻译批次处理。

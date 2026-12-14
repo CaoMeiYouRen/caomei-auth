@@ -232,7 +232,7 @@
 
 **2026-12-14 立项（阶段 37）**：用户确认「文档前门与任务分层」，上收 issue #783（原 4/3 排期）并按规划规范增列 M5 收口，登记 5 大 / 11 小条目；P0 / P1 仅动 README / `docs/**` / `.vitepress/config.ts`，P2 动 `scripts/` / `package.json` / CI，`docs:front-door` 先 warning-only。范围、决策 D197–D204 与证据见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)。同批登记**阶段 38 候选组合（未授权）**：质量与安全小额收口——#784 忽略修复（1/1）、css-what 8.1.0 override（2/1）、昵称字符集提示与校验（2/2）、2FA 备份码 / 恢复码命名（2/1）、站点可服务范围机检（2/1）、caomei-ui `manualSorting` 采纳（2/1）、SF-09 上传 key 随机段（2/1）；估算 5–6 大 / 11–12 小条目（7 条候选各计 1–3 小条目，立项时按规范复核），启动须另行授权。
 
-**2026-12-14 阶段 37 已收口**：README 中英裁剪、首页四入口、getting-started 接入最短路径、导航 5 项 +「项目」下拉、6 长页页首与 `docs:front-door` 门禁已交付，记录见 [收口记录](../design/governance/2026-12-14-phase37-closure.md)。未覆盖边界：`docs:front-door` 仍 warning-only（切 `--strict` 前需关闭顶层导航计数、解析复用、复合禁用标题 / 列表标记 / GitHub 直链三组问题）、en-US 首页与 5 个英文页待同步、`test:coverage` 与 CI 未运行（未推送，M5.1 已阻塞）。
+**2026-12-14 阶段 37 已收口**：README 中英裁剪、首页四入口、getting-started 接入最短路径、导航 5 项 +「项目」下拉、6 长页页首与 `docs:front-door` 门禁已交付，记录见 [收口记录](../design/governance/2026-12-14-phase37-closure.md)。CI 在 `dc5048d3` 全绿（Docker 阿里云 manifest 两次超时后重跑通过）；未覆盖边界：`docs:front-door` 仍 warning-only（切 `--strict` 前需关闭顶层导航计数、解析复用、复合标题 / 列表标记 / GitHub 直链三组问题）、en-US 首页与 5 个英文页待同步。
 
 ---
 

@@ -6,7 +6,7 @@
 - **M2 导航与项目入口**：root nav 收敛为使用 / 部署 / 登录配置 / 开发 / 项目 + GitHub；「项目」下拉 7 项（待办事项 / 路线图 / 规范标准 / 设计治理 / 历史归档 / 贡献指南 / 安全政策）；en-US nav 不动；1440 / 390 视口实测无溢出。
 - **M3 长页最短路径**：`api/admin`、`login-config/sms-login`、`deployment/docker`、`deployment/database`、`usage/faq`、`usage/app-integration` 六页页首加 ≤10 行任务入口块；FAQ 的 Node 版本与 `engines` 对齐（并同步部署概览 / Node.js 部署 / debug-build 的中英文）。
 - **M4 合同与门禁**：`docs/standards/documentation.md` 新增页面类型、长度预算、前门结构与内容去向；新增 `docs:front-door`（warning-only）门禁与 15 个单测，接入 CI Test。
-- **M5 收口**：全量本地门禁通过（2089 用例 / build / docs 三件套 / file-size / i18n / 等）；文件规模门禁补 `.husky` / `.session` / `artifacts` 忽略；归档、索引、roadmap、backlog 与 `.session` 同步；CI 待推送后回填（M5.1 已阻塞）。
+- **M5 收口**：全量本地门禁通过（2089 用例 / build / docs 三件套 / file-size / i18n / 等）；文件规模门禁补 `.husky` / `.session` / `artifacts` 忽略；归档、索引、roadmap、backlog 与 `.session` 同步；CI 在 `dc5048d3` 全绿（Docker manifest 因阿里云 registry 两次超时后第 3 次重跑通过）。
 
 ## 关键取舍
 
