@@ -55,7 +55,7 @@
 前门三页的硬预算只适用于这三页，预算项由 `pnpm docs:front-door` 机检（先 warning-only）：
 
 -   `README.md` 与 `README.en-US.md`：≤200 行；快速开始在前 80 行内；H2 章节不含技术栈 / 详细功能列表 / 开发命令（特性亮点 ≤12 条）。
--   `docs/index.md`：≤80 行；含部署 / 应用接入 / 登录配置 / 选型参考四个任务入口；不列 plan / standards / design / archive 目录或直链。
+-   `docs/index.md`：≤80 行；含部署 / 应用接入 / 登录配置 / 选型参考四个任务入口（按链接目标判定）；不列 plan / standards / design / archive 目录或直链。
 -   `docs/usage/getting-started.md`：≤160 行；第一个代码块 ≤25 行。标题与首段须明确是应用接入（人工与 Review Gate，不机检）。
 
 ## 6. 前门结构与内容去向

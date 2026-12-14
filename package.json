@@ -28,6 +28,7 @@
     "quality:actions-pinning": "node scripts/quality/check-actions-pinning.mjs",
     "coverage:check": "node scripts/quality/check-coverage.mjs",
     "docs:anchors": "node scripts/quality/check-doc-anchors.mjs",
+    "docs:front-door": "node scripts/quality/check-docs-front-door.mjs",
     "locale-paths:check": "node scripts/quality/check-locale-paths.mjs",
     "locale-paths:update": "node scripts/quality/check-locale-paths.mjs --update",
     "quality:file-size:update": "node scripts/quality/check-file-size.mjs --update",

@@ -21,7 +21,7 @@ _目标：把文档站前门从目录改为任务入口——README 中英 ≤20
 | M1 前门 | 3/3 | 已闭环 | `ea45ad34`、`7ca2b9ae`、`cf066495` | R1 Reject → R2 Pass（M1.1）；R1 Pass（M1.2）；R1 Reject → R2 Pass（M1.3） | 3 → 3 commits |
 | M2 导航与项目入口 | 2/2 | 已闭环 | `ad830316` | R1 Pass（M2.1）；R1 Pass（M2.2） | 2 → 2 commits |
 | M3 长页最短路径 | 2/2 | 已闭环 | `656e2e55` | R1 Pass → R2 Pass（M3.1）；R1 Reject → R2 Pass（M3.2） | 2 → 2 commits |
-| M4 合同与门禁 | 1/2 | 进行中 | — | R1 Reject → R2 Pass（M4.1） | 2 → — |
+| M4 合同与门禁 | 2/2 | 已闭环 | `586b7e67` | R1 Reject → R2 Pass（M4.1）；R1 Pass → R2 Pass（M4.2） | 2 → 2 commits |
 | M5 收口 | 0/2 | 未开始 | — | — | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5。M4.2 依赖 M1–M3 的最终结构与预算；M5.1 依赖全部交付条目。

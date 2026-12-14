@@ -42,6 +42,7 @@ jobs:
         run: pnpm run quality:file-size${BASE_SHA:+ --compare-ref=$BASE_SHA}
       - run: pnpm run lint:md:check
       - run: pnpm run docs:anchors
+      - run: pnpm run docs:front-door
       - run: pnpm run locale-paths:check
       - run: pnpm run migration:check-imports
       - run: pnpm run i18n:check
