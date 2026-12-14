@@ -1,6 +1,6 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）；当前阶段 37「文档前门与任务分层」已于 2026-12-14 登记（未开始，11 小条目，[范围登记](../design/governance/2026-12-14-phase37-registration.md)），阶段 38 候选组合见 [§4.1](#41-候选组合状态未授权)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）；当前无进行中阶段：阶段 37「文档前门与任务分层」已于 2026-12-14 收口（[收口记录](../design/governance/2026-12-14-phase37-closure.md)），阶段 38 候选组合见 [§4.1](#41-候选组合状态未授权)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
@@ -170,7 +170,7 @@
 
 ### 3.6 文档与信息架构
 
-暂无剩余候选：文档前门与任务分层（issue #783）已于 2026-12-14 上收**阶段 37**（[范围登记](../design/governance/2026-12-14-phase37-registration.md)），原研判见 [2026-12-13 文档前门研判](../design/governance/2026-12-13-docs-front-door-triage.md)。
+暂无剩余候选。
 
 ---
 
@@ -231,6 +231,8 @@
 **2026-12-13 阶段 36 已收口**：ru-RU / pt-BR 各 18 模块 / 1810 键交付并以 `ui-ready` 启用，10 语全部启用；就绪度、溢出矩阵与全量门禁通过，记录见 [收口记录](../design/governance/2026-12-13-phase36-closure.md)。10 语翻译候选已从 backlog 移出；后续候选：母语审校 / `seo-ready`，以及下方阶段 38 候选组合。
 
 **2026-12-14 立项（阶段 37）**：用户确认「文档前门与任务分层」，上收 issue #783（原 4/3 排期）并按规划规范增列 M5 收口，登记 5 大 / 11 小条目；P0 / P1 仅动 README / `docs/**` / `.vitepress/config.ts`，P2 动 `scripts/` / `package.json` / CI，`docs:front-door` 先 warning-only。范围、决策 D197–D204 与证据见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)。同批登记**阶段 38 候选组合（未授权）**：质量与安全小额收口——#784 忽略修复（1/1）、css-what 8.1.0 override（2/1）、昵称字符集提示与校验（2/2）、2FA 备份码 / 恢复码命名（2/1）、站点可服务范围机检（2/1）、caomei-ui `manualSorting` 采纳（2/1）、SF-09 上传 key 随机段（2/1）；估算 5–6 大 / 11–12 小条目（7 条候选各计 1–3 小条目，立项时按规范复核），启动须另行授权。
+
+**2026-12-14 阶段 37 已收口**：README 中英裁剪、首页四入口、getting-started 接入最短路径、导航 5 项 +「项目」下拉、6 长页页首与 `docs:front-door` 门禁已交付，记录见 [收口记录](../design/governance/2026-12-14-phase37-closure.md)。未覆盖边界：`docs:front-door` 仍 warning-only（切 `--strict` 前需关闭顶层导航计数、解析复用、复合禁用标题 / 列表标记 / GitHub 直链三组问题）、en-US 首页与 5 个英文页待同步、`test:coverage` 与 CI 未运行（未推送，M5.1 已阻塞）。
 
 ---
 
