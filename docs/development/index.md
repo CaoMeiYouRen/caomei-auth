@@ -4,13 +4,7 @@
 
 ## 项目概览
 
-草梅 Auth 是基于 Nuxt.js 全栈框架构建的统一登录平台，采用现代化的技术栈：
-
--   **前端**: Nuxt.js 3 + Vue 3 + TypeScript
--   **后端**: Nitro + H3 + TypeORM
--   **数据库**: 支持 PostgreSQL、MySQL、SQLite
--   **认证**: Better-Auth + OAuth2.0
--   **样式**: SCSS + 响应式设计
+草梅 Auth 是基于 Nuxt 4 全栈框架构建的统一登录平台，前端、后端与认证共用一套 TypeScript 代码库。技术栈清单见下方 [技术栈](#技术栈)。
 
 ## 开发指南
 
@@ -26,8 +20,6 @@
 
 详细介绍数据库表结构和实体关系。
 
-详细介绍数据库表结构和实体关系。
-
 ### [管理员角色同步](./admin-role-sync)
 
 了解管理员权限机制和同步逻辑。
@@ -36,52 +28,26 @@
 
 开发过程中的最佳实践和代码规范。
 
-## 技术栈详解
+## 技术栈
 
-### 前端技术栈
+| 分类 | 技术 |
+| :--- | :--- |
+| 前端框架 | Vue 3 / Nuxt 4 |
+| UI 组件库 | caomei-ui / @mdi/font |
+| 认证框架 | better-auth |
+| 数据库 | PostgreSQL / MySQL / SQLite |
+| ORM | TypeORM |
+| 样式 | SCSS（BEM） |
+| 测试 | Vitest / Playwright |
+| 类型与规范 | TypeScript / ESLint / Stylelint |
+| 包管理 | pnpm |
 
-```typescript
-// Nuxt 3 配置示例
-export default defineNuxtConfig({
-    modules: ["@nuxtjs/tailwindcss", "@pinia/nuxt", "@vueuse/nuxt"],
-    css: ["~/styles/main.scss"],
-    typescript: {
-        strict: true,
-    },
-});
-```
+架构分层、目录职责与扩展点见 [项目架构](../design/architecture)，开发、测试与文档规范见 [项目规范](../standards/development)。
 
-### 后端技术栈
+### 数据库与认证接线
 
-```typescript
-// 数据库配置示例
-export const dataSourceOptions: DataSourceOptions = {
-    type: "postgres",
-    url: process.env.DATABASE_URL,
-    entities: [User, Session, Account /* ... */],
-    migrations: ["server/migrations/*.ts"],
-    synchronize: false,
-};
-```
-
-### 认证系统
-
-```typescript
-// Better-Auth 配置示例
-export const auth = betterAuth({
-    database: typeormAdapter(AppDataSource),
-    emailAndPassword: {
-        enabled: true,
-        requireEmailVerification: true,
-    },
-    socialProviders: {
-        github: {
-            clientId: process.env.GITHUB_CLIENT_ID!,
-            clientSecret: process.env.GITHUB_CLIENT_SECRET!,
-        },
-    },
-});
-```
+-   数据源在 `server/database/index.ts` 创建：按 `DATABASE_TYPE` 选择 PostgreSQL / MySQL / SQLite；`synchronize` 仅在 Demo、测试与非生产环境开启，生产环境请按 [数据库配置](../deployment/database.md) 做备份与升级。
+-   better-auth 通过 `server/database/typeorm-adapter.ts` 接入 TypeORM，实体位于 `server/entities/`。
 
 ## 开发环境搭建
 
@@ -108,18 +74,33 @@ cp .env.example .env
 ### 4. 初始化数据库
 
 ```bash
-# 创建数据库
+# 创建数据库（PostgreSQL 示例）
 createdb caomei_auth
-
-# 运行迁移
-pnpm build
 ```
+
+首次启动时 TypeORM 会按实体建表（`server/database/index.ts` 的 `synchronize`，仅非生产环境）；生产环境请按 [数据库配置](../deployment/database.md) 初始化并制定备份策略。
 
 ### 5. 启动开发服务器
 
 ```bash
 pnpm dev
 ```
+
+### 6. 常用命令
+
+| 命令 | 说明 |
+| :--- | :--- |
+| `pnpm dev` | 启动开发服务器 |
+| `pnpm build` | 构建生产版本 |
+| `pnpm generate` | 生成静态站点 |
+| `pnpm preview` | 预览生产构建 |
+| `pnpm lint` / `pnpm lint:css` | ESLint / Stylelint 检查并自动修复 |
+| `pnpm typecheck` | TypeScript 类型检查 |
+| `pnpm test` / `pnpm test:coverage` | 运行测试 / 生成覆盖率报告 |
+| `pnpm docs:dev` / `pnpm docs:build` / `pnpm docs:preview` | 启动 / 构建 / 预览文档 |
+| `pnpm commit` | 使用 Commitizen 引导提交 |
+
+质量门、提交纪律与协作流程见 [开发规范](../standards/development)。
 
 ## 项目结构
 
@@ -147,7 +128,7 @@ caomei-auth/
 -   **Account**: 账户实体，关联第三方登录
 -   **Session**: 会话实体，管理用户登录状态
 -   **OAuthApplication**: OAuth 应用管理
--   **TwoFactor**: 双因子认证（计划中）
+-   **TwoFactor**: 双因子认证与备份码
 
 ### 中间件系统
 
@@ -222,7 +203,7 @@ git commit -m "docs: 更新文档"
 
 ### 前端优化
 
--   使用 Nuxt 3 的 SSR 和 SSG
+-   使用 Nuxt 4 的 SSR 和 SSG
 -   按需加载组件
 -   图片懒加载
 -   CDN 资源优化
