@@ -1,13 +1,13 @@
 # 产品 backlog（待办池）
 
-> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）。阶段 37「文档前门与任务分层」已于 2026-12-14 收口（[收口记录](../design/governance/2026-12-14-phase37-closure.md)）；阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口（[归档](../plan/archive/todo-archive-phases-38.md)、[里程碑](../plan/archive/roadmap-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)），后续候选组合见 [§4.1](#41-候选组合状态未授权)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
+> **状态**：阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[归档](../plan/archive/todo-archive-phases-36.md)、[里程碑](../plan/archive/roadmap-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)）。阶段 37「文档前门与任务分层」已于 2026-12-14 收口（[收口记录](../design/governance/2026-12-14-phase37-closure.md)）；阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口（[归档](../plan/archive/todo-archive-phases-38.md)、[里程碑](../plan/archive/roadmap-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)）。**当前阶段 39「英文文档优化（文档国际化第 2 期）」已于 2026-12-16 登记（未开始，6 大 / 15 小条目，[范围登记](../design/governance/2026-12-16-phase39-registration.md)）**，后续候选组合见 [§4.1](#41-候选组合状态未授权)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-35.md)、[里程碑](../plan/archive/roadmap-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[归档](../plan/archive/todo-archive-phases-34.md)、[里程碑](../plan/archive/roadmap-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33「i18n 回调修复与语言面治理」已于 2026-12-09 收口（[归档](../plan/archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32「文档国际化首期」已于 2026-12-08 收口（[归档](../plan/archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。阶段 31 已于 2026-12-07 收口（[归档](../plan/archive/todo-archive-phases-31.md)、[收口记录](../design/governance/2026-12-07-phase31-closure.md)）。阶段 30「组件库 1.6.0 升级与 UI 精致度收口」已于 2026-12-06 收口（[归档](../plan/archive/todo-archive-phases-30.md)、[收口记录](../design/governance/2026-12-06-phase30-closure.md)）。阶段 29「UI 设计审计修复」已于 2026-12-05 收口（[归档](../plan/archive/todo-archive-phases-29.md)、[收口记录](../design/governance/2026-12-05-phase29-closure.md)）。
 > 准入、流转与归档规则见 [规划规范](../standards/planning.md)；阶段方向见 [roadmap.md](./roadmap.md)。
 
 ---
 
 ## 0. 优先级评分视图（当前期）
 
-> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核；2026-12-05 新登记候选按登记日评分；2026-12-06 阶段 30 立项时复核；2026-12-13 新登记候选按登记日评分；2026-12-14 阶段 37 立项时复核并补入 css-what / SF-09；2026-12-15 阶段 38 立项时复核并移出已上收候选），季度或状态变化时复评。
+> 口径见 [规划规范 §9](../standards/planning.md#9-backlog-优先级双轴)（issue #747）。只列已评分候选；未列入者为「未评估」，不得作为高优先依据，触碰时补分。分数为 2026-11-30 判断（阶段 22 立项前复评；2026-12-01 阶段 23 / 12-02 阶段 25 立项时复核；2026-12-05 新登记候选按登记日评分；2026-12-06 阶段 30 立项时复核；2026-12-13 新登记候选按登记日评分；2026-12-14 阶段 37 立项时复核并补入 css-what / SF-09；2026-12-15 阶段 38 立项时复核并移出已上收候选；2026-12-16 阶段 39 立项时复核并移出英文文档优化候选），季度或状态变化时复评。
 
 | 候选 | 重要 | 紧急 | 建议 | 可复算依据 |
 | :--- | :-: | :-: | :--- | :--- |
@@ -20,8 +20,7 @@
 | [站点可服务范围机检](#32-质量与测试) | 2 | 1 | 延后 | `docs:build` 只校验页面型目标，`.json` / `.ts` / `.png` 等资源扩展名不在范围；相对链接目标需落在 `docs/`、根级页面或 `public/` |
 | [css-what 8.1.0 override](#31-安全与合规) | 2 | 1 | 延后 | medium 告警 #421–423（2026-12-12 新增，2026-12-14 复核无变化）；`cheerio-select → css-select@5` 仍锁 `^6`；隔离冒烟已过，需 `pnpm build` + 邮件渲染回归 |
 | [SF-09 上传 key 随机段非密码学](#31-安全与合规) | 2 | 1 | 延后 | `server/api/file/upload.post.ts:202` 用 `Math.random`；无外部触发路径，随上传 / 存储改动修复 |
-| [UI 语言面第二轮（it-IT / th-TH / pl-PL / nl-NL）](#32-质量与测试) | 2 | 1 | 延后 | 阶段 38 已交付并启用 id-ID / vi-VN / tr-TR（13 语启用）；剩余 4 语已登记停用占位，需每语 18 模块 / 1810 键翻译与启用同步（2026-12-15） |
-| [英文文档优化（文档国际化第 2 期）](#27-开发者生态长期方向) | 3 | 2 | 延后 | 阶段 37 改版后 6 条英文待同步；`login-config` 15 篇 / `api` 6 篇未译；用户 2026-12-15 指定为 UI 语言批次之后的优先方向 |
+| [UI 语言面第二轮（it-IT / th-TH / pl-PL / nl-NL）](#32-质量与测试) | 2 | 1 | 延后 | 阶段 38 已交付并启用 id-ID / vi-VN / tr-TR（13 语启用）；剩余 4 语已登记停用占位，需每语 18 模块 / 1810 键翻译与启用同步；用户 2026-12-16 确认与英文文档优化拆为两个连续阶段，阶段 39 收口后优先规划（2026-12-16） |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 > 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
@@ -62,7 +61,6 @@
 - **文档中心自动化**：Swagger / OpenAPI 在线调试，API Playground。
 - **插件 / 钩子系统**：在认证关键节点（`beforeAuth`、`afterLogin`、`beforeSessionCreate`）注入自定义逻辑。
 - **社交登录扩展**：飞书、企业微信、钉钉（国内办公场景）。
-- **英文文档优化（文档国际化第 2 期，2026-12-15 复评，重要 3 / 紧急 2 · 延后）**：阶段 32 已交付英文 README 与 `deployment/` 核心 7 篇 + `usage/` 8 篇；阶段 37 改版后 `docs/i18n/translation.md` 台账有 6 条待同步（首页、`deployment/docker`、`deployment/database`、`usage/getting-started`、`usage/app-integration`、`usage/faq`）。2026-12-15 用户确认文档站维持 zh-CN + en-US 双语、不扩更多语种：英文侧先清 6 条待同步，再按容量纳入 `login-config/` 15 篇与 `api/` 6 篇；`deployment/integrations/`（5 篇）、API / 设计 / 规范英文摘要与 hreflang / sitemap 为可选后续；design / plan / standards / archive / development 保持中文单语。需先确认人工校对产能与维护成本，立项须另行授权（用户 2026-12-15 指定为 UI 语言批次之后的优先方向）。
 
 ### 2.8 安全增强（长期方向）
 
@@ -127,7 +125,7 @@
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；`caomei-ui 1.7.0` 升级与视觉回归已于 **2026-12-12** 完成，记录见 [1.6.0 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md)、[阶段 30 收口记录](../design/governance/2026-12-06-phase30-closure.md) 与 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 
 - **站点可服务范围机检（2026-12-10 新登记，重要 2 / 紧急 1）**：`docs:build` 只校验「页面型目标」，`.json` / `.ts` / `.png` 等资源扩展名不在校验范围，`docs:anchors` 又只校验「文件是否存在」，因此仓库内非站点文件（`.github/*.json`、`tests/**`）的相对链接会渲染成线上 404 而无人拦截（2026-12-10 已清 4 处）。阶段 34 已补页面映射目标 / 英文页覆盖守卫，但「相对链接目标必须落在站点可服务范围（`docs/`、根级页面或 `public/`）」与中文 nav / sidebar 泛化仍未做，保留为本条剩余范围。
-- **UI 语言面第二轮（caomei-ui 新增 4 语：it-IT / th-TH / pl-PL / nl-NL）（2026-12-15 更新，重要 2 / 紧急 1 · 延后）**：caomei-ui 1.7.0 内置 17 语，项目已扩到 17 码；阶段 38 交付并启用 id-ID / vi-VN / tr-TR 三语并以停用占位登记其余 4 语（[收口记录](../design/governance/2026-12-15-phase38-closure.md)），当前 13 语启用、it-IT / nl-NL / pl-PL / th-TH 保持停用占位。剩余 4 语无项目文案，需按「语言 × 6 模块」补 18 模块 / 1810 键（每语 3 小条目，共 12 条）与就绪度验收，留作语言面第二轮候选。证据与成本见 [2026-12-12 对齐评估](../design/governance/2026-12-12-caomei-ui-locale-surface-assessment.md)。阶段 38 已收口，待另行授权立项；每次 caomei-ui 大版本升级重跑 `dist/locale` 清单对比。
+- **UI 语言面第二轮（caomei-ui 新增 4 语：it-IT / th-TH / pl-PL / nl-NL）（2026-12-15 更新，重要 2 / 紧急 1 · 延后）**：caomei-ui 1.7.0 内置 17 语，项目已扩到 17 码；阶段 38 交付并启用 id-ID / vi-VN / tr-TR 三语并以停用占位登记其余 4 语（[收口记录](../design/governance/2026-12-15-phase38-closure.md)），当前 13 语启用、it-IT / nl-NL / pl-PL / th-TH 保持停用占位。剩余 4 语无项目文案，需按「语言 × 6 模块」补 18 模块 / 1810 键（每语 3 小条目，共 12 条）与就绪度验收，留作语言面第二轮候选。证据与成本见 [2026-12-12 对齐评估](../design/governance/2026-12-12-caomei-ui-locale-surface-assessment.md)。用户 2026-12-16 确认与英文文档优化（阶段 39）拆为两个连续阶段，阶段 39 收口后优先规划下一阶段登记（不提前占号）；每次 caomei-ui 大版本升级重跑 `dist/locale` 清单对比。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
@@ -236,6 +234,8 @@
 **2026-12-15 立项（阶段 38）**：用户确认「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」并选择方案 A（3 语 + 语言面基座 + 昵称 / 2FA 命名预修，5 大 / 15 小条目；昵称策略为允许拉丁重音字母），本次只登记、待确认开工（[范围登记](../design/governance/2026-12-15-phase38-registration.md)）。原「质量与安全小额收口」候选组合中，昵称字符集与 2FA 命名并入阶段 38 M1；其余 5 条（#784 忽略修复、css-what 8.1.0 override、站点可服务范围机检、caomei-ui `manualSorting` 采纳、SF-09 上传 key 随机段）保留为未授权候选组合，不再占用阶段编号。后续未授权优先方向：① UI 语言第二批 4 语（it-IT / th-TH / pl-PL / nl-NL）；② 英文文档优化（6 条待同步 + `login-config` 15 篇 + `api` 6 篇）；均待另行立项，不预留阶段编号。阶段 38 计划把 7 个新语言码全部登记为停用占位（M1.1），因此第二批只需翻译与启用。
 
 **2026-12-15 阶段 38 已收口**：id-ID / vi-VN / tr-TR 18 模块 / 1810 键分别按 core / business / admin 交付并以 `ui-ready` 启用，语言面扩到 17 码（13 语启用、4 语停用占位）；昵称允许拉丁重音字母、2FA 备份码 / 恢复码命名统一；13 语就绪度、溢出矩阵与全量门禁通过，记录见 [收口记录](../design/governance/2026-12-15-phase38-closure.md)。后续未授权方向：① UI 语言第二批 4 语（it-IT / th-TH / pl-PL / nl-NL）；② 英文文档优化（6 条待同步 + `login-config` 15 篇 + `api` 6 篇）。
+
+**2026-12-16 立项（阶段 39）**：用户确认「英文文档优化（文档国际化第 2 期）」并备注「A+B」；二次确认拆为两个连续阶段——本次只登记阶段 39 英文文档优化（6 条英文待同步 + `login-config` 15 篇 + `api` 6 篇，6 大 / 15 小条目），UI 语言面第二轮 4 语（it-IT / nl-NL / pl-PL / th-TH）列为阶段 39 收口后优先方向，不提前占号（[范围登记](../design/governance/2026-12-16-phase39-registration.md)）。开工时机等待下一个定时任务触发；旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）保留未授权组合。
 
 ---
 
