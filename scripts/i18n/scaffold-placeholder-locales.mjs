@@ -26,8 +26,8 @@ export const PLACEHOLDER_PREFIX = 'TODO: '
 const DEFAULT_LOCALE = 'zh-CN'
 const VALUE_SOURCE_LOCALE = 'en-US'
 
-/** 兜底目标语言：Registry 读取失败时使用（阶段 38 M1.1 起 7 个停用占位语言） */
-export const TARGET_LOCALES = ['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN']
+/** 兜底目标语言：Registry 读取失败时使用（阶段 38 M2 起 id-ID 已启用，剩 6 个停用占位语言） */
+export const TARGET_LOCALES = ['it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN']
 
 function readJson(file) {
     return JSON.parse(readFileSync(file, 'utf8'))

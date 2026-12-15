@@ -58,6 +58,12 @@ describe('server/utils/email/i18n', () => {
         expect(pt('email.chrome.greeting')).toBe('Olá!')
         expect(pt('email.verification.buttonText')).toBe('Verificar endereço de e-mail')
         expect(pt('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* id-ID 已启用：邮件必须命中印尼语 */
+        const id = getEmailTranslator('id-ID')
+        expect(id('email.chrome.greeting')).toBe('Halo!')
+        expect(id('email.verification.buttonText')).toBe('Verifikasi alamat email')
+        expect(id('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {

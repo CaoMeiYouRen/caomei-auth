@@ -5,7 +5,7 @@
  * - `server` 侧 detector 与服务端翻译共享同一份定义。
  * - better-auth 的 `zh-Hans` / `zh-Hant` / `default` 只在认证边界映射，不进入本表。
  * - 目标语言面与 caomei-ui 1.7.0 的 17 语对齐；`enabled` 控制当前实际启用的语言
- *   （阶段 38 M1.1 起 10 语启用、7 语先登记停用并保留占位骨架）。
+ *   （阶段 38 M1.1 登记 17 码，M2 起 11 语启用 / id-ID 已启用，6 语登记停用占位）。
  */
 
 /* 治理脚本用 Node 类型擦除直接 import 本文件，相对 import 必须带 `.ts` 扩展名 */
@@ -212,18 +212,19 @@ export const LOCALE_REGISTRY: LocaleDefinition[] = [
         indexable: false,
         files: getLocaleMessageFilePaths('pt-BR'),
     },
-    /* 以下 7 语先登记停用并保留占位骨架（阶段 38 M1.1），18 模块 TODO: 清零后再按语言批次启用 */
+    /* 阶段 38 M1.1 登记 7 个新语为停用占位（含已随 M2 启用的 id-ID）；M2–M4 逐语 18 模块清零后启用 */
     {
         code: 'id-ID',
         name: 'Bahasa Indonesia',
         nativeName: 'Bahasa Indonesia',
         dir: 'ltr',
         default: false,
-        enabled: false,
+        enabled: true,
         fallbackChain: ['id-ID', 'en-US', 'zh-CN'],
         routePrefix: '/id-ID',
-        readiness: 'draft',
-        switchable: false,
+        /* 机翻 + 术语表校订（阶段 38 M2），未做母语审校：ui-ready，不进入索引 */
+        readiness: 'ui-ready',
+        switchable: true,
         indexable: false,
         files: getLocaleMessageFilePaths('id-ID'),
     },

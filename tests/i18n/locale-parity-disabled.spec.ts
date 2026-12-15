@@ -251,7 +251,7 @@ describe('语言目录级审计', () => {
             .map((locale: Record<string, unknown>) => String(locale.code))
         const baseLocale = await loadLocaleMessages(defaultLocale)
 
-        expect(disabledLocales).toEqual(['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'])
+        expect(disabledLocales).toEqual(['it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'])
 
         const result = await auditDisabledLocales({
             locales: disabledLocales,
@@ -260,7 +260,7 @@ describe('语言目录级审计', () => {
             baseLocale: defaultLocale,
         })
 
-        /* 阶段 38 M1.1：7 个停用语言已建立占位骨架目录并进入同构校验，不激活白名单、无结构错误 */
+        /* 阶段 38 M1.1：停用语言已建立占位骨架目录并进入同构校验；M2 启用 id-ID 后剩 6 语，不激活白名单、无结构错误 */
         expect(result.errors).toEqual([])
         expect(result.pending).toEqual([])
 

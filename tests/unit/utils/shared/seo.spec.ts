@@ -91,7 +91,7 @@ describe('utils/shared/seo', () => {
         expect(isIndexableLocale('ko-KR')).toBe(false)
         expect(isIndexableLocale('ru-RU')).toBe(false)
         expect(isIndexableLocale('pt-BR')).toBe(false)
-        /* 停用占位语言同样不可索引 */
+        /* ui-ready 与停用占位语言均不可索引 */
         expect(isIndexableLocale('id-ID')).toBe(false)
         expect(isIndexableLocale('vi-VN')).toBe(false)
         expect(isIndexableLocale('')).toBe(false)

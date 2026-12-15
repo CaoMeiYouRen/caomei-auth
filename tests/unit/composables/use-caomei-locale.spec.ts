@@ -19,6 +19,7 @@ describe('use-caomei-locale', () => {
         expect(toCaomeiLocale('es-ES')).toBe('es-ES')
         expect(toCaomeiLocale('ru-RU')).toBe('ru-RU')
         expect(toCaomeiLocale('pt-BR')).toBe('pt-BR')
+        expect(toCaomeiLocale('id-ID')).toBe('id-ID')
     })
 
     it('accepts better-auth boundary aliases', () => {

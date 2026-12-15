@@ -13,20 +13,20 @@ import {
 } from '@/i18n/config/locale-registry'
 import { getLocaleMessageFilePaths } from '@/i18n/config/locale-modules'
 
-const DISABLED_LOCALE_CODES = ['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'] as const
+const DISABLED_LOCALE_CODES = ['it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'] as const
 
 describe('i18n/config/locale-registry', () => {
     it('defines the seventeen target locales and only enables the current batch', () => {
         expect(LOCALE_CODES).toHaveLength(17)
         expect(LOCALE_REGISTRY.map((locale) => locale.code)).toEqual([...LOCALE_CODES])
-        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'])
+        expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR', 'id-ID'])
         expect(ENABLED_LOCALES.every((locale) => locale.enabled)).toBe(true)
         expect(LOCALE_REGISTRY.filter((locale) => locale.default)).toHaveLength(1)
         expect(DEFAULT_LOCALE).toBe('zh-CN')
         expect(LOCALE_COOKIE_KEY).toBe('i18n_locale')
     })
 
-    it('registers the seven extra caomei-ui locales as disabled drafts', () => {
+    it('registers the six extra caomei-ui locales as disabled drafts', () => {
         expect(LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)).toEqual([...DISABLED_LOCALE_CODES])
         for (const code of DISABLED_LOCALE_CODES) {
             const locale = getLocaleDefinition(code)
@@ -40,8 +40,8 @@ describe('i18n/config/locale-registry', () => {
         }
     })
 
-    it('ships ja-JP / ko-KR / es-ES / de-DE / fr-FR / ru-RU / pt-BR as ui-ready: switchable, reachable, not indexable', () => {
-        for (const code of ['ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'] as const) {
+    it('ships ja-JP / ko-KR / es-ES / de-DE / fr-FR / ru-RU / pt-BR / id-ID as ui-ready: switchable, reachable, not indexable', () => {
+        for (const code of ['ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR', 'id-ID'] as const) {
             const locale = getLocaleDefinition(code)
             expect(locale?.enabled).toBe(true)
             expect(locale?.readiness).toBe('ui-ready')
@@ -62,6 +62,7 @@ describe('i18n/config/locale-registry', () => {
         expect(getLocaleDefinition('zh-CN')?.routePrefix).toBe('')
         expect(getLocaleDefinition('en-US')?.routePrefix).toBe('/en-US')
         expect(getLocaleDefinition('ja-JP')?.routePrefix).toBe('/ja-JP')
+        expect(getLocaleDefinition('id-ID')?.routePrefix).toBe('/id-ID')
     })
 
     it('declares message files for every locale', () => {
@@ -86,6 +87,9 @@ describe('i18n/config/locale-registry', () => {
         expect(matchDetectedLocale('ru')).toBe('ru-RU')
         expect(matchDetectedLocale('pt-BR')).toBe('pt-BR')
         expect(matchDetectedLocale('pt')).toBe('pt-BR')
+        /* id-ID 启用后按自身语言协商 */
+        expect(matchDetectedLocale('id-ID')).toBe('id-ID')
+        expect(matchDetectedLocale('id')).toBe('id-ID')
         /* ja-JP 启用后按自身语言协商 */
         expect(matchDetectedLocale('ja-JP')).toBe('ja-JP')
         expect(matchDetectedLocale('ja')).toBe('ja-JP')
@@ -119,6 +123,7 @@ describe('i18n/config/locale-registry', () => {
         expect(normalizeDetectedLocale('es-ES')).toBe('es-ES')
         expect(normalizeDetectedLocale('pt-BR')).toBe('pt-BR')
         expect(normalizeDetectedLocale('ru-RU')).toBe('ru-RU')
+        expect(normalizeDetectedLocale('id-ID')).toBe('id-ID')
         /* 已登记但停用的语言与短码别名都不命中，回退默认语言 */
         for (const code of DISABLED_LOCALE_CODES) {
             expect(matchDetectedLocale(code), code).toBeUndefined()
@@ -166,6 +171,8 @@ describe('i18n/config/locale-registry', () => {
         expect(stripLocalePrefix('/ru-RU')).toBe('/')
         expect(stripLocalePrefix('/pt-BR/login')).toBe('/login')
         expect(stripLocalePrefix('/pt-BR')).toBe('/')
+        expect(stripLocalePrefix('/id-ID/login')).toBe('/login')
+        expect(stripLocalePrefix('/id-ID')).toBe('/')
         /* 停用语言不生成路由，路径前缀保持原样 */
         for (const code of DISABLED_LOCALE_CODES) {
             expect(stripLocalePrefix(`/${code}/login`), code).toBe(`/${code}/login`)
