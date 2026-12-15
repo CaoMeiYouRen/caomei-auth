@@ -9,6 +9,7 @@ import frEmail from '@/i18n/locales/fr-FR/email.json'
 import ruEmail from '@/i18n/locales/ru-RU/email.json'
 import ptBrEmail from '@/i18n/locales/pt-BR/email.json'
 import idEmail from '@/i18n/locales/id-ID/email.json'
+import viEmail from '@/i18n/locales/vi-VN/email.json'
 import { DEFAULT_LOCALE, matchDetectedLocale, normalizeDetectedLocale, type LocaleCode } from '@/i18n/config/locale-registry'
 import { getRequestLocaleFromRequest, type RequestLike } from '@/server/utils/i18n'
 
@@ -32,6 +33,7 @@ const EMAIL_MESSAGES: Partial<Record<LocaleCode, EmailMessages>> = {
     'ru-RU': ruEmail as EmailMessages,
     'pt-BR': ptBrEmail as EmailMessages,
     'id-ID': idEmail as EmailMessages,
+    'vi-VN': viEmail as EmailMessages,
 }
 
 /** 已登记邮件消息的语言；单测据此校验「启用语言全覆盖」，防止新语言漏补 import 静默回落 zh-CN */

@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "Thống kê đăng nhập",
+                "subtitle": "Xem nhật ký đăng nhập, người dùng đang hoạt động và báo cáo đăng nhập bất thường",
+                "refresh": "Làm mới dữ liệu"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "Tổng số người dùng",
+                "totalSessions": "Tổng số lần đăng nhập",
+                "activeSessions": "Phiên đang hoạt động",
+                "activeUsers": "Người dùng đang hoạt động (7 ngày)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "Thống kê theo khoảng thời gian",
+                "today": "Đăng nhập hôm nay",
+                "yesterday": "Đăng nhập hôm qua",
+                "week": "Đăng nhập tuần này",
+                "month": "Đăng nhập tháng này"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "Thống kê theo phương thức đăng nhập",
+                "empty": "Chưa có dữ liệu phương thức đăng nhập",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "Phương thức đăng nhập",
+                    "count": "Số lần đăng nhập",
+                    "share": "Tỷ lệ"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "Xu hướng đăng nhập (30 ngày gần nhất)",
+                "series": "Số lần đăng nhập",
+                "tooltipDate": "Ngày: {date}",
+                "tooltipValue": "Số lần đăng nhập: {count}",
+                "axisDate": "Ngày",
+                "axisCount": "Số lần đăng nhập"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "Nhật ký đăng nhập",
+                "title": "Nhật ký đăng nhập ({count})",
+                "searchPlaceholder": "Tìm theo người dùng hoặc địa chỉ IP",
+                "searchLabel": "Tìm theo người dùng hoặc địa chỉ IP",
+                "ipLabel": "Lọc chính xác IP",
+                "ipPlaceholder": "Nhập IP đầy đủ, ví dụ 203.0.113.10",
+                "statusPlaceholder": "Trạng thái phiên",
+                "statusLabel": "Trạng thái phiên",
+                "dateRangePlaceholder": "Chọn khoảng ngày",
+                "dateRangeLabel": "Chọn khoảng ngày",
+                "clearDateRange": "Xóa khoảng ngày",
+                "refresh": "Làm mới",
+                "empty": "Chưa có nhật ký đăng nhập",
+                "revoke": "Thu hồi phiên",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "Người dùng",
+                    "loginTime": "Thời gian đăng nhập",
+                    "ipAddress": "Địa chỉ IP",
+                    "device": "Thiết bị",
+                    "status": "Trạng thái",
+                    "actions": "Thao tác"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "Tất cả trạng thái",
+                    "active": "Đang hoạt động",
+                    "expired": "Đã hết hạn"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "Thiết bị không xác định"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "Đã thu hồi",
+                "revokeSuccess": "Phiên đã được thu hồi",
+                "revokeFailed": "Thu hồi thất bại",
+                "revokeFailedDescription": "Thu hồi phiên thất bại",
+                "statsFailed": "Tải thất bại",
+                "statsFailedDescription": "Tải dữ liệu thống kê thất bại"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "Sự kiện đăng nhập",
+                "description": "Xem các sự kiện bảo mật như đăng nhập thành công / thất bại, thử thách và xác minh 2FA, đăng xuất, v.v.",
+                "title": "Tổng {count} sự kiện",
+                "typeLabel": "Loại sự kiện",
+                "typePlaceholder": "Tất cả loại sự kiện",
+                "resultLabel": "Kết quả",
+                "resultPlaceholder": "Tất cả kết quả",
+                "channelLabel": "Kênh đăng nhập",
+                "channelPlaceholder": "Tất cả kênh",
+                "ipLabel": "Lọc chính xác IP",
+                "ipPlaceholder": "Nhập IP đầy đủ, ví dụ 203.0.113.10",
+                "dateRangeLabel": "Khoảng thời gian",
+                "dateRangePlaceholder": "Chọn khoảng thời gian",
+                "clearDateRange": "Xóa khoảng thời gian",
+                "refresh": "Làm mới sự kiện",
+                "retry": "Thử lại",
+                "empty": "Chưa có sự kiện đăng nhập",
+                "unknownUser": "Người dùng ẩn danh / không xác định",
+                "unknownUserAgent": "UA không xác định",
+                "unknownIp": "IP không xác định",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "Thời gian",
+                    "type": "Loại sự kiện",
+                    "result": "Kết quả",
+                    "channel": "Kênh",
+                    "user": "Người dùng",
+                    "ip": "IP",
+                    "userAgent": "Tác nhân người dùng"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "Thành công",
+                    "failure": "Thất bại"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "Đăng nhập thành công",
+                    "signInFailure": "Đăng nhập thất bại",
+                    "twoFactorChallenge": "Thử thách 2FA",
+                    "twoFactorSuccess": "Xác minh 2FA thành công",
+                    "twoFactorFailure": "Xác minh 2FA thất bại",
+                    "signOut": "Đăng xuất",
+                    "sessionRevoked": "Đã thu hồi phiên"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "Email",
+                    "username": "Tên người dùng",
+                    "phone": "Số điện thoại",
+                    "emailOtp": "Mã xác minh email",
+                    "phoneOtp": "Mã xác minh số điện thoại",
+                    "magicLink": "Liên kết kỳ diệu",
+                    "emailVerification": "Xác minh email",
+                    "social": "Đăng nhập mạng xã hội",
+                    "sso": "SSO",
+                    "unknown": "Không xác định"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "Tải sự kiện đăng nhập thất bại"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "Bản đồ nhiệt sự kiện",
+                "description": "Phân bố sự kiện bảo mật theo thời gian × loại sự kiện, dùng để nhận diện đặc điểm thời gian của sự kiện bảo mật",
+                "days7": "7 ngày gần nhất (theo giờ)",
+                "days30": "30 ngày gần nhất (theo ngày)",
+                "loading": "Đang tải bản đồ nhiệt…",
+                "empty": "Chưa có dữ liệu sự kiện",
+                "loadFailedDescription": "Tải bản đồ nhiệt sự kiện thất bại",
+                "retry": "Thử lại",
+                "legendLow": "Ít",
+                "legendHigh": "Nhiều",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count} lần",
+                "groupLabel": "Bản đồ nhiệt sự kiện đăng nhập (loại sự kiện × thời gian)"
             }
         }
     }

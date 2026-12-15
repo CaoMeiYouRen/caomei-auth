@@ -6,7 +6,7 @@ import { applyTheme, expectNoHorizontalOverflow, waitForVisualStable } from '../
  * ru-RU / pt-BR 长文案溢出守卫（阶段 36 M3.1）。
  *
  * 只做「页面级无横向溢出」断言，不采截图基线：
- * - 11 语启用后，俄语长词与葡语长句在 390 / 1440 下不得撑出视口；
+ * - 12 语启用后，俄语长词与葡语长句在 390 / 1440 下不得撑出视口；
  * - 覆盖登录 / 注册 / SSO 登录与 Admin 用户 / 应用 / SSO 三张表；
  * - ui-ready 语言同时断言 noindex，避免 readiness 回退后静默进入索引。
  */

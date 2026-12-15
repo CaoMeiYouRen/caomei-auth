@@ -64,6 +64,12 @@ describe('server/utils/email/i18n', () => {
         expect(id('email.chrome.greeting')).toBe('Halo!')
         expect(id('email.verification.buttonText')).toBe('Verifikasi alamat email')
         expect(id('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* vi-VN 已启用：邮件必须命中越南语 */
+        const vi = getEmailTranslator('vi-VN')
+        expect(vi('email.chrome.greeting')).toBe('Xin chào!')
+        expect(vi('email.verification.buttonText')).toBe('Xác minh địa chỉ email')
+        expect(vi('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {
