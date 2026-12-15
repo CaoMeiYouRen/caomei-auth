@@ -1,8 +1,8 @@
 {
     "demo": {
-        "title": "TODO: Demo mode",
-        "message": "TODO: This is a demo. You can explore every feature, but changes are not saved. Deploy your own instance to try the full experience.",
-        "docHint": "TODO: Demo credentials are documented in {link}",
-        "docText": "TODO: the documentation"
+        "title": "Chế độ demo",
+        "message": "Hiện đang ở chế độ demo, bạn có thể khám phá tất cả tính năng nhưng không thể thực hiện thao tác sửa đổi thực tế. Nếu muốn trải nghiệm đầy đủ, vui lòng triển khai phiên bản của riêng bạn.",
+        "docHint": "Thông tin tài khoản và mật khẩu demo xem chi tiết tại {link}",
+        "docText": "tài liệu hướng dẫn"
     }
 }

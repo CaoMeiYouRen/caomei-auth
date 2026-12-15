@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "An toàn • Tiện lợi • Nền tảng xác thực hợp nhất",
+            "greeting": "Xin chào!",
+            "helpText": "Cần trợ giúp? Liên hệ đội ngũ chăm sóc khách hàng của chúng tôi",
+            "contact": "Thông tin liên hệ",
+            "privacy": "Chính sách quyền riêng tư",
+            "terms": "Điều khoản dịch vụ",
+            "allRightsReserved": "Bảo lưu mọi quyền.",
+            "footerNote": "Đây là email do hệ thống tự động gửi, vui lòng không trả lời trực tiếp.",
+            "footerNoteCode": "Đây là email mã xác minh do hệ thống tự động gửi, vui lòng không trả lời trực tiếp.",
+            "cannotClick": "Không thể nhấp vào nút?",
+            "copyLinkHint": "Vui lòng sao chép liên kết sau vào thanh địa chỉ của trình duyệt:",
+            "importantReminder": "⚠️ Lưu ý quan trọng:",
+            "securityTipTitle": "🛡️ Mẹo bảo mật",
+            "codeExpiresInWithAt": "Vui lòng sử dụng mã xác minh này trong vòng {minutes} phút (có hiệu lực đến {time}, {timeZone})",
+            "codeExpiresIn": "Vui lòng sử dụng mã xác minh này trong vòng {minutes} phút",
+            "fallbackMessage": "Nội dung email",
+            "fallbackButton": "Nhấp để tiếp tục",
+            "defaultSecurityTip": "• Mã xác minh chỉ dùng cho thao tác này, vui lòng không tiết lộ cho người khác\n• Nếu bạn không thực hiện thao tác này, vui lòng bỏ qua email này\n• Vui lòng hoàn tất xác minh trong thời gian quy định, quá hạn cần lấy lại mã mới",
+            "codeTitle": "Mã xác minh của bạn"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "Xác minh địa chỉ email {appName} của bạn",
+            "title": "Xác minh địa chỉ email {appName} của bạn",
+            "preheader": "Chào mừng bạn đăng ký {appName}! Vui lòng xác minh địa chỉ email của bạn để hoàn tất đăng ký.",
+            "message": "Cảm ơn bạn đã đăng ký <strong>{appName}</strong>! Để đảm bảo an toàn cho tài khoản, vui lòng nhấp vào nút bên dưới để xác minh địa chỉ email.",
+            "buttonText": "Xác minh địa chỉ email",
+            "reminder": "• Liên kết xác minh này sẽ hết hạn sau <strong>24 giờ</strong><br/>• Nếu bạn không đăng ký tài khoản {appName}, vui lòng bỏ qua email này<br/>• Vui lòng không chia sẻ liên kết này với người khác để bảo vệ an toàn tài khoản",
+            "securityTip": "{appName} sẽ không bao giờ yêu cầu bạn cung cấp mật khẩu, mã xác minh hoặc thông tin nhạy cảm khác qua email."
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "Mã xác minh đăng nhập {appName} của bạn",
+            "title": "Mã xác minh đăng nhập {appName} của bạn",
+            "preheader": "Mã xác minh đăng nhập của bạn là {code}",
+            "message": "Bạn đang đăng nhập vào <strong>{appName}</strong>. Vui lòng sử dụng mã xác minh dưới đây để hoàn tất đăng nhập:",
+            "securityTip": "Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này và kiểm tra bảo mật tài khoản của bạn."
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "Xác minh địa chỉ email {appName} của bạn",
+            "title": "Xác minh địa chỉ email {appName} của bạn",
+            "preheader": "Mã xác minh email của bạn là {code}",
+            "message": "Cảm ơn bạn đã đăng ký <strong>{appName}</strong>! Vui lòng sử dụng mã xác minh dưới đây để hoàn tất xác minh email:",
+            "securityTip": "Nếu bạn không đăng ký tài khoản này, vui lòng bỏ qua email này."
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "Đặt lại mật khẩu {appName} của bạn",
+            "title": "Đặt lại mật khẩu {appName} của bạn",
+            "preheader": "Mã xác minh đặt lại mật khẩu của bạn là {code}",
+            "message": "Có người đã yêu cầu đặt lại mật khẩu cho tài khoản <strong>{appName}</strong> của bạn. Vui lòng sử dụng mã xác minh dưới đây để hoàn tất đặt lại mật khẩu:",
+            "securityTip": "Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này và kiểm tra ngay bảo mật tài khoản của bạn."
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "Liên kết đăng nhập {appName} của bạn",
+            "title": "Liên kết đăng nhập {appName} của bạn",
+            "preheader": "Nhấp để đăng nhập an toàn, không cần nhập mật khẩu.",
+            "message": "Nhấp vào nút bên dưới để đăng nhập an toàn vào tài khoản <strong>{appName}</strong> của bạn mà không cần mật khẩu:",
+            "buttonText": "Đăng nhập một chạm",
+            "reminder": "• Liên kết đăng nhập này sẽ hết hạn sau <strong>15 phút</strong><br/>• Liên kết chỉ được sử dụng một lần<br/>• Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này",
+            "securityTip": "Để bảo vệ an toàn tài khoản của bạn, vui lòng không chia sẻ liên kết này với bất kỳ ai."
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "Xác nhận thay đổi địa chỉ email - {appName}",
+            "title": "Xác nhận thay đổi địa chỉ email - {appName}",
+            "preheader": "Xác nhận thay đổi địa chỉ email thành {newEmail}",
+            "message": "Bạn sắp thay đổi địa chỉ email thành: <strong>{newEmail}</strong><br/><br/>Nếu xác nhận thay đổi, vui lòng nhấp vào nút bên dưới:",
+            "buttonText": "Xác nhận thay đổi email",
+            "reminder": "• Liên kết xác nhận này sẽ hết hạn sau <strong>24 giờ</strong><br/>• Sau khi đổi email, bạn cần đăng nhập bằng địa chỉ email mới<br/>• Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này",
+            "securityTip": "Để bảo vệ an toàn tài khoản của bạn, liên kết xác nhận thay đổi email đã được gửi đến địa chỉ email hiện tại của bạn."
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "Thông báo bảo mật tài khoản {appName}",
+            "title": "Thông báo bảo mật tài khoản {appName}",
+            "preheader": "Tài khoản của bạn có hoạt động bảo mật, vui lòng xem chi tiết.",
+            "message": "Chúng tôi phát hiện tài khoản <strong>{appName}</strong> của bạn có hoạt động bảo mật sau:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "Mã xác minh {appName} của bạn",
+            "title": "Mã xác minh hai yếu tố",
+            "preheader": "Mã xác minh hai yếu tố của bạn là {code}",
+            "message": "Bạn đang đăng nhập vào <strong>{appName}</strong>. Vui lòng sử dụng mã xác minh dưới đây để hoàn tất xác minh hai yếu tố:",
+            "securityTip": "Mã xác minh có hiệu lực trong 1 phút. Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này và đổi mật khẩu càng sớm càng tốt."
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "Thông báo thay đổi thông tin liên hệ {appName}",
+            "title": "Thông báo thay đổi thông tin liên hệ {appName}",
+            "preheader": "Thông tin liên hệ của tài khoản của bạn đã được thay đổi.",
+            "message": "Thông tin liên hệ của tài khoản <strong>{appName}</strong> của bạn đã được thay đổi:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "Nếu không phải bạn thực hiện thao tác này, vui lòng liên hệ ngay với quản trị viên trang web."
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "Xác nhận thay đổi thông tin liên hệ {appName} của bạn",
+            "title": "Xác nhận thay đổi thông tin liên hệ",
+            "preheader": "Mã xác minh thay đổi thông tin liên hệ của bạn là {code}",
+            "message": "Bạn đang thay đổi thông tin liên hệ của tài khoản <strong>{appName}</strong> thành <strong>{target}</strong>. Vui lòng sử dụng mã xác minh dưới đây để hoàn tất xác nhận:",
+            "securityTip": "Mã xác minh có hiệu lực trong 10 phút. Nếu không phải bạn thực hiện thao tác này, vui lòng bỏ qua email này."
         }
     }
 }
