@@ -1,185 +1,185 @@
 {
     "static": {
-        "backHome": "TODO: Back to home",
-        "contactLabel": "TODO: Contact: ",
-        "colon": "TODO: : ",
+        "backHome": "Về trang chủ",
+        "contactLabel": "Liên hệ: ",
+        "colon": ": ",
         "home": {
-            "heroTitle": "TODO: Caomei Auth Unified Sign-In Platform",
-            "heroSubtitle": "TODO: A modern unified sign-in platform built on Nuxt 3, supporting multiple sign-in and sign-up methods. Secure, convenient and extensible.",
-            "githubLink": "TODO: GitHub repository",
-            "docsLink": "TODO: Documentation",
-            "entries": "TODO: Page entries",
-            "admin": "TODO: Admin console",
-            "profile": "TODO: Go to profile",
-            "login": "TODO: Go to sign-in",
-            "quickLogin": "TODO: Go to quick sign-in",
-            "register": "TODO: Go to sign-up",
-            "forgotPassword": "TODO: Go to forgot password",
-            "source": "TODO: GitHub source"
+            "heroTitle": "Nền tảng đăng nhập hợp nhất Caomei Auth",
+            "heroSubtitle": "Nền tảng đăng nhập hợp nhất hiện đại dựa trên Nuxt 3, hỗ trợ nhiều phương thức đăng nhập và đăng ký, an toàn, tiện lợi và dễ mở rộng.",
+            "githubLink": "Địa chỉ dự án GitHub",
+            "docsLink": "Tài liệu dự án",
+            "entries": "Các trang",
+            "admin": "Bảng quản trị",
+            "profile": "Đến trung tâm cá nhân",
+            "login": "Đến trang đăng nhập",
+            "quickLogin": "Đến trang đăng nhập nhanh",
+            "register": "Đến trang đăng ký",
+            "forgotPassword": "Đến trang quên mật khẩu",
+            "source": "Mã nguồn GitHub"
         },
         "about": {
-            "title": "TODO: About Caomei Auth Unified Sign-In Platform",
-            "intro": "TODO: Caomei Auth is a modern unified sign-in platform built on the Nuxt full-stack framework. It supports OAuth 2.0 and integrates email, username, phone number, verification code and social sign-in methods. Secure, convenient and extensible.",
-            "featuresTitle": "TODO: Key features",
+            "title": "Giới thiệu Nền tảng đăng nhập hợp nhất Caomei Auth",
+            "intro": "Caomei Auth là nền tảng đăng nhập hợp nhất hiện đại dựa trên khung full-stack Nuxt, hỗ trợ giao thức OAuth2.0, tích hợp nhiều phương thức đăng nhập và đăng ký như email, tên người dùng, số điện thoại, mã xác minh và mạng xã hội, an toàn, tiện lợi và dễ mở rộng.",
+            "featuresTitle": "Tính năng chính",
             "features": {
-                "oauth": "TODO: OAuth 2.0 support for easy integration with any application",
-                "methods": "TODO: Multiple sign-in and sign-up methods: email, username, phone number, codes and social accounts",
-                "permissions": "TODO: User permission management powered by better-auth",
-                "mail": "TODO: Email delivery powered by nodemailer",
-                "responsive": "TODO: Responsive design with a friendly user experience",
-                "mfa": "TODO: Multi-factor authentication and security-by-design",
-                "deploy": "TODO: Deployable on Node.js, Docker, Vercel, Cloudflare Workers and more"
+                "oauth": "Hỗ trợ giao thức OAuth2.0, dễ dàng tích hợp với nhiều loại ứng dụng",
+                "methods": "Nhiều phương thức đăng nhập/đăng ký: email, tên người dùng, số điện thoại, mã xác minh, mạng xã hội, v.v.",
+                "permissions": "Quản lý quyền người dùng dựa trên better-auth",
+                "mail": "Dịch vụ email dựa trên nodemailer",
+                "responsive": "Thiết kế đáp ứng, trải nghiệm người dùng thân thiện",
+                "mfa": "Xác thực đa yếu tố và thiết kế bảo mật",
+                "deploy": "Hỗ trợ triển khai trên Node.js, Docker, Vercel, Cloudflare Workers và nhiều nền tảng khác"
             },
-            "stackTitle": "TODO: Tech stack",
+            "stackTitle": "Công nghệ sử dụng",
             "stack": {
-                "framework": "TODO: Full-stack framework: Nuxt 3.x (Vue 3.x + SSR + API routes)",
-                "auth": "TODO: Auth and permissions: better-auth, OAuth 2.0 server",
-                "notification": "TODO: Email and SMS: nodemailer, third-party SMS providers",
-                "style": "TODO: Styles and icons: SCSS, {'@'}mdi/font",
-                "database": "TODO: Database: PostgreSQL/MySQL/SQLite (optional)",
-                "packageManager": "TODO: Package manager: pnpm"
+                "framework": "Khung full-stack: Nuxt 3.x (Vue 3.x + SSR + API routes)",
+                "auth": "Quyền và xác thực: better-auth, OAuth2.0 Server",
+                "notification": "Email và SMS: nodemailer, dịch vụ SMS bên thứ ba",
+                "style": "Giao diện và biểu tượng: SCSS, {'@'}mdi/font",
+                "database": "Cơ sở dữ liệu: PostgreSQL/MySQL/SQLite (tùy chọn)",
+                "packageManager": "Trình quản lý gói: pnpm"
             },
-            "themeTitle": "TODO: Theme and design",
-            "themeText": "TODO: The primary color is red (#e63946), conveying security and energy. The full primary palette is used for a modern, crisp look, and all styles are driven by SCSS variables so themes stay consistent and switchable.",
-            "licenseTitle": "TODO: License",
-            "license": "TODO: This project is released under the {license}. Contributions and discussions are welcome.",
-            "licenseName": "TODO: MIT License",
-            "authorLabel": "TODO: Author: "
+            "themeTitle": "Màu chủ đề và quy chuẩn thiết kế",
+            "themeText": "Màu chủ đạo của nền tảng là đỏ (#e63946), thể hiện sự an toàn và năng động, sử dụng bảng màu chủ đạo đầy đủ với phong cách hiện đại và tươi sáng. Giao diện thống nhất dùng biến SCSS để dễ dàng chuyển đổi chủ đề và thống nhất phong cách.",
+            "licenseTitle": "Giấy phép nguồn mở",
+            "license": "Dự án này tuân theo giấy phép nguồn mở {license}, hoan nghênh đóng góp và trao đổi.",
+            "licenseName": "MIT License",
+            "authorLabel": "Tác giả: "
         },
         "privacy": {
-            "title": "TODO: Privacy Policy",
+            "title": "Chính sách quyền riêng tư",
             "collect": {
-                "label": "TODO: Data collection",
-                "intro": "TODO: We collect the following types of personal information:",
-                "emailLabel": "TODO: Email address",
-                "emailText": "TODO: Used for account registration, sign-in verification, password reset, security notices, and (with your explicit consent) service information and product updates.",
-                "phoneLabel": "TODO: Phone number",
-                "phoneText": "TODO: Used for SMS verification, multi-factor authentication and account protection, and (with your explicit consent) security codes and important service notices.",
-                "usernameLabel": "TODO: Username",
-                "usernameText": "TODO: Used for account identification, profile display and personalization.",
-                "credentialLabel": "TODO: Sign-in credentials",
-                "credentialText": "TODO: Including hashed passwords and session tokens, used for authentication and account security.",
-                "deviceLabel": "TODO: Device information",
-                "deviceText": "TODO: Including IP address, browser type and operating system version, used for security monitoring and service improvements."
+                "label": "Thu thập dữ liệu",
+                "intro": "Chúng tôi sẽ thu thập các loại thông tin cá nhân sau:",
+                "emailLabel": "Địa chỉ email",
+                "emailText": "Dùng cho đăng ký tài khoản, xác minh đăng nhập, đặt lại mật khẩu, thông báo bảo mật và (khi bạn đồng ý rõ ràng) gửi thông tin liên quan đến dịch vụ và thông báo cập nhật sản phẩm.",
+                "phoneLabel": "Số điện thoại",
+                "phoneText": "Dùng cho xác minh SMS, xác thực đa yếu tố, bảo vệ an toàn tài khoản và (khi bạn đồng ý rõ ràng) gửi mã xác minh bảo mật và thông báo dịch vụ quan trọng.",
+                "usernameLabel": "Tên người dùng",
+                "usernameText": "Dùng để định danh tài khoản, hiển thị hồ sơ và cá nhân hóa dịch vụ.",
+                "credentialLabel": "Thông tin đăng nhập",
+                "credentialText": "Bao gồm mật khẩu đã mã hóa, token đăng nhập, v.v., dùng cho xác thực danh tính và bảo mật tài khoản.",
+                "deviceLabel": "Thông tin thiết bị",
+                "deviceText": "Bao gồm địa chỉ IP, loại trình duyệt, phiên bản hệ điều hành, v.v., dùng để giám sát bảo mật và tối ưu dịch vụ."
             },
             "use": {
-                "label": "TODO: Data usage",
-                "intro": "TODO: The personal data we collect is used for the following purposes:",
-                "item1": "TODO: Providing account registration, sign-in and authentication",
-                "item2": "TODO: Protecting account security, including abnormal sign-in monitoring and multi-factor authentication",
-                "item3": "TODO: Sending important security notices and service updates",
-                "item4": "TODO: Improving the user experience and service features",
-                "item5": "TODO: Complying with legal requirements and preventing security risks",
-                "item6": "TODO: Sending product updates and feature announcements with your explicit consent"
+                "label": "Sử dụng dữ liệu",
+                "intro": "Dữ liệu cá nhân chúng tôi thu thập sẽ được dùng cho các mục đích sau:",
+                "item1": "Cung cấp dịch vụ đăng ký tài khoản, đăng nhập và xác thực danh tính",
+                "item2": "Bảo vệ an toàn tài khoản, bao gồm giám sát đăng nhập bất thường và xác thực đa yếu tố",
+                "item3": "Gửi thông báo bảo mật quan trọng và thông tin cập nhật dịch vụ",
+                "item4": "Cải thiện trải nghiệm người dùng và tối ưu tính năng dịch vụ",
+                "item5": "Tuân thủ yêu cầu pháp luật và phòng ngừa rủi ro bảo mật",
+                "item6": "Khi có sự đồng ý rõ ràng của bạn, gửi thông tin cập nhật sản phẩm, giới thiệu tính năng và các thông tin tiếp thị khác"
             },
             "storage": {
-                "label": "TODO: Data storage",
-                "intro": "TODO: User data is stored on secure servers, with the following safeguards:",
-                "item1": "TODO: Sensitive data (such as passwords) is stored encrypted",
-                "item2": "TODO: Access is restricted to authorized personnel on a need-to-know basis",
-                "item3": "TODO: Data is backed up regularly and audited for security",
-                "item4": "TODO: Retention: active accounts are retained indefinitely; inactive accounts may be deleted when the last sign-in is more than one year old"
+                "label": "Lưu trữ dữ liệu",
+                "intro": "Dữ liệu người dùng được lưu trên máy chủ an toàn, chúng tôi áp dụng các biện pháp bảo mật sau:",
+                "item1": "Mã hóa khi lưu trữ dữ liệu nhạy cảm (như mật khẩu)",
+                "item2": "Hạn chế quyền truy cập dữ liệu, chỉ nhân viên được ủy quyền mới có thể truy cập dữ liệu cần thiết",
+                "item3": "Sao lưu dữ liệu định kỳ và kiểm toán bảo mật",
+                "item4": "Thời hạn lưu trữ dữ liệu: dữ liệu tài khoản đang hoạt động được lưu lâu dài, dữ liệu tài khoản không hoạt động có thể bị xóa khi thời điểm đăng nhập gần nhất đã quá 1 năm"
             },
             "marketing": {
-                "label": "TODO: Marketing communications:",
-                "item1": "TODO: We may use your email address or phone number for important service notices (such as security alerts and service updates)",
-                "item2": "TODO: Marketing messages (such as promotions and feature announcements) are only sent with your explicit consent",
-                "item3": "TODO: You can unsubscribe at any time through the link in the email or by contacting us",
-                "item4": "TODO: Even after unsubscribing from marketing, you will still receive important service and security notices"
+                "label": "Truyền thông tiếp thị:",
+                "item1": "Chúng tôi có thể dùng địa chỉ email hoặc số điện thoại của bạn để gửi các thông báo quan trọng liên quan đến dịch vụ (như cảnh báo bảo mật, cập nhật dịch vụ)",
+                "item2": "Đối với thông tin mang tính tiếp thị (như quảng bá sản phẩm, giới thiệu tính năng), chúng tôi chỉ gửi khi có sự đồng ý rõ ràng của bạn",
+                "item3": "Bạn có thể hủy đăng ký email tiếp thị bất cứ lúc nào thông qua liên kết hủy đăng ký trong email hoặc liên hệ với chúng tôi",
+                "item4": "Ngay cả khi hủy đăng ký email tiếp thị, bạn vẫn sẽ nhận được các thông báo quan trọng liên quan đến dịch vụ và bảo mật"
             },
             "rights": {
-                "label": "TODO: Your rights",
-                "intro": "TODO: You have the following data rights:",
-                "contact": "TODO: To exercise these rights, contact our support team at {email}",
-                "accessLabel": "TODO: Access: ",
-                "accessText": "TODO: request a copy of the personal data we hold about you",
-                "rectifyLabel": "TODO: Rectification: ",
-                "rectifyText": "TODO: request correction of inaccurate or incomplete personal data",
-                "eraseLabel": "TODO: Erasure: ",
-                "eraseText": "TODO: request deletion of your personal data (subject to legal requirements)",
-                "restrictLabel": "TODO: Restriction: ",
-                "restrictText": "TODO: request that we restrict processing of your personal data",
-                "portabilityLabel": "TODO: Portability: ",
-                "portabilityText": "TODO: receive your data in a structured, commonly used, machine-readable format",
-                "objectLabel": "TODO: Objection: ",
-                "objectText": "TODO: object to processing based on our legitimate interests"
+                "label": "Quyền của người dùng",
+                "intro": "Bạn có các quyền dữ liệu sau:",
+                "contact": "Để thực hiện các quyền trên, vui lòng liên hệ đội ngũ hỗ trợ của chúng tôi qua {email}",
+                "accessLabel": "Quyền truy cập: ",
+                "accessText": "Tra cứu dữ liệu cá nhân của bạn mà chúng tôi đang lưu giữ",
+                "rectifyLabel": "Quyền chỉnh sửa: ",
+                "rectifyText": "Yêu cầu chỉnh sửa dữ liệu cá nhân không chính xác hoặc không đầy đủ",
+                "eraseLabel": "Quyền xóa: ",
+                "eraseText": "Yêu cầu xóa dữ liệu cá nhân của bạn (trong phạm vi phù hợp với yêu cầu pháp luật)",
+                "restrictLabel": "Quyền hạn chế xử lý: ",
+                "restrictText": "Yêu cầu hạn chế việc chúng tôi xử lý dữ liệu cá nhân của bạn",
+                "portabilityLabel": "Quyền chuyển dữ liệu: ",
+                "portabilityText": "Yêu cầu nhận dữ liệu của bạn ở định dạng có cấu trúc, thông dụng và máy đọc được",
+                "objectLabel": "Quyền phản đối: ",
+                "objectText": "Phản đối việc chúng tôi xử lý dữ liệu cá nhân của bạn dựa trên lợi ích hợp pháp"
             },
-            "sentry": "TODO: Error monitoring: we use {sentry} to monitor system errors and performance issues so the service stays stable. It collects only technical error data and no sensitive personal information.",
+            "sentry": "Giám sát lỗi: chúng tôi sử dụng dịch vụ {sentry} để giám sát lỗi hệ thống và vấn đề hiệu suất nhằm nâng cao độ ổn định của dịch vụ. Dịch vụ này chỉ thu thập thông tin lỗi kỹ thuật, không bao gồm dữ liệu cá nhân nhạy cảm.",
             "clarity": {
-                "label": "TODO: Behavior analytics",
-                "text": "TODO: We use {clarity} to analyze how users interact with key pages so we can improve the experience. The tool hashes user identifiers automatically to protect privacy. We only collect necessary interaction data on key pages such as sign-in, sign-up and security settings, and never record passwords, email addresses or other sensitive input."
+                "label": "Phân tích hành vi",
+                "text": "Chúng tôi sử dụng {clarity} để phân tích hành vi thao tác của người dùng trên các trang quan trọng nhằm tối ưu trải nghiệm người dùng. Công cụ này tự động băm mã hóa định danh người dùng để bảo đảm an toàn quyền riêng tư. Chúng tôi chỉ thu thập dữ liệu thao tác cần thiết trên các trang chức năng quan trọng như đăng nhập, đăng ký, cài đặt bảo mật và không ghi lại mật khẩu, email hoặc thông tin nhạy cảm khác do người dùng nhập."
             },
             "baidu": {
-                "label": "TODO: Traffic statistics",
-                "text": "TODO: We use {baidu} to collect site traffic data such as page views, referral sources and visit duration, so we can understand usage and improve the service. It collects anonymous statistics and no personally identifying information. You can block the analytics script through browser settings or extensions.",
-                "name": "TODO: Baidu Analytics"
+                "label": "Thống kê truy cập",
+                "text": "Chúng tôi sử dụng dịch vụ {baidu} để thu thập dữ liệu truy cập website, bao gồm lượt xem trang, nguồn người dùng, thời gian truy cập, v.v., dùng để phân tích tình hình sử dụng website và cải thiện chất lượng dịch vụ. Dịch vụ này thu thập thông tin thống kê truy cập ẩn danh, không lấy thông tin nhận dạng cá nhân của người dùng. Bạn có thể ngăn mã thống kê thực thi thông qua cài đặt trình duyệt hoặc cài đặt tiện ích liên quan.",
+                "name": "Baidu Analytics"
             },
             "google": {
-                "label": "TODO: Site analytics",
-                "text": "TODO: We use {google} to analyze traffic and user behavior so we can understand how the service is used and improve it. Google Analytics collects anonymous usage data including page views, interactions, device information and approximate location. The data is anonymized and does not directly identify you, and Google processes it under its own privacy policy. You can opt out by installing the Google Analytics opt-out add-on or adjusting your browser settings."
+                "label": "Phân tích website",
+                "text": "Chúng tôi sử dụng dịch vụ {google} để phân tích lưu lượng truy cập website và hành vi người dùng nhằm hiểu cách người dùng sử dụng dịch vụ của chúng tôi và cải thiện trải nghiệm người dùng. Google Analytics sẽ thu thập dữ liệu sử dụng ẩn danh, bao gồm lượt xem trang, tương tác người dùng, thông tin thiết bị và vị trí địa lý gần đúng, v.v. Dữ liệu này đã được ẩn danh hóa, không trực tiếp nhận dạng cá nhân. Google sẽ xử lý dữ liệu này theo chính sách quyền riêng tư của họ. Bạn có thể chọn không bị theo dõi bằng cách cài đặt tiện ích từ chối Google Analytics hoặc điều chỉnh cài đặt trình duyệt."
             },
             "thirdParty": {
-                "label": "TODO: Third-party sign-in",
-                "text": "TODO: We may integrate the following third-party sign-in services; when a service is enabled, it processes your data under its own privacy policy:",
-                "github": "TODO: GitHub sign-in",
-                "google": "TODO: Google sign-in",
-                "microsoft": "TODO: Microsoft sign-in",
-                "apple": "TODO: Apple sign-in",
-                "twitter": "TODO: Twitter sign-in",
-                "facebook": "TODO: Facebook sign-in",
-                "discord": "TODO: Discord sign-in",
-                "wechat": "TODO: WeChat sign-in",
-                "qq": "TODO: QQ sign-in",
-                "douyin": "TODO: Douyin sign-in",
-                "weibo": "TODO: Weibo sign-in"
+                "label": "Dịch vụ đăng nhập bên thứ ba",
+                "text": "Chúng tôi có thể tích hợp các dịch vụ đăng nhập bên thứ ba sau; nếu tích hợp dịch vụ đăng nhập tương ứng, các dịch vụ này sẽ xử lý dữ liệu của bạn theo chính sách quyền riêng tư riêng của họ:",
+                "github": "Đăng nhập GitHub",
+                "google": "Đăng nhập Google",
+                "microsoft": "Đăng nhập Microsoft",
+                "apple": "Đăng nhập Apple",
+                "twitter": "Đăng nhập Twitter",
+                "facebook": "Đăng nhập Facebook",
+                "discord": "Đăng nhập Discord",
+                "wechat": "Đăng nhập WeChat",
+                "qq": "Đăng nhập QQ",
+                "douyin": "Đăng nhập Douyin",
+                "weibo": "Đăng nhập Weibo"
             },
-            "shareLabel": "TODO: Data sharing",
-            "shareText": "TODO: we do not sell, rent or share your personal data with third parties without your explicit consent. Data may be shared when required by law or by government authorities, to protect users or the public, or with third-party services you have explicitly authorized.",
-            "cookieLabel": "TODO: Cookies",
-            "cookieText": "TODO: we use cookies to keep you signed in and to personalize the service. You can manage cookies in your browser settings, though some features may stop working."
+            "shareLabel": "Chia sẻ dữ liệu",
+            "shareText": "Nếu không có sự đồng ý rõ ràng của người dùng, chúng tôi sẽ không bán, cho thuê hoặc chia sẻ dữ liệu cá nhân của bạn cho bên thứ ba. Tuy nhiên, dữ liệu có thể được chia sẻ trong các trường hợp sau: yêu cầu của pháp luật và quy định, yêu cầu của cơ quan chính phủ, bảo vệ an toàn người dùng hoặc công chúng, tích hợp dịch vụ bên thứ ba được bạn ủy quyền rõ ràng.",
+            "cookieLabel": "Sử dụng Cookie",
+            "cookieText": "Chúng tôi sử dụng Cookie để duy trì trạng thái đăng nhập và cung cấp dịch vụ cá nhân hóa. Bạn có thể quản lý Cookie trong cài đặt trình duyệt, nhưng điều này có thể ảnh hưởng đến việc sử dụng bình thường của một số chức năng."
         },
         "terms": {
-            "title": "TODO: Terms of Service",
+            "title": "Điều khoản dịch vụ",
             "conduct": {
-                "label": "TODO: Code of conduct",
-                "intro": "TODO: When using this platform you must follow these rules:",
-                "item1": "TODO: Comply with applicable laws and the platform's usage rules",
-                "item2": "TODO: Do not use the platform for illegal activities, including but not limited to fraud, money laundering or spreading illegal content",
-                "item3": "TODO: Do not attack the system, attempt unauthorized access or interfere with normal operation",
-                "item4": "TODO: Do not register with false information or impersonate others",
-                "item5": "TODO: Protect your account and never share sign-in credentials"
+                "label": "Quy tắc ứng xử",
+                "intro": "Người dùng phải tuân thủ các quy định sau khi sử dụng nền tảng này:",
+                "item1": "Tuân thủ pháp luật nhà nước và quy định sử dụng nền tảng",
+                "item2": "Không được lợi dụng nền tảng để thực hiện các hoạt động vi phạm pháp luật, bao gồm nhưng không giới hạn ở gian lận, rửa tiền, truyền bá thông tin trái pháp luật, v.v.",
+                "item3": "Không được tấn công hệ thống một cách ác ý, cố gắng truy cập trái phép hoặc gây ảnh hưởng đến hoạt động bình thường của nền tảng",
+                "item4": "Không được dùng thông tin giả để đăng ký tài khoản hoặc mạo danh người khác",
+                "item5": "Bảo vệ an toàn tài khoản của mình, không chia sẻ thông tin đăng nhập với người khác"
             },
             "privacy": {
-                "label": "TODO: Personal information:",
-                "item1": "TODO: You agree that we collect, use and protect your personal information in accordance with the Privacy Policy",
-                "item2": "TODO: You may view, modify or delete your personal information at any time",
-                "item3": "TODO: You may choose whether to receive marketing communications",
-                "item4": "TODO: We will not use your personal information for unauthorized commercial purposes"
+                "label": "Bảo vệ thông tin cá nhân:",
+                "item1": "Người dùng đồng ý chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn theo chính sách quyền riêng tư",
+                "item2": "Người dùng có quyền xem, sửa đổi hoặc xóa thông tin cá nhân của mình bất cứ lúc nào",
+                "item3": "Người dùng có thể chọn có nhận thông tin tiếp thị của chúng tôi hay không",
+                "item4": "Chúng tôi cam kết không sử dụng thông tin cá nhân của bạn cho mục đích thương mại chưa được ủy quyền"
             },
             "marketing": {
-                "label": "TODO: Marketing consent:",
-                "item1": "TODO: At sign-up you can choose whether to receive product updates and promotions",
-                "item2": "TODO: We may send important service notices by email or SMS; these are necessary for account security and normal use of the service",
-                "item3": "TODO: You can unsubscribe from marketing messages at any time without affecting your use of the service"
+                "label": "Đồng ý truyền thông tiếp thị:",
+                "item1": "Khi đăng ký, bạn có thể chọn có đồng ý nhận thông tin cập nhật sản phẩm và quảng bá của chúng tôi hay không",
+                "item2": "Chúng tôi có thể gửi các thông báo quan trọng liên quan đến dịch vụ qua email hoặc SMS; các thông báo này là cần thiết cho an toàn tài khoản và việc sử dụng bình thường của dịch vụ",
+                "item3": "Đối với thông tin mang tính tiếp thị, bạn có thể hủy đăng ký bất cứ lúc nào mà không ảnh hưởng đến việc sử dụng bình thường của dịch vụ"
             },
             "disclaimer": {
-                "label": "TODO: Disclaimer:",
-                "item1": "TODO: We work to provide a stable and secure service but cannot guarantee uninterrupted, error-free or vulnerability-free operation",
-                "item2": "TODO: We are not liable for interruptions caused by force majeure (such as natural disasters, network failures or government actions)",
-                "item3": "TODO: You are responsible for your own actions; we are not liable for losses resulting from your violation of these terms or applicable law",
-                "item4": "TODO: We are not directly responsible for the availability or security of third-party services such as third-party sign-in"
+                "label": "Tuyên bố miễn trừ trách nhiệm:",
+                "item1": "Chúng tôi cố gắng cung cấp dịch vụ ổn định, an toàn nhưng không bảo đảm dịch vụ hoàn toàn không bị gián đoạn, không có lỗi hoặc không có lỗ hổng bảo mật",
+                "item2": "Chúng tôi không chịu trách nhiệm đối với việc gián đoạn dịch vụ do bất khả kháng (như thiên tai, sự cố mạng, hành vi của cơ quan chính phủ, v.v.)",
+                "item3": "Người dùng phải tự chịu trách nhiệm về hành vi của mình, chúng tôi không chịu trách nhiệm đối với thiệt hại mà người dùng phải gánh chịu do vi phạm các điều khoản này hoặc pháp luật",
+                "item4": "Chúng tôi không chịu trách nhiệm trực tiếp đối với tính khả dụng và an toàn của dịch vụ bên thứ ba (như đăng nhập bên thứ ba)"
             },
             "dispute": {
-                "label": "TODO: Dispute resolution:",
-                "item1": "TODO: Both parties should first attempt to resolve disputes through friendly negotiation",
-                "item2": "TODO: If negotiation fails, either party may bring a lawsuit in the court where the platform is located"
+                "label": "Giải quyết tranh chấp:",
+                "item1": "Nếu xảy ra tranh chấp, hai bên trước hết nên giải quyết thông qua thương lượng hữu nghị",
+                "item2": "Nếu thương lượng không thành, bất kỳ bên nào đều có thể khởi kiện tại tòa án nơi đặt nền tảng"
             },
-            "ipLabel": "TODO: Intellectual property",
-            "ipText": "TODO: all content on the platform (including but not limited to software, interface design, documentation and trademarks) is protected by intellectual property law. Without explicit authorization you may not copy, modify, distribute, sell or otherwise use this content.",
-            "monitoringLabel": "TODO: Service monitoring",
-            "monitoringText": "TODO: to keep the service reliable and secure we monitor system status and key user operations. Collected data is used only for technical optimization, troubleshooting and security protection, strictly in line with the Privacy Policy.",
-            "changesLabel": "TODO: Service changes",
-            "changesText": "TODO: we may adjust service features based on business needs, legal requirements or technical developments. For material changes (such as policy updates affecting user rights) we will notify users in advance by email or in-app notice."
+            "ipLabel": "Quyền sở hữu trí tuệ",
+            "ipText": "Tất cả nội dung trên nền tảng (bao gồm nhưng không giới hạn ở phần mềm, thiết kế giao diện, tài liệu, nhãn hiệu, v.v.) đều được pháp luật bảo hộ quyền sở hữu trí tuệ. Nếu không được ủy quyền rõ ràng, người dùng không được sao chép, sửa đổi, phân phối, bán hoặc sử dụng các nội dung này dưới bất kỳ hình thức nào khác.",
+            "monitoringLabel": "Giám sát dịch vụ",
+            "monitoringText": "Để bảo đảm chất lượng dịch vụ và an toàn bảo mật, chúng tôi sẽ giám sát trạng thái vận hành hệ thống và hành vi thao tác quan trọng của người dùng. Dữ liệu thu thập chỉ được dùng cho tối ưu kỹ thuật, chẩn đoán sự cố và bảo vệ an toàn, được thực hiện nghiêm ngặt theo chính sách quyền riêng tư.",
+            "changesLabel": "Thay đổi dịch vụ",
+            "changesText": "Chúng tôi bảo lưu quyền điều chỉnh chức năng dịch vụ theo nhu cầu kinh doanh, yêu cầu pháp luật hoặc phát triển kỹ thuật. Đối với các thay đổi quan trọng (như điều chỉnh chính sách liên quan đến quyền lợi người dùng), chúng tôi sẽ thông báo trước cho người dùng qua email, thông báo trong trang, v.v."
         }
     }
 }
