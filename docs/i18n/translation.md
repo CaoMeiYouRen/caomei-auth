@@ -131,7 +131,7 @@ Add a row only when the English page exists; remove it when the English page is 
 
 ## 8. Glossary for UI messages
 
-The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1; Turkish is added in phase 38 M4.1.
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1; Turkish is added in phase 38 M4.1. Phase 38 enables id-ID / vi-VN / tr-TR as `ui-ready` (13 locales enabled in total; `it-IT` / `nl-NL` / `pl-PL` / `th-TH` remain disabled placeholders).
 
 | Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Русский (ru-RU) | Português (Brasil) (pt-BR) | Bahasa Indonesia (id-ID) | Tiếng Việt (vi-VN) | Türkçe (tr-TR) | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

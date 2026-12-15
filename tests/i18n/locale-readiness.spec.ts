@@ -57,6 +57,24 @@ describe('语言就绪度（17 码 / 13 语启用）', () => {
         }
     })
 
+    it('启用语言与切换器顺序一致（Registry 顺序）', () => {
+        expect(ENABLED_LOCALE_CODES).toEqual([
+            'zh-CN',
+            'en-US',
+            'zh-TW',
+            'ja-JP',
+            'ko-KR',
+            'es-ES',
+            'fr-FR',
+            'de-DE',
+            'ru-RU',
+            'pt-BR',
+            'id-ID',
+            'tr-TR',
+            'vi-VN',
+        ])
+    })
+
     it('只有 zh-CN / en-US 可索引，其余启用语言为 ui-ready 且不索引', () => {
         expect(INDEXABLE_LOCALE_CODES).toEqual(['zh-CN', 'en-US'])
         for (const locale of LOCALE_REGISTRY) {
