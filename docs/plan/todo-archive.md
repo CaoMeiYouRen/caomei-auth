@@ -9,6 +9,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 38 | UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径 | [todo-archive-phases-38.md](./archive/todo-archive-phases-38.md) | 2026-12-15 |
 | 37 | 文档前门与任务分层 | [todo-archive-phases-37.md](./archive/todo-archive-phases-37.md) | 2026-12-14 |
 | 36 | 10 语收尾（ru-RU / pt-BR） | [todo-archive-phases-36.md](./archive/todo-archive-phases-36.md) | 2026-12-13 |
 | 35 | 文档站 i18n 路径统一与 fr-FR / de-DE 翻译 | [todo-archive-phases-35.md](./archive/todo-archive-phases-35.md) | 2026-12-12 |
