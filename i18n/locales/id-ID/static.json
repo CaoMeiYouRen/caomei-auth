@@ -1,185 +1,185 @@
 {
     "static": {
-        "backHome": "TODO: Back to home",
-        "contactLabel": "TODO: Contact: ",
-        "colon": "TODO: : ",
+        "backHome": "Kembali ke beranda",
+        "contactLabel": "Kontak: ",
+        "colon": ": ",
         "home": {
-            "heroTitle": "TODO: Caomei Auth Unified Sign-In Platform",
-            "heroSubtitle": "TODO: A modern unified sign-in platform built on Nuxt 3, supporting multiple sign-in and sign-up methods. Secure, convenient and extensible.",
-            "githubLink": "TODO: GitHub repository",
-            "docsLink": "TODO: Documentation",
-            "entries": "TODO: Page entries",
-            "admin": "TODO: Admin console",
-            "profile": "TODO: Go to profile",
-            "login": "TODO: Go to sign-in",
-            "quickLogin": "TODO: Go to quick sign-in",
-            "register": "TODO: Go to sign-up",
-            "forgotPassword": "TODO: Go to forgot password",
-            "source": "TODO: GitHub source"
+            "heroTitle": "Platform Masuk Terpadu Caomei Auth",
+            "heroSubtitle": "Platform masuk terpadu modern berbasis Nuxt 3, mendukung berbagai metode masuk dan pendaftaran, aman, praktis, dan dapat diperluas.",
+            "githubLink": "Repositori GitHub",
+            "docsLink": "Dokumentasi proyek",
+            "entries": "Tautan halaman",
+            "admin": "Konsol admin",
+            "profile": "Buka profil",
+            "login": "Buka halaman masuk",
+            "quickLogin": "Buka halaman masuk cepat",
+            "register": "Buka halaman pendaftaran",
+            "forgotPassword": "Buka halaman lupa kata sandi",
+            "source": "Kode sumber GitHub"
         },
         "about": {
-            "title": "TODO: About Caomei Auth Unified Sign-In Platform",
-            "intro": "TODO: Caomei Auth is a modern unified sign-in platform built on the Nuxt full-stack framework. It supports OAuth 2.0 and integrates email, username, phone number, verification code and social sign-in methods. Secure, convenient and extensible.",
-            "featuresTitle": "TODO: Key features",
+            "title": "Tentang Platform Masuk Terpadu Caomei Auth",
+            "intro": "Caomei Auth adalah platform masuk terpadu modern berbasis kerangka kerja full-stack Nuxt, mendukung protokol OAuth 2.0, serta mengintegrasikan email, nama pengguna, nomor telepon, kode verifikasi, media sosial, dan berbagai metode masuk serta pendaftaran lainnya. Aman, praktis, dan dapat diperluas.",
+            "featuresTitle": "Fitur utama",
             "features": {
-                "oauth": "TODO: OAuth 2.0 support for easy integration with any application",
-                "methods": "TODO: Multiple sign-in and sign-up methods: email, username, phone number, codes and social accounts",
-                "permissions": "TODO: User permission management powered by better-auth",
-                "mail": "TODO: Email delivery powered by nodemailer",
-                "responsive": "TODO: Responsive design with a friendly user experience",
-                "mfa": "TODO: Multi-factor authentication and security-by-design",
-                "deploy": "TODO: Deployable on Node.js, Docker, Vercel, Cloudflare Workers and more"
+                "oauth": "Mendukung protokol OAuth 2.0 agar mudah diintegrasikan dengan berbagai aplikasi",
+                "methods": "Berbagai metode masuk/pendaftaran: email, nama pengguna, nomor telepon, kode verifikasi, media sosial, dan lainnya",
+                "permissions": "Manajemen izin pengguna berbasis better-auth",
+                "mail": "Layanan email berbasis nodemailer",
+                "responsive": "Desain responsif dengan pengalaman pengguna yang ramah",
+                "mfa": "Autentikasi multi-faktor dan desain keamanan",
+                "deploy": "Mendukung berbagai cara penerapan: Node.js, Docker, Vercel, Cloudflare Workers, dan lainnya"
             },
-            "stackTitle": "TODO: Tech stack",
+            "stackTitle": "Tumpukan teknologi",
             "stack": {
-                "framework": "TODO: Full-stack framework: Nuxt 3.x (Vue 3.x + SSR + API routes)",
-                "auth": "TODO: Auth and permissions: better-auth, OAuth 2.0 server",
-                "notification": "TODO: Email and SMS: nodemailer, third-party SMS providers",
-                "style": "TODO: Styles and icons: SCSS, {'@'}mdi/font",
-                "database": "TODO: Database: PostgreSQL/MySQL/SQLite (optional)",
-                "packageManager": "TODO: Package manager: pnpm"
+                "framework": "Kerangka kerja full-stack: Nuxt 3.x (Vue 3.x + SSR + rute API)",
+                "auth": "Izin dan autentikasi: better-auth, OAuth 2.0 Server",
+                "notification": "Email dan SMS: nodemailer, layanan SMS pihak ketiga",
+                "style": "Gaya dan ikon: SCSS, {'@'}mdi/font",
+                "database": "Basis data: PostgreSQL/MySQL/SQLite (opsional)",
+                "packageManager": "Manajer paket: pnpm"
             },
-            "themeTitle": "TODO: Theme and design",
-            "themeText": "TODO: The primary color is red (#e63946), conveying security and energy. The full primary palette is used for a modern, crisp look, and all styles are driven by SCSS variables so themes stay consistent and switchable.",
-            "licenseTitle": "TODO: License",
-            "license": "TODO: This project is released under the {license}. Contributions and discussions are welcome.",
-            "licenseName": "TODO: MIT License",
-            "authorLabel": "TODO: Author: "
+            "themeTitle": "Warna tema dan pedoman desain",
+            "themeText": "Warna utama platform adalah merah (#e63946), melambangkan keamanan dan energi, dengan palet warna utama lengkap serta tampilan modern yang cerah. Semua gaya menggunakan variabel SCSS agar mudah beralih tema dan menjaga konsistensi.",
+            "licenseTitle": "Lisensi sumber terbuka",
+            "license": "Proyek ini mengikuti lisensi sumber terbuka {license}, kontribusi dan diskusi sangat diterima.",
+            "licenseName": "MIT License",
+            "authorLabel": "Penulis: "
         },
         "privacy": {
-            "title": "TODO: Privacy Policy",
+            "title": "Kebijakan privasi",
             "collect": {
-                "label": "TODO: Data collection",
-                "intro": "TODO: We collect the following types of personal information:",
-                "emailLabel": "TODO: Email address",
-                "emailText": "TODO: Used for account registration, sign-in verification, password reset, security notices, and (with your explicit consent) service information and product updates.",
-                "phoneLabel": "TODO: Phone number",
-                "phoneText": "TODO: Used for SMS verification, multi-factor authentication and account protection, and (with your explicit consent) security codes and important service notices.",
-                "usernameLabel": "TODO: Username",
-                "usernameText": "TODO: Used for account identification, profile display and personalization.",
-                "credentialLabel": "TODO: Sign-in credentials",
-                "credentialText": "TODO: Including hashed passwords and session tokens, used for authentication and account security.",
-                "deviceLabel": "TODO: Device information",
-                "deviceText": "TODO: Including IP address, browser type and operating system version, used for security monitoring and service improvements."
+                "label": "Pengumpulan data",
+                "intro": "Kami mengumpulkan jenis informasi pribadi berikut:",
+                "emailLabel": "Alamat email",
+                "emailText": "Digunakan untuk pendaftaran akun, verifikasi masuk, pengaturan ulang kata sandi, pemberitahuan keamanan, dan (dengan persetujuan tegas Anda) pengiriman informasi layanan serta pembaruan produk.",
+                "phoneLabel": "Nomor telepon",
+                "phoneText": "Digunakan untuk verifikasi SMS, autentikasi multi-faktor, perlindungan keamanan akun, dan (dengan persetujuan tegas Anda) pengiriman kode verifikasi keamanan serta pemberitahuan layanan penting.",
+                "usernameLabel": "Nama pengguna",
+                "usernameText": "Digunakan untuk identifikasi akun, tampilan profil, dan personalisasi layanan.",
+                "credentialLabel": "Kredensial masuk",
+                "credentialText": "Termasuk kata sandi terenkripsi dan token masuk, digunakan untuk autentikasi identitas dan keamanan akun.",
+                "deviceLabel": "Informasi perangkat",
+                "deviceText": "Termasuk alamat IP, jenis browser, versi sistem operasi, dan lainnya, digunakan untuk pemantauan keamanan dan optimasi layanan."
             },
             "use": {
-                "label": "TODO: Data usage",
-                "intro": "TODO: The personal data we collect is used for the following purposes:",
-                "item1": "TODO: Providing account registration, sign-in and authentication",
-                "item2": "TODO: Protecting account security, including abnormal sign-in monitoring and multi-factor authentication",
-                "item3": "TODO: Sending important security notices and service updates",
-                "item4": "TODO: Improving the user experience and service features",
-                "item5": "TODO: Complying with legal requirements and preventing security risks",
-                "item6": "TODO: Sending product updates and feature announcements with your explicit consent"
+                "label": "Penggunaan data",
+                "intro": "Data pribadi yang kami kumpulkan akan digunakan untuk tujuan berikut:",
+                "item1": "Menyediakan layanan pendaftaran akun, masuk, dan autentikasi identitas",
+                "item2": "Menjaga keamanan akun, termasuk pemantauan masuk tidak normal dan autentikasi multi-faktor",
+                "item3": "Mengirim pemberitahuan keamanan penting dan informasi pembaruan layanan",
+                "item4": "Meningkatkan pengalaman pengguna dan mengoptimalkan fitur layanan",
+                "item5": "Mematuhi persyaratan hukum dan peraturan serta mencegah risiko keamanan",
+                "item6": "Dengan persetujuan tegas Anda, mengirim informasi pemasaran seperti pembaruan produk dan pengenalan fitur"
             },
             "storage": {
-                "label": "TODO: Data storage",
-                "intro": "TODO: User data is stored on secure servers, with the following safeguards:",
-                "item1": "TODO: Sensitive data (such as passwords) is stored encrypted",
-                "item2": "TODO: Access is restricted to authorized personnel on a need-to-know basis",
-                "item3": "TODO: Data is backed up regularly and audited for security",
-                "item4": "TODO: Retention: active accounts are retained indefinitely; inactive accounts may be deleted when the last sign-in is more than one year old"
+                "label": "Penyimpanan data",
+                "intro": "Data pengguna disimpan di server yang aman, dan kami menerapkan langkah-langkah keamanan berikut:",
+                "item1": "Menyimpan data sensitif (seperti kata sandi) dalam bentuk terenkripsi",
+                "item2": "Membatasi izin akses data, hanya personel berwenang yang dapat mengakses data yang diperlukan",
+                "item3": "Mencadangkan data secara berkala dan melakukan audit keamanan",
+                "item4": "Periode penyimpanan data: data akun aktif disimpan jangka panjang; data akun tidak aktif dapat dihapus jika waktu masuk terakhir lebih dari 1 tahun yang lalu"
             },
             "marketing": {
-                "label": "TODO: Marketing communications:",
-                "item1": "TODO: We may use your email address or phone number for important service notices (such as security alerts and service updates)",
-                "item2": "TODO: Marketing messages (such as promotions and feature announcements) are only sent with your explicit consent",
-                "item3": "TODO: You can unsubscribe at any time through the link in the email or by contacting us",
-                "item4": "TODO: Even after unsubscribing from marketing, you will still receive important service and security notices"
+                "label": "Komunikasi pemasaran:",
+                "item1": "Kami dapat menggunakan alamat email atau nomor telepon Anda untuk mengirim pemberitahuan penting terkait layanan (seperti peringatan keamanan dan pembaruan layanan)",
+                "item2": "Untuk informasi bersifat pemasaran (seperti promosi produk dan pengenalan fitur), kami hanya akan mengirimnya dengan persetujuan tegas Anda",
+                "item3": "Anda dapat berhenti berlangganan email pemasaran kapan saja melalui tautan berhenti berlangganan di email atau dengan menghubungi kami",
+                "item4": "Meskipun berhenti berlangganan email pemasaran, Anda tetap akan menerima pemberitahuan penting terkait layanan dan keamanan"
             },
             "rights": {
-                "label": "TODO: Your rights",
-                "intro": "TODO: You have the following data rights:",
-                "contact": "TODO: To exercise these rights, contact our support team at {email}",
-                "accessLabel": "TODO: Access: ",
-                "accessText": "TODO: request a copy of the personal data we hold about you",
-                "rectifyLabel": "TODO: Rectification: ",
-                "rectifyText": "TODO: request correction of inaccurate or incomplete personal data",
-                "eraseLabel": "TODO: Erasure: ",
-                "eraseText": "TODO: request deletion of your personal data (subject to legal requirements)",
-                "restrictLabel": "TODO: Restriction: ",
-                "restrictText": "TODO: request that we restrict processing of your personal data",
-                "portabilityLabel": "TODO: Portability: ",
-                "portabilityText": "TODO: receive your data in a structured, commonly used, machine-readable format",
-                "objectLabel": "TODO: Objection: ",
-                "objectText": "TODO: object to processing based on our legitimate interests"
+                "label": "Hak pengguna",
+                "intro": "Anda memiliki hak data berikut:",
+                "contact": "Untuk menggunakan hak di atas, silakan hubungi tim layanan pelanggan kami melalui {email}",
+                "accessLabel": "Hak akses: ",
+                "accessText": "meninjau data pribadi Anda yang kami simpan",
+                "rectifyLabel": "Hak koreksi: ",
+                "rectifyText": "meminta koreksi data pribadi yang tidak akurat atau tidak lengkap",
+                "eraseLabel": "Hak penghapusan: ",
+                "eraseText": "meminta penghapusan data pribadi Anda (sejauh sesuai persyaratan hukum)",
+                "restrictLabel": "Hak pembatasan pemrosesan: ",
+                "restrictText": "meminta pembatasan pemrosesan data pribadi Anda oleh kami",
+                "portabilityLabel": "Hak portabilitas data: ",
+                "portabilityText": "meminta data Anda dalam format terstruktur, umum, dan dapat dibaca mesin",
+                "objectLabel": "Hak keberatan: ",
+                "objectText": "menolak pemrosesan data pribadi Anda berdasarkan kepentingan sah kami"
             },
-            "sentry": "TODO: Error monitoring: we use {sentry} to monitor system errors and performance issues so the service stays stable. It collects only technical error data and no sensitive personal information.",
+            "sentry": "Pemantauan kesalahan: kami menggunakan layanan {sentry} untuk memantau kesalahan sistem dan masalah kinerja guna meningkatkan stabilitas layanan. Layanan ini hanya mengumpulkan informasi kesalahan teknis dan tidak memuat data pribadi yang sensitif.",
             "clarity": {
-                "label": "TODO: Behavior analytics",
-                "text": "TODO: We use {clarity} to analyze how users interact with key pages so we can improve the experience. The tool hashes user identifiers automatically to protect privacy. We only collect necessary interaction data on key pages such as sign-in, sign-up and security settings, and never record passwords, email addresses or other sensitive input."
+                "label": "Analisis perilaku",
+                "text": "Kami menggunakan {clarity} untuk menganalisis perilaku pengguna di halaman-halaman utama guna mengoptimalkan pengalaman pengguna. Alat ini secara otomatis melakukan hash pada pengenal pengguna untuk memastikan keamanan privasi. Kami hanya mengumpulkan data interaksi yang diperlukan di halaman fitur utama seperti masuk, pendaftaran, dan pengaturan keamanan, serta tidak mencatat informasi sensitif yang dimasukkan pengguna seperti kata sandi dan email."
             },
             "baidu": {
-                "label": "TODO: Traffic statistics",
-                "text": "TODO: We use {baidu} to collect site traffic data such as page views, referral sources and visit duration, so we can understand usage and improve the service. It collects anonymous statistics and no personally identifying information. You can block the analytics script through browser settings or extensions.",
-                "name": "TODO: Baidu Analytics"
+                "label": "Statistik kunjungan",
+                "text": "Kami menggunakan layanan {baidu} untuk mengumpulkan data kunjungan situs, termasuk tampilan halaman, sumber pengguna, durasi kunjungan, dan lainnya, guna menganalisis penggunaan situs dan meningkatkan kualitas layanan. Layanan ini mengumpulkan statistik kunjungan anonim dan tidak memperoleh informasi identitas pribadi pengguna. Anda dapat memblokir eksekusi kode statistik melalui pengaturan browser atau dengan memasang ekstensi terkait.",
+                "name": "Baidu Analytics"
             },
             "google": {
-                "label": "TODO: Site analytics",
-                "text": "TODO: We use {google} to analyze traffic and user behavior so we can understand how the service is used and improve it. Google Analytics collects anonymous usage data including page views, interactions, device information and approximate location. The data is anonymized and does not directly identify you, and Google processes it under its own privacy policy. You can opt out by installing the Google Analytics opt-out add-on or adjusting your browser settings."
+                "label": "Analisis situs",
+                "text": "Kami menggunakan layanan {google} untuk menganalisis lalu lintas situs dan perilaku pengguna guna memahami cara pengguna menggunakan layanan kami dan meningkatkan pengalaman pengguna. Google Analytics mengumpulkan data penggunaan anonim, termasuk kunjungan halaman, interaksi pengguna, informasi perangkat, dan lokasi perkiraan. Data tersebut dianonimkan dan tidak secara langsung mengidentifikasi identitas pribadi. Google memproses data ini sesuai kebijakan privasinya sendiri. Anda dapat memilih untuk tidak dilacak dengan memasang add-on penolakan Google Analytics atau menyesuaikan pengaturan browser."
             },
             "thirdParty": {
-                "label": "TODO: Third-party sign-in",
-                "text": "TODO: We may integrate the following third-party sign-in services; when a service is enabled, it processes your data under its own privacy policy:",
-                "github": "TODO: GitHub sign-in",
-                "google": "TODO: Google sign-in",
-                "microsoft": "TODO: Microsoft sign-in",
-                "apple": "TODO: Apple sign-in",
-                "twitter": "TODO: Twitter sign-in",
-                "facebook": "TODO: Facebook sign-in",
-                "discord": "TODO: Discord sign-in",
-                "wechat": "TODO: WeChat sign-in",
-                "qq": "TODO: QQ sign-in",
-                "douyin": "TODO: Douyin sign-in",
-                "weibo": "TODO: Weibo sign-in"
+                "label": "Layanan masuk pihak ketiga",
+                "text": "Kami dapat mengintegrasikan layanan masuk pihak ketiga berikut; jika layanan masuk tersebut diintegrasikan, layanan tersebut akan memproses data Anda sesuai kebijakan privasinya masing-masing:",
+                "github": "Masuk dengan GitHub",
+                "google": "Masuk dengan Google",
+                "microsoft": "Masuk dengan Microsoft",
+                "apple": "Masuk dengan Apple",
+                "twitter": "Masuk dengan Twitter",
+                "facebook": "Masuk dengan Facebook",
+                "discord": "Masuk dengan Discord",
+                "wechat": "Masuk dengan WeChat",
+                "qq": "Masuk dengan QQ",
+                "douyin": "Masuk dengan Douyin",
+                "weibo": "Masuk dengan Weibo"
             },
-            "shareLabel": "TODO: Data sharing",
-            "shareText": "TODO: we do not sell, rent or share your personal data with third parties without your explicit consent. Data may be shared when required by law or by government authorities, to protect users or the public, or with third-party services you have explicitly authorized.",
-            "cookieLabel": "TODO: Cookies",
-            "cookieText": "TODO: we use cookies to keep you signed in and to personalize the service. You can manage cookies in your browser settings, though some features may stop working."
+            "shareLabel": "Berbagi data",
+            "shareText": "Tanpa persetujuan tegas pengguna, kami tidak akan menjual, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga. Namun, data dapat dibagikan dalam kondisi berikut: persyaratan hukum dan peraturan, persyaratan lembaga pemerintah, perlindungan keamanan pengguna atau publik, integrasi layanan pihak ketiga yang Anda otorisasi secara tegas.",
+            "cookieLabel": "Penggunaan cookie",
+            "cookieText": "Kami menggunakan cookie untuk mempertahankan status masuk dan menyediakan layanan yang dipersonalisasi. Anda dapat mengelola cookie melalui pengaturan browser, tetapi hal ini dapat memengaruhi penggunaan normal sebagian fitur."
         },
         "terms": {
-            "title": "TODO: Terms of Service",
+            "title": "Syarat layanan",
             "conduct": {
-                "label": "TODO: Code of conduct",
-                "intro": "TODO: When using this platform you must follow these rules:",
-                "item1": "TODO: Comply with applicable laws and the platform's usage rules",
-                "item2": "TODO: Do not use the platform for illegal activities, including but not limited to fraud, money laundering or spreading illegal content",
-                "item3": "TODO: Do not attack the system, attempt unauthorized access or interfere with normal operation",
-                "item4": "TODO: Do not register with false information or impersonate others",
-                "item5": "TODO: Protect your account and never share sign-in credentials"
+                "label": "Kode etik",
+                "intro": "Pengguna wajib mematuhi ketentuan berikut saat menggunakan platform ini:",
+                "item1": "Mematuhi hukum dan peraturan negara serta aturan penggunaan platform",
+                "item2": "Dilarang menggunakan platform untuk kegiatan yang melanggar hukum, termasuk namun tidak terbatas pada penipuan, pencucian uang, dan penyebaran informasi ilegal",
+                "item3": "Dilarang menyerang sistem secara berbahaya, mencoba akses tidak sah, atau mengganggu operasi normal platform",
+                "item4": "Dilarang mendaftar akun menggunakan informasi palsu atau menyamar sebagai orang lain",
+                "item5": "Melindungi keamanan akun Anda sendiri dan tidak berbagi kredensial masuk dengan orang lain"
             },
             "privacy": {
-                "label": "TODO: Personal information:",
-                "item1": "TODO: You agree that we collect, use and protect your personal information in accordance with the Privacy Policy",
-                "item2": "TODO: You may view, modify or delete your personal information at any time",
-                "item3": "TODO: You may choose whether to receive marketing communications",
-                "item4": "TODO: We will not use your personal information for unauthorized commercial purposes"
+                "label": "Perlindungan informasi pribadi:",
+                "item1": "Pengguna menyetujui kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda sesuai Kebijakan privasi",
+                "item2": "Pengguna berhak melihat, mengubah, atau menghapus informasi pribadinya kapan saja",
+                "item3": "Pengguna dapat memilih apakah akan menerima informasi pemasaran dari kami",
+                "item4": "Kami berkomitmen tidak menggunakan informasi pribadi Anda untuk tujuan komersial tanpa otorisasi"
             },
             "marketing": {
-                "label": "TODO: Marketing consent:",
-                "item1": "TODO: At sign-up you can choose whether to receive product updates and promotions",
-                "item2": "TODO: We may send important service notices by email or SMS; these are necessary for account security and normal use of the service",
-                "item3": "TODO: You can unsubscribe from marketing messages at any time without affecting your use of the service"
+                "label": "Persetujuan komunikasi pemasaran:",
+                "item1": "Saat mendaftar, Anda dapat memilih apakah menyetujui menerima pembaruan produk dan informasi promosi kami",
+                "item2": "Kami dapat mengirim pemberitahuan penting terkait layanan melalui email atau SMS; pemberitahuan ini diperlukan untuk keamanan akun dan penggunaan layanan yang normal",
+                "item3": "Untuk informasi bersifat pemasaran, Anda dapat berhenti berlangganan kapan saja tanpa memengaruhi penggunaan normal layanan kami"
             },
             "disclaimer": {
-                "label": "TODO: Disclaimer:",
-                "item1": "TODO: We work to provide a stable and secure service but cannot guarantee uninterrupted, error-free or vulnerability-free operation",
-                "item2": "TODO: We are not liable for interruptions caused by force majeure (such as natural disasters, network failures or government actions)",
-                "item3": "TODO: You are responsible for your own actions; we are not liable for losses resulting from your violation of these terms or applicable law",
-                "item4": "TODO: We are not directly responsible for the availability or security of third-party services such as third-party sign-in"
+                "label": "Penafian:",
+                "item1": "Kami berusaha menyediakan layanan yang stabil dan aman, tetapi tidak menjamin layanan sepenuhnya bebas gangguan, bebas kesalahan, atau bebas kerentanan keamanan",
+                "item2": "Kami tidak bertanggung jawab atas gangguan layanan yang disebabkan oleh keadaan memaksa (seperti bencana alam, gangguan jaringan, tindakan pemerintah, dan lain-lain)",
+                "item3": "Pengguna bertanggung jawab atas tindakannya sendiri, dan kami tidak bertanggung jawab atas kerugian yang dialami pengguna akibat melanggar ketentuan ini atau hukum dan peraturan",
+                "item4": "Kami tidak bertanggung jawab secara langsung atas ketersediaan dan keamanan layanan pihak ketiga (seperti masuk pihak ketiga)"
             },
             "dispute": {
-                "label": "TODO: Dispute resolution:",
-                "item1": "TODO: Both parties should first attempt to resolve disputes through friendly negotiation",
-                "item2": "TODO: If negotiation fails, either party may bring a lawsuit in the court where the platform is located"
+                "label": "Penyelesaian sengketa:",
+                "item1": "Jika terjadi sengketa, kedua belah pihak harus terlebih dahulu menyelesaikannya melalui perundingan yang baik",
+                "item2": "Jika perundingan gagal, salah satu pihak dapat mengajukan gugatan ke pengadilan tempat platform berlokasi"
             },
-            "ipLabel": "TODO: Intellectual property",
-            "ipText": "TODO: all content on the platform (including but not limited to software, interface design, documentation and trademarks) is protected by intellectual property law. Without explicit authorization you may not copy, modify, distribute, sell or otherwise use this content.",
-            "monitoringLabel": "TODO: Service monitoring",
-            "monitoringText": "TODO: to keep the service reliable and secure we monitor system status and key user operations. Collected data is used only for technical optimization, troubleshooting and security protection, strictly in line with the Privacy Policy.",
-            "changesLabel": "TODO: Service changes",
-            "changesText": "TODO: we may adjust service features based on business needs, legal requirements or technical developments. For material changes (such as policy updates affecting user rights) we will notify users in advance by email or in-app notice."
+            "ipLabel": "Kekayaan intelektual",
+            "ipText": "Semua konten platform (termasuk namun tidak terbatas pada perangkat lunak, desain antarmuka, dokumentasi, merek dagang, dan lain-lain) dilindungi oleh hukum kekayaan intelektual. Tanpa otorisasi tegas, pengguna dilarang menyalin, mengubah, mendistribusikan, menjual, atau menggunakan konten tersebut dengan cara lain.",
+            "monitoringLabel": "Pemantauan layanan",
+            "monitoringText": "Untuk menjaga kualitas dan keamanan layanan, kami memantau status operasi sistem dan perilaku operasi utama pengguna. Data yang dikumpulkan hanya digunakan untuk optimasi teknis, diagnosis masalah, dan perlindungan keamanan, serta dilaksanakan sesuai Kebijakan privasi.",
+            "changesLabel": "Perubahan layanan",
+            "changesText": "Kami berhak menyesuaikan fitur layanan berdasarkan kebutuhan bisnis, persyaratan hukum, atau perkembangan teknologi. Untuk perubahan besar (seperti penyesuaian kebijakan yang memengaruhi hak pengguna), kami akan memberi tahu pengguna terlebih dahulu melalui email, pemberitahuan di situs, dan cara lainnya."
         }
     }
 }
