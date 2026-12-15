@@ -31,8 +31,10 @@ describe('use-caomei-locale', () => {
     it('falls back to the default locale for unknown or empty input', () => {
         expect(toCaomeiLocale('es-ES')).toBe('es-ES')
         expect(toCaomeiLocale('fr-FR')).toBe('fr-FR')
-        /* 未注册语言按未识别处理 */
+        /* 已登记但停用（it-IT）与未登记语言都按未识别处理 */
         expect(toCaomeiLocale('it-IT')).toBe(DEFAULT_LOCALE)
+        expect(toCaomeiLocale('vi-VN')).toBe(DEFAULT_LOCALE)
+        expect(toCaomeiLocale('xx-XX')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale('')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(null)).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale(undefined)).toBe(DEFAULT_LOCALE)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { resolveOAuthEntryPath } from '@/server/utils/oauth-entry'
 
-/* 10 语全部启用后不再有「已登记但停用」的样本，改用未登记语言验证回退 */
+/* 阶段 38 M1.1 起 it-IT 为已登记但停用的语言，用于验证停用 / 未启用语言回退默认语言 */
 const unsupportedLocale = 'it-IT'
 
 describe('resolveOAuthEntryPath', () => {

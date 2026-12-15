@@ -13,6 +13,8 @@ vi.mock('caomei-ui', async (importOriginal) => {
     }
 })
 
+import { PRE_REGISTERED_LOCALES } from 'caomei-ui'
+import { LOCALE_CODES } from '@/i18n/config/locale-registry'
 import { registerCaomeiLocales } from '@/plugins/caomei-locale'
 
 describe('plugins/caomei-locale', () => {
@@ -39,5 +41,16 @@ describe('plugins/caomei-locale', () => {
         expect(registerLocale).toHaveBeenCalledWith('fr-FR', expect.objectContaining({ pagination: expect.anything() }))
         expect(registerLocale).toHaveBeenCalledWith('ru-RU', expect.objectContaining({ pagination: expect.anything() }))
         expect(registerLocale).toHaveBeenCalledWith('pt-BR', expect.objectContaining({ pagination: expect.anything() }))
+    })
+
+    it('加载器覆盖全部 17 码的非预注册语言', async () => {
+        await registerCaomeiLocales(LOCALE_CODES.map((code) => ({ code })))
+        const expected = LOCALE_CODES
+            .filter((code) => !(PRE_REGISTERED_LOCALES as readonly string[]).includes(code))
+            .sort()
+        expect(registerLocale.mock.calls.map(([code]) => code).sort()).toEqual(expected)
+        for (const code of ['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN']) {
+            expect(registerLocale).toHaveBeenCalledWith(code, expect.objectContaining({ pagination: expect.anything() }))
+        }
     })
 })

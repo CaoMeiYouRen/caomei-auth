@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { getClientLazyLocaleMessageModules } from '@/i18n/config/locale-modules'
-import { ENABLED_LOCALE_CODES } from '@/i18n/config/locale-registry'
+import { ENABLED_LOCALE_CODES, LOCALE_REGISTRY } from '@/i18n/config/locale-registry'
 import { ensureLocaleMessageModules, ensureRouteLocaleMessages, isEnabledLocaleModulePath, localeModuleImporters } from '@/i18n/config/locale-runtime-loader'
 
 /**
@@ -63,6 +63,16 @@ describe('i18n 运行时模块装配', () => {
                     `${locale}/${moduleName}.json 缺少导入器`,
                 ).toBeTypeOf('function')
             }
+        }
+    })
+
+    it('与 Registry 停用语言一致的模块不进入懒加载产物', () => {
+        const disabledLocales = LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)
+        expect(disabledLocales).toEqual(['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'])
+        for (const locale of disabledLocales) {
+            expect(localeModuleImporters[`../locales/${locale}/admin.json`], locale).toBeUndefined()
+            expect(isEnabledLocaleModulePath(`../locales/${locale}/admin.json`), locale).toBe(false)
+            expect(isEnabledLocaleModulePath(`../locales/${locale}/profile.json`), locale).toBe(false)
         }
     })
 

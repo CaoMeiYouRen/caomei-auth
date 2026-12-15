@@ -13,15 +13,31 @@ import {
 } from '@/i18n/config/locale-registry'
 import { getLocaleMessageFilePaths } from '@/i18n/config/locale-modules'
 
+const DISABLED_LOCALE_CODES = ['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'] as const
+
 describe('i18n/config/locale-registry', () => {
-    it('defines the ten target locales and only enables the current batch', () => {
-        expect(LOCALE_CODES).toHaveLength(10)
+    it('defines the seventeen target locales and only enables the current batch', () => {
+        expect(LOCALE_CODES).toHaveLength(17)
         expect(LOCALE_REGISTRY.map((locale) => locale.code)).toEqual([...LOCALE_CODES])
         expect(ENABLED_LOCALE_CODES).toEqual(['zh-CN', 'en-US', 'zh-TW', 'ja-JP', 'ko-KR', 'es-ES', 'fr-FR', 'de-DE', 'ru-RU', 'pt-BR'])
         expect(ENABLED_LOCALES.every((locale) => locale.enabled)).toBe(true)
         expect(LOCALE_REGISTRY.filter((locale) => locale.default)).toHaveLength(1)
         expect(DEFAULT_LOCALE).toBe('zh-CN')
         expect(LOCALE_COOKIE_KEY).toBe('i18n_locale')
+    })
+
+    it('registers the seven extra caomei-ui locales as disabled drafts', () => {
+        expect(LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)).toEqual([...DISABLED_LOCALE_CODES])
+        for (const code of DISABLED_LOCALE_CODES) {
+            const locale = getLocaleDefinition(code)
+            expect(locale, code).toBeTruthy()
+            expect(locale?.enabled, code).toBe(false)
+            expect(locale?.readiness, code).toBe('draft')
+            expect(locale?.switchable, code).toBe(false)
+            expect(locale?.indexable, code).toBe(false)
+            expect(locale?.routePrefix, code).toBe(`/${code}`)
+            expect(locale?.fallbackChain, code).toEqual([code, 'en-US', 'zh-CN'])
+        }
     })
 
     it('ships ja-JP / ko-KR / es-ES / de-DE / fr-FR / ru-RU / pt-BR as ui-ready: switchable, reachable, not indexable', () => {
@@ -60,7 +76,7 @@ describe('i18n/config/locale-registry', () => {
     it('falls back to the default locale for unknown input', () => {
         expect(normalizeDetectedLocale('')).toBe(DEFAULT_LOCALE)
         expect(normalizeDetectedLocale(null)).toBe(DEFAULT_LOCALE)
-        expect(normalizeDetectedLocale('it-IT')).toBe(DEFAULT_LOCALE)
+        expect(normalizeDetectedLocale('xx-XX')).toBe(DEFAULT_LOCALE)
     })
 
     it('distinguishes unsupported or disabled locales from the default locale', () => {
@@ -103,8 +119,14 @@ describe('i18n/config/locale-registry', () => {
         expect(normalizeDetectedLocale('es-ES')).toBe('es-ES')
         expect(normalizeDetectedLocale('pt-BR')).toBe('pt-BR')
         expect(normalizeDetectedLocale('ru-RU')).toBe('ru-RU')
+        /* 已登记但停用的语言与短码别名都不命中，回退默认语言 */
+        for (const code of DISABLED_LOCALE_CODES) {
+            expect(matchDetectedLocale(code), code).toBeUndefined()
+            expect(matchDetectedLocale(code.slice(0, 2)), code).toBeUndefined()
+            expect(normalizeDetectedLocale(code), code).toBe(DEFAULT_LOCALE)
+        }
         /* 未注册语言回退默认语言 */
-        expect(normalizeDetectedLocale('it-IT')).toBe(DEFAULT_LOCALE)
+        expect(normalizeDetectedLocale('xx-XX')).toBe(DEFAULT_LOCALE)
     })
 
     it('maps better-auth locales at the boundary', () => {
@@ -140,10 +162,13 @@ describe('i18n/config/locale-registry', () => {
         expect(stripLocalePrefix('/de-DE')).toBe('/')
         expect(stripLocalePrefix('/fr-FR/login')).toBe('/login')
         expect(stripLocalePrefix('/fr-FR')).toBe('/')
-        /* 启用语言剥离前缀；停用语言不剥离 */
         expect(stripLocalePrefix('/ru-RU/login')).toBe('/login')
         expect(stripLocalePrefix('/ru-RU')).toBe('/')
         expect(stripLocalePrefix('/pt-BR/login')).toBe('/login')
         expect(stripLocalePrefix('/pt-BR')).toBe('/')
+        /* 停用语言不生成路由，路径前缀保持原样 */
+        for (const code of DISABLED_LOCALE_CODES) {
+            expect(stripLocalePrefix(`/${code}/login`), code).toBe(`/${code}/login`)
+        }
     })
 })

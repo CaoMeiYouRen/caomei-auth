@@ -32,6 +32,13 @@ const CAOMEI_LOCALE_MAP: Record<LocaleCode, CaomeiLocale> = {
     'de-DE': 'de-DE',
     'ru-RU': 'ru-RU',
     'pt-BR': 'pt-BR',
+    'id-ID': 'id-ID',
+    'it-IT': 'it-IT',
+    'nl-NL': 'nl-NL',
+    'pl-PL': 'pl-PL',
+    'th-TH': 'th-TH',
+    'tr-TR': 'tr-TR',
+    'vi-VN': 'vi-VN',
 }
 
 /**

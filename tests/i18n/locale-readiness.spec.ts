@@ -6,11 +6,11 @@ import { LOCALE_MESSAGE_MODULES, getLocaleMessageFilePaths } from '@/i18n/config
 import { INDEXABLE_LOCALE_CODES, isIndexableLocale } from '@/utils/shared/seo'
 
 /**
- * 10 语就绪度门禁（阶段 36 M3.1）。
+ * 语言就绪度门禁（阶段 36 M3.1；阶段 38 M1.1 扩到 17 码 / 10 语启用）。
  *
- * 覆盖「启用面」而不是单语言内容质量：10 语全部启用、只有 zh-CN / en-US 可索引、
- * 邮件表与 Registry 对齐、每语 18 模块 1810 键无 TODO / 无中文残留、占位符与默认语言同构。
- * 内容质量仍由各批次 Review Gate 与母语审校负责。
+ * 覆盖「启用面」而不是单语言内容质量：10 语启用、其余 7 语停用占位，只有 zh-CN / en-US 可索引、
+ * 邮件表与 Registry 对齐、启用语言每语 18 模块 1810 键无 TODO / 无中文残留、占位符与默认语言同构。
+ * 内容质量仍由各批次 Review Gate 与母语审校负责；停用语言占位骨架由 placeholder-locales.spec.ts 校验。
  */
 
 type Messages = Record<string, unknown>
@@ -41,28 +41,34 @@ function placeholders(value: string): string {
 
 const baseModules = new Map(LOCALE_MESSAGE_MODULES.map((moduleName) => [moduleName, readModule(DEFAULT_LOCALE, moduleName)]))
 
-describe('10 语就绪度', () => {
-    it('10 个目标语言全部启用', () => {
-        expect(LOCALE_CODES).toHaveLength(10)
-        expect(ENABLED_LOCALE_CODES).toEqual([...LOCALE_CODES])
-        expect(LOCALE_REGISTRY.every((locale) => locale.enabled)).toBe(true)
+describe('语言就绪度（17 码 / 10 语启用）', () => {
+    it('17 个目标语言中 10 语启用、7 语停用占位', () => {
+        expect(LOCALE_CODES).toHaveLength(17)
+        expect(ENABLED_LOCALE_CODES).toHaveLength(10)
+        expect(LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code))
+            .toEqual(['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN'])
         for (const locale of LOCALE_REGISTRY) {
             expect(locale.files, `${locale.code} 文件清单`).toEqual(getLocaleMessageFilePaths(locale.code))
+            if (!locale.enabled) {
+                expect(locale.readiness, locale.code).toBe('draft')
+                expect(locale.switchable, locale.code).toBe(false)
+                expect(locale.indexable, locale.code).toBe(false)
+            }
         }
     })
 
-    it('只有 zh-CN / en-US 可索引，其余为 ui-ready 且不索引', () => {
+    it('只有 zh-CN / en-US 可索引，其余启用语言为 ui-ready 且不索引', () => {
         expect(INDEXABLE_LOCALE_CODES).toEqual(['zh-CN', 'en-US'])
         for (const locale of LOCALE_REGISTRY) {
             expect(isIndexableLocale(locale.code)).toBe(['zh-CN', 'en-US'].includes(locale.code))
-            if (!['zh-CN', 'en-US'].includes(locale.code)) {
+            if (locale.enabled && !['zh-CN', 'en-US'].includes(locale.code)) {
                 expect(locale.readiness, locale.code).toBe('ui-ready')
             }
         }
     })
 
-    it('每语 18 模块 / 1810 键，无 TODO 与中文残留', () => {
-        for (const locale of LOCALE_CODES) {
+    it('启用语言每语 18 模块 / 1810 键，无 TODO 与中文残留', () => {
+        for (const locale of ENABLED_LOCALE_CODES) {
             let total = 0
             for (const moduleName of LOCALE_MESSAGE_MODULES) {
                 const entries = readModule(locale, moduleName)
@@ -80,7 +86,7 @@ describe('10 语就绪度', () => {
     })
 
     it('占位符与默认语言同构', () => {
-        for (const locale of LOCALE_CODES) {
+        for (const locale of ENABLED_LOCALE_CODES) {
             if (locale === DEFAULT_LOCALE) {
                 continue
             }
@@ -95,11 +101,11 @@ describe('10 语就绪度', () => {
         }
     })
 
-    it('回退链以自身开头且指向已启用语言', () => {
+    it('回退链以自身开头，其余项指向已启用语言', () => {
         const enabled = new Set(ENABLED_LOCALE_CODES)
         for (const locale of LOCALE_REGISTRY) {
             expect(locale.fallbackChain[0], `${locale.code} 回退链首项`).toBe(locale.code)
-            for (const fallback of locale.fallbackChain) {
+            for (const fallback of locale.fallbackChain.slice(1)) {
                 expect(enabled.has(fallback), `${locale.code} 回退到未启用语言 ${fallback}`).toBe(true)
             }
         }

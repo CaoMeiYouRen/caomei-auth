@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已登记（未开始，15 小条目）。** 范围登记见 [2026-12-15-phase38-registration](../design/governance/2026-12-15-phase38-registration.md)。上一阶段 37「文档前门与任务分层」已于 2026-12-14 收口，归档见 [todo-archive-phases-37](./archive/todo-archive-phases-37.md)、[里程碑](./archive/roadmap-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)。
+**当前阶段：阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」进行中（M1 1/3，15 小条目）。** 范围登记见 [2026-12-15-phase38-registration](../design/governance/2026-12-15-phase38-registration.md)。上一阶段 37「文档前门与任务分层」已于 2026-12-14 收口，归档见 [todo-archive-phases-37](./archive/todo-archive-phases-37.md)、[里程碑](./archive/roadmap-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -18,7 +18,7 @@ _目标：将目标语言面从 10 语扩到 17 码（7 个 caomei-ui 已支持�
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| M1 语言面基座与译前口径 | 0/3 | 未开始 | — | — | 3 → — |
+| M1 语言面基座与译前口径 | 1/3 | 进行中 | — | R1 Pass | 3 → — |
 | M2 id-ID 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
 | M3 vi-VN 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
 | M4 tr-TR 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |

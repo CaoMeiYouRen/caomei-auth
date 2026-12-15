@@ -91,13 +91,12 @@ describe('i18n/config/locale-runtime-loader', () => {
     })
 
     it('keeps the negative locale pattern in sync with disabled registry locales', () => {
-        /* 启用新语言时必须同步负向清单，否则该语言的懒加载模块会被静默排除 */
+        /* 启用新语言时必须同步负向清单，否则停用语言的懒加载模块仍会被打包；启用语言误排除则静默缺文案 */
         const source = readFileSync(path.resolve(process.cwd(), 'i18n/config/locale-runtime-loader.ts'), 'utf8')
         const excluded = source.match(/!\.\.\/locales\/\{([^}]+)\}\//u)?.[1]
         const disabled = LOCALE_REGISTRY.filter((locale) => locale.enabled !== true).map((locale) => locale.code).sort()
 
         if (disabled.length === 0) {
-            /* 10 语全部启用：不应残留任何语言负向清单 */
             expect(excluded).toBeUndefined()
             return
         }

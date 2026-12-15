@@ -1,0 +1,91 @@
+{
+    "app": {
+        "name": "TODO: Caomei Auth",
+        "title": "TODO: Caomei Auth Unified Sign-In Platform",
+        "error": {
+            "status": {
+                "400": {
+                    "title": "TODO: Bad request (400)",
+                    "description": "TODO: The request is invalid. Check the parameters and try again."
+                },
+                "401": {
+                    "title": "TODO: Unauthorized (401)",
+                    "description": "TODO: You are not signed in, or your session has expired."
+                },
+                "403": {
+                    "title": "TODO: Forbidden (403)",
+                    "description": "TODO: You do not have permission to access this page."
+                },
+                "404": {
+                    "title": "TODO: Page not found (404)",
+                    "description": "TODO: The page you requested does not exist or has been removed."
+                },
+                "500": {
+                    "title": "TODO: Server error (500)",
+                    "description": "TODO: Something went wrong on the server. Try again later."
+                },
+                "unknown": {
+                    "code": "TODO: Error",
+                    "title": "TODO: Something went wrong",
+                    "description": "TODO: An unexpected error occurred. Try again later."
+                }
+            },
+            "page": {
+                "ariaLabel": "TODO: Error page",
+                "leftSubtitle": "TODO: Secure, convenient sign-in for everything"
+            },
+            "actions": {
+                "home": "TODO: Back to home",
+                "back": "TODO: Go back"
+            }
+        },
+        "admin": {
+            "nav": {
+                "expand": "TODO: Expand sidebar",
+                "collapse": "TODO: Collapse sidebar",
+                "title": "TODO: Admin",
+                "users": "TODO: Users",
+                "applications": "TODO: Applications",
+                "sso": "TODO: SSO",
+                "registration": "TODO: Registration",
+                "logs": "TODO: Login stats",
+                "quickAccess": "TODO: Quick access",
+                "profile": "TODO: Profile",
+                "myApps": "TODO: My applications",
+                "docs": "TODO: Documentation",
+                "home": "TODO: Back to home"
+            }
+        },
+        "theme": {
+            "toLight": "TODO: Switch to light mode",
+            "toDark": "TODO: Switch to dark mode"
+        }
+    },
+    "language": {
+        "label": "TODO: Language",
+        "short": "TODO: EN"
+    },
+    "footer": {
+        "tagline": "TODO: Unified sign-in platform · Secure, convenient, extensible",
+        "copyright": "TODO: Caomei Auth © 2025",
+        "ariaGithub": "TODO: GitHub",
+        "ariaHome": "TODO: Homepage",
+        "home": "TODO: Home",
+        "profile": "TODO: Profile",
+        "admin": "TODO: Admin console",
+        "forgotPassword": "TODO: Forgot password",
+        "privacy": "TODO: Privacy Policy",
+        "terms": "TODO: Terms of Service",
+        "about": "TODO: About",
+        "contact": "TODO: Contact",
+        "docs": "TODO: Documentation"
+    },
+    "feedback": {
+        "title": "TODO: Send feedback",
+        "text": "TODO: Report an issue"
+    },
+    "github": {
+        "title": "TODO: Follow me on GitHub",
+        "ariaLabel": "TODO: Follow me on GitHub"
+    }
+}

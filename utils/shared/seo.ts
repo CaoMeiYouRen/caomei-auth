@@ -12,7 +12,7 @@ const INDEXABLE_LOCALE_CODE_SET = new Set<string>(INDEXABLE_LOCALE_CODES)
 /**
  * 语言是否可进入索引。
  *
- * `ui-ready` 语言（当前为 7 个：zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU）可访问、可切换，但页面级 robots 需保持 `noindex`，
+ * `ui-ready` 语言（当前为 8 个：zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU / pt-BR）可访问、可切换，但页面级 robots 需保持 `noindex`，
  * 与 sitemap / hreflang / `og:locale` 的过滤口径一致。
  */
 export function isIndexableLocale(code?: string | null): boolean {
@@ -30,6 +30,13 @@ const BCP47_BY_CODE: Record<LocaleCode, string[]> = {
     'de-DE': ['de-DE', 'de'],
     'ru-RU': ['ru-RU', 'ru'],
     'pt-BR': ['pt-BR', 'pt'],
+    'id-ID': ['id-ID', 'id'],
+    'it-IT': ['it-IT', 'it'],
+    'nl-NL': ['nl-NL', 'nl'],
+    'pl-PL': ['pl-PL', 'pl'],
+    'th-TH': ['th-TH', 'th'],
+    'tr-TR': ['tr-TR', 'tr'],
+    'vi-VN': ['vi-VN', 'vi'],
 }
 
 /** hreflang 值是否属于可索引语言（`en` / `en-US` 都算） */

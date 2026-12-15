@@ -26,8 +26,8 @@ export const PLACEHOLDER_PREFIX = 'TODO: '
 const DEFAULT_LOCALE = 'zh-CN'
 const VALUE_SOURCE_LOCALE = 'en-US'
 
-/** 兜底目标语言：Registry 读取失败时使用（当前 1 个未启用语言） */
-export const TARGET_LOCALES = ['pt-BR']
+/** 兜底目标语言：Registry 读取失败时使用（阶段 38 M1.1 起 7 个停用占位语言） */
+export const TARGET_LOCALES = ['id-ID', 'it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR', 'vi-VN']
 
 function readJson(file) {
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -96,7 +96,8 @@ export async function resolveTargetLocales(force = false) {
             }
         }
         return {
-            targets: disabled.length > 0 ? disabled : TARGET_LOCALES,
+            /* Registry 读取成功时只处理真实停用语言；全部启用时不得回退 TARGET_LOCALES，避免覆盖真实译文 */
+            targets: disabled,
             skippedEnabled: definitions.filter((item) => item.enabled).map((item) => item.code),
         }
     } catch (error) {
@@ -114,6 +115,11 @@ async function main() {
 
     if (skippedEnabled.length > 0) {
         console.log(`[i18n] 跳过已启用语言（避免覆盖真实译文）：${skippedEnabled.join(', ')}；如确需覆盖请加 --force`)
+    }
+
+    if (targets.length === 0) {
+        console.log('[i18n] 当前没有未启用语言，跳过生成占位骨架')
+        return
     }
 
     for (const locale of targets) {
