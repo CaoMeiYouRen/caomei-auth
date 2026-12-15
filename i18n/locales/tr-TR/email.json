@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "Güvenli • Pratik • Birleşik kimlik doğrulama platformu",
+            "greeting": "Merhaba!",
+            "helpText": "Yardıma mı ihtiyacınız var? Destek ekibimizle iletişime geçin",
+            "contact": "İletişim bilgileri",
+            "privacy": "Gizlilik politikası",
+            "terms": "Hizmet şartları",
+            "allRightsReserved": "Tüm hakları saklıdır.",
+            "footerNote": "Bu, sistem tarafından otomatik olarak gönderilen bir e-postadır, lütfen doğrudan yanıtlamayın.",
+            "footerNoteCode": "Bu, sistem tarafından otomatik olarak gönderilen bir doğrulama kodu e-postasıdır, lütfen doğrudan yanıtlamayın.",
+            "cannotClick": "Düğmeye tıklayamıyor musunuz?",
+            "copyLinkHint": "Lütfen aşağıdaki bağlantıyı tarayıcınızın adres çubuğuna kopyalayın:",
+            "importantReminder": "⚠️ Önemli hatırlatma:",
+            "securityTipTitle": "🛡️ Güvenlik ipucu",
+            "codeExpiresInWithAt": "Lütfen bu doğrulama kodunu {minutes} dakika içinde kullanın (geçerlilik sonu: {time}, {timeZone})",
+            "codeExpiresIn": "Lütfen bu doğrulama kodunu {minutes} dakika içinde kullanın",
+            "fallbackMessage": "E-posta içeriği",
+            "fallbackButton": "Devam etmek için tıklayın",
+            "defaultSecurityTip": "• Doğrulama kodu yalnızca bu işlem için kullanılabilir, lütfen başkalarıyla paylaşmayın\n• Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın\n• Lütfen doğrulamayı belirtilen süre içinde tamamlayın, süresi dolarsa yeniden kod almanız gerekir",
+            "codeTitle": "Doğrulama kodunuz"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "{appName} e-posta adresinizi doğrulayın",
+            "title": "{appName} e-posta adresinizi doğrulayın",
+            "preheader": "{appName} hizmetine kaydolduğunuz için teşekkürler! Kaydı tamamlamak için lütfen e-posta adresinizi doğrulayın.",
+            "message": "<strong>{appName}</strong> hizmetine kaydolduğunuz için teşekkürler! Hesap güvenliğinizi sağlamak için lütfen aşağıdaki düğmeye tıklayarak e-posta adresinizi doğrulayın.",
+            "buttonText": "E-posta adresini doğrulayın",
+            "reminder": "• Bu doğrulama bağlantısının süresi <strong>24 saat</strong> sonra dolacak<br/>• Bir {appName} hesabı oluşturmadıysanız bu e-postayı dikkate almayın<br/>• Hesap güvenliğinizi korumak için bu bağlantıyı başkalarıyla paylaşmayın",
+            "securityTip": "{appName} e-posta yoluyla sizden asla şifre, doğrulama kodu veya diğer hassas bilgiler istemez."
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "{appName} giriş doğrulama kodunuz",
+            "title": "{appName} giriş doğrulama kodunuz",
+            "preheader": "Giriş doğrulama kodunuz: {code}",
+            "message": "<strong>{appName}</strong> hesabına giriş yapmaya çalışıyorsunuz. Girişi tamamlamak için aşağıdaki doğrulama kodunu kullanın:",
+            "securityTip": "Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın ve hesap güvenliğinizi kontrol edin."
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "{appName} e-posta adresinizi doğrulayın",
+            "title": "{appName} e-posta adresinizi doğrulayın",
+            "preheader": "E-posta doğrulama kodunuz: {code}",
+            "message": "<strong>{appName}</strong> hizmetine kaydolduğunuz için teşekkürler! E-posta doğrulamasını tamamlamak için aşağıdaki doğrulama kodunu kullanın:",
+            "securityTip": "Bu hesabı siz oluşturmadıysanız bu e-postayı dikkate almayın."
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "{appName} şifrenizi sıfırlayın",
+            "title": "{appName} şifrenizi sıfırlayın",
+            "preheader": "Şifre sıfırlama doğrulama kodunuz: {code}",
+            "message": "Birisi <strong>{appName}</strong> hesabınızın şifresini sıfırlamayı talep etti. Şifre sıfırlamayı tamamlamak için aşağıdaki doğrulama kodunu kullanın:",
+            "securityTip": "Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın ve hesap güvenliğinizi hemen kontrol edin."
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "{appName} giriş bağlantınız",
+            "title": "{appName} giriş bağlantınız",
+            "preheader": "Şifre girmeye gerek kalmadan güvenli giriş yapmak için tıklayın.",
+            "message": "Şifre girmeden <strong>{appName}</strong> hesabınıza güvenli biçimde giriş yapmak için aşağıdaki düğmeye tıklayın:",
+            "buttonText": "Tek tıkla giriş yapın",
+            "reminder": "• Bu giriş bağlantısının süresi <strong>15 dakika</strong> sonra dolacak<br/>• Bağlantı yalnızca bir kez kullanılabilir<br/>• Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın",
+            "securityTip": "Hesap güvenliğiniz için bu bağlantıyı kimseyle paylaşmayın."
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "E-posta adresi değişikliğini onaylayın - {appName}",
+            "title": "E-posta adresi değişikliğini onaylayın - {appName}",
+            "preheader": "E-posta adresinizi {newEmail} olarak değiştirmeyi onaylayın",
+            "message": "E-posta adresinizi şu şekilde değiştirmek üzeresiniz: <strong>{newEmail}</strong><br/><br/>Değişikliği onaylıyorsanız lütfen aşağıdaki düğmeye tıklayın:",
+            "buttonText": "E-posta değişikliğini onaylayın",
+            "reminder": "• Bu onay bağlantısının süresi <strong>24 saat</strong> sonra dolacak<br/>• E-postanızı değiştirdikten sonra yeni e-posta adresiyle giriş yapmanız gerekir<br/>• Bu işlem sizin tarafınızdan yapılmadıysa bu e-postayı dikkate almayın",
+            "securityTip": "Hesap güvenliğiniz için e-posta değişikliği onay bağlantısı mevcut e-posta adresinize gönderildi."
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "{appName} hesap güvenliği bildirimi",
+            "title": "{appName} hesap güvenliği bildirimi",
+            "preheader": "Hesabınızda bir güvenlik etkinliği gerçekleşti, lütfen ayrıntıları kontrol edin.",
+            "message": "<strong>{appName}</strong> hesabınızda aşağıdaki güvenlik etkinliğini tespit ettik:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "{appName} doğrulama kodunuz",
+            "title": "İki faktörlü kimlik doğrulama kodu",
+            "preheader": "İki faktörlü kimlik doğrulama kodunuz: {code}",
+            "message": "<strong>{appName}</strong> hesabına giriş yapıyorsunuz. İki faktörlü kimlik doğrulamayı tamamlamak için aşağıdaki doğrulama kodunu kullanın:",
+            "securityTip": "Doğrulama kodu 1 dakika geçerlidir. Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın ve şifrenizi en kısa sürede değiştirin."
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "{appName} iletişim bilgisi değişikliği bildirimi",
+            "title": "{appName} iletişim bilgisi değişikliği bildirimi",
+            "preheader": "Hesabınızın iletişim bilgisi değiştirildi.",
+            "message": "<strong>{appName}</strong> hesabınızın iletişim bilgisi değiştirildi:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "Bu işlem sizin tarafınızdan yapılmadıysa lütfen hemen site yöneticisiyle iletişime geçin."
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "{appName} iletişim bilgisi değişikliğini onaylayın",
+            "title": "İletişim bilgisi değişikliğini onaylayın",
+            "preheader": "İletişim bilgisi değişikliği doğrulama kodunuz: {code}",
+            "message": "<strong>{appName}</strong> hesabınızın iletişim bilgisini <strong>{target}</strong> olarak değiştiriyorsunuz. Onaylamak için aşağıdaki doğrulama kodunu kullanın:",
+            "securityTip": "Doğrulama kodu 10 dakika geçerlidir. Bu işlemi siz yapmadıysanız bu e-postayı dikkate almayın."
         }
     }
 }
