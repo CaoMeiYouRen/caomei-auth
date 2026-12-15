@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "Aman • Praktis • Platform autentikasi terpadu",
+            "greeting": "Halo!",
+            "helpText": "Butuh bantuan? Hubungi tim dukungan kami",
+            "contact": "Kontak",
+            "privacy": "Kebijakan privasi",
+            "terms": "Syarat layanan",
+            "allRightsReserved": "Hak cipta dilindungi undang-undang.",
+            "footerNote": "Ini adalah email yang dikirim otomatis oleh sistem, mohon jangan membalas langsung.",
+            "footerNoteCode": "Ini adalah email kode verifikasi yang dikirim otomatis oleh sistem, mohon jangan membalas langsung.",
+            "cannotClick": "Tidak dapat mengklik tombol?",
+            "copyLinkHint": "Silakan salin tautan berikut ke bilah alamat browser:",
+            "importantReminder": "⚠️ Pengingat penting:",
+            "securityTipTitle": "🛡️ Tips keamanan",
+            "codeExpiresInWithAt": "Silakan gunakan kode ini dalam {minutes} menit (berlaku hingga {time}, {timeZone})",
+            "codeExpiresIn": "Silakan gunakan kode ini dalam {minutes} menit",
+            "fallbackMessage": "Isi email",
+            "fallbackButton": "Klik untuk melanjutkan",
+            "defaultSecurityTip": "• Kode verifikasi hanya untuk tindakan ini, jangan berikan kepada siapa pun\n• Jika Anda tidak melakukan tindakan ini, abaikan email ini\n• Selesaikan verifikasi dalam batas waktu; jika kedaluwarsa, minta kode baru",
+            "codeTitle": "Kode verifikasi Anda"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "Verifikasi alamat email {appName} Anda",
+            "title": "Verifikasi alamat email {appName} Anda",
+            "preheader": "Selamat mendaftar di {appName}! Silakan verifikasi alamat email Anda untuk menyelesaikan pendaftaran.",
+            "message": "Terima kasih telah mendaftar di <strong>{appName}</strong>! Untuk menjaga keamanan akun Anda, silakan klik tombol di bawah untuk memverifikasi alamat email Anda.",
+            "buttonText": "Verifikasi alamat email",
+            "reminder": "• Tautan verifikasi ini akan kedaluwarsa setelah <strong>24 jam</strong><br/>• Jika Anda tidak mendaftar akun {appName}, abaikan email ini<br/>• Jangan bagikan tautan ini kepada siapa pun untuk melindungi keamanan akun Anda",
+            "securityTip": "{appName} tidak akan pernah meminta kata sandi, kode verifikasi, atau informasi sensitif lainnya melalui email."
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "Kode verifikasi masuk {appName} Anda",
+            "title": "Kode verifikasi masuk {appName} Anda",
+            "preheader": "Kode verifikasi masuk Anda adalah {code}",
+            "message": "Anda sedang mencoba masuk ke <strong>{appName}</strong>. Silakan gunakan kode verifikasi berikut untuk menyelesaikan masuk:",
+            "securityTip": "Jika bukan Anda yang melakukan tindakan ini, abaikan email ini dan periksa keamanan akun Anda."
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "Verifikasi alamat email {appName} Anda",
+            "title": "Verifikasi alamat email {appName} Anda",
+            "preheader": "Kode verifikasi email Anda adalah {code}",
+            "message": "Terima kasih telah mendaftar di <strong>{appName}</strong>! Silakan gunakan kode verifikasi berikut untuk menyelesaikan verifikasi email:",
+            "securityTip": "Jika Anda tidak mendaftar akun ini, abaikan email ini."
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "Atur ulang kata sandi {appName} Anda",
+            "title": "Atur ulang kata sandi {appName} Anda",
+            "preheader": "Kode verifikasi pengaturan ulang kata sandi Anda adalah {code}",
+            "message": "Seseorang meminta pengaturan ulang kata sandi untuk akun <strong>{appName}</strong> Anda. Silakan gunakan kode verifikasi berikut untuk menyelesaikan pengaturan ulang kata sandi:",
+            "securityTip": "Jika bukan Anda yang melakukan tindakan ini, abaikan email ini dan segera periksa keamanan akun Anda."
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "Tautan masuk {appName} Anda",
+            "title": "Tautan masuk {appName} Anda",
+            "preheader": "Klik untuk masuk dengan aman tanpa memasukkan kata sandi.",
+            "message": "Klik tombol di bawah untuk masuk dengan aman ke akun <strong>{appName}</strong> Anda tanpa kata sandi:",
+            "buttonText": "Masuk sekali klik",
+            "reminder": "• Tautan masuk ini akan kedaluwarsa setelah <strong>15 menit</strong><br/>• Tautan hanya dapat digunakan sekali<br/>• Jika bukan Anda yang melakukan tindakan ini, abaikan email ini",
+            "securityTip": "Demi keamanan akun Anda, jangan bagikan tautan ini kepada siapa pun."
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "Konfirmasi perubahan alamat email - {appName}",
+            "title": "Konfirmasi perubahan alamat email - {appName}",
+            "preheader": "Konfirmasi perubahan alamat email menjadi {newEmail}",
+            "message": "Anda akan mengubah alamat email menjadi: <strong>{newEmail}</strong><br/><br/>Jika Anda mengonfirmasi perubahan, silakan klik tombol di bawah:",
+            "buttonText": "Konfirmasi perubahan email",
+            "reminder": "• Tautan konfirmasi ini akan kedaluwarsa setelah <strong>24 jam</strong><br/>• Setelah mengubah email, Anda perlu masuk menggunakan alamat email baru<br/>• Jika ini bukan tindakan Anda, abaikan email ini",
+            "securityTip": "Demi keamanan akun Anda, tautan konfirmasi perubahan email telah dikirim ke alamat email Anda saat ini."
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "Pemberitahuan keamanan akun {appName}",
+            "title": "Pemberitahuan keamanan akun {appName}",
+            "preheader": "Ada aktivitas keamanan di akun Anda, silakan periksa detailnya.",
+            "message": "Kami mendeteksi aktivitas keamanan berikut pada akun <strong>{appName}</strong> Anda:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "Kode verifikasi {appName} Anda",
+            "title": "Kode verifikasi dua faktor",
+            "preheader": "Kode verifikasi dua faktor Anda adalah {code}",
+            "message": "Anda sedang masuk ke <strong>{appName}</strong>. Silakan gunakan kode berikut untuk menyelesaikan verifikasi dua faktor:",
+            "securityTip": "Kode berlaku selama 1 menit. Jika bukan Anda yang melakukan tindakan ini, abaikan email ini dan segera ubah kata sandi Anda."
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "Pemberitahuan perubahan informasi kontak {appName}",
+            "title": "Pemberitahuan perubahan informasi kontak {appName}",
+            "preheader": "Informasi kontak akun Anda telah berubah.",
+            "message": "Informasi kontak akun <strong>{appName}</strong> Anda telah berubah:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "Jika ini bukan tindakan Anda, segera hubungi administrator situs."
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "Konfirmasi perubahan informasi kontak {appName} Anda",
+            "title": "Konfirmasi perubahan informasi kontak",
+            "preheader": "Kode verifikasi perubahan informasi kontak Anda adalah {code}",
+            "message": "Anda sedang mengubah informasi kontak akun <strong>{appName}</strong> Anda menjadi <strong>{target}</strong>. Silakan gunakan kode berikut untuk konfirmasi:",
+            "securityTip": "Kode berlaku selama 10 menit. Jika bukan Anda yang melakukan tindakan ini, abaikan email ini."
         }
     }
 }
