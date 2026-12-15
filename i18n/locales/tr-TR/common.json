@@ -1,18 +1,18 @@
 {
     "common": {
-        "listSeparator": "TODO: ; ",
+        "listSeparator": "; ",
         "status": {
-            "enabled": "TODO: Enabled",
-            "disabled": "TODO: Disabled",
-            "banned": "TODO: Disabled",
-            "normal": "TODO: Active",
-            "active": "TODO: Active",
-            "expired": "TODO: Expired",
-            "yes": "TODO: Yes",
-            "no": "TODO: No",
+            "enabled": "Etkin",
+            "disabled": "Devre dışı",
+            "banned": "Devre dışı",
+            "normal": "Normal",
+            "active": "Aktif",
+            "expired": "Süresi doldu",
+            "yes": "Evet",
+            "no": "Hayır",
             "role": {
-                "admin": "TODO: Admin",
-                "user": "TODO: User"
+                "admin": "Yönetici",
+                "user": "Kullanıcı"
             }
         }
     }

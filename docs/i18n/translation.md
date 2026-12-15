@@ -131,58 +131,58 @@ Add a row only when the English page exists; remove it when the English page is 
 
 ## 8. Glossary for UI messages
 
-The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1.
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1; Turkish is added in phase 38 M4.1.
 
-| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Русский (ru-RU) | Português (Brasil) (pt-BR) | Bahasa Indonesia (id-ID) | Tiếng Việt (vi-VN) | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 登录 | login | inicio de sesión | connexion | Anmeldung | Вход | entrar (verbo) / login (substantivo) | masuk | đăng nhập | Noun and page title; "sign in" as a verb |
-| 注册 | sign-up | registro | inscription | Registrierung | Регистрация | cadastro | daftar | đăng ký | Registration flow |
-| 账号 | account | cuenta | compte | Konto | Аккаунт | conta | akun | tài khoản |  |
-| 用户 | user | usuario | utilisateur | Benutzer | Пользователь | usuário | pengguna | người dùng |  |
-| 用户名 | username | nombre de usuario | nom d'utilisateur | Benutzername | Имя пользователя | nome de usuário | nama pengguna | tên người dùng | Login handle, not display name |
-| 昵称 | nickname | apodo | pseudonyme | Spitzname | Псевдоним | apelido | nama panggilan | biệt danh | Display name |
-| 密码 | password | contraseña | mot de passe | Passwort | Пароль | senha | kata sandi | mật khẩu |  |
-| 邮箱 | email | correo electrónico | adresse e-mail | E-Mail-Adresse | Электронная почта | e-mail | email | email |  |
-| 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer | Номер телефона | número de telefone | nomor telepon | số điện thoại |  |
-| 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Код подтверждения | código de verificação | kode verifikasi | mã xác minh | Not "captcha"; captcha uses «капча» |
-| 一次性验证码 | one-time code | código de un solo uso | code à usage unique | Einmalcode | Одноразовый код | código de uso único | kode sekali pakai | mã dùng một lần | Email / SMS OTP |
-| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) | Двухфакторная аутентификация (2FA) | autenticação de dois fatores (2FA) | autentikasi dua faktor (2FA) | xác thực hai yếu tố (2FA) |  |
-| 身份验证器 | authenticator app | aplicación de autenticación | application d'authentification | Authenticator-App | Приложение-аутентификатор | aplicativo autenticador | aplikasi autentikator | ứng dụng xác thực | TOTP app |
-| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes | Резервные коды | códigos de backup | kode cadangan | mã dự phòng | Two-factor only; never mix with 恢复码 / recovery code |
-| 恢复码 | recovery code | código de recuperación | code de récupération | Wiederherstellungscode | Код восстановления | código de recuperação | kode pemulihan | mã khôi phục | Account recovery, distinct from backup codes |
-| 会话 | session | sesión | session | Sitzung | Сеанс | sessão | sesi | phiên |  |
-| 权限 | permission | permiso | autorisation | Berechtigung | Разрешение | permissão | izin | quyền |  |
-| 角色 | role | rol | rôle | Rolle | Роль | função | peran | vai trò |  |
-| 管理员 | administrator | administrador | administrateur | Administrator | Администратор | administrador | administrator | quản trị viên | "admin" only in code or UI labels |
-| 令牌 | token | token | jeton | Token | Токен | token | token | token |  |
-| 客户端 | client | cliente | client | Client | Клиент | cliente | klien | ứng dụng khách | OAuth client |
-| 应用 | application | aplicación | application | Anwendung | Приложение | aplicativo | aplikasi | ứng dụng | OAuth client application |
-| 回调地址 | redirect URI | URI de redirección | URI de redirection | Redirect-URI | URI перенаправления | URI de redirecionamento | URI pengalihan | URI chuyển hướng | `callback URL` for provider consoles |
-| 授权码 | authorization code | código de autorización | code d'autorisation | Autorisierungscode | Код авторизации | código de autorização | kode otorisasi | mã ủy quyền |  |
-| 密钥 | secret / key | secreto / clave | secret / clé | Secret / Schlüssel | Секрет / ключ | segredo / chave | rahasia / kunci | bí mật / khóa | `client secret`, `signing key` by context |
-| 限流 | rate limiting | limitación de frecuencia | limitation de débit | Ratenbegrenzung | Ограничение частоты | limitação de taxa | pembatasan laju | giới hạn tần suất |  |
-| 审计日志 | audit log | registro de auditoría | journal d'audit | Audit-Protokoll | Журнал аудита | registro de auditoria | log audit | nhật ký kiểm toán |  |
-| 演示模式 | demo mode | modo de demostración | mode démo | Demo-Modus | Демонстрационный режим | modo de demonstração | mode demo | chế độ demo |  |
-| 个人资料 | profile | perfil | profil | Profil | Профиль | perfil | profil | hồ sơ |  |
-| 安全设置 | security settings | configuración de seguridad | paramètres de sécurité | Sicherheitseinstellungen | Настройки безопасности | configurações de segurança | pengaturan keamanan | cài đặt bảo mật |  |
-| 服务条款 | terms of service | términos del servicio | conditions d'utilisation | Nutzungsbedingungen | Условия использования | Termos de Serviço | syarat layanan | điều khoản dịch vụ | Document title; keep each locale's established casing |
-| 隐私政策 | privacy policy | política de privacidad | politique de confidentialité | Datenschutzerklärung | Политика конфиденциальности | Política de Privacidade | kebijakan privasi | chính sách quyền riêng tư | Document title; keep each locale's established casing |
-| 空状态 | empty state | estado vacío | état vide | Leerer Zustand | Пустое состояние | estado vazio | keadaan kosong | trạng thái trống |  |
-| 分页 | pagination | paginación | pagination | Paginierung | Постраничная навигация | paginação | paginasi | phân trang |  |
-| 排序 | sorting | ordenación | tri | Sortierung | Сортировка | ordenação | pengurutan | sắp xếp |  |
-| 启用 | enabled | habilitado | activé | aktiviert | Включено | ativado | aktif | đã bật | Status label |
-| 禁用 | disabled | deshabilitado | désactivé | deaktiviert | Отключено | desativado | nonaktif | đã tắt | Status label |
-| 已过期 | expired | caducado | expiré | abgelaufen | Истекло | expirado | kedaluwarsa | đã hết hạn | Status label |
-| 未知 | unknown | desconocido | inconnu | unbekannt | Неизвестно | desconhecido | tidak diketahui | không xác định |  |
-| 加载中 | loading | cargando | chargement en cours | Wird geladen | Загрузка | carregando | memuat | đang tải |  |
-| 保存 | save | guardar | enregistrer | Speichern | Сохранить | salvar | simpan | lưu |  |
-| 取消 | cancel | cancelar | annuler | Abbrechen | Отмена | cancelar | batal | hủy |  |
-| 确认 | confirm | confirmar | confirmer | Bestätigen | Подтвердить | confirmar | konfirmasi | xác nhận |  |
-| 删除 | delete | eliminar | supprimer | Löschen | Удалить | excluir | hapus | xóa |  |
-| 编辑 | edit | editar | modifier | Bearbeiten | Изменить | editar | ubah | chỉnh sửa |  |
-| 搜索 | search | buscar | rechercher | Suchen | Поиск | pesquisar | cari | tìm kiếm |  |
-| 复制 | copy | copiar | copier | Kopieren | Копировать | copiar | salin | sao chép |  |
-| 重试 | retry | reintentar | réessayer | Erneut versuchen | Повторить | tentar novamente | coba lagi | thử lại |  |
+| Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Русский (ru-RU) | Português (Brasil) (pt-BR) | Bahasa Indonesia (id-ID) | Tiếng Việt (vi-VN) | Türkçe (tr-TR) | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 登录 | login | inicio de sesión | connexion | Anmeldung | Вход | entrar (verbo) / login (substantivo) | masuk | đăng nhập | giriş yap | Noun and page title; "sign in" as a verb |
+| 注册 | sign-up | registro | inscription | Registrierung | Регистрация | cadastro | daftar | đăng ký | kayıt ol | Registration flow |
+| 账号 | account | cuenta | compte | Konto | Аккаунт | conta | akun | tài khoản | hesap |  |
+| 用户 | user | usuario | utilisateur | Benutzer | Пользователь | usuário | pengguna | người dùng | kullanıcı |  |
+| 用户名 | username | nombre de usuario | nom d'utilisateur | Benutzername | Имя пользователя | nome de usuário | nama pengguna | tên người dùng | kullanıcı adı | Login handle, not display name |
+| 昵称 | nickname | apodo | pseudonyme | Spitzname | Псевдоним | apelido | nama panggilan | biệt danh | takma ad | Display name |
+| 密码 | password | contraseña | mot de passe | Passwort | Пароль | senha | kata sandi | mật khẩu | şifre |  |
+| 邮箱 | email | correo electrónico | adresse e-mail | E-Mail-Adresse | Электронная почта | e-mail | email | email | e-posta |  |
+| 手机号 | phone number | número de teléfono | numéro de téléphone | Telefonnummer | Номер телефона | número de telefone | nomor telepon | số điện thoại | telefon numarası |  |
+| 验证码 | verification code | código de verificación | code de vérification | Bestätigungscode | Код подтверждения | código de verificação | kode verifikasi | mã xác minh | doğrulama kodu | Not "captcha"; captcha uses «капча» |
+| 一次性验证码 | one-time code | código de un solo uso | code à usage unique | Einmalcode | Одноразовый код | código de uso único | kode sekali pakai | mã dùng một lần | tek kullanımlık kod | Email / SMS OTP |
+| 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) | Двухфакторная аутентификация (2FA) | autenticação de dois fatores (2FA) | autentikasi dua faktor (2FA) | xác thực hai yếu tố (2FA) | iki faktörlü kimlik doğrulama (2FA) |  |
+| 身份验证器 | authenticator app | aplicación de autenticación | application d'authentification | Authenticator-App | Приложение-аутентификатор | aplicativo autenticador | aplikasi autentikator | ứng dụng xác thực | kimlik doğrulayıcı uygulama | TOTP app |
+| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes | Резервные коды | códigos de backup | kode cadangan | mã dự phòng | yedek kodlar | Two-factor only; never mix with 恢复码 / recovery code |
+| 恢复码 | recovery code | código de recuperación | code de récupération | Wiederherstellungscode | Код восстановления | código de recuperação | kode pemulihan | mã khôi phục | kurtarma kodu | Account recovery, distinct from backup codes |
+| 会话 | session | sesión | session | Sitzung | Сеанс | sessão | sesi | phiên | oturum |  |
+| 权限 | permission | permiso | autorisation | Berechtigung | Разрешение | permissão | izin | quyền | izin |  |
+| 角色 | role | rol | rôle | Rolle | Роль | função | peran | vai trò | rol |  |
+| 管理员 | administrator | administrador | administrateur | Administrator | Администратор | administrador | administrator | quản trị viên | yönetici | "admin" only in code or UI labels |
+| 令牌 | token | token | jeton | Token | Токен | token | token | token | belirteç |  |
+| 客户端 | client | cliente | client | Client | Клиент | cliente | klien | ứng dụng khách | istemci | OAuth client |
+| 应用 | application | aplicación | application | Anwendung | Приложение | aplicativo | aplikasi | ứng dụng | uygulama | OAuth client application |
+| 回调地址 | redirect URI | URI de redirección | URI de redirection | Redirect-URI | URI перенаправления | URI de redirecionamento | URI pengalihan | URI chuyển hướng | yönlendirme URI'si | `callback URL` for provider consoles |
+| 授权码 | authorization code | código de autorización | code d'autorisation | Autorisierungscode | Код авторизации | código de autorização | kode otorisasi | mã ủy quyền | yetkilendirme kodu |  |
+| 密钥 | secret / key | secreto / clave | secret / clé | Secret / Schlüssel | Секрет / ключ | segredo / chave | rahasia / kunci | bí mật / khóa | gizli anahtar / anahtar | `client secret`, `signing key` by context |
+| 限流 | rate limiting | limitación de frecuencia | limitation de débit | Ratenbegrenzung | Ограничение частоты | limitação de taxa | pembatasan laju | giới hạn tần suất | hız sınırlama |  |
+| 审计日志 | audit log | registro de auditoría | journal d'audit | Audit-Protokoll | Журнал аудита | registro de auditoria | log audit | nhật ký kiểm toán | denetim günlüğü |  |
+| 演示模式 | demo mode | modo de demostración | mode démo | Demo-Modus | Демонстрационный режим | modo de demonstração | mode demo | chế độ demo | demo modu |  |
+| 个人资料 | profile | perfil | profil | Profil | Профиль | perfil | profil | hồ sơ | profil |  |
+| 安全设置 | security settings | configuración de seguridad | paramètres de sécurité | Sicherheitseinstellungen | Настройки безопасности | configurações de segurança | pengaturan keamanan | cài đặt bảo mật | güvenlik ayarları |  |
+| 服务条款 | terms of service | términos del servicio | conditions d'utilisation | Nutzungsbedingungen | Условия использования | Termos de Serviço | syarat layanan | điều khoản dịch vụ | hizmet şartları | Document title; keep each locale's established casing |
+| 隐私政策 | privacy policy | política de privacidad | politique de confidentialité | Datenschutzerklärung | Политика конфиденциальности | Política de Privacidade | kebijakan privasi | chính sách quyền riêng tư | gizlilik politikası | Document title; keep each locale's established casing |
+| 空状态 | empty state | estado vacío | état vide | Leerer Zustand | Пустое состояние | estado vazio | keadaan kosong | trạng thái trống | boş durum |  |
+| 分页 | pagination | paginación | pagination | Paginierung | Постраничная навигация | paginação | paginasi | phân trang | sayfalama |  |
+| 排序 | sorting | ordenación | tri | Sortierung | Сортировка | ordenação | pengurutan | sắp xếp | sıralama |  |
+| 启用 | enabled | habilitado | activé | aktiviert | Включено | ativado | aktif | đã bật | etkin | Status label |
+| 禁用 | disabled | deshabilitado | désactivé | deaktiviert | Отключено | desativado | nonaktif | đã tắt | devre dışı | Status label |
+| 已过期 | expired | caducado | expiré | abgelaufen | Истекло | expirado | kedaluwarsa | đã hết hạn | süresi doldu | Status label |
+| 未知 | unknown | desconocido | inconnu | unbekannt | Неизвестно | desconhecido | tidak diketahui | không xác định | bilinmiyor |  |
+| 加载中 | loading | cargando | chargement en cours | Wird geladen | Загрузка | carregando | memuat | đang tải | yükleniyor |  |
+| 保存 | save | guardar | enregistrer | Speichern | Сохранить | salvar | simpan | lưu | kaydet |  |
+| 取消 | cancel | cancelar | annuler | Abbrechen | Отмена | cancelar | batal | hủy | iptal |  |
+| 确认 | confirm | confirmar | confirmer | Bestätigen | Подтвердить | confirmar | konfirmasi | xác nhận | onayla |  |
+| 删除 | delete | eliminar | supprimer | Löschen | Удалить | excluir | hapus | xóa | sil |  |
+| 编辑 | edit | editar | modifier | Bearbeiten | Изменить | editar | ubah | chỉnh sửa | düzenle |  |
+| 搜索 | search | buscar | rechercher | Suchen | Поиск | pesquisar | cari | tìm kiếm | ara |  |
+| 复制 | copy | copiar | copier | Kopieren | Копировать | copiar | salin | sao chép | kopyala |  |
+| 重试 | retry | reintentar | réessayer | Erneut versuchen | Повторить | tentar novamente | coba lagi | thử lại | yeniden dene |  |
 
 Rules:
 
@@ -194,6 +194,7 @@ Rules:
 -   Brazilian Portuguese uses the informal **você** (third-person singular verb forms), never **tu**. Buttons and actions use the infinitive (`Salvar`); titles use a noun or an infinitive phrase (`Entrar`, `Recuperar senha`), never a second-person imperative; status labels use short adjectives or participles (`Ativado`).
 -   Indonesian uses the formal **Anda**, never **kamu**. Labels and buttons use sentence case (`Simpan perubahan`), actions use active imperative verbs (`Masuk`, `Simpan`), and spelling follows standard KBBI forms (`kata sandi`, `kedaluwarsa`, `pengguna`).
 -   Vietnamese uses **Bạn** (second person, used consistently). Labels and buttons use sentence case; actions use active imperative verbs (`Đăng nhập`, `Lưu`); spelling follows standard Vietnamese orthography.
+-   Turkish uses the formal **siz** (second-person plural / polite form, e.g. `Hesabınız`, `Giriş yapın`). Labels and buttons use sentence case; actions use the polite imperative (`Giriş yapın`, `Kaydedin`); spelling follows standard TDK forms.
 
 ## 9. Translation batches and provenance
 

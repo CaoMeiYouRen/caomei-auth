@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」进行中（M1–M3 已闭环，M4 tr-TR 待开工，15 小条目）。** 范围登记见 [2026-12-15-phase38-registration](../design/governance/2026-12-15-phase38-registration.md)。上一阶段 37「文档前门与任务分层」已于 2026-12-14 收口，归档见 [todo-archive-phases-37](./archive/todo-archive-phases-37.md)、[里程碑](./archive/roadmap-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)。
+**当前阶段：阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」进行中（M1–M3 已闭环，M4 tr-TR 1/3，15 小条目）。** 范围登记见 [2026-12-15-phase38-registration](../design/governance/2026-12-15-phase38-registration.md)。上一阶段 37「文档前门与任务分层」已于 2026-12-14 收口，归档见 [todo-archive-phases-37](./archive/todo-archive-phases-37.md)、[里程碑](./archive/roadmap-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -21,7 +21,7 @@ _目标：将目标语言面从 10 语扩到 17 码（7 个 caomei-ui 已支持�
 | M1 语言面基座与译前口径 | 3/3 | 已闭环 | `45fb76e6`、`f0c9b80f`、`cc554177` | R1 Pass | 3 → 3 |
 | M2 id-ID 翻译与启用 | 3/3 | 已闭环 | `e05ad349`、`fb61a335`、`8f932ea6` | R1 Pass | 3 → 3 |
 | M3 vi-VN 翻译与启用 | 3/3 | 已闭环 | `bda46d3f`、`7af4b03c`、`3c68509c` | R1 Pass | 3 → 3 |
-| M4 tr-TR 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
+| M4 tr-TR 翻译与启用 | 1/3 | 进行中 | — | R1 Pass | 3 → — |
 | M5 就绪度与收口 | 0/3 | 未开始 | — | — | 3 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5。M1.2 / M1.3 须在 M2 之前完成；M2–M4 各自按 core → business → admin 三批，18 模块 `TODO:` 清零后才启用该语言；M5.1 依赖三语全部启用，M5.2 依赖全部交付条目，M5.3 依赖 M5.2 与 CI 结论。
