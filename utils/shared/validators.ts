@@ -33,8 +33,9 @@ export const nicknameSchema = z.string()
     .min(1, 'validation.nicknameRequired')
     .min(2, 'validation.nicknameTooShort')
     .max(36, 'validation.nicknameTooLong')
+    /* 排除控制字符 / 空格 / C1 / NBSP 与 U+00A0–U+00BF 符号区 / × ÷；放行 U+00C0–U+00FF 拉丁重音字母 */
     // eslint-disable-next-line no-control-regex
-    .regex(/^[^\u0000-\u001F\u0020\u007F-\u009F\u00A0-\u00FF]+$/, 'validation.nicknameCharset')
+    .regex(/^[^\u0000-\u001F\u0020\u007F-\u009F\u00A0-\u00BF\u00D7\u00F7]+$/, 'validation.nicknameCharset')
 
 // Password Schema
 export const passwordSchema = z.string()

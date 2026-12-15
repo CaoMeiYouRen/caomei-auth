@@ -193,6 +193,13 @@ describe('utils/validate', () => {
             expect(nicknameValidator('昵称')).toBe(true)
         })
 
+        it('accepts Latin accented letters', () => {
+            expect(nicknameValidator('João')).toBe(true)
+            expect(nicknameValidator('Conceição')).toBe(true)
+            expect(nicknameValidator('Müller')).toBe(true)
+            expect(nicknameValidator('Ñoño')).toBe(true)
+        })
+
         it('rejects nicknames that are too short', () => {
             expect(nicknameValidator('a')).toBe(false)
         })
@@ -202,6 +209,13 @@ describe('utils/validate', () => {
 
             expect(nicknameValidator(withControlCharacter)).toBe(false)
             expect(nicknameValidator('包含 空格')).toBe(false)
+            expect(nicknameValidator(`不含\u00A0断行`)).toBe(false)
+        })
+
+        it('rejects non-letter characters in the Latin-1 symbol range', () => {
+            expect(nicknameValidator('a\u00D7b')).toBe(false)
+            expect(nicknameValidator('a\u00F7b')).toBe(false)
+            expect(nicknameValidator('a\u00BFb')).toBe(false)
         })
 
         it('validates upper length boundary correctly', () => {

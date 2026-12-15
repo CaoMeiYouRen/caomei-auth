@@ -140,7 +140,7 @@
             "confirmUnlinkTitle": "연결 해제 확인",
             "confirmUnlink": "{provider} 플랫폼의 ID가 {accountId}인 계정 연결을 해제하시겠습니까?",
             "nicknameInvalidTitle": "닉네임 형식이 올바르지 않습니다",
-            "nicknameInvalid": "닉네임은 2~36자이며 한글·영문·숫자·일반 문장 부호만 사용할 수 있습니다.",
+            "nicknameInvalid": "닉네임은 2~36자이며 문자·숫자·일반 문장 부호만 사용할 수 있습니다.",
             "saveFailed": "프로필 저장에 실패했습니다",
             "saveFailedUnknown": "프로필 저장 중 알 수 없는 오류가 발생했습니다",
             "saved": "프로필을 저장했습니다",

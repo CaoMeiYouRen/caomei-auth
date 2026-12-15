@@ -104,8 +104,29 @@ describe('utils/shared/validators', () => {
             expect(nicknameSchema.safeParse('昵称').success).toBe(true)
         })
 
-        it('rejects nicknames with control characters', () => {
+        it('accepts Latin accented letters', () => {
+            expect(nicknameSchema.safeParse('João').success).toBe(true)
+            expect(nicknameSchema.safeParse('Conceição').success).toBe(true)
+            expect(nicknameSchema.safeParse('Müller').success).toBe(true)
+            expect(nicknameSchema.safeParse('Ñoño').success).toBe(true)
+        })
+
+        it('rejects nicknames with control characters or spaces', () => {
             expect(nicknameSchema.safeParse('昵称\u0000').success).toBe(false)
+            expect(nicknameSchema.safeParse('包含 空格').success).toBe(false)
+            expect(nicknameSchema.safeParse('不含\u00A0断行').success).toBe(false)
+        })
+
+        it('rejects non-letter characters in the Latin-1 symbol range', () => {
+            expect(nicknameSchema.safeParse('a\u00D7b').success).toBe(false)
+            expect(nicknameSchema.safeParse('a\u00F7b').success).toBe(false)
+            expect(nicknameSchema.safeParse('a\u00BFb').success).toBe(false)
+        })
+
+        it('keeps the 2-36 length rule unchanged', () => {
+            expect(nicknameSchema.safeParse('a').success).toBe(false)
+            expect(nicknameSchema.safeParse('好'.repeat(36)).success).toBe(true)
+            expect(nicknameSchema.safeParse('好'.repeat(37)).success).toBe(false)
         })
     })
 })

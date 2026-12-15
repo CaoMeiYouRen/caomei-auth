@@ -140,7 +140,7 @@
             "confirmUnlinkTitle": "連携解除の確認",
             "confirmUnlink": "{provider} プラットフォームの ID が {accountId} のアカウントの連携を解除しますか？",
             "nicknameInvalidTitle": "ニックネームの形式が正しくありません",
-            "nicknameInvalid": "ニックネームは 2〜36 文字で、日本語・英語・数字・一般的な記号のみ使用できます。",
+            "nicknameInvalid": "ニックネームは 2〜36 文字で、文字・数字・一般的な記号のみ使用できます。",
             "saveFailed": "プロフィールの保存に失敗しました",
             "saveFailedUnknown": "プロフィール保存時に不明なエラーが発生しました",
             "saved": "プロフィールを保存しました",

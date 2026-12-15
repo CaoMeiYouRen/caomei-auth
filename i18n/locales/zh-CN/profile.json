@@ -140,7 +140,7 @@
             "confirmUnlinkTitle": "确认解绑",
             "confirmUnlink": "确定要解绑 {provider} 平台，ID 为 {accountId} 的账号吗？",
             "nicknameInvalidTitle": "昵称格式有误",
-            "nicknameInvalid": "昵称长度需在 2 - 36 个字符之间，仅允许中英文、数字和常见标点符号。",
+            "nicknameInvalid": "昵称长度需在 2 - 36 个字符之间，仅允许字母、数字和常见标点符号。",
             "saveFailed": "资料保存失败",
             "saveFailedUnknown": "资料保存时发生未知错误",
             "saved": "资料已保存",

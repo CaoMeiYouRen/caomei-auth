@@ -140,7 +140,7 @@
             "confirmUnlinkTitle": "確認解綁",
             "confirmUnlink": "確定要解綁 {provider} 平臺，ID 為 {accountId} 的帳號嗎？",
             "nicknameInvalidTitle": "暱稱格式有誤",
-            "nicknameInvalid": "暱稱長度需在 2 - 36 個字元之間，僅允許中英文、數字和常見標點符號。",
+            "nicknameInvalid": "暱稱長度需在 2 - 36 個字元之間，僅允許字母、數字和常見標點符號。",
             "saveFailed": "資料儲存失敗",
             "saveFailedUnknown": "資料儲存時發生未知錯誤",
             "saved": "資料已儲存",
