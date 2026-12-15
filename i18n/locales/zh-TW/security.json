@@ -20,10 +20,10 @@
             "codeLabel": "輸入 6 位驗證碼",
             "qrAlt": "TOTP QR 碼",
             "verify": "驗證並繼續",
-            "backupTitle": "備用碼",
-            "backupDesc": "請妥善保管以下備用碼，當您無法存取驗證器時，可使用這些備用碼登入。每個備用碼只能使用一次。",
-            "copy": "複製備用碼",
-            "download": "下載備用碼",
+            "backupTitle": "備份碼",
+            "backupDesc": "請妥善保管以下備份碼，當您無法存取驗證器時，可使用這些備份碼登入。每個備份碼只能使用一次。",
+            "copy": "複製備份碼",
+            "download": "下載備份碼",
             "finish": "完成設定",
             "enableTitle": "啟用雙因素認證",
             "disableTitle": "停用雙因素認證",
@@ -93,9 +93,9 @@
             "codeRequired": "請輸入驗證碼",
             "verifyFailed": "驗證失敗",
             "verifyFailedDetail": "驗證失敗：{message}",
-            "enabledSuccess": "雙因素認證已成功啟用！請儲存好備用碼",
-            "codesCopied": "備用碼已複製到剪貼簿",
-            "codesDownloaded": "備用碼已下載"
+            "enabledSuccess": "雙因素認證已成功啟用！請儲存好備份碼",
+            "codesCopied": "備份碼已複製到剪貼簿",
+            "codesDownloaded": "備份碼已下載"
         },
         "recovery": {
             "pageTitle": "確認聯絡方式變更",

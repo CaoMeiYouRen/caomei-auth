@@ -88,7 +88,7 @@ for (const theme of THEMES) {
             await verifyButton.press('Enter')
 
             const backupCodes = page.locator('.backup-codes')
-            await expect(backupCodes.getByRole('heading', { name: '备份恢复码' })).toBeVisible()
+            await expect(backupCodes.getByRole('heading', { name: '备份码' })).toBeVisible()
             for (const code of FIXED_BACKUP_CODES) {
                 await expect(backupCodes.getByText(code, { exact: true })).toBeVisible()
             }

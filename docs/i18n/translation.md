@@ -148,7 +148,7 @@ The docs glossary in section 4 covers English documentation. The table below is 
 | 一次性验证码 | one-time code | código de un solo uso | code à usage unique | Einmalcode | Одноразовый код | código de uso único | Email / SMS OTP |
 | 双因素认证 | two-factor authentication (2FA) | autenticación de dos factores (2FA) | authentification à deux facteurs (2FA) | Zwei-Faktor-Authentifizierung (2FA) | Двухфакторная аутентификация (2FA) | autenticação de dois fatores (2FA) |  |
 | 身份验证器 | authenticator app | aplicación de autenticación | application d'authentification | Authenticator-App | Приложение-аутентификатор | aplicativo autenticador | TOTP app |
-| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes | Резервные коды | códigos de backup |  |
+| 备份码 | backup codes | códigos de respaldo | codes de secours | Sicherungscodes | Резервные коды | códigos de backup | Two-factor only; never mix with 恢复码 / recovery code |
 | 恢复码 | recovery code | código de recuperación | code de récupération | Wiederherstellungscode | Код восстановления | código de recuperação | Account recovery, distinct from backup codes |
 | 会话 | session | sesión | session | Sitzung | Сеанс | sessão |  |
 | 权限 | permission | permiso | autorisation | Berechtigung | Разрешение | permissão |  |
