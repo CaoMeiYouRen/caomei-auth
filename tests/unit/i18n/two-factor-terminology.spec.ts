@@ -29,6 +29,7 @@ const LOCALE_RULES: Record<string, LocaleTermRule> = {
     'pt-BR': { backup: /códigos? de backup/iu, recovery: /códigos? de recuperação/iu },
     'id-ID': { backup: /kode cadangan/iu, recovery: /kode pemulihan/iu },
     'vi-VN': { backup: /mã dự phòng/iu, recovery: /mã khôi phục/iu },
+    'tr-TR': { backup: /yedek kod/iu, recovery: /kurtarma kod/iu },
 }
 
 const SECURITY_TWO_FACTOR_BACKUP_KEYS = [

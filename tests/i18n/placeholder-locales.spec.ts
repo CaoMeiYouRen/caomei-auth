@@ -110,9 +110,9 @@ describe('未启用语言的分批翻译状态', () => {
     })
 
     it('未启用语言清单与 Registry 保持同步', () => {
-        /* 阶段 38 M1.1 起 7 个新语以停用占位登记；M2 启用 id-ID、M3 启用 vi-VN 后剩 5 语占位 */
+        /* 阶段 38 M1.1 起 7 个新语以停用占位登记；M2–M4 启用 id-ID / vi-VN / tr-TR 后剩 4 语占位 */
         const disabled = LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)
         expect(PARTIAL_LOCALES).toEqual(disabled)
-        expect(disabled).toEqual(['it-IT', 'nl-NL', 'pl-PL', 'th-TH', 'tr-TR'])
+        expect(disabled).toEqual(['it-IT', 'nl-NL', 'pl-PL', 'th-TH'])
     })
 })
