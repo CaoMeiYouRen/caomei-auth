@@ -147,6 +147,7 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/api/users` | `/en-US/api/users` |
 | `/docs/api/oauth` | `/en-US/api/oauth` |
 | `/docs/api/file` | `/en-US/api/file` |
+| `/docs/api/admin` | `/en-US/api/admin` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages

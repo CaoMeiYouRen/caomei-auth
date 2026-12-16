@@ -30,7 +30,7 @@ OAuth 2.0 / OIDC authorization server endpoints that support third-party applica
 
 Administrator user management endpoints (better-auth admin plugin).
 
-### [Administrator API](/docs/api/admin) (Chinese)
+### [Administrator API](./admin)
 
 Project custom admin console endpoints: sign-in events, logs, OAuth applications, SSO and registration rules.
 

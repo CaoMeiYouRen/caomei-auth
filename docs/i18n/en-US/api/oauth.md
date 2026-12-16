@@ -222,7 +222,7 @@ This project does **not** open RFC 7591 dynamic client registration: `/api/auth/
 OAuth applications are created uniformly by administrators in the admin console:
 
 -   Admin console: **Application management → Create application**
--   Admin API: `POST /api/admin/oauth/applications` (see [Administrator API documentation](/docs/api/admin#创建-oauth-应用) (Chinese) for fields and responses)
+-   Admin API: `POST /api/admin/oauth/applications` (see [Administrator API documentation](./admin#create-an-oauth-application) for fields and responses)
 
 After creation you receive `client_id` and `client_secret`, and the subsequent authorization flow works like any regular OAuth client.
 **`client_secret` is returned only once at creation time** and cannot be viewed again afterwards; save it immediately.

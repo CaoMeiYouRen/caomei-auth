@@ -267,7 +267,7 @@ Get all active sessions of the specified user.
 
 Revoke the specified user session.
 
-> This is the original better-auth admin plugin endpoint; its input is `sessionToken`, intended only for internal server use or direct administrator access. The admin console now uses `POST /api/admin/sessions/{id}/revoke` instead (by session ID, no longer exposing the token; see [Administrator API](/docs/api/admin#按会话-id-撤销单个会话) (Chinese)).
+> This is the original better-auth admin plugin endpoint; its input is `sessionToken`, intended only for internal server use or direct administrator access. The admin console now uses `POST /api/admin/sessions/{id}/revoke` instead (by session ID, no longer exposing the token; see [Administrator API](./admin#revoke-a-single-session-by-session-id)).
 
 #### Request parameters
 
