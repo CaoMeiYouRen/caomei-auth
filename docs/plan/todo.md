@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 39「英文文档优化（文档国际化第 2 期）」已登记（未开始，6 大 / 15 小条目；开工等待下一个定时任务触发）。** 范围登记见 [2026-12-16-phase39-registration](../design/governance/2026-12-16-phase39-registration.md)。上一阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口，归档见 [todo-archive-phases-38](./archive/todo-archive-phases-38.md)、[里程碑](./archive/roadmap-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)。后续未授权方向：UI 语言面第二轮 4 语（it-IT / nl-NL / pl-PL / th-TH，阶段 39 收口后优先规划，不提前占号）；旧质量与安全候选 5 项见 backlog。
+**当前阶段：阶段 39「英文文档优化（文档国际化第 2 期）」进行中（M1–M5 已闭环，M6 1/2，15 小条目）。** 范围登记见 [2026-12-16-phase39-registration](../design/governance/2026-12-16-phase39-registration.md)。上一阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口，归档见 [todo-archive-phases-38](./archive/todo-archive-phases-38.md)、[里程碑](./archive/roadmap-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)。后续未授权方向：UI 语言面第二轮 4 语（it-IT / nl-NL / pl-PL / th-TH，阶段 39 收口后优先规划，不提前占号）；旧质量与安全候选 5 项见 backlog。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -23,7 +23,7 @@ _目标：清掉 `docs/i18n/translation.md` 的 6 条英文待同步，翻译并
 | M3 社交登录配置英文翻译 | 4/4 | 已闭环 | — | R1 Pass（M3.1）；R1 Pass（M3.2）；R1 Pass（M3.3）；R1 Pass（M3.4） | 4 → — |
 | M4 api 英文翻译 | 3/3 | 已闭环 | — | R1 Pass（M4.1）；R1 Pass（M4.2）；R1 Pass（M4.3） | 3 → — |
 | M5 英文站接入与门禁 | 1/1 | 已闭环 | — | R1 Reject → R2 Pass（M5.1） | 1 → — |
-| M6 收口 | 0/2 | 未开始 | — | — | 2 → — |
+| M6 收口 | 1/2 | 进行中 | — | R1 Pass（M6.1） | 2 → — |
 
 - **执行顺序**：M1 → M2 → M3 → M4 → M5 → M6。M2.2–M2.3 依赖 M2.1；M3.1 依赖 M2.1，M3.2–M3.4 依赖 M3.1；M4.1 依赖 M1.1，M4.2–M4.3 依赖 M4.1；M5.1 依赖 M1–M4；M6.1 依赖 M1–M5；M6.2 依赖 M6.1 与 CI 结论。
 - **容量说明**：15 小条目处于 10–15 建议区间，每个大条目 1–4 小条目（≤5）；文档译文按源页 1:1 同构，单页 `sms-login` 840 行、`api/admin` 999 行不可拆页，`api` 概览 / 认证 / 用户（984 行）与 OAuth / 文件（1045 行）为 6 页仅拆 3 条的主题分组，均为 1–3 文件小批、不可拆页的正当理由。
