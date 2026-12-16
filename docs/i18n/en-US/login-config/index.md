@@ -32,10 +32,10 @@ Caomei Auth supports multiple login methods; you can enable and configure differ
 -   [GitHub](./social/github) - a developer-friendly login method
 -   [Google](./social/google) - the most widely used social login
 -   [Microsoft](./social/microsoft) - enterprise application integration
--   [Discord](/docs/login-config/social/discord) (Chinese) - gaming and community applications
--   [Facebook](/docs/login-config/social/facebook) (Chinese) - a social platform with global reach
--   [Apple](/docs/login-config/social/apple) (Chinese) - iOS ecosystem integration
--   [Twitter](/docs/login-config/social/twitter) (Chinese) - social media integration
+-   [Discord](./social/discord) - gaming and community applications
+-   [Facebook](./social/facebook) - a social platform with global reach
+-   [Apple](./social/apple) - iOS ecosystem integration
+-   [Twitter](./social/twitter) - social media integration
 
 #### Regional social media
 

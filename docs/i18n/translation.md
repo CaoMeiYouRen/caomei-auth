@@ -134,6 +134,10 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/login-config/social/github` | `/en-US/login-config/social/github` |
 | `/docs/login-config/social/google` | `/en-US/login-config/social/google` |
 | `/docs/login-config/social/microsoft` | `/en-US/login-config/social/microsoft` |
+| `/docs/login-config/social/apple` | `/en-US/login-config/social/apple` |
+| `/docs/login-config/social/twitter` | `/en-US/login-config/social/twitter` |
+| `/docs/login-config/social/discord` | `/en-US/login-config/social/discord` |
+| `/docs/login-config/social/facebook` | `/en-US/login-config/social/facebook` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages
