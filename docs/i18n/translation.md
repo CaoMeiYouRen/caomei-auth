@@ -140,6 +140,8 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/login-config/social/facebook` | `/en-US/login-config/social/facebook` |
 | `/docs/login-config/social/weibo` | `/en-US/login-config/social/weibo` |
 | `/docs/login-config/social/qq` | `/en-US/login-config/social/qq` |
+| `/docs/login-config/social/wechat` | `/en-US/login-config/social/wechat` |
+| `/docs/login-config/social/douyin` | `/en-US/login-config/social/douyin` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages

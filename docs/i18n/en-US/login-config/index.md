@@ -41,8 +41,8 @@ Caomei Auth supports multiple login methods; you can enable and configure differ
 
 -   [Weibo](./social/weibo) - a leading social platform in China
 -   [QQ](./social/qq) - Tencent ecosystem integration
--   [WeChat](/docs/login-config/social/wechat) (Chinese) - WeChat ecosystem integration
--   [Douyin](/docs/login-config/social/douyin) (Chinese) - ByteDance ecosystem
+-   [WeChat](./social/wechat) - WeChat ecosystem integration
+-   [Douyin](./social/douyin) - ByteDance ecosystem
 
 ## Configuration priority
 
