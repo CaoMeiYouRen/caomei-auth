@@ -1,8 +1,12 @@
 # Docker deployment
 
-Deploy with Docker containers for easier management and scaling.
-
 <!-- zh-source: docs/deployment/docker.md -->
+
+> **Find your entry point**: minimal deployment (SQLite only) → [Simple deployment (SQLite)](#simple-deployment-sqlite); connect PostgreSQL / Redis → [Using Docker Compose](#using-docker-compose); initialize the database → [Database initialization](#database-initialization); harden for production → [Production configuration](#production-configuration).
+>
+> Prerequisites are in [System requirements](#system-requirements); the full reference follows below.
+
+Deploy with Docker containers for easier management and scaling.
 
 ## System requirements
 

@@ -131,7 +131,7 @@ Public clients that only hold a `Client ID` (single-page front-end apps and mobi
 
 ## Complete example
 
-For a single-file implementation that does not depend on a framework (sign in, callback, token exchange and fetching user information), see [Application integration: complete HTML example](./app-integration.md).
+For a single-file implementation that does not depend on a framework (sign in, callback, token exchange and fetching user information), see [Application integration: complete HTML example](./app-integration.md#complete-html-example-single-file).
 
 ## Next steps
 

@@ -2,6 +2,10 @@
 
 <!-- zh-source: docs/deployment/database.md -->
 
+> **Find your entry point**: choose a database → [Supported databases](#supported-databases); configure the connection → [Environment variable configuration](#environment-variable-configuration); install the database → [Database installation and configuration](#database-installation-and-configuration); initialize → [Database initialization](#database-initialization); back up → [Backup strategy](#backup-strategy).
+>
+> Prerequisites: the deployment environment and database type are decided; the full reference follows below.
+
 This guide describes how to configure and initialize the database for Caomei Auth.
 
 ## Supported databases

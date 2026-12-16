@@ -2,6 +2,10 @@
 
 <!-- zh-source: docs/usage/app-integration.md -->
 
+> **Find your entry point**: register an application → [Register an application](#register-an-application); run the authorization code flow → [Authorization code flow](#authorization-code-flow); call the API → [Using the API](#using-the-api); run an example → [Complete HTML example (single file)](#complete-html-example-single-file); security and troubleshooting → [Best practices](#best-practices).
+>
+> Prerequisites: an application created in the admin panel with its Client ID (confidential clients also have a Client Secret); the full reference follows below.
+
 This guide shows you how to integrate Caomei Auth into your application, covering OAuth2.0 configuration, API usage and best practices.
 
 ## OAuth2.0 integration
@@ -309,16 +313,26 @@ class TokenManager {
                 await this.loadUser();
             },
             methods: {
-                login() {
-                    const state = Math.random().toString(36);
+                async login() {
+                    const random = (length) => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(length))))
+                        .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+                    const state = random(16);
+                    const codeVerifier = random(32);
+                    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+                    const codeChallenge = btoa(String.fromCharCode(...new Uint8Array(digest)))
+                        .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+
                     localStorage.setItem('oauth_state', state);
+                    localStorage.setItem('pkce_verifier', codeVerifier);
 
                     const params = new URLSearchParams({
                         response_type: 'code',
                         client_id: this.clientId,
                         redirect_uri: window.location.origin + '/callback',
                         scope: 'openid profile email',
-                        state: state
+                        state: state,
+                        code_challenge: codeChallenge,
+                        code_challenge_method: 'S256'
                     });
 
                     window.location.href = `${this.baseURL}/api/auth/oauth2/authorize?${params}`;
@@ -352,7 +366,8 @@ class TokenManager {
                             grant_type: 'authorization_code',
                             code: code,
                             redirect_uri: window.location.origin + '/callback',
-                            client_id: this.clientId
+                            client_id: this.clientId,
+                            code_verifier: localStorage.getItem('pkce_verifier')
                         })
                     });
 
@@ -385,6 +400,157 @@ class TokenManager {
                 }
             }
         }).mount('#app');
+    </script>
+</body>
+</html>
+```
+
+### Complete HTML example (single file)
+
+The following example does not depend on a framework and demonstrates sign-in, callback handling, token exchange and fetching user information. It treats the browser as a public client and does not send `client_secret`; for confidential clients, move the token exchange request to your server.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Caomei Auth integration example</title>
+</head>
+<body>
+    <div id="app">
+        <div id="login-section">
+            <h2>Sign in</h2>
+            <button onclick="login()">Sign in with Caomei Auth</button>
+        </div>
+
+        <div id="user-section" style="display: none;">
+            <h2>User information</h2>
+            <div id="user-info"></div>
+            <button onclick="logout()">Sign out</button>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            clientId: 'YOUR_CLIENT_ID',
+            redirectUri: window.location.origin + '/callback',
+            authBaseUrl: 'https://auth.example.com'
+        };
+
+        const base64url = (bytes) => btoa(String.fromCharCode(...bytes))
+            .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+
+        // Sign in: generate state and the PKCE verifier / challenge; the authorization endpoint only accepts registered redirect URIs
+        async function login() {
+            const state = base64url(crypto.getRandomValues(new Uint8Array(16)));
+            const codeVerifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+            const codeChallenge = base64url(new Uint8Array(digest));
+            sessionStorage.setItem('oauth_state', state);
+            sessionStorage.setItem('pkce_verifier', codeVerifier);
+
+            const authUrl = `${CONFIG.authBaseUrl}/api/auth/oauth2/authorize?` +
+                `client_id=${CONFIG.clientId}&` +
+                `response_type=code&` +
+                `redirect_uri=${encodeURIComponent(CONFIG.redirectUri)}&` +
+                `scope=openid profile email&` +
+                `state=${state}&` +
+                `code_challenge=${codeChallenge}&` +
+                `code_challenge_method=S256`;
+
+            window.location.href = authUrl;
+        }
+
+        // Handle the callback: verify state, then exchange for tokens
+        async function handleCallback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+            const state = urlParams.get('state');
+
+            if (!code) return;
+
+            const savedState = sessionStorage.getItem('oauth_state');
+            if (!savedState || state !== savedState) {
+                alert('Security check failed');
+                return;
+            }
+
+            try {
+                const tokenResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        grant_type: 'authorization_code',
+                        client_id: CONFIG.clientId,
+                        code: code,
+                        redirect_uri: CONFIG.redirectUri,
+                        code_verifier: sessionStorage.getItem('pkce_verifier'),
+                    }),
+                });
+
+                if (!tokenResponse.ok) {
+                    throw new Error(`Token exchange failed: ${tokenResponse.status}`);
+                }
+
+                const tokenData = await tokenResponse.json();
+                sessionStorage.setItem('access_token', tokenData.access_token);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (error) {
+                console.error('Sign-in failed:', error);
+                alert('Sign-in failed. Please try again.');
+            }
+        }
+
+        // Fetch user information
+        async function loadUserInfo() {
+            const accessToken = sessionStorage.getItem('access_token');
+            if (!accessToken) return;
+
+            try {
+                const userResponse = await fetch(`${CONFIG.authBaseUrl}/api/auth/oauth2/userinfo`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                    },
+                });
+
+                if (!userResponse.ok) {
+                    throw new Error('Failed to fetch user information');
+                }
+
+                const userInfo = await userResponse.json();
+                displayUserInfo(userInfo);
+            } catch (error) {
+                console.error('Failed to fetch user information:', error);
+                logout();
+            }
+        }
+
+        function displayUserInfo(userInfo) {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('user-section').style.display = 'block';
+            document.getElementById('user-info').innerHTML = `
+                <p><strong>Username:</strong> ${userInfo.name || userInfo.username}</p>
+                <p><strong>Email:</strong> ${userInfo.email}</p>
+                <p><strong>Avatar:</strong> <img src="${userInfo.picture}" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%;"></p>
+            `;
+        }
+
+        function logout() {
+            sessionStorage.removeItem('access_token');
+            sessionStorage.removeItem('oauth_state');
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('user-section').style.display = 'none';
+        }
+
+        window.addEventListener('load', async () => {
+            await handleCallback();
+
+            if (sessionStorage.getItem('access_token')) {
+                await loadUserInfo();
+            }
+        });
     </script>
 </body>
 </html>
@@ -499,7 +665,7 @@ The following tools are recommended for testing an OAuth2.0 integration:
 A: 1 hour (3600 seconds) by default; you can obtain a new access token with the refresh token.
 
 ### Q: How do I use OAuth2.0 in a mobile application?
-A: Mobile applications should use the authorization code flow. Caomei Auth does not support the PKCE extension yet, but the flow is still secure.
+A: Mobile applications should use the authorization code flow with PKCE (S256). PKCE is enforced by the server for public clients and required by default for confidential clients (adjustable in the application settings); `native` clients (which allow http loopback redirect URIs) can currently only be created through the admin API. See [PKCE support](/docs/api/oauth#pkce-支持情况) (Chinese).
 
 ### Q: How do I revoke an access token?
 A: Caomei Auth has no dedicated token revocation endpoint at the moment, but users can revoke an application's authorization from their profile.
