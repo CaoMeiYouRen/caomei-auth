@@ -1,25 +1,25 @@
 # Caomei Auth Documentation
 
-Caomei Auth is a unified login platform built on the Nuxt full-stack framework. It implements the OAuth 2.0 protocol and supports email, username, phone number, verification code and social media login.
-
-## What this site covers
-
-The English documentation is being published in stages. This overview page is the first entry point; the deployment and usage guides are being translated next.
-
 <!-- zh-source: docs/index.md (hub page; no line-by-line counterpart) -->
 
--   **Deployment**: Node.js, Docker, Vercel and Cloudflare Workers deployment, database configuration, and local HTTPS debugging.
--   **Usage**: quick start, application integration (OAuth / OIDC), user management, demo mode, FAQ and troubleshooting.
--   **Login configuration**: email, SMS and anonymous login, plus social login providers.
+Caomei Auth is a unified login platform built on Nuxt 4, supporting OAuth 2.0 / OIDC, multi-factor authentication and social login. This page lists entry points by task; maintainer documentation (planning, standards, design and governance) stays in Chinese and is available from the Chinese site.
 
-Until a guide is available in English, use the [Chinese documentation](/docs/) for the full text.
+## Where to start
 
-## Project links
+-   **Deploy Caomei Auth**: [Deployment guide](./deployment/) — Node.js, Docker, Vercel and Cloudflare Workers (work in progress), including database, environment variables, reverse proxy and HTTPS.
+-   **Connect your application**: [Application onboarding](./usage/getting-started.md) — create an application, run the authorization code flow and exchange tokens; see [Application integration](./usage/app-integration.md) for the complete example.
+-   **Configure login methods**: [Login configuration](/docs/login-config/) (Chinese) — email, SMS, anonymous login and social login.
+-   **Compare options**: [Comparison](./usage/comparison.md) — how Caomei Auth differs from Auth0 / Firebase, Keycloak and self-hosted solutions.
 
--   [Source repository](https://github.com/CaoMeiYouRen/caomei-auth)
--   [Changelog](https://github.com/CaoMeiYouRen/caomei-auth/blob/master/CHANGELOG.md)
--   [Security policy](/security) (Chinese full text)
--   [Contributing guide](/contributing) (Chinese full text)
+## API and development
+
+-   [API reference](/docs/api/) (Chinese): authentication, user, OAuth and administrator endpoints.
+-   [Development guide](/docs/development/) (Chinese): local development, project structure and extension points.
+
+## Troubleshooting
+
+-   Check the [Frequently asked questions](./usage/faq.md) and [Troubleshooting](./usage/troubleshooting.md) first.
+-   Still unresolved? [Open an issue](https://github.com/CaoMeiYouRen/caomei-auth/issues), or see the community channel in [#114](https://github.com/CaoMeiYouRen/caomei-auth/issues/114).
 
 ## Documentation policy
 

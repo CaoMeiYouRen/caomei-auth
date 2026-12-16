@@ -2,19 +2,23 @@
 
 <!-- zh-source: docs/usage/faq.md -->
 
+> **Find answers by topic**: Installation and deployment → [Installation and deployment](#installation-and-deployment); Authentication configuration → [Authentication configuration](#authentication-configuration); Email → [Email service](#email-service); Database → [Database issues](#database-issues); Security → [Security issues](#security-issues).
+>
+> The remaining topics are listed below; if nothing matches, open an issue using the template at the end of this page.
+
 This document collects common questions and answers from users of Caomei Auth.
 
 ## Installation and deployment
 
 ### Q1: Which Node.js versions are supported?
 
-**A**: Caomei Auth requires Node.js 18 or later. The latest LTS version is recommended.
+**A**: Caomei Auth requires Node.js `^22.22.3` / `^24.15.0` / `>=26.0.0` (see `engines` in `package.json`). The latest LTS version is recommended.
 
 ```bash
 # Check the Node.js version
 node --version
 
-# Recommended versions: 18.x, 20.x, 22.x
+# Recommended versions: 22.22.3+ / 24.15.0+ / 26+
 ```
 
 ### Q2: Which databases are supported?
