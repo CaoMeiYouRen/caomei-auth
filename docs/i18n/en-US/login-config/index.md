@@ -8,7 +8,7 @@ Caomei Auth supports multiple login methods; you can enable and configure differ
 
 ### Basic login methods
 
-#### [Email login configuration](/docs/login-config/email-login) (Chinese)
+#### [Email login configuration](./email-login)
 
 -   Email + password login
 -   Email verification code login
