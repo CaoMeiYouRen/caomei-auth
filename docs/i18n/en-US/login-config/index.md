@@ -14,7 +14,7 @@ Caomei Auth supports multiple login methods; you can enable and configure differ
 -   Email verification code login
 -   Email service configuration
 
-#### [SMS login configuration](/docs/login-config/sms-login) (Chinese)
+#### [SMS login configuration](./sms-login)
 
 -   Phone number + password login
 -   SMS verification code login
