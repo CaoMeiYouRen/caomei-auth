@@ -9,6 +9,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 39 | 英文文档优化（文档国际化第 2 期） | [todo-archive-phases-39.md](./archive/todo-archive-phases-39.md) | 2026-12-17 |
 | 38 | UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径 | [todo-archive-phases-38.md](./archive/todo-archive-phases-38.md) | 2026-12-15 |
 | 37 | 文档前门与任务分层 | [todo-archive-phases-37.md](./archive/todo-archive-phases-37.md) | 2026-12-14 |
 | 36 | 10 语收尾（ru-RU / pt-BR） | [todo-archive-phases-36.md](./archive/todo-archive-phases-36.md) | 2026-12-13 |

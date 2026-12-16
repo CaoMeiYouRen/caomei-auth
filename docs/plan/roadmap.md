@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前阶段 39「英文文档优化（文档国际化第 2 期）」已于 2026-12-16 登记（未开始，6 大条目 / 15 小条目；开工等待下一个定时任务触发）**（[范围登记](../design/governance/2026-12-16-phase39-registration.md)）。阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口（[里程碑](./archive/roadmap-phases-38.md)、[阶段正文](./archive/todo-archive-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)），范围见 [阶段 38 范围登记](../design/governance/2026-12-15-phase38-registration.md)。阶段 37「文档前门与任务分层」已于 2026-12-14 收口（[里程碑](./archive/roadmap-phases-37.md)、[阶段正文](./archive/todo-archive-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)），范围见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)。阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[里程碑](./archive/roadmap-phases-36.md)、[阶段正文](./archive/todo-archive-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)），范围见 [阶段 36 范围登记](../design/governance/2026-12-13-phase36-registration.md)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-35.md)、[阶段正文](./archive/todo-archive-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-34.md)、[阶段正文](./archive/todo-archive-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33 已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
+> **当前状态**：**当前无进行中阶段**。阶段 39「英文文档优化（文档国际化第 2 期）」已于 2026-12-17 收口（[里程碑](./archive/roadmap-phases-39.md)、[阶段正文](./archive/todo-archive-phases-39.md)、[收口记录](../design/governance/2026-12-17-phase39-closure.md)），范围见 [阶段 39 范围登记](../design/governance/2026-12-16-phase39-registration.md)。阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」已于 2026-12-15 收口（[里程碑](./archive/roadmap-phases-38.md)、[阶段正文](./archive/todo-archive-phases-38.md)、[收口记录](../design/governance/2026-12-15-phase38-closure.md)），范围见 [阶段 38 范围登记](../design/governance/2026-12-15-phase38-registration.md)。阶段 37「文档前门与任务分层」已于 2026-12-14 收口（[里程碑](./archive/roadmap-phases-37.md)、[阶段正文](./archive/todo-archive-phases-37.md)、[收口记录](../design/governance/2026-12-14-phase37-closure.md)），范围见 [阶段 37 范围登记](../design/governance/2026-12-14-phase37-registration.md)。阶段 36「10 语收尾（ru-RU / pt-BR）」已于 2026-12-13 收口（[里程碑](./archive/roadmap-phases-36.md)、[阶段正文](./archive/todo-archive-phases-36.md)、[收口记录](../design/governance/2026-12-13-phase36-closure.md)），范围见 [阶段 36 范围登记](../design/governance/2026-12-13-phase36-registration.md)。阶段 35「文档站 i18n 路径统一与 fr-FR / de-DE 翻译」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-35.md)、[阶段正文](./archive/todo-archive-phases-35.md)、[收口记录](../design/governance/2026-12-12-phase35-closure.md)）。阶段 34「文档站质量收口与 i18n 语言面收尾」已于 2026-12-12 收口（[里程碑](./archive/roadmap-phases-34.md)、[阶段正文](./archive/todo-archive-phases-34.md)、[收口记录](../design/governance/2026-12-12-phase34-closure.md)）。阶段 33 已于 2026-12-09 收口（[里程碑](./archive/roadmap-phases-33.md)、[阶段正文](./archive/todo-archive-phases-33.md)、[收口记录](../design/governance/2026-12-09-phase33-closure.md)）。阶段 32 已于 2026-12-08 收口（[里程碑](./archive/roadmap-phases-32.md)、[阶段正文](./archive/todo-archive-phases-32.md)、[收口记录](../design/governance/2026-12-08-phase32-closure.md)）。后续候选见 [backlog.md](./backlog.md)。
 
 ---
 
@@ -317,19 +317,6 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 > 4 大条目 / 11 小条目；范围与决策 D161–D164 见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)，交付摘要见 [roadmap-phases-31](./archive/roadmap-phases-31.md)，阶段正文见 [todo-archive-phases-31](./archive/todo-archive-phases-31.md)，收口记录见 [2026-12-07-phase31-closure](../design/governance/2026-12-07-phase31-closure.md)。`lastSecurityAuditStatus` 已转为 `verified`。
 
-## 阶段 39: 英文文档优化（文档国际化第 2 期）（已登记，未开始，2026-12-16）
-
-_目标：清掉 `docs/i18n/translation.md` 的 6 条英文待同步，翻译并接入 `login-config/` 15 篇与 `api/` 6 篇英文文档（与中文源逐段同构、保留 `zh-source` 与术语表口径）；补齐 en-US 导航 / 侧栏 / 页面映射 / 台账与文档门禁。文档站维持 zh-CN + en-US 双语；不改产品运行时、i18n UI 语言包、认证端点、数据库、部署配置与 `AGENTS.md`；不做 UI 语言面第二轮 4 语（拆为阶段 39 收口后的下一阶段，不提前占号）。_
-
-- **M1 英文待同步修正**：英文首页 / usage 3 页、部署与应用接入 3 页对齐中文源并更新台账。
-- **M2 基础登录配置英文翻译**：login-config 总览、匿名 / 邮箱 / 短信登录 4 页。
-- **M3 社交登录配置英文翻译**：11 个社交登录页（GitHub / Google / Microsoft / Apple / Twitter / Discord / Facebook / 微博 / QQ / 微信 / 抖音）。
-- **M4 api 英文翻译**：概览 / 认证 / 用户 / OAuth / 管理员 / 文件 6 篇。
-- **M5 英文站接入与门禁**：en-US nav / sidebar / page map / 台账与规范说明 + 文档门禁与 1440 / 390 浏览器核验。
-- **M6 收口**：全量门禁与 CI；归档与状态同步。
-
-> 6 大条目 / 15 小条目；范围、决策 D215–D223 与证据见 [阶段 39 范围登记](../design/governance/2026-12-16-phase39-registration.md)，阶段正文见 [todo.md](./todo.md)。后续未授权方向：UI 语言面第二轮 4 语（阶段 39 收口后优先规划）→ 英文文档长期边界；旧质量与安全候选组合见 [backlog §4.1](./backlog.md#41-候选组合状态未授权)。
-
 ## 后续方向（未授权）
 
 以下方向不属于当前阶段，作为中长期方向保留；候选详情与触发条件见 [backlog.md](./backlog.md)。未授权方向不构成启动授权。
@@ -367,10 +354,10 @@ _目标：清掉 `docs/i18n/translation.md` 的 6 条英文待同步，翻译并
 
 ### 国际化与文档
 
-- **UI 语言面第二轮**：it-IT / th-TH / pl-PL / nl-NL 4 语已由阶段 38 M1.1 登记为停用占位，当前 13 语启用，需翻译并启用剩余 4 语（每语 18 模块 / 1810 键）；用户 2026-12-16 确认与英文文档优化拆为两个连续阶段，阶段 39 收口后优先规划下一阶段登记（不提前占号）；阿拉伯语 / 印地语需 caomei-ui 先补语言与 RTL，暂不纳入。
-- **英文文档长期边界**：文档站维持 zh-CN + en-US 双语；英文文档优化已登记为阶段 39（见当前阶段）；`deployment/integrations/` 5 篇与 hreflang / sitemap 为可选后续；design / plan / standards / archive / development 保持中文单语。
+- **UI 语言面第二轮**：it-IT / th-TH / pl-PL / nl-NL 4 语已由阶段 38 M1.1 登记为停用占位，当前 13 语启用，需翻译并启用剩余 4 语（每语 18 模块 / 1810 键）；用户 2026-12-16 确认与英文文档优化拆为两个连续阶段，阶段 39 已于 2026-12-17 收口，UI 语言面第二轮为下一阶段优先候选，需用户授权后登记（不提前占号）；阿拉伯语 / 印地语需 caomei-ui 先补语言与 RTL，暂不纳入。
+- **英文文档长期边界**：文档站维持 zh-CN + en-US 双语；英文文档优化已于 2026-12-17 随阶段 39 收口（37 页英文文档与 en-US 导航 / 台账）；`deployment/integrations/` 5 篇与 hreflang / sitemap 为可选后续；design / plan / standards / archive / development 保持中文单语。
 
-> 候选详情见 [阶段 39 范围登记](../design/governance/2026-12-16-phase39-registration.md) 与 [backlog §3.2](./backlog.md#32-质量与测试)（UI 语言第二轮）。
+> 候选详情见 [backlog §3.2](./backlog.md#32-质量与测试)；阶段 39 收口后的优先候选说明见 [roadmap-phases-39](./archive/roadmap-phases-39.md)。
 
 ---
 
@@ -488,10 +475,10 @@ _目标：清掉 `docs/i18n/translation.md` 的 6 条英文待同步，翻译并
 阶段 38（2026-12-15 收口）：UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径
         │  基座与译前口径 → id-ID → vi-VN → tr-TR → 就绪度与收口
         ▼
-阶段 39（已登记，未开始，2026-12-16）：英文文档优化（文档国际化第 2 期）
+阶段 39（2026-12-17 收口）：英文文档优化（文档国际化第 2 期）
         │  英文待同步 → login-config 基础 / 社交 → api → 英文站接入 → 收口
         ▼
-后续方向（未授权）：UI 语言第二批 / 母语审校 / 安全增强 / 开发者生态 / 企业级
+后续方向（未授权）：UI 语言第二批（优先候选） / 母语审校 / 安全增强 / 开发者生态 / 企业级
         │
         └─ 候选详情：backlog.md
 ```
