@@ -22,7 +22,7 @@ See each subpage for the specific endpoints.
 
 better-auth endpoints for login, sign-up, verification codes, sessions and social login.
 
-### [OAuth API](/docs/api/oauth) (Chinese)
+### [OAuth API](./oauth)
 
 OAuth 2.0 / OIDC authorization server endpoints that support third-party application integration.
 
@@ -34,7 +34,7 @@ Administrator user management endpoints (better-auth admin plugin).
 
 Project custom admin console endpoints: sign-in events, logs, OAuth applications, SSO and registration rules.
 
-### [File upload API](/docs/api/file) (Chinese)
+### [File upload API](./file)
 
 Avatar and file upload endpoints.
 
@@ -111,7 +111,7 @@ Rate limiting is implemented jointly by better-auth `rateLimit` and the project'
 -   **Sensitive endpoints**: 3 requests/minute, covering sign-in, sign-up, email/phone OTP, magic links, forgot password, reset password, change email, sign-out, two-factor authentication and OAuth2 endpoints
 -   **Session query**: `GET /api/auth/get-session` 10 requests/minute
 -   **Administrator endpoints**: `/api/auth/admin/*` 10 requests/minute
--   **File uploads**: limited by the global daily quota and per-user daily quota configured through environment variables (see [File upload API](/docs/api/file) (Chinese))
+-   **File uploads**: limited by the global daily quota and per-user daily quota configured through environment variables (see [File upload API](./file))
 
 See `lib/auth.ts` and `server/utils/rate-limit.ts` for the exact rules.
 

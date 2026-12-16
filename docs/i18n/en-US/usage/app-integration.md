@@ -665,7 +665,7 @@ The following tools are recommended for testing an OAuth2.0 integration:
 A: 1 hour (3600 seconds) by default; you can obtain a new access token with the refresh token.
 
 ### Q: How do I use OAuth2.0 in a mobile application?
-A: Mobile applications should use the authorization code flow with PKCE (S256). PKCE is enforced by the server for public clients and required by default for confidential clients (adjustable in the application settings); `native` clients (which allow http loopback redirect URIs) can currently only be created through the admin API. See [PKCE support](/docs/api/oauth#pkce-支持情况) (Chinese).
+A: Mobile applications should use the authorization code flow with PKCE (S256). PKCE is enforced by the server for public clients and required by default for confidential clients (adjustable in the application settings); `native` clients (which allow http loopback redirect URIs) can currently only be created through the admin API. See [PKCE support](../api/oauth#pkce-support).
 
 ### Q: How do I revoke an access token?
 A: Caomei Auth has no dedicated token revocation endpoint at the moment, but users can revoke an application's authorization from their profile.
