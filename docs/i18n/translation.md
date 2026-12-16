@@ -131,6 +131,9 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/login-config/anonymous-login` | `/en-US/login-config/anonymous-login` |
 | `/docs/login-config/email-login` | `/en-US/login-config/email-login` |
 | `/docs/login-config/sms-login` | `/en-US/login-config/sms-login` |
+| `/docs/login-config/social/github` | `/en-US/login-config/social/github` |
+| `/docs/login-config/social/google` | `/en-US/login-config/social/google` |
+| `/docs/login-config/social/microsoft` | `/en-US/login-config/social/microsoft` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages
