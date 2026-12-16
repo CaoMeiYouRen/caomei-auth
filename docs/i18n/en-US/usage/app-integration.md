@@ -680,7 +680,7 @@ A: When the user denies the authorization, they are redirected to the redirect U
 
 If you need technical support:
 
-- See the [API documentation](/docs/api/) (Chinese)
+- See the [API documentation](../api/)
 - Read the [troubleshooting](./troubleshooting) guide
 - Contact the development team
 - Open a GitHub issue

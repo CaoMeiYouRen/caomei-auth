@@ -4,9 +4,9 @@ This page defines how the English documentation under `docs/i18n/en-US/` is writ
 
 ## 1. Scope
 
--   Translated: `README.en-US.md`, the core guides under `docs/i18n/en-US/deployment/**` and `docs/i18n/en-US/usage/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
+-   Translated: `README.en-US.md` and the guides under `docs/i18n/en-US/deployment/**`, `docs/i18n/en-US/usage/**`, `docs/i18n/en-US/login-config/**` (including `login-config/social/**`) and `docs/i18n/en-US/api/**`. The English tree grows one guide at a time; only pages listed in the English sidebar are translated.
 -   Served under `/en-US/**`; the legacy `/en/**` routes are not served after phase 35 (D185). External links to the old prefix should be updated.
--   Not translated in the first installment: `docs/design/**`, `docs/plan/**`, `docs/standards/**`, `docs/archive/**`, `docs/development/**`, `docs/api/**`, `docs/deployment/integrations/**` and `docs/login-config/**`. Those pages stay Chinese-only and are linked from English pages with a `(Chinese)` marker.
+-   Chinese-only pages: `docs/design/**`, `docs/plan/**`, `docs/standards/**`, `docs/archive/**`, `docs/development/**` and `docs/deployment/integrations/**`. Those pages stay Chinese-only and are linked from English pages with a `(Chinese)` marker.
 -   Never translated: commands, code blocks, environment variables, configuration keys, identifiers, file paths, API paths and URLs.
 
 ## 2. Source of truth and sync rule
@@ -92,6 +92,27 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/i18n/en-US/usage/faq.md` | `docs/usage/faq.md` | 2026-12-14 phase 37 M3.2 | in sync |
 | `docs/i18n/en-US/usage/troubleshooting.md` | `docs/usage/troubleshooting.md` | 2026-12-08 phase 32 M4.5 | in sync |
 | `docs/i18n/en-US/index.md` | `docs/index.md` (hub page, not a line-by-line translation) | 2026-12-14 phase 37 M1.2 | in sync |
+| `docs/i18n/en-US/login-config/index.md` | `docs/login-config/index.md` | 2026-12-16 phase 39 M2.1 | in sync |
+| `docs/i18n/en-US/login-config/anonymous-login.md` | `docs/login-config/anonymous-login.md` | 2026-12-16 phase 39 M2.1 | in sync |
+| `docs/i18n/en-US/login-config/email-login.md` | `docs/login-config/email-login.md` | 2026-12-16 phase 39 M2.2 | in sync |
+| `docs/i18n/en-US/login-config/sms-login.md` | `docs/login-config/sms-login.md` | 2026-12-16 phase 39 M2.3 | in sync |
+| `docs/i18n/en-US/login-config/social/github.md` | `docs/login-config/social/github.md` | 2026-12-16 phase 39 M3.1 | in sync |
+| `docs/i18n/en-US/login-config/social/google.md` | `docs/login-config/social/google.md` | 2026-12-16 phase 39 M3.1 | in sync |
+| `docs/i18n/en-US/login-config/social/microsoft.md` | `docs/login-config/social/microsoft.md` | 2026-12-16 phase 39 M3.1 | in sync |
+| `docs/i18n/en-US/login-config/social/apple.md` | `docs/login-config/social/apple.md` | 2026-12-16 phase 39 M3.2 | in sync |
+| `docs/i18n/en-US/login-config/social/twitter.md` | `docs/login-config/social/twitter.md` | 2026-12-16 phase 39 M3.2 | in sync |
+| `docs/i18n/en-US/login-config/social/discord.md` | `docs/login-config/social/discord.md` | 2026-12-16 phase 39 M3.2 | in sync |
+| `docs/i18n/en-US/login-config/social/facebook.md` | `docs/login-config/social/facebook.md` | 2026-12-16 phase 39 M3.2 | in sync |
+| `docs/i18n/en-US/login-config/social/weibo.md` | `docs/login-config/social/weibo.md` | 2026-12-16 phase 39 M3.3 | in sync |
+| `docs/i18n/en-US/login-config/social/qq.md` | `docs/login-config/social/qq.md` | 2026-12-16 phase 39 M3.3 | in sync |
+| `docs/i18n/en-US/login-config/social/wechat.md` | `docs/login-config/social/wechat.md` | 2026-12-16 phase 39 M3.4 | in sync |
+| `docs/i18n/en-US/login-config/social/douyin.md` | `docs/login-config/social/douyin.md` | 2026-12-16 phase 39 M3.4 | in sync |
+| `docs/i18n/en-US/api/index.md` | `docs/api/index.md` | 2026-12-16 phase 39 M4.1 | in sync |
+| `docs/i18n/en-US/api/authentication.md` | `docs/api/authentication.md` | 2026-12-16 phase 39 M4.1 | in sync |
+| `docs/i18n/en-US/api/users.md` | `docs/api/users.md` | 2026-12-16 phase 39 M4.1 | in sync |
+| `docs/i18n/en-US/api/oauth.md` | `docs/api/oauth.md` | 2026-12-16 phase 39 M4.2 | in sync |
+| `docs/i18n/en-US/api/file.md` | `docs/api/file.md` | 2026-12-16 phase 39 M4.2 | in sync |
+| `docs/i18n/en-US/api/admin.md` | `docs/api/admin.md` | 2026-12-16 phase 39 M4.3 | in sync |
 
 ## 6. Gates
 

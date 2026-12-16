@@ -60,7 +60,7 @@
 
 ## 6. 前门结构与内容去向
 
--   root（简体中文）顶部导航固定 5 项 + GitHub：使用文档 / 部署指南 / 登录配置 / 开发 / 项目；「项目」下拉是维护者文档的唯一入口（待办事项 / 路线图 / 规范标准 / 设计治理 / 历史归档 / 贡献指南 / 安全政策）。en-US 导航保持不动，待英文页面补齐后再统一。
+-   root（简体中文）顶部导航固定 5 项 + GitHub：使用文档 / 部署指南 / 登录配置 / 开发 / 项目；「项目」下拉是维护者文档的唯一入口（待办事项 / 路线图 / 规范标准 / 设计治理 / 历史归档 / 贡献指南 / 安全政策）。en-US 导航为 Home / Deployment / Usage / Login configuration / API / GitHub，侧栏 6 组（Documentation / Usage / Deployment / Login configuration / Social login / API），只列已翻译页；新增英文页时同步登记侧栏、页面映射与台账。
 -   内容去向按读者与用途决定：安装与接入步骤进 `usage` / `deployment` / `login-config`；接口契约进 `api`；开发与调试进 `development`；决策、规范与历史进 `plan` / `standards` / `design`。
 -   长内容优先放进参考页并在页首给最短路径，不把整页教程塞进首页或 README；重复内容先合并到单一事实源，再从前门链接。
 -   前门改动后跑 `pnpm docs:build` 与 `pnpm docs:anchors`；预算项由 `pnpm docs:front-door` 机检。切换到 `--strict` 需 P0 / P1 收口后连续两轮 CI 绿且无新增白名单项（阶段 37 D202），本阶段保持 warning-only。

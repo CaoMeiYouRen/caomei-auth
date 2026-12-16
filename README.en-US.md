@@ -56,7 +56,7 @@
 | :--- | :--- |
 | Deploy Caomei Auth | [Deployment guide](https://auth-docs.cmyr.dev/en-US/deployment/) |
 | Connect my app | [App integration](https://auth-docs.cmyr.dev/en-US/usage/getting-started) |
-| Configure email, SMS or social login | [Login configuration](https://auth-docs.cmyr.dev/docs/login-config/) (Chinese) |
+| Configure email, SMS or social login | [Login configuration](https://auth-docs.cmyr.dev/en-US/login-config/) |
 | Browse all docs | [Documentation site](https://auth-docs.cmyr.dev/en-US/) |
 
 ### Run locally
@@ -105,9 +105,9 @@ For the database, environment variables, reverse proxy and HTTPS, see the [deplo
 -   [Full documentation](https://auth-docs.cmyr.dev/en-US/)
 -   [App integration (quick start)](https://auth-docs.cmyr.dev/en-US/usage/getting-started)
 -   [Comparison](https://auth-docs.cmyr.dev/en-US/usage/comparison)
--   [API reference](https://auth-docs.cmyr.dev/docs/api/) (Chinese)
+-   [API reference](https://auth-docs.cmyr.dev/en-US/api/)
 -   [Development guide](https://auth-docs.cmyr.dev/docs/development/) (Chinese)
--   [Login configuration](https://auth-docs.cmyr.dev/docs/login-config/) (Chinese)
+-   [Login configuration](https://auth-docs.cmyr.dev/en-US/login-config/)
 
 ## 🤝 Contributing
 

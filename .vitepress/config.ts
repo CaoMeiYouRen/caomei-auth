@@ -281,6 +281,8 @@ export default defineConfig({
                     { text: 'Home', link: '/en-US/' },
                     { text: 'Deployment', link: '/en-US/deployment/' },
                     { text: 'Usage', link: '/en-US/usage/' },
+                    { text: 'Login configuration', link: '/en-US/login-config/' },
+                    { text: 'API', link: '/en-US/api/' },
                     { text: 'GitHub', link: 'https://github.com/CaoMeiYouRen/caomei-auth' }
                 ],
 
@@ -316,6 +318,42 @@ export default defineConfig({
                                 { text: 'Vercel deployment', link: '/en-US/deployment/vercel' },
                                 { text: 'Cloudflare Workers deployment', link: '/en-US/deployment/cloudflare' },
                                 { text: 'Local HTTPS debugging', link: '/en-US/deployment/local-https' }
+                            ]
+                        },
+                        {
+                            text: 'Login configuration',
+                            items: [
+                                { text: 'Configuration overview', link: '/en-US/login-config/' },
+                                { text: 'Email login', link: '/en-US/login-config/email-login' },
+                                { text: 'SMS login', link: '/en-US/login-config/sms-login' },
+                                { text: 'Anonymous login', link: '/en-US/login-config/anonymous-login' }
+                            ]
+                        },
+                        {
+                            text: 'Social login',
+                            items: [
+                                { text: 'GitHub', link: '/en-US/login-config/social/github' },
+                                { text: 'Google', link: '/en-US/login-config/social/google' },
+                                { text: 'Microsoft', link: '/en-US/login-config/social/microsoft' },
+                                { text: 'Apple', link: '/en-US/login-config/social/apple' },
+                                { text: 'Twitter', link: '/en-US/login-config/social/twitter' },
+                                { text: 'Discord', link: '/en-US/login-config/social/discord' },
+                                { text: 'Facebook', link: '/en-US/login-config/social/facebook' },
+                                { text: 'Weibo', link: '/en-US/login-config/social/weibo' },
+                                { text: 'QQ', link: '/en-US/login-config/social/qq' },
+                                { text: 'WeChat', link: '/en-US/login-config/social/wechat' },
+                                { text: 'Douyin', link: '/en-US/login-config/social/douyin' }
+                            ]
+                        },
+                        {
+                            text: 'API',
+                            items: [
+                                { text: 'API overview', link: '/en-US/api/' },
+                                { text: 'Authentication API', link: '/en-US/api/authentication' },
+                                { text: 'OAuth API', link: '/en-US/api/oauth' },
+                                { text: 'User management API', link: '/en-US/api/users' },
+                                { text: 'Administrator API', link: '/en-US/api/admin' },
+                                { text: 'File upload API', link: '/en-US/api/file' }
                             ]
                         }
                     ]

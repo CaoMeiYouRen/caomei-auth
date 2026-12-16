@@ -8,7 +8,7 @@
 
 better-auth 1.7.20 rejects `http` loopback redirect URIs (`http://127.0.0.1:*` / `http://localhost:*`) for `web` clients and returns `invalid_request`; `https` redirect URIs in production are unaffected. Two options work for local debugging:
 
-1. **Native client + PKCE**: upstream allows http loopback for native clients, and it needs the least configuration (see the [OAuth API reference](/docs/api/oauth), Chinese only).
+1. **Native client + PKCE**: upstream allows http loopback for native clients, and it needs the least configuration (see the [OAuth API reference](../api/oauth)).
 2. **Local https domain**: map the development machine to an https domain with a trusted certificate and keep using a `web` client (this page).
 
 The project leaves `allowInsecureRedirectUri` disabled by default (see the [security standard §5.2](/docs/standards/security), Chinese only), so a local https domain is the option that does not lower the security bar.

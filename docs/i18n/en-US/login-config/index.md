@@ -206,6 +206,6 @@ Configure login methods in the following order:
 
 Choose the login method you want to configure and open its detailed guide:
 
--   If this is your first configuration, start with [Email login configuration](/docs/login-config/email-login) (Chinese)
--   For a quick integration, see [Social login configuration](/docs/login-config/social/github) (Chinese)
--   To support users in China, configure [WeChat](/docs/login-config/social/wechat) (Chinese) or [QQ](/docs/login-config/social/qq) (Chinese) login
+-   If this is your first configuration, start with [Email login configuration](./email-login)
+-   For a quick integration, see [Social login configuration](./social/github)
+-   To support users in China, configure [WeChat](./social/wechat) or [QQ](./social/qq) login

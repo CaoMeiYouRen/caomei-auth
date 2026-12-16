@@ -135,9 +135,9 @@ For a single-file implementation that does not depend on a framework (sign in, c
 
 ## Next steps
 
-1. [Configure more login methods](/docs/login-config/) (Chinese) - Add social login
+1. [Configure more login methods](../login-config/) - Add social login
 2. [User management](./user-management.md#two-factor-authentication) - Review roles, change passwords and security options
-3. [API reference](/docs/api/) (Chinese) - Learn about more API features
+3. [API reference](../api/) - Learn about more API features
 4. [Best practices](/docs/development/best-practices) (Chinese) - Security and performance tuning
 
 ## Running into problems?

@@ -86,5 +86,5 @@ If this is your first time using Caomei Auth, start with the [Quick start](./get
 If you are a developer, you can also read:
 
 -   [Development documentation](/docs/development/) (Chinese) - System architecture and development guidelines
--   [API documentation](/docs/api/) (Chinese) - The complete API reference
--   [Sign-in configuration](/docs/login-config/) (Chinese) - Configure the various sign-in methods
+-   [API documentation](../api/) - The complete API reference
+-   [Sign-in configuration](../login-config/) - Configure the various sign-in methods
