@@ -127,6 +127,8 @@ Add a row only when the English page exists; remove it when the English page is 
 | `/docs/usage/demo` | `/en-US/usage/demo` |
 | `/docs/usage/faq` | `/en-US/usage/faq` |
 | `/docs/usage/troubleshooting` | `/en-US/usage/troubleshooting` |
+| `/docs/login-config/` | `/en-US/login-config/` |
+| `/docs/login-config/anonymous-login` | `/en-US/login-config/anonymous-login` |
 <!-- i18n-page-map:end -->
 
 ## 8. Glossary for UI messages
