@@ -6,9 +6,9 @@ import { LOCALE_MESSAGE_MODULES, getLocaleMessageFilePaths } from '@/i18n/config
 import { INDEXABLE_LOCALE_CODES, isIndexableLocale } from '@/utils/shared/seo'
 
 /**
- * 语言就绪度门禁（阶段 36 M3.1；阶段 38 M1.1 扩到 17 码，M2–M4 启用 id-ID / vi-VN / tr-TR；阶段 40 M1–M2 启用 it-IT / nl-NL）。
+ * 语言就绪度门禁（阶段 36 M3.1；阶段 38 M1.1 扩到 17 码，M2–M4 启用 id-ID / vi-VN / tr-TR；阶段 40 M1–M3 启用 it-IT / nl-NL / pl-PL）。
  *
- * 覆盖「启用面」而不是单语言内容质量：15 语启用、其余 2 语停用占位，只有 zh-CN / en-US 可索引、
+ * 覆盖「启用面」而不是单语言内容质量：16 语启用、其余 1 语停用占位，只有 zh-CN / en-US 可索引、
  * 邮件表与 Registry 对齐、启用语言每语 18 模块 1810 键无 TODO / 无中文残留、占位符与默认语言同构。
  * 内容质量仍由各批次 Review Gate 与母语审校负责；停用语言占位骨架由 placeholder-locales.spec.ts 校验。
  */
@@ -41,12 +41,12 @@ function placeholders(value: string): string {
 
 const baseModules = new Map(LOCALE_MESSAGE_MODULES.map((moduleName) => [moduleName, readModule(DEFAULT_LOCALE, moduleName)]))
 
-describe('语言就绪度（17 码 / 15 语启用）', () => {
-    it('17 个目标语言中 15 语启用、2 语停用占位', () => {
+describe('语言就绪度（17 码 / 16 语启用）', () => {
+    it('17 个目标语言中 16 语启用、1 语停用占位', () => {
         expect(LOCALE_CODES).toHaveLength(17)
-        expect(ENABLED_LOCALE_CODES).toHaveLength(15)
+        expect(ENABLED_LOCALE_CODES).toHaveLength(16)
         expect(LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code))
-            .toEqual(['pl-PL', 'th-TH'])
+            .toEqual(['th-TH'])
         for (const locale of LOCALE_REGISTRY) {
             expect(locale.files, `${locale.code} 文件清单`).toEqual(getLocaleMessageFilePaths(locale.code))
             if (!locale.enabled) {
@@ -72,6 +72,7 @@ describe('语言就绪度（17 码 / 15 语启用）', () => {
             'id-ID',
             'it-IT',
             'nl-NL',
+            'pl-PL',
             'tr-TR',
             'vi-VN',
         ])

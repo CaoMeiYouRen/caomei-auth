@@ -22,6 +22,7 @@ describe('use-caomei-locale', () => {
         expect(toCaomeiLocale('id-ID')).toBe('id-ID')
         expect(toCaomeiLocale('it-IT')).toBe('it-IT')
         expect(toCaomeiLocale('nl-NL')).toBe('nl-NL')
+        expect(toCaomeiLocale('pl-PL')).toBe('pl-PL')
         expect(toCaomeiLocale('vi-VN')).toBe('vi-VN')
         expect(toCaomeiLocale('tr-TR')).toBe('tr-TR')
     })
@@ -36,8 +37,7 @@ describe('use-caomei-locale', () => {
     it('falls back to the default locale for unknown or empty input', () => {
         expect(toCaomeiLocale('es-ES')).toBe('es-ES')
         expect(toCaomeiLocale('fr-FR')).toBe('fr-FR')
-        /* 已登记但停用（pl-PL / th-TH）与未登记语言都按未识别处理 */
-        expect(toCaomeiLocale('pl-PL')).toBe(DEFAULT_LOCALE)
+        /* 已登记但停用（th-TH）与未登记语言都按未识别处理 */
         expect(toCaomeiLocale('th-TH')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale('xx-XX')).toBe(DEFAULT_LOCALE)
         expect(toCaomeiLocale('')).toBe(DEFAULT_LOCALE)

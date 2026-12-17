@@ -4,8 +4,8 @@ import type { H3Event } from 'h3'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getRequestLocale, getRequestLocaleFromRequest } from '@/server/utils/i18n'
 
-/* 阶段 40 M2 启用 nl-NL 后，pl-PL 为已登记但停用的语言，用于验证停用 / 未启用语言协商时被跳过 */
-const unsupportedLocale = 'pl-PL'
+/* 阶段 40 M3 启用 pl-PL 后，th-TH 为已登记但停用的语言，用于验证停用 / 未启用语言协商时被跳过 */
+const unsupportedLocale = 'th-TH'
 
 /**
  * 阶段 34 M3.2：Request 级 locale 解析归属。
@@ -44,7 +44,7 @@ describe('server/utils/i18n request locale', () => {
             headers: { 'accept-language': 'zh-Hant,en-US;q=0.9' },
         }))).toBe('zh-TW')
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api', {
-            headers: { 'accept-language': `${unsupportedLocale},th-TH` },
+            headers: { 'accept-language': `${unsupportedLocale},xx-XX` },
         }))).toBeUndefined()
         expect(getRequestLocaleFromRequest(new Request('https://example.com/api'))).toBeUndefined()
         expect(getRequestLocaleFromRequest(null)).toBeUndefined()
