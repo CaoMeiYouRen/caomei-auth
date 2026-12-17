@@ -25,7 +25,7 @@ describe('plugins/caomei-locale', () => {
     it('按 Registry 的启用语言注册非预注册文案', async () => {
         await registerCaomeiLocales()
         const codes = registerLocale.mock.calls.map(([code]) => code).sort()
-        expect(codes).toEqual(['de-DE', 'es-ES', 'fr-FR', 'id-ID', 'ja-JP', 'ko-KR', 'pt-BR', 'ru-RU', 'tr-TR', 'vi-VN', 'zh-TW'])
+        expect(codes).toEqual(['de-DE', 'es-ES', 'fr-FR', 'id-ID', 'it-IT', 'ja-JP', 'ko-KR', 'pt-BR', 'ru-RU', 'tr-TR', 'vi-VN', 'zh-TW'])
     })
 
     it('只注册非预注册的启用语言', async () => {

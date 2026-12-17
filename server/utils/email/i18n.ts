@@ -11,6 +11,7 @@ import ptBrEmail from '@/i18n/locales/pt-BR/email.json'
 import idEmail from '@/i18n/locales/id-ID/email.json'
 import viEmail from '@/i18n/locales/vi-VN/email.json'
 import trEmail from '@/i18n/locales/tr-TR/email.json'
+import itEmail from '@/i18n/locales/it-IT/email.json'
 import { DEFAULT_LOCALE, matchDetectedLocale, normalizeDetectedLocale, type LocaleCode } from '@/i18n/config/locale-registry'
 import { getRequestLocaleFromRequest, type RequestLike } from '@/server/utils/i18n'
 
@@ -36,6 +37,7 @@ const EMAIL_MESSAGES: Partial<Record<LocaleCode, EmailMessages>> = {
     'id-ID': idEmail as EmailMessages,
     'vi-VN': viEmail as EmailMessages,
     'tr-TR': trEmail as EmailMessages,
+    'it-IT': itEmail as EmailMessages,
 }
 
 /** 已登记邮件消息的语言；单测据此校验「启用语言全覆盖」，防止新语言漏补 import 静默回落 zh-CN */
