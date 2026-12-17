@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "Veilig · Eenvoudig · Uniforme identiteit",
+            "greeting": "Hallo!",
+            "helpText": "Hulp nodig? Neem contact op met ons supportteam",
+            "contact": "Contact",
+            "privacy": "Privacybeleid",
+            "terms": "Gebruiksvoorwaarden",
+            "allRightsReserved": "Alle rechten voorbehouden.",
+            "footerNote": "Dit is een automatisch bericht; antwoord niet.",
+            "footerNoteCode": "Dit is een automatisch bericht met verificatiecode; antwoord niet.",
+            "cannotClick": "Werkt de knop niet?",
+            "copyLinkHint": "Kopieer de volgende link in je browser:",
+            "importantReminder": "⚠️ Belangrijk:",
+            "securityTipTitle": "🛡️ Beveiligingstip",
+            "codeExpiresInWithAt": "Gebruik deze code binnen {minutes} minuten (verloopt om {time}, {timeZone})",
+            "codeExpiresIn": "Gebruik deze code binnen {minutes} minuten",
+            "fallbackMessage": "Berichtinhoud",
+            "fallbackButton": "Doorgaan",
+            "defaultSecurityTip": "• Gebruik deze code alleen voor deze actie; deel hem nooit\n• Als jij dit niet was, negeer deze e-mail\n• Voltooi de verificatie op tijd of vraag een nieuwe code aan",
+            "codeTitle": "Je verificatiecode"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "Verifieer je e-mailadres voor {appName}",
+            "title": "Verifieer je e-mailadres voor {appName}",
+            "preheader": "Welkom bij {appName}! Verifieer je e-mailadres om je registratie te voltooien.",
+            "message": "Bedankt voor je registratie bij <strong>{appName}</strong>! Om je account veilig te houden, verifieer je je e-mailadres met de knop hieronder.",
+            "buttonText": "E-mailadres verifiëren",
+            "reminder": "• Deze link verloopt over <strong>24 uur</strong><br/>• Als je geen {appName}-account hebt aangemaakt, negeer deze e-mail<br/>• Deel deze link nooit met iemand om je account veilig te houden",
+            "securityTip": "{appName} vraagt je nooit per e-mail naar je wachtwoord, verificatiecode of andere gevoelige gegevens."
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "Je inlogcode voor {appName}",
+            "title": "Je inlogcode voor {appName}",
+            "preheader": "Je inlogcode is {code}",
+            "message": "Je logt in bij <strong>{appName}</strong>. Gebruik de code hieronder om door te gaan:",
+            "securityTip": "Als jij dit niet was, negeer deze e-mail en controleer de beveiliging van je account."
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "Verifieer je e-mailadres voor {appName}",
+            "title": "Verifieer je e-mailadres voor {appName}",
+            "preheader": "Je e-mailverificatiecode is {code}",
+            "message": "Bedankt voor je registratie bij <strong>{appName}</strong>! Gebruik de code hieronder om je e-mailadres te verifiëren:",
+            "securityTip": "Als je dit account niet hebt aangemaakt, negeer deze e-mail."
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "Stel je wachtwoord voor {appName} opnieuw in",
+            "title": "Stel je wachtwoord voor {appName} opnieuw in",
+            "preheader": "Je wachtwoordherstelcode is {code}",
+            "message": "Iemand heeft een wachtwoordherstel aangevraagd voor je <strong>{appName}</strong>-account. Gebruik de code hieronder om het opnieuw in te stellen:",
+            "securityTip": "Als jij dit niet was, negeer deze e-mail en controleer onmiddellijk de beveiliging van je account."
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "Je inloglink voor {appName}",
+            "title": "Je inloglink voor {appName}",
+            "preheader": "Klik om veilig in te loggen zonder wachtwoord.",
+            "message": "Gebruik de knop hieronder om veilig in te loggen bij je <strong>{appName}</strong>-account, zonder wachtwoord:",
+            "buttonText": "Inloggen",
+            "reminder": "• Deze link verloopt over <strong>15 minuten</strong><br/>• De link kan één keer worden gebruikt<br/>• Als jij dit niet was, negeer deze e-mail",
+            "securityTip": "Deel deze link voor je eigen veiligheid met niemand."
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "Bevestig je e-mailwijziging - {appName}",
+            "title": "Bevestig je e-mailwijziging - {appName}",
+            "preheader": "Bevestig de wijziging van je e-mailadres naar {newEmail}",
+            "message": "Je staat op het punt je e-mailadres te wijzigen naar <strong>{newEmail}</strong>.<br/><br/>Gebruik de knop hieronder om te bevestigen:",
+            "buttonText": "E-mailwijziging bevestigen",
+            "reminder": "• Deze link verloopt over <strong>24 uur</strong><br/>• Log na de wijziging in met het nieuwe e-mailadres<br/>• Als jij dit niet was, negeer deze e-mail",
+            "securityTip": "Voor je veiligheid is deze bevestigingslink naar je huidige e-mailadres verzonden."
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "Beveiligingsmelding voor {appName}-account",
+            "title": "Beveiligingsmelding voor {appName}-account",
+            "preheader": "Er was beveiligingsactiviteit op je account.",
+            "message": "We hebben de volgende beveiligingsactiviteit op je <strong>{appName}</strong>-account gedetecteerd:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "Je verificatiecode voor {appName}",
+            "title": "Tweefactor-verificatiecode",
+            "preheader": "Je tweefactor-verificatiecode is {code}",
+            "message": "Je logt in bij <strong>{appName}</strong>. Gebruik de volgende code om tweefactorverificatie te voltooien:",
+            "securityTip": "De code is 1 minuut geldig. Als jij dit niet was, negeer deze e-mail en wijzig je wachtwoord zo snel mogelijk."
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "Melding van contactwijziging voor {appName}",
+            "title": "Melding van contactwijziging voor {appName}",
+            "preheader": "De contactgegevens van je account zijn gewijzigd.",
+            "message": "De contactgegevens van je <strong>{appName}</strong>-account zijn gewijzigd:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "Als jij dit niet was, neem dan onmiddellijk contact op met de sitebeheerder."
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "Bevestig je contactwijziging voor {appName}",
+            "title": "Contactwijziging bevestigen",
+            "preheader": "Je verificatiecode voor de contactwijziging is {code}",
+            "message": "Je wijzigt de contactgegevens van je <strong>{appName}</strong>-account naar <strong>{target}</strong>. Gebruik de volgende code om te bevestigen:",
+            "securityTip": "De code is 10 minuten geldig. Als jij dit niet was, negeer deze e-mail."
         }
     }
 }
