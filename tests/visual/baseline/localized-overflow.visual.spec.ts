@@ -6,7 +6,7 @@ import { applyTheme, expectNoHorizontalOverflow, waitForVisualStable } from '../
  * ru-RU / pt-BR / id-ID / vi-VN / tr-TR 长文案溢出守卫（阶段 36 M3.1；阶段 38 M5.1 扩 3 语）。
  *
  * 只做「页面级无横向溢出」断言，不采截图基线：
- * - 16 语启用后，俄语长词、葡语长句与 id-ID / vi-VN / tr-TR 等新语长文案在 390 / 1440 下不得撑出视口；
+ * - 17 语启用后，俄语长词、葡语长句与 id-ID / vi-VN / tr-TR / it-IT / nl-NL / pl-PL / th-TH 等新语长文案在 390 / 1440 下不得撑出视口；
  * - 覆盖登录 / 注册 / SSO 登录与 Admin 用户 / 应用 / SSO 三张表；
  * - ui-ready 语言同时断言 noindex，避免 readiness 回退后静默进入索引。
  */

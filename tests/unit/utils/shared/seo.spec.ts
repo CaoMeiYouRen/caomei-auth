@@ -96,6 +96,7 @@ describe('utils/shared/seo', () => {
         expect(isIndexableLocale('it-IT')).toBe(false)
         expect(isIndexableLocale('nl-NL')).toBe(false)
         expect(isIndexableLocale('pl-PL')).toBe(false)
+        expect(isIndexableLocale('th-TH')).toBe(false)
         expect(isIndexableLocale('vi-VN')).toBe(false)
         expect(isIndexableLocale('')).toBe(false)
         expect(isIndexableLocale(null)).toBe(false)

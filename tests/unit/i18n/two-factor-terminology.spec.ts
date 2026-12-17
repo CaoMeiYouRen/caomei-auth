@@ -33,6 +33,7 @@ const LOCALE_RULES: Record<string, LocaleTermRule> = {
     'it-IT': { backup: /codic[ei] di backup/iu, recovery: /codic[ei] di recupero/iu },
     'nl-NL': { backup: /back-upcodes?/iu, recovery: /herstelcodes?/iu },
     'pl-PL': { backup: /kod(ów|em|y|u)? zapasow/iu, recovery: /kod(ów|em|y|u)? odzyskiwani/iu },
+    'th-TH': { backup: /รหัสสำรอง/u, recovery: /รหัสกู้คืน/u },
 }
 
 const SECURITY_TWO_FACTOR_BACKUP_KEYS = [

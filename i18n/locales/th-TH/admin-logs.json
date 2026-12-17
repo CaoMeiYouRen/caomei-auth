@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "สถิติการเข้าสู่ระบบ",
+                "subtitle": "ตรวจสอบบันทึกการเข้าสู่ระบบ ผู้ใช้ที่ใช้งานอยู่ และรายงานการเข้าสู่ระบบที่ล้มเหลว",
+                "refresh": "รีเฟรชข้อมูล"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "ผู้ใช้ทั้งหมด",
+                "totalSessions": "การเข้าสู่ระบบทั้งหมด",
+                "activeSessions": "เซสชันที่ใช้งานอยู่",
+                "activeUsers": "ผู้ใช้ที่ใช้งานอยู่ (7 วัน)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "การเข้าสู่ระบบตามช่วงเวลา",
+                "today": "วันนี้",
+                "yesterday": "เมื่อวาน",
+                "week": "สัปดาห์นี้",
+                "month": "เดือนนี้"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "การเข้าสู่ระบบตามวิธี",
+                "empty": "ยังไม่มีข้อมูลวิธีการเข้าสู่ระบบ",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "วิธี",
+                    "count": "จำนวนการเข้าสู่ระบบ",
+                    "share": "สัดส่วน"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "แนวโน้มการเข้าสู่ระบบ (30 วันล่าสุด)",
+                "series": "การเข้าสู่ระบบ",
+                "tooltipDate": "วันที่: {date}",
+                "tooltipValue": "การเข้าสู่ระบบ: {count}",
+                "axisDate": "วันที่",
+                "axisCount": "การเข้าสู่ระบบ"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "บันทึกการเข้าสู่ระบบ",
+                "title": "บันทึกการเข้าสู่ระบบ ({count})",
+                "searchPlaceholder": "ค้นหาตามผู้ใช้หรือที่อยู่ IP",
+                "searchLabel": "ค้นหาตามผู้ใช้หรือที่อยู่ IP",
+                "ipLabel": "ตัวกรอง IP แบบตรงตัว",
+                "ipPlaceholder": "IP ทั้งหมด เช่น 203.0.113.10",
+                "statusPlaceholder": "สถานะเซสชัน",
+                "statusLabel": "สถานะเซสชัน",
+                "dateRangePlaceholder": "เลือกช่วงวันที่",
+                "dateRangeLabel": "เลือกช่วงวันที่",
+                "clearDateRange": "ล้างช่วงวันที่",
+                "refresh": "รีเฟรช",
+                "empty": "ยังไม่มีบันทึกการเข้าสู่ระบบ",
+                "revoke": "เพิกถอนเซสชัน",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "ผู้ใช้",
+                    "loginTime": "เวลาที่เข้าสู่ระบบ",
+                    "ipAddress": "ที่อยู่ IP",
+                    "device": "อุปกรณ์",
+                    "status": "สถานะ",
+                    "actions": "การดำเนินการ"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "ทุกสถานะ",
+                    "active": "ใช้งานอยู่",
+                    "expired": "หมดอายุแล้ว"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "อุปกรณ์ที่ไม่รู้จัก"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "เพิกถอนแล้ว",
+                "revokeSuccess": "เพิกถอนเซสชันแล้ว",
+                "revokeFailed": "เพิกถอนไม่สำเร็จ",
+                "revokeFailedDescription": "ไม่สามารถเพิกถอนเซสชันได้",
+                "statsFailed": "โหลดไม่สำเร็จ",
+                "statsFailedDescription": "ไม่สามารถโหลดสถิติได้"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "เหตุการณ์การเข้าสู่ระบบ",
+                "description": "การเข้าสู่ระบบสำเร็จ / ล้มเหลว การท้าทายและการยืนยัน 2FA การออกจากระบบ และเหตุการณ์ความปลอดภัยอื่น ๆ",
+                "title": "เหตุการณ์ {count} รายการ",
+                "typeLabel": "ประเภทเหตุการณ์",
+                "typePlaceholder": "เหตุการณ์ทุกประเภท",
+                "resultLabel": "ผลลัพธ์",
+                "resultPlaceholder": "ผลลัพธ์ทั้งหมด",
+                "channelLabel": "ช่องทาง",
+                "channelPlaceholder": "ทุกช่องทาง",
+                "ipLabel": "IP แบบตรงตัว",
+                "ipPlaceholder": "IP ทั้งหมด เช่น 203.0.113.10",
+                "dateRangeLabel": "ช่วงเวลา",
+                "dateRangePlaceholder": "เลือกช่วงเวลา",
+                "clearDateRange": "ล้างช่วงเวลา",
+                "refresh": "รีเฟรชเหตุการณ์",
+                "retry": "ลองอีกครั้ง",
+                "empty": "ไม่มีเหตุการณ์การเข้าสู่ระบบ",
+                "unknownUser": "ผู้ไม่ระบุตัวตน / ผู้ใช้ที่ไม่รู้จัก",
+                "unknownUserAgent": "UA ที่ไม่รู้จัก",
+                "unknownIp": "IP ที่ไม่รู้จัก",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "เวลา",
+                    "type": "ประเภทเหตุการณ์",
+                    "result": "ผลลัพธ์",
+                    "channel": "ช่องทาง",
+                    "user": "ผู้ใช้",
+                    "ip": "IP",
+                    "userAgent": "ยูสเซอร์เอเจนต์"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "สำเร็จ",
+                    "failure": "ล้มเหลว"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "เข้าสู่ระบบสำเร็จ",
+                    "signInFailure": "เข้าสู่ระบบไม่สำเร็จ",
+                    "twoFactorChallenge": "การท้าทาย 2FA",
+                    "twoFactorSuccess": "ยืนยัน 2FA แล้ว",
+                    "twoFactorFailure": "2FA ล้มเหลว",
+                    "signOut": "ออกจากระบบ",
+                    "sessionRevoked": "เพิกถอนเซสชันแล้ว"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "อีเมล",
+                    "username": "ชื่อผู้ใช้",
+                    "phone": "โทรศัพท์",
+                    "emailOtp": "รหัสอีเมล",
+                    "phoneOtp": "รหัสโทรศัพท์",
+                    "magicLink": "ลิงก์วิเศษ",
+                    "emailVerification": "การยืนยันอีเมล",
+                    "social": "โซเชียล",
+                    "sso": "SSO",
+                    "unknown": "ไม่รู้จัก"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "ไม่สามารถโหลดเหตุการณ์การเข้าสู่ระบบได้"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "แผนที่ความร้อนของเหตุการณ์",
+                "description": "เหตุการณ์ความปลอดภัยตามเวลาและประเภทเหตุการณ์",
+                "days7": "7 วันล่าสุด (รายชั่วโมง)",
+                "days30": "30 วันล่าสุด (รายวัน)",
+                "loading": "กำลังโหลดแผนที่ความร้อน…",
+                "empty": "ไม่มีข้อมูลเหตุการณ์",
+                "loadFailedDescription": "ไม่สามารถโหลดแผนที่ความร้อนของเหตุการณ์ได้",
+                "retry": "ลองอีกครั้ง",
+                "legendLow": "น้อย",
+                "legendHigh": "มาก",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count}",
+                "groupLabel": "แผนที่ความร้อนของเหตุการณ์การเข้าสู่ระบบ (ประเภทเหตุการณ์ × เวลา)"
             }
         }
     }

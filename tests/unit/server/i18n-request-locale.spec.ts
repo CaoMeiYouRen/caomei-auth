@@ -4,8 +4,8 @@ import type { H3Event } from 'h3'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getRequestLocale, getRequestLocaleFromRequest } from '@/server/utils/i18n'
 
-/* 阶段 40 M3 启用 pl-PL 后，th-TH 为已登记但停用的语言，用于验证停用 / 未启用语言协商时被跳过 */
-const unsupportedLocale = 'th-TH'
+/* 阶段 40 M4 起 17 码全部启用，未登记语言用于验证未启用语言协商时被跳过 */
+const unsupportedLocale = 'xx-XX'
 
 /**
  * 阶段 34 M3.2：Request 级 locale 解析归属。

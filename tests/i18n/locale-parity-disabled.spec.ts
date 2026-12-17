@@ -251,7 +251,7 @@ describe('语言目录级审计', () => {
             .map((locale: Record<string, unknown>) => String(locale.code))
         const baseLocale = await loadLocaleMessages(defaultLocale)
 
-        expect(disabledLocales).toEqual(['th-TH'])
+        expect(disabledLocales).toEqual([])
 
         const result = await auditDisabledLocales({
             locales: disabledLocales,
@@ -260,7 +260,7 @@ describe('语言目录级审计', () => {
             baseLocale: defaultLocale,
         })
 
-        /* 阶段 38 M1.1：停用语言已建立占位骨架目录并进入同构校验；M2–M4 启用 id-ID / vi-VN / tr-TR、阶段 40 M1–M3 启用 it-IT / nl-NL / pl-PL 后剩 1 语，不激活白名单、无结构错误 */
+        /* 阶段 38 M1.1：停用语言已建立占位骨架目录并进入同构校验；M2–M4 启用 id-ID / vi-VN / tr-TR、阶段 40 M1–M4 启用 it-IT / nl-NL / pl-PL / th-TH 后 17 码全部启用，不激活白名单、无结构错误 */
         expect(result.errors).toEqual([])
         expect(result.pending).toEqual([])
 

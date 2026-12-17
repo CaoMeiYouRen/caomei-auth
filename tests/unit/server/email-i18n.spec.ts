@@ -94,6 +94,12 @@ describe('server/utils/email/i18n', () => {
         expect(plTranslator('email.chrome.greeting')).toBe('Cześć!')
         expect(plTranslator('email.verification.buttonText')).toBe('Zweryfikuj adres e-mail')
         expect(plTranslator('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* th-TH 已启用：邮件必须命中泰语 */
+        const thTranslator = getEmailTranslator('th-TH')
+        expect(thTranslator('email.chrome.greeting')).toBe('สวัสดี!')
+        expect(thTranslator('email.verification.buttonText')).toBe('ยืนยันที่อยู่อีเมล')
+        expect(thTranslator('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {
@@ -105,7 +111,7 @@ describe('server/utils/email/i18n', () => {
     })
 
     it('falls back to zh-CN for unknown locales, then to the key', () => {
-        const t = getEmailTranslator('th-TH')
+        const t = getEmailTranslator('xx-XX')
 
         expect(t('email.chrome.greeting')).toBe('您好！')
         expect(t('email.missing.key')).toBe('email.missing.key')

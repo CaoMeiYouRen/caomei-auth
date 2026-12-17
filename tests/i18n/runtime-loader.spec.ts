@@ -56,6 +56,7 @@ describe('i18n 运行时模块装配', () => {
         expect(localeModuleImporters['../locales/it-IT/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/nl-NL/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/pl-PL/admin.json']).toBeTypeOf('function')
+        expect(localeModuleImporters['../locales/th-TH/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/tr-TR/admin.json']).toBeTypeOf('function')
         expect(localeModuleImporters['../locales/en-US/auth.json']).toBeUndefined()
         expect(localeModuleImporters['../locales/en-US/server-only.json']).toBeUndefined()
@@ -74,7 +75,7 @@ describe('i18n 运行时模块装配', () => {
 
     it('与 Registry 停用语言一致的模块不进入懒加载产物', () => {
         const disabledLocales = LOCALE_REGISTRY.filter((locale) => !locale.enabled).map((locale) => locale.code)
-        expect(disabledLocales).toEqual(['th-TH'])
+        expect(disabledLocales).toEqual([])
         for (const locale of disabledLocales) {
             expect(localeModuleImporters[`../locales/${locale}/admin.json`], locale).toBeUndefined()
             expect(isEnabledLocaleModulePath(`../locales/${locale}/admin.json`), locale).toBe(false)
@@ -94,6 +95,7 @@ describe('i18n 运行时模块装配', () => {
         expect(isEnabledLocaleModulePath('../locales/it-IT/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/nl-NL/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/pl-PL/admin-logs.json')).toBe(true)
+        expect(isEnabledLocaleModulePath('../locales/th-TH/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/tr-TR/admin-logs.json')).toBe(true)
         expect(isEnabledLocaleModulePath('../locales/en-US/nested/admin.json')).toBe(false)
         expect(isEnabledLocaleModulePath('locales/en-US/admin.json')).toBe(false)
