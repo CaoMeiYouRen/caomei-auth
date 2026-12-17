@@ -1,91 +1,91 @@
 {
     "app": {
-        "name": "TODO: Caomei Auth",
-        "title": "TODO: Caomei Auth Unified Sign-In Platform",
+        "name": "Caomei Auth",
+        "title": "แพลตฟอร์มเข้าสู่ระบบแบบรวม Caomei Auth",
         "error": {
             "status": {
                 "400": {
-                    "title": "TODO: Bad request (400)",
-                    "description": "TODO: The request is invalid. Check the parameters and try again."
+                    "title": "คำขอไม่ถูกต้อง (400)",
+                    "description": "คำขอไม่ถูกต้อง โปรดตรวจสอบพารามิเตอร์แล้วลองอีกครั้ง"
                 },
                 "401": {
-                    "title": "TODO: Unauthorized (401)",
-                    "description": "TODO: You are not signed in, or your session has expired."
+                    "title": "ไม่ได้รับอนุญาต (401)",
+                    "description": "คุณยังไม่ได้เข้าสู่ระบบ หรือเซสชันของคุณหมดอายุแล้ว"
                 },
                 "403": {
-                    "title": "TODO: Forbidden (403)",
-                    "description": "TODO: You do not have permission to access this page."
+                    "title": "ไม่อนุญาตให้เข้าถึง (403)",
+                    "description": "คุณไม่มีสิทธิ์เข้าถึงหน้านี้"
                 },
                 "404": {
-                    "title": "TODO: Page not found (404)",
-                    "description": "TODO: The page you requested does not exist or has been removed."
+                    "title": "ไม่พบหน้า (404)",
+                    "description": "หน้าเว็บที่คุณขอไม่มีอยู่หรือถูกลบแล้ว"
                 },
                 "500": {
-                    "title": "TODO: Server error (500)",
-                    "description": "TODO: Something went wrong on the server. Try again later."
+                    "title": "ข้อผิดพลาดของเซิร์ฟเวอร์ (500)",
+                    "description": "เกิดข้อผิดพลาดบนเซิร์ฟเวอร์ โปรดลองอีกครั้งภายหลัง"
                 },
                 "unknown": {
-                    "code": "TODO: Error",
-                    "title": "TODO: Something went wrong",
-                    "description": "TODO: An unexpected error occurred. Try again later."
+                    "code": "ข้อผิดพลาด",
+                    "title": "เกิดข้อผิดพลาดบางอย่าง",
+                    "description": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้งภายหลัง"
                 }
             },
             "page": {
-                "ariaLabel": "TODO: Error page",
-                "leftSubtitle": "TODO: Secure, convenient sign-in for everything"
+                "ariaLabel": "หน้าข้อผิดพลาด",
+                "leftSubtitle": "เข้าสู่ระบบอย่างปลอดภัยและสะดวกสำหรับทุกบริการ"
             },
             "actions": {
-                "home": "TODO: Back to home",
-                "back": "TODO: Go back"
+                "home": "กลับหน้าแรก",
+                "back": "ย้อนกลับ"
             }
         },
         "admin": {
             "nav": {
-                "expand": "TODO: Expand sidebar",
-                "collapse": "TODO: Collapse sidebar",
-                "title": "TODO: Admin",
-                "users": "TODO: Users",
-                "applications": "TODO: Applications",
-                "sso": "TODO: SSO",
-                "registration": "TODO: Registration",
-                "logs": "TODO: Login stats",
-                "quickAccess": "TODO: Quick access",
-                "profile": "TODO: Profile",
-                "myApps": "TODO: My applications",
-                "docs": "TODO: Documentation",
-                "home": "TODO: Back to home"
+                "expand": "ขยายแถบด้านข้าง",
+                "collapse": "ย่อแถบด้านข้าง",
+                "title": "การจัดการ",
+                "users": "ผู้ใช้",
+                "applications": "แอปพลิเคชัน",
+                "sso": "SSO",
+                "registration": "การลงทะเบียน",
+                "logs": "สถิติการเข้าสู่ระบบ",
+                "quickAccess": "เข้าถึงด่วน",
+                "profile": "โปรไฟล์",
+                "myApps": "แอปพลิเคชันของฉัน",
+                "docs": "เอกสาร",
+                "home": "กลับหน้าแรก"
             }
         },
         "theme": {
-            "toLight": "TODO: Switch to light mode",
-            "toDark": "TODO: Switch to dark mode"
+            "toLight": "สลับเป็นโหมดสว่าง",
+            "toDark": "สลับเป็นโหมดมืด"
         }
     },
     "language": {
-        "label": "TODO: Language",
-        "short": "TODO: EN"
+        "label": "ภาษา",
+        "short": "TH"
     },
     "footer": {
-        "tagline": "TODO: Unified sign-in platform · Secure, convenient, extensible",
-        "copyright": "TODO: Caomei Auth © 2025",
-        "ariaGithub": "TODO: GitHub",
-        "ariaHome": "TODO: Homepage",
-        "home": "TODO: Home",
-        "profile": "TODO: Profile",
-        "admin": "TODO: Admin console",
-        "forgotPassword": "TODO: Forgot password",
-        "privacy": "TODO: Privacy Policy",
-        "terms": "TODO: Terms of Service",
-        "about": "TODO: About",
-        "contact": "TODO: Contact",
-        "docs": "TODO: Documentation"
+        "tagline": "แพลตฟอร์มเข้าสู่ระบบแบบรวม · ปลอดภัย สะดวก และขยายได้",
+        "copyright": "Caomei Auth © 2025",
+        "ariaGithub": "GitHub",
+        "ariaHome": "หน้าแรก",
+        "home": "หน้าแรก",
+        "profile": "โปรไฟล์",
+        "admin": "คอนโซลผู้ดูแลระบบ",
+        "forgotPassword": "ลืมรหัสผ่าน",
+        "privacy": "นโยบายความเป็นส่วนตัว",
+        "terms": "ข้อกำหนดในการให้บริการ",
+        "about": "เกี่ยวกับเรา",
+        "contact": "ติดต่อเรา",
+        "docs": "เอกสาร"
     },
     "feedback": {
-        "title": "TODO: Send feedback",
-        "text": "TODO: Report an issue"
+        "title": "ส่งข้อเสนอแนะ",
+        "text": "รายงานปัญหา"
     },
     "github": {
-        "title": "TODO: Follow me on GitHub",
-        "ariaLabel": "TODO: Follow me on GitHub"
+        "title": "ติดตามฉันบน GitHub",
+        "ariaLabel": "ติดตามฉันบน GitHub"
     }
 }

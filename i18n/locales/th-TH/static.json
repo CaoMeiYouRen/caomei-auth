@@ -1,185 +1,185 @@
 {
     "static": {
-        "backHome": "TODO: Back to home",
-        "contactLabel": "TODO: Contact: ",
-        "colon": "TODO: : ",
+        "backHome": "กลับหน้าแรก",
+        "contactLabel": "ติดต่อ: ",
+        "colon": ": ",
         "home": {
-            "heroTitle": "TODO: Caomei Auth Unified Sign-In Platform",
-            "heroSubtitle": "TODO: A modern unified sign-in platform built on Nuxt 3, supporting multiple sign-in and sign-up methods. Secure, convenient and extensible.",
-            "githubLink": "TODO: GitHub repository",
-            "docsLink": "TODO: Documentation",
-            "entries": "TODO: Page entries",
-            "admin": "TODO: Admin console",
-            "profile": "TODO: Go to profile",
-            "login": "TODO: Go to sign-in",
-            "quickLogin": "TODO: Go to quick sign-in",
-            "register": "TODO: Go to sign-up",
-            "forgotPassword": "TODO: Go to forgot password",
-            "source": "TODO: GitHub source"
+            "heroTitle": "แพลตฟอร์มเข้าสู่ระบบแบบรวม Caomei Auth",
+            "heroSubtitle": "แพลตฟอร์มเข้าสู่ระบบแบบรวมที่ทันสมัยสร้างบน Nuxt 3 รองรับวิธีเข้าสู่ระบบและลงทะเบียนหลากหลาย ปลอดภัย สะดวก และขยายได้",
+            "githubLink": "ที่เก็บ GitHub",
+            "docsLink": "เอกสาร",
+            "entries": "ทางเข้าหน้าต่างๆ",
+            "admin": "คอนโซลผู้ดูแลระบบ",
+            "profile": "ไปยังโปรไฟล์",
+            "login": "ไปยังหน้าเข้าสู่ระบบ",
+            "quickLogin": "ไปยังหน้าเข้าสู่ระบบด่วน",
+            "register": "ไปยังหน้าลงทะเบียน",
+            "forgotPassword": "ไปยังหน้าลืมรหัสผ่าน",
+            "source": "ซอร์สโค้ด GitHub"
         },
         "about": {
-            "title": "TODO: About Caomei Auth Unified Sign-In Platform",
-            "intro": "TODO: Caomei Auth is a modern unified sign-in platform built on the Nuxt full-stack framework. It supports OAuth 2.0 and integrates email, username, phone number, verification code and social sign-in methods. Secure, convenient and extensible.",
-            "featuresTitle": "TODO: Key features",
+            "title": "เกี่ยวกับแพลตฟอร์มเข้าสู่ระบบแบบรวม Caomei Auth",
+            "intro": "Caomei Auth เป็นแพลตฟอร์มเข้าสู่ระบบแบบรวมที่ทันสมัยสร้างบนเฟรมเวิร์กฟูลสแตก Nuxt รองรับ OAuth 2.0 และผสานวิธีเข้าสู่ระบบและลงทะเบียนผ่านอีเมล ชื่อผู้ใช้ หมายเลขโทรศัพท์ รหัสยืนยัน และบัญชีโซเชียล ปลอดภัย สะดวก และขยายได้",
+            "featuresTitle": "คุณสมบัติหลัก",
             "features": {
-                "oauth": "TODO: OAuth 2.0 support for easy integration with any application",
-                "methods": "TODO: Multiple sign-in and sign-up methods: email, username, phone number, codes and social accounts",
-                "permissions": "TODO: User permission management powered by better-auth",
-                "mail": "TODO: Email delivery powered by nodemailer",
-                "responsive": "TODO: Responsive design with a friendly user experience",
-                "mfa": "TODO: Multi-factor authentication and security-by-design",
-                "deploy": "TODO: Deployable on Node.js, Docker, Vercel, Cloudflare Workers and more"
+                "oauth": "รองรับ OAuth 2.0 เพื่อผสานรวมกับแอปพลิเคชันใดก็ได้อย่างง่ายดาย",
+                "methods": "วิธีเข้าสู่ระบบและลงทะเบียนหลากหลาย: อีเมล ชื่อผู้ใช้ หมายเลขโทรศัพท์ รหัสยืนยัน และบัญชีโซเชียล",
+                "permissions": "การจัดการสิทธิ์ผู้ใช้ขับเคลื่อนโดย better-auth",
+                "mail": "การส่งอีเมลขับเคลื่อนโดย nodemailer",
+                "responsive": "การออกแบบที่ตอบสนองต่อหน้าจอ พร้อมประสบการณ์ผู้ใช้ที่เป็นมิตร",
+                "mfa": "การยืนยันตัวตนแบบหลายปัจจัยและการออกแบบที่คำนึงถึงความปลอดภัย",
+                "deploy": "สามารถปรับใช้งานบน Node.js, Docker, Vercel, Cloudflare Workers และอื่นๆ"
             },
-            "stackTitle": "TODO: Tech stack",
+            "stackTitle": "เทคโนโลยีที่ใช้",
             "stack": {
-                "framework": "TODO: Full-stack framework: Nuxt 3.x (Vue 3.x + SSR + API routes)",
-                "auth": "TODO: Auth and permissions: better-auth, OAuth 2.0 server",
-                "notification": "TODO: Email and SMS: nodemailer, third-party SMS providers",
-                "style": "TODO: Styles and icons: SCSS, {'@'}mdi/font",
-                "database": "TODO: Database: PostgreSQL/MySQL/SQLite (optional)",
-                "packageManager": "TODO: Package manager: pnpm"
+                "framework": "เฟรมเวิร์กฟูลสแตก: Nuxt 3.x (Vue 3.x + SSR + API routes)",
+                "auth": "การยืนยันตัวตนและสิทธิ์: better-auth, เซิร์ฟเวอร์ OAuth 2.0",
+                "notification": "อีเมลและ SMS: nodemailer, ผู้ให้บริการ SMS บุคคลที่สาม",
+                "style": "สไตล์และไอคอน: SCSS, {'@'}mdi/font",
+                "database": "ฐานข้อมูล: PostgreSQL/MySQL/SQLite (ไม่บังคับ)",
+                "packageManager": "ตัวจัดการแพ็กเกจ: pnpm"
             },
-            "themeTitle": "TODO: Theme and design",
-            "themeText": "TODO: The primary color is red (#e63946), conveying security and energy. The full primary palette is used for a modern, crisp look, and all styles are driven by SCSS variables so themes stay consistent and switchable.",
-            "licenseTitle": "TODO: License",
-            "license": "TODO: This project is released under the {license}. Contributions and discussions are welcome.",
-            "licenseName": "TODO: MIT License",
-            "authorLabel": "TODO: Author: "
+            "themeTitle": "ธีมและการออกแบบ",
+            "themeText": "สีหลักคือสีแดง (#e63946) สื่อถึงความปลอดภัยและพลังงาน มีการใช้ชุดสีหลักทั้งหมดเพื่อให้ดูทันสมัยและคมชัด สไตล์ทั้งหมดขับเคลื่อนด้วยตัวแปร SCSS เพื่อให้ธีมมีความสอดคล้องและสลับได้",
+            "licenseTitle": "สัญญาอนุญาต",
+            "license": "โครงการนี้เผยแพร่ภายใต้ {license} ยินดีต้อนรับการมีส่วนร่วมและการพูดคุย",
+            "licenseName": "MIT License",
+            "authorLabel": "ผู้เขียน: "
         },
         "privacy": {
-            "title": "TODO: Privacy Policy",
+            "title": "นโยบายความเป็นส่วนตัว",
             "collect": {
-                "label": "TODO: Data collection",
-                "intro": "TODO: We collect the following types of personal information:",
-                "emailLabel": "TODO: Email address",
-                "emailText": "TODO: Used for account registration, sign-in verification, password reset, security notices, and (with your explicit consent) service information and product updates.",
-                "phoneLabel": "TODO: Phone number",
-                "phoneText": "TODO: Used for SMS verification, multi-factor authentication and account protection, and (with your explicit consent) security codes and important service notices.",
-                "usernameLabel": "TODO: Username",
-                "usernameText": "TODO: Used for account identification, profile display and personalization.",
-                "credentialLabel": "TODO: Sign-in credentials",
-                "credentialText": "TODO: Including hashed passwords and session tokens, used for authentication and account security.",
-                "deviceLabel": "TODO: Device information",
-                "deviceText": "TODO: Including IP address, browser type and operating system version, used for security monitoring and service improvements."
+                "label": "การเก็บรวบรวมข้อมูล",
+                "intro": "เราเก็บรวบรวมข้อมูลส่วนบุคคลประเภทต่อไปนี้:",
+                "emailLabel": "ที่อยู่อีเมล",
+                "emailText": "ใช้สำหรับการลงทะเบียนบัญชี การยืนยันตัวตนเพื่อเข้าสู่ระบบ การรีเซ็ตรหัสผ่าน การแจ้งเตือนด้านความปลอดภัย และ (เมื่อได้รับความยินยอมอย่างชัดแจ้งจากคุณ) ข้อมูลบริการและการอัปเดตผลิตภัณฑ์",
+                "phoneLabel": "หมายเลขโทรศัพท์",
+                "phoneText": "ใช้สำหรับการยืนยันตัวตนผ่าน SMS การยืนยันตัวตนแบบหลายปัจจัย และการปกป้องบัญชี และ (เมื่อได้รับความยินยอมอย่างชัดแจ้งจากคุณ) รหัสความปลอดภัยและการแจ้งเตือนบริการที่สำคัญ",
+                "usernameLabel": "ชื่อผู้ใช้",
+                "usernameText": "ใช้สำหรับการระบุตัวตนของบัญชี การแสดงโปรไฟล์ และการปรับแต่งให้เหมาะกับแต่ละบุคคล",
+                "credentialLabel": "ข้อมูลเข้าสู่ระบบ",
+                "credentialText": "รวมถึงรหัสผ่านที่แฮชแล้วและโทเค็นเซสชัน ใช้สำหรับการยืนยันตัวตนและความปลอดภัยของบัญชี",
+                "deviceLabel": "ข้อมูลอุปกรณ์",
+                "deviceText": "รวมถึงที่อยู่ IP ประเภทเบราว์เซอร์ และเวอร์ชันระบบปฏิบัติการ ใช้สำหรับการตรวจสอบความปลอดภัยและการปรับปรุงบริการ"
             },
             "use": {
-                "label": "TODO: Data usage",
-                "intro": "TODO: The personal data we collect is used for the following purposes:",
-                "item1": "TODO: Providing account registration, sign-in and authentication",
-                "item2": "TODO: Protecting account security, including abnormal sign-in monitoring and multi-factor authentication",
-                "item3": "TODO: Sending important security notices and service updates",
-                "item4": "TODO: Improving the user experience and service features",
-                "item5": "TODO: Complying with legal requirements and preventing security risks",
-                "item6": "TODO: Sending product updates and feature announcements with your explicit consent"
+                "label": "การใช้ข้อมูล",
+                "intro": "ข้อมูลส่วนบุคคลที่เราเก็บรวบรวมจะถูกใช้เพื่อวัตถุประสงค์ต่อไปนี้:",
+                "item1": "ให้บริการการลงทะเบียนบัญชี การเข้าสู่ระบบ และการยืนยันตัวตน",
+                "item2": "ปกป้องความปลอดภัยของบัญชี รวมถึงการตรวจสอบการเข้าสู่ระบบที่ผิดปกติและการยืนยันตัวตนแบบหลายปัจจัย",
+                "item3": "ส่งการแจ้งเตือนด้านความปลอดภัยที่สำคัญและการอัปเดตบริการ",
+                "item4": "ปรับปรุงประสบการณ์ผู้ใช้และคุณสมบัติของบริการ",
+                "item5": "ปฏิบัติตามข้อกำหนดทางกฎหมายและป้องกันความเสี่ยงด้านความปลอดภัย",
+                "item6": "ส่งข้อมูลอัปเดตผลิตภัณฑ์และประกาศคุณสมบัติใหม่เมื่อได้รับความยินยอมอย่างชัดแจ้งจากคุณ"
             },
             "storage": {
-                "label": "TODO: Data storage",
-                "intro": "TODO: User data is stored on secure servers, with the following safeguards:",
-                "item1": "TODO: Sensitive data (such as passwords) is stored encrypted",
-                "item2": "TODO: Access is restricted to authorized personnel on a need-to-know basis",
-                "item3": "TODO: Data is backed up regularly and audited for security",
-                "item4": "TODO: Retention: active accounts are retained indefinitely; inactive accounts may be deleted when the last sign-in is more than one year old"
+                "label": "การจัดเก็บข้อมูล",
+                "intro": "ข้อมูลผู้ใช้ถูกจัดเก็บบนเซิร์ฟเวอร์ที่ปลอดภัย โดยมีมาตรการป้องกันดังต่อไปนี้:",
+                "item1": "ข้อมูลที่ละเอียดอ่อน (เช่น รหัสผ่าน) ถูกจัดเก็บในรูปแบบเข้ารหัส",
+                "item2": "การเข้าถึงจำกัดเฉพาะบุคลากรที่ได้รับอนุญาตตามความจำเป็น",
+                "item3": "มีการสำรองข้อมูลเป็นประจำและตรวจสอบความปลอดภัย",
+                "item4": "ระยะเวลาการเก็บรักษา: บัญชีที่ใช้งานอยู่จะถูกเก็บรักษาไว้โดยไม่มีกำหนด บัญชีที่ไม่ได้ใช้งานอาจถูกลบเมื่อการเข้าสู่ระบบครั้งล่าสุดเกินหนึ่งปี"
             },
             "marketing": {
-                "label": "TODO: Marketing communications:",
-                "item1": "TODO: We may use your email address or phone number for important service notices (such as security alerts and service updates)",
-                "item2": "TODO: Marketing messages (such as promotions and feature announcements) are only sent with your explicit consent",
-                "item3": "TODO: You can unsubscribe at any time through the link in the email or by contacting us",
-                "item4": "TODO: Even after unsubscribing from marketing, you will still receive important service and security notices"
+                "label": "การสื่อสารทางการตลาด:",
+                "item1": "เราอาจใช้อีเมลหรือหมายเลขโทรศัพท์ของคุณเพื่อส่งการแจ้งเตือนบริการที่สำคัญ (เช่น การแจ้งเตือนด้านความปลอดภัยและการอัปเดตบริการ)",
+                "item2": "ข้อความทางการตลาด (เช่น โปรโมชันและประกาศคุณสมบัติใหม่) จะส่งเฉพาะเมื่อได้รับความยินยอมอย่างชัดแจ้งจากคุณเท่านั้น",
+                "item3": "คุณสามารถยกเลิกการสมัครได้ทุกเมื่อผ่านลิงก์ในอีเมลหรือโดยการติดต่อเรา",
+                "item4": "แม้คุณจะยกเลิกการรับข้อความทางการตลาดแล้ว คุณยังคงได้รับการแจ้งเตือนบริการและความปลอดภัยที่สำคัญ"
             },
             "rights": {
-                "label": "TODO: Your rights",
-                "intro": "TODO: You have the following data rights:",
-                "contact": "TODO: To exercise these rights, contact our support team at {email}",
-                "accessLabel": "TODO: Access: ",
-                "accessText": "TODO: request a copy of the personal data we hold about you",
-                "rectifyLabel": "TODO: Rectification: ",
-                "rectifyText": "TODO: request correction of inaccurate or incomplete personal data",
-                "eraseLabel": "TODO: Erasure: ",
-                "eraseText": "TODO: request deletion of your personal data (subject to legal requirements)",
-                "restrictLabel": "TODO: Restriction: ",
-                "restrictText": "TODO: request that we restrict processing of your personal data",
-                "portabilityLabel": "TODO: Portability: ",
-                "portabilityText": "TODO: receive your data in a structured, commonly used, machine-readable format",
-                "objectLabel": "TODO: Objection: ",
-                "objectText": "TODO: object to processing based on our legitimate interests"
+                "label": "สิทธิของคุณ",
+                "intro": "คุณมีสิทธิเกี่ยวกับข้อมูลดังต่อไปนี้:",
+                "contact": "หากต้องการใช้สิทธิเหล่านี้ โปรดติดต่อทีมสนับสนุนของเราที่ {email}",
+                "accessLabel": "การเข้าถึง: ",
+                "accessText": "ขอสำเนาข้อมูลส่วนบุคคลที่เราเก็บรักษาเกี่ยวกับคุณ",
+                "rectifyLabel": "การแก้ไขให้ถูกต้อง: ",
+                "rectifyText": "ขอแก้ไขข้อมูลส่วนบุคคลที่ไม่ถูกต้องหรือไม่สมบูรณ์",
+                "eraseLabel": "การลบข้อมูล: ",
+                "eraseText": "ขอลบข้อมูลส่วนบุคคลของคุณ (ขึ้นอยู่กับข้อกำหนดทางกฎหมาย)",
+                "restrictLabel": "การจำกัดการประมวลผล: ",
+                "restrictText": "ขอให้เราจำกัดการประมวลผลข้อมูลส่วนบุคคลของคุณ",
+                "portabilityLabel": "การพกพาข้อมูล: ",
+                "portabilityText": "ได้รับข้อมูลของคุณในรูปแบบที่มีโครงสร้าง เป็นรูปแบบที่ใช้กันทั่วไป และเครื่องอ่านได้",
+                "objectLabel": "การคัดค้าน: ",
+                "objectText": "คัดค้านการประมวลผลโดยอาศัยผลประโยชน์โดยชอบด้วยกฎหมายของเรา"
             },
-            "sentry": "TODO: Error monitoring: we use {sentry} to monitor system errors and performance issues so the service stays stable. It collects only technical error data and no sensitive personal information.",
+            "sentry": "การตรวจสอบข้อผิดพลาด: เราใช้ {sentry} เพื่อตรวจสอบข้อผิดพลาดของระบบและปัญหาด้านประสิทธิภาพเพื่อให้บริการมีเสถียรภาพ โดยเก็บเฉพาะข้อมูลข้อผิดพลาดทางเทคนิคและไม่มีข้อมูลส่วนบุคคลที่ละเอียดอ่อน",
             "clarity": {
-                "label": "TODO: Behavior analytics",
-                "text": "TODO: We use {clarity} to analyze how users interact with key pages so we can improve the experience. The tool hashes user identifiers automatically to protect privacy. We only collect necessary interaction data on key pages such as sign-in, sign-up and security settings, and never record passwords, email addresses or other sensitive input."
+                "label": "การวิเคราะห์พฤติกรรม",
+                "text": "เราใช้ {clarity} เพื่อวิเคราะห์ว่าผู้ใช้มีปฏิสัมพันธ์กับหน้าสำคัญอย่างไรเพื่อปรับปรุงประสบการณ์ เครื่องมือนี้จะแฮชตัวระบุผู้ใช้โดยอัตโนมัติเพื่อปกป้องความเป็นส่วนตัว เราเก็บเฉพาะข้อมูลการมีปฏิสัมพันธ์ที่จำเป็นในหน้าสำคัญ เช่น การเข้าสู่ระบบ การลงทะเบียน และการตั้งค่าความปลอดภัย และไม่บันทึกรหัสผ่าน อีเมล หรือข้อมูลที่ละเอียดอ่อนอื่นๆ"
             },
             "baidu": {
-                "label": "TODO: Traffic statistics",
-                "text": "TODO: We use {baidu} to collect site traffic data such as page views, referral sources and visit duration, so we can understand usage and improve the service. It collects anonymous statistics and no personally identifying information. You can block the analytics script through browser settings or extensions.",
-                "name": "TODO: Baidu Analytics"
+                "label": "สถิติการเข้าชม",
+                "text": "เราใช้ {baidu} เพื่อเก็บรวบรวมข้อมูลการเข้าชมเว็บไซต์ เช่น จำนวนการดูหน้าเว็บ แหล่งที่มา และระยะเวลาการเข้าชม เพื่อทำความเข้าใจการใช้งานและปรับปรุงบริการ โดยเก็บสถิติแบบไม่ระบุตัวตนและไม่มีข้อมูลที่ระบุตัวบุคคล คุณสามารถบล็อกสคริปต์การวิเคราะห์ผ่านการตั้งค่าเบราว์เซอร์หรือส่วนขยายได้",
+                "name": "Baidu Analytics"
             },
             "google": {
-                "label": "TODO: Site analytics",
-                "text": "TODO: We use {google} to analyze traffic and user behavior so we can understand how the service is used and improve it. Google Analytics collects anonymous usage data including page views, interactions, device information and approximate location. The data is anonymized and does not directly identify you, and Google processes it under its own privacy policy. You can opt out by installing the Google Analytics opt-out add-on or adjusting your browser settings."
+                "label": "การวิเคราะห์เว็บไซต์",
+                "text": "เราใช้ {google} เพื่อวิเคราะห์การเข้าชมและพฤติกรรมผู้ใช้เพื่อทำความเข้าใจวิธีการใช้บริการและปรับปรุงบริการ Google Analytics เก็บข้อมูลการใช้งานแบบไม่ระบุตัวตน รวมถึงการดูหน้าเว็บ การมีปฏิสัมพันธ์ ข้อมูลอุปกรณ์ และตำแหน่งโดยประมาณ ข้อมูลถูกทำให้ไม่ระบุตัวตนและไม่สามารถระบุตัวคุณได้โดยตรง และ Google ประมวลผลข้อมูลภายใต้นโยบายความเป็นส่วนตัวของตน คุณสามารถเลือกไม่ให้ถูกติดตามได้โดยติดตั้งส่วนเสริม Google Analytics opt-out หรือปรับการตั้งค่าเบราว์เซอร์"
             },
             "thirdParty": {
-                "label": "TODO: Third-party sign-in",
-                "text": "TODO: We may integrate the following third-party sign-in services; when a service is enabled, it processes your data under its own privacy policy:",
-                "github": "TODO: GitHub sign-in",
-                "google": "TODO: Google sign-in",
-                "microsoft": "TODO: Microsoft sign-in",
-                "apple": "TODO: Apple sign-in",
-                "twitter": "TODO: Twitter sign-in",
-                "facebook": "TODO: Facebook sign-in",
-                "discord": "TODO: Discord sign-in",
-                "wechat": "TODO: WeChat sign-in",
-                "qq": "TODO: QQ sign-in",
-                "douyin": "TODO: Douyin sign-in",
-                "weibo": "TODO: Weibo sign-in"
+                "label": "การเข้าสู่ระบบผ่านบุคคลที่สาม",
+                "text": "เราอาจผสานรวมบริการเข้าสู่ระบบของบุคคลที่สามต่อไปนี้ หากบริการใดเปิดใช้งานอยู่ บริการนั้นจะประมวลผลข้อมูลของคุณภายใต้นโยบายความเป็นส่วนตัวของตนเอง:",
+                "github": "เข้าสู่ระบบด้วย GitHub",
+                "google": "เข้าสู่ระบบด้วย Google",
+                "microsoft": "เข้าสู่ระบบด้วย Microsoft",
+                "apple": "เข้าสู่ระบบด้วย Apple",
+                "twitter": "เข้าสู่ระบบด้วย Twitter",
+                "facebook": "เข้าสู่ระบบด้วย Facebook",
+                "discord": "เข้าสู่ระบบด้วย Discord",
+                "wechat": "เข้าสู่ระบบด้วย WeChat",
+                "qq": "เข้าสู่ระบบด้วย QQ",
+                "douyin": "เข้าสู่ระบบด้วย Douyin",
+                "weibo": "เข้าสู่ระบบด้วย Weibo"
             },
-            "shareLabel": "TODO: Data sharing",
-            "shareText": "TODO: we do not sell, rent or share your personal data with third parties without your explicit consent. Data may be shared when required by law or by government authorities, to protect users or the public, or with third-party services you have explicitly authorized.",
-            "cookieLabel": "TODO: Cookies",
-            "cookieText": "TODO: we use cookies to keep you signed in and to personalize the service. You can manage cookies in your browser settings, though some features may stop working."
+            "shareLabel": "การแบ่งปันข้อมูล",
+            "shareText": "เราไม่ขาย ให้เช่า หรือแบ่งปันข้อมูลส่วนบุคคลของคุณแก่บุคคลที่สามโดยไม่ได้รับความยินยอมอย่างชัดแจ้งจากคุณ ข้อมูลอาจถูกแบ่งปันเมื่อกฎหมายหรือหน่วยงานรัฐกำหนด เพื่อปกป้องผู้ใช้หรือสาธารณชน หรือกับบริการบุคคลที่สามที่คุณให้อำนาจอย่างชัดแจ้ง",
+            "cookieLabel": "คุกกี้",
+            "cookieText": "เราใช้คุกกี้เพื่อรักษาสถานะการเข้าสู่ระบบและปรับบริการให้เหมาะกับคุณ คุณสามารถจัดการคุกกี้ในการตั้งค่าเบราว์เซอร์ แม้ว่าบางฟีเจอร์อาจหยุดทำงาน"
         },
         "terms": {
-            "title": "TODO: Terms of Service",
+            "title": "ข้อกำหนดในการให้บริการ",
             "conduct": {
-                "label": "TODO: Code of conduct",
-                "intro": "TODO: When using this platform you must follow these rules:",
-                "item1": "TODO: Comply with applicable laws and the platform's usage rules",
-                "item2": "TODO: Do not use the platform for illegal activities, including but not limited to fraud, money laundering or spreading illegal content",
-                "item3": "TODO: Do not attack the system, attempt unauthorized access or interfere with normal operation",
-                "item4": "TODO: Do not register with false information or impersonate others",
-                "item5": "TODO: Protect your account and never share sign-in credentials"
+                "label": "จรรยาบรรณ",
+                "intro": "เมื่อใช้แพลตฟอร์มนี้ คุณต้องปฏิบัติตามกฎต่อไปนี้:",
+                "item1": "ปฏิบัติตามกฎหมายที่ใช้บังคับและกฎการใช้งานของแพลตฟอร์ม",
+                "item2": "ห้ามใช้แพลตฟอร์มเพื่อกิจกรรมที่ผิดกฎหมาย รวมถึงแต่ไม่จำกัดเพียงการฉ้อโกง การฟอกเงิน หรือการเผยแพร่เนื้อหาที่ผิดกฎหมาย",
+                "item3": "ห้ามโจมตีระบบ พยายามเข้าถึงโดยไม่ได้รับอนุญาต หรือรบกวนการทำงานปกติ",
+                "item4": "ห้ามลงทะเบียนด้วยข้อมูลเท็จหรือแอบอ้างเป็นผู้อื่น",
+                "item5": "ปกป้องบัญชีของคุณและห้ามแชร์ข้อมูลเข้าสู่ระบบกับผู้อื่น"
             },
             "privacy": {
-                "label": "TODO: Personal information:",
-                "item1": "TODO: You agree that we collect, use and protect your personal information in accordance with the Privacy Policy",
-                "item2": "TODO: You may view, modify or delete your personal information at any time",
-                "item3": "TODO: You may choose whether to receive marketing communications",
-                "item4": "TODO: We will not use your personal information for unauthorized commercial purposes"
+                "label": "ข้อมูลส่วนบุคคล:",
+                "item1": "คุณยินยอมให้เราเก็บรวบรวม ใช้ และปกป้องข้อมูลส่วนบุคคลของคุณตามนโยบายความเป็นส่วนตัว",
+                "item2": "คุณสามารถดู แก้ไข หรือลบข้อมูลส่วนบุคคลของคุณได้ทุกเมื่อ",
+                "item3": "คุณสามารถเลือกว่าจะรับข้อความทางการตลาดหรือไม่",
+                "item4": "เราจะไม่ใช้ข้อมูลส่วนบุคคลของคุณเพื่อวัตถุประสงค์ทางการค้าที่ไม่ได้รับอนุญาต"
             },
             "marketing": {
-                "label": "TODO: Marketing consent:",
-                "item1": "TODO: At sign-up you can choose whether to receive product updates and promotions",
-                "item2": "TODO: We may send important service notices by email or SMS; these are necessary for account security and normal use of the service",
-                "item3": "TODO: You can unsubscribe from marketing messages at any time without affecting your use of the service"
+                "label": "ความยินยอมทางการตลาด:",
+                "item1": "เมื่อลงทะเบียน คุณสามารถเลือกว่าจะรับข้อมูลอัปเดตผลิตภัณฑ์และโปรโมชันหรือไม่",
+                "item2": "เราอาจส่งการแจ้งเตือนบริการที่สำคัญทางอีเมลหรือ SMS ซึ่งจำเป็นต่อความปลอดภัยของบัญชีและการใช้งานบริการตามปกติ",
+                "item3": "คุณสามารถยกเลิกการรับข้อความทางการตลาดได้ทุกเมื่อโดยไม่กระทบต่อการใช้บริการของคุณ"
             },
             "disclaimer": {
-                "label": "TODO: Disclaimer:",
-                "item1": "TODO: We work to provide a stable and secure service but cannot guarantee uninterrupted, error-free or vulnerability-free operation",
-                "item2": "TODO: We are not liable for interruptions caused by force majeure (such as natural disasters, network failures or government actions)",
-                "item3": "TODO: You are responsible for your own actions; we are not liable for losses resulting from your violation of these terms or applicable law",
-                "item4": "TODO: We are not directly responsible for the availability or security of third-party services such as third-party sign-in"
+                "label": "ข้อจำกัดความรับผิด:",
+                "item1": "เรามุ่งมั่นให้บริการที่เสถียรและปลอดภัย แต่ไม่สามารถรับประกันการทำงานที่ไม่หยุดชะงัก ไร้ข้อผิดพลาด หรือไร้ช่องโหว่ได้",
+                "item2": "เราไม่รับผิดชอบต่อการหยุดชะงักที่เกิดจากเหตุสุดวิสัย (เช่น ภัยธรรมชาติ ความล้มเหลวของเครือข่าย หรือการกระทำของรัฐบาล)",
+                "item3": "คุณต้องรับผิดชอบต่อการกระทำของตนเอง เราไม่รับผิดชอบต่อความเสียหายที่เกิดจากการที่คุณละเมิดข้อกำหนดเหล่านี้หรือกฎหมายที่ใช้บังคับ",
+                "item4": "เราไม่รับผิดชอบโดยตรงต่อความพร้อมใช้งานหรือความปลอดภัยของบริการบุคคลที่สาม เช่น การเข้าสู่ระบบผ่านบุคคลที่สาม"
             },
             "dispute": {
-                "label": "TODO: Dispute resolution:",
-                "item1": "TODO: Both parties should first attempt to resolve disputes through friendly negotiation",
-                "item2": "TODO: If negotiation fails, either party may bring a lawsuit in the court where the platform is located"
+                "label": "การระงับข้อพิพาท:",
+                "item1": "ทั้งสองฝ่ายควรพยายามระงับข้อพิพาทผ่านการเจรจาอย่างฉันมิตรก่อน",
+                "item2": "หากการเจรจาไม่สำเร็จ ฝ่ายใดฝ่ายหนึ่งอาจฟ้องร้องต่อศาลในท้องที่ที่แพลตฟอร์มตั้งอยู่"
             },
-            "ipLabel": "TODO: Intellectual property",
-            "ipText": "TODO: all content on the platform (including but not limited to software, interface design, documentation and trademarks) is protected by intellectual property law. Without explicit authorization you may not copy, modify, distribute, sell or otherwise use this content.",
-            "monitoringLabel": "TODO: Service monitoring",
-            "monitoringText": "TODO: to keep the service reliable and secure we monitor system status and key user operations. Collected data is used only for technical optimization, troubleshooting and security protection, strictly in line with the Privacy Policy.",
-            "changesLabel": "TODO: Service changes",
-            "changesText": "TODO: we may adjust service features based on business needs, legal requirements or technical developments. For material changes (such as policy updates affecting user rights) we will notify users in advance by email or in-app notice."
+            "ipLabel": "ทรัพย์สินทางปัญญา",
+            "ipText": "เนื้อหาทั้งหมดบนแพลตฟอร์ม (รวมถึงแต่ไม่จำกัดเพียงซอฟต์แวร์ การออกแบบอินเทอร์เฟซ เอกสาร และเครื่องหมายการค้า) ได้รับความคุ้มครองตามกฎหมายทรัพย์สินทางปัญญา หากไม่ได้รับอนุญาตอย่างชัดแจ้ง คุณไม่สามารถคัดลอก แก้ไข เผยแพร่ ขาย หรือใช้เนื้อหาเหล่านี้ในลักษณะอื่นได้",
+            "monitoringLabel": "การตรวจสอบบริการ",
+            "monitoringText": "เพื่อให้บริการมีเสถียรภาพและปลอดภัย เราได้ตรวจสอบสถานะระบบและการดำเนินการสำคัญของผู้ใช้ ข้อมูลที่เก็บรวบรวมจะใช้เพื่อการเพิ่มประสิทธิภาพทางเทคนิค การแก้ไขปัญหา และการปกป้องความปลอดภัยเท่านั้น โดยเป็นไปตามนโยบายความเป็นส่วนตัวอย่างเคร่งครัด",
+            "changesLabel": "การเปลี่ยนแปลงบริการ",
+            "changesText": "เราอาจปรับเปลี่ยนคุณสมบัติของบริการตามความจำเป็นทางธุรกิจ ข้อกำหนดทางกฎหมาย หรือความก้าวหน้าทางเทคโนโลยี สำหรับการเปลี่ยนแปลงที่สำคัญ (เช่น การอัปเดตนโยบายที่ส่งผลต่อสิทธิของผู้ใช้) เราจะแจ้งให้ผู้ใช้ทราบล่วงหน้าทางอีเมลหรือประกาศในแอปพลิเคชัน"
         }
     }
 }
