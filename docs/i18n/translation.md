@@ -173,7 +173,7 @@ Add a row only when the English page exists; remove it when the English page is 
 
 ## 8. Glossary for UI messages
 
-The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1; Turkish is added in phase 38 M4.1; Italian is added in phase 40 M1.1, Dutch in phase 40 M2.1, Polish in phase 40 M3.1 and Thai in phase 40 M4.1. Phase 38 enables id-ID / vi-VN / tr-TR as `ui-ready` (13 locales enabled in total; `it-IT` / `nl-NL` / `pl-PL` / `th-TH` remain disabled placeholders until phase 40 enables them).
+The docs glossary in section 4 covers English documentation. The table below is the shared glossary for **application UI messages** (`i18n/locales/**`), aligned with the phase 34 translation pipeline. Spanish was the first machine-translated locale; French and German columns were added in phase 35; Russian is added in phase 36 M1.1 and Portuguese in M2.1; Indonesian is added in phase 38 M2.1; Vietnamese is added in phase 38 M3.1; Turkish is added in phase 38 M4.1; Italian is added in phase 40 M1.1, Dutch in phase 40 M2.1, Polish in phase 40 M3.1 and Thai in phase 40 M4.1. Phase 38 enables id-ID / vi-VN / tr-TR as `ui-ready`; phase 40 M1–M4 enables it-IT / nl-NL / pl-PL / th-TH as `ui-ready`, so all 17 locales are enabled (only zh-CN / en-US are indexable).
 
 | Chinese (zh-CN) | English (en-US) | Español (es-ES) | Français (fr-FR) | Deutsch (de-DE) | Русский (ru-RU) | Português (Brasil) (pt-BR) | Bahasa Indonesia (id-ID) | Tiếng Việt (vi-VN) | Türkçe (tr-TR) | Italiano (it-IT) | Nederlands (nl-NL) | Polski (pl-PL) | ไทย (th-TH) | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -281,4 +281,4 @@ pnpm test:i18n                # runtime loader, catalog and provenance tests
 
 `ui-ready` may be enabled with `nativeReview=false` after a `machine+glossary` pass; `seo-ready` still requires native review and a separate commit. The full policy is in [i18n §13](/docs/standards/i18n#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181).
 
-The next translation step is listed in the project plan (`docs/plan/todo.md`, phase 36).
+Further translation work is tracked in the project plan (`docs/plan/todo.md`) and roadmap (`docs/plan/roadmap.md`).

@@ -3,7 +3,7 @@ import { useAdminSession } from '../helpers/admin-session'
 import { applyTheme, expectNoHorizontalOverflow, waitForVisualStable } from '../helpers/visual'
 
 /**
- * ru-RU / pt-BR / id-ID / vi-VN / tr-TR 长文案溢出守卫（阶段 36 M3.1；阶段 38 M5.1 扩 3 语）。
+ * ru-RU / pt-BR / id-ID / vi-VN / tr-TR / it-IT / nl-NL / pl-PL / th-TH 长文案溢出守卫（阶段 36 M3.1；阶段 38 M5.1 扩 3 语；阶段 40 M5.1 扩 4 语）。
  *
  * 只做「页面级无横向溢出」断言，不采截图基线：
  * - 17 语启用后，俄语长词、葡语长句与 id-ID / vi-VN / tr-TR / it-IT / nl-NL / pl-PL / th-TH 等新语长文案在 390 / 1440 下不得撑出视口；
@@ -12,7 +12,7 @@ import { applyTheme, expectNoHorizontalOverflow, waitForVisualStable } from '../
  */
 
 interface OverflowRoute {
-    code: 'ru-RU' | 'pt-BR' | 'id-ID' | 'vi-VN' | 'tr-TR'
+    code: 'ru-RU' | 'pt-BR' | 'id-ID' | 'vi-VN' | 'tr-TR' | 'it-IT' | 'nl-NL' | 'pl-PL' | 'th-TH'
     slug: string
     path: string
     readySelector: string
@@ -51,6 +51,30 @@ const ROUTES: readonly OverflowRoute[] = [
     { code: 'tr-TR', slug: 'tr-admin-users', path: '/tr-TR/admin/users', readySelector: '.admin-users', auth: true, dataRow: '.admin-users tbody tr' },
     { code: 'tr-TR', slug: 'tr-admin-applications', path: '/tr-TR/admin/oauth/applications', readySelector: '.admin-clients', auth: true, dataRow: '.admin-clients tbody tr' },
     { code: 'tr-TR', slug: 'tr-admin-sso', path: '/tr-TR/admin/sso/providers', readySelector: '.admin-sso', auth: true, dataRow: '.admin-sso tbody tr' },
+    { code: 'it-IT', slug: 'it-login', path: '/it-IT/login', readySelector: '.auth-card' },
+    { code: 'it-IT', slug: 'it-register', path: '/it-IT/register', readySelector: '#email' },
+    { code: 'it-IT', slug: 'it-sso-login', path: '/it-IT/sso-login', readySelector: '.sso-login' },
+    { code: 'it-IT', slug: 'it-admin-users', path: '/it-IT/admin/users', readySelector: '.admin-users', auth: true, dataRow: '.admin-users tbody tr' },
+    { code: 'it-IT', slug: 'it-admin-applications', path: '/it-IT/admin/oauth/applications', readySelector: '.admin-clients', auth: true, dataRow: '.admin-clients tbody tr' },
+    { code: 'it-IT', slug: 'it-admin-sso', path: '/it-IT/admin/sso/providers', readySelector: '.admin-sso', auth: true, dataRow: '.admin-sso tbody tr' },
+    { code: 'nl-NL', slug: 'nl-login', path: '/nl-NL/login', readySelector: '.auth-card' },
+    { code: 'nl-NL', slug: 'nl-register', path: '/nl-NL/register', readySelector: '#email' },
+    { code: 'nl-NL', slug: 'nl-sso-login', path: '/nl-NL/sso-login', readySelector: '.sso-login' },
+    { code: 'nl-NL', slug: 'nl-admin-users', path: '/nl-NL/admin/users', readySelector: '.admin-users', auth: true, dataRow: '.admin-users tbody tr' },
+    { code: 'nl-NL', slug: 'nl-admin-applications', path: '/nl-NL/admin/oauth/applications', readySelector: '.admin-clients', auth: true, dataRow: '.admin-clients tbody tr' },
+    { code: 'nl-NL', slug: 'nl-admin-sso', path: '/nl-NL/admin/sso/providers', readySelector: '.admin-sso', auth: true, dataRow: '.admin-sso tbody tr' },
+    { code: 'pl-PL', slug: 'pl-login', path: '/pl-PL/login', readySelector: '.auth-card' },
+    { code: 'pl-PL', slug: 'pl-register', path: '/pl-PL/register', readySelector: '#email' },
+    { code: 'pl-PL', slug: 'pl-sso-login', path: '/pl-PL/sso-login', readySelector: '.sso-login' },
+    { code: 'pl-PL', slug: 'pl-admin-users', path: '/pl-PL/admin/users', readySelector: '.admin-users', auth: true, dataRow: '.admin-users tbody tr' },
+    { code: 'pl-PL', slug: 'pl-admin-applications', path: '/pl-PL/admin/oauth/applications', readySelector: '.admin-clients', auth: true, dataRow: '.admin-clients tbody tr' },
+    { code: 'pl-PL', slug: 'pl-admin-sso', path: '/pl-PL/admin/sso/providers', readySelector: '.admin-sso', auth: true, dataRow: '.admin-sso tbody tr' },
+    { code: 'th-TH', slug: 'th-login', path: '/th-TH/login', readySelector: '.auth-card' },
+    { code: 'th-TH', slug: 'th-register', path: '/th-TH/register', readySelector: '#email' },
+    { code: 'th-TH', slug: 'th-sso-login', path: '/th-TH/sso-login', readySelector: '.sso-login' },
+    { code: 'th-TH', slug: 'th-admin-users', path: '/th-TH/admin/users', readySelector: '.admin-users', auth: true, dataRow: '.admin-users tbody tr' },
+    { code: 'th-TH', slug: 'th-admin-applications', path: '/th-TH/admin/oauth/applications', readySelector: '.admin-clients', auth: true, dataRow: '.admin-clients tbody tr' },
+    { code: 'th-TH', slug: 'th-admin-sso', path: '/th-TH/admin/sso/providers', readySelector: '.admin-sso', auth: true, dataRow: '.admin-sso tbody tr' },
 ]
 
 const VIEWPORTS = [
