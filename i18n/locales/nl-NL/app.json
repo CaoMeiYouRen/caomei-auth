@@ -1,91 +1,91 @@
 {
     "app": {
-        "name": "TODO: Caomei Auth",
-        "title": "TODO: Caomei Auth Unified Sign-In Platform",
+        "name": "Caomei Auth",
+        "title": "Caomei Auth Uniform inlogplatform",
         "error": {
             "status": {
                 "400": {
-                    "title": "TODO: Bad request (400)",
-                    "description": "TODO: The request is invalid. Check the parameters and try again."
+                    "title": "Ongeldig verzoek (400)",
+                    "description": "Het verzoek is ongeldig. Controleer de parameters en probeer het opnieuw."
                 },
                 "401": {
-                    "title": "TODO: Unauthorized (401)",
-                    "description": "TODO: You are not signed in, or your session has expired."
+                    "title": "Niet geautoriseerd (401)",
+                    "description": "Je bent niet ingelogd of je sessie is verlopen."
                 },
                 "403": {
-                    "title": "TODO: Forbidden (403)",
-                    "description": "TODO: You do not have permission to access this page."
+                    "title": "Toegang geweigerd (403)",
+                    "description": "Je hebt geen toestemming om deze pagina te openen."
                 },
                 "404": {
-                    "title": "TODO: Page not found (404)",
-                    "description": "TODO: The page you requested does not exist or has been removed."
+                    "title": "Pagina niet gevonden (404)",
+                    "description": "De opgevraagde pagina bestaat niet of is verwijderd."
                 },
                 "500": {
-                    "title": "TODO: Server error (500)",
-                    "description": "TODO: Something went wrong on the server. Try again later."
+                    "title": "Serverfout (500)",
+                    "description": "Er is iets misgegaan op de server. Probeer het later opnieuw."
                 },
                 "unknown": {
-                    "code": "TODO: Error",
-                    "title": "TODO: Something went wrong",
-                    "description": "TODO: An unexpected error occurred. Try again later."
+                    "code": "Fout",
+                    "title": "Er is iets misgegaan",
+                    "description": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw."
                 }
             },
             "page": {
-                "ariaLabel": "TODO: Error page",
-                "leftSubtitle": "TODO: Secure, convenient sign-in for everything"
+                "ariaLabel": "Foutpagina",
+                "leftSubtitle": "Veilig en gemakkelijk inloggen voor alles"
             },
             "actions": {
-                "home": "TODO: Back to home",
-                "back": "TODO: Go back"
+                "home": "Terug naar startpagina",
+                "back": "Ga terug"
             }
         },
         "admin": {
             "nav": {
-                "expand": "TODO: Expand sidebar",
-                "collapse": "TODO: Collapse sidebar",
-                "title": "TODO: Admin",
-                "users": "TODO: Users",
-                "applications": "TODO: Applications",
-                "sso": "TODO: SSO",
-                "registration": "TODO: Registration",
-                "logs": "TODO: Login stats",
-                "quickAccess": "TODO: Quick access",
-                "profile": "TODO: Profile",
-                "myApps": "TODO: My applications",
-                "docs": "TODO: Documentation",
-                "home": "TODO: Back to home"
+                "expand": "Zijbalk uitvouwen",
+                "collapse": "Zijbalk samenvouwen",
+                "title": "Beheer",
+                "users": "Gebruikers",
+                "applications": "Applicaties",
+                "sso": "SSO",
+                "registration": "Registratie",
+                "logs": "Inlogstatistieken",
+                "quickAccess": "Snelle toegang",
+                "profile": "Profiel",
+                "myApps": "Mijn applicaties",
+                "docs": "Documentatie",
+                "home": "Terug naar startpagina"
             }
         },
         "theme": {
-            "toLight": "TODO: Switch to light mode",
-            "toDark": "TODO: Switch to dark mode"
+            "toLight": "Schakelen naar lichte modus",
+            "toDark": "Schakelen naar donkere modus"
         }
     },
     "language": {
-        "label": "TODO: Language",
-        "short": "TODO: EN"
+        "label": "Taal",
+        "short": "NL"
     },
     "footer": {
-        "tagline": "TODO: Unified sign-in platform · Secure, convenient, extensible",
-        "copyright": "TODO: Caomei Auth © 2025",
-        "ariaGithub": "TODO: GitHub",
-        "ariaHome": "TODO: Homepage",
-        "home": "TODO: Home",
-        "profile": "TODO: Profile",
-        "admin": "TODO: Admin console",
-        "forgotPassword": "TODO: Forgot password",
-        "privacy": "TODO: Privacy Policy",
-        "terms": "TODO: Terms of Service",
-        "about": "TODO: About",
-        "contact": "TODO: Contact",
-        "docs": "TODO: Documentation"
+        "tagline": "Uniform inlogplatform · Veilig, gemakkelijk, uitbreidbaar",
+        "copyright": "Caomei Auth © 2025",
+        "ariaGithub": "GitHub",
+        "ariaHome": "Startpagina",
+        "home": "Home",
+        "profile": "Profiel",
+        "admin": "Beheerconsole",
+        "forgotPassword": "Wachtwoord vergeten",
+        "privacy": "Privacybeleid",
+        "terms": "Gebruiksvoorwaarden",
+        "about": "Over",
+        "contact": "Contact",
+        "docs": "Documentatie"
     },
     "feedback": {
-        "title": "TODO: Send feedback",
-        "text": "TODO: Report an issue"
+        "title": "Feedback sturen",
+        "text": "Een probleem melden"
     },
     "github": {
-        "title": "TODO: Follow me on GitHub",
-        "ariaLabel": "TODO: Follow me on GitHub"
+        "title": "Volg mij op GitHub",
+        "ariaLabel": "Volg mij op GitHub"
     }
 }

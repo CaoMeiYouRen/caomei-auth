@@ -1,18 +1,18 @@
 {
     "common": {
-        "listSeparator": "TODO: ; ",
+        "listSeparator": "; ",
         "status": {
-            "enabled": "TODO: Enabled",
-            "disabled": "TODO: Disabled",
-            "banned": "TODO: Disabled",
-            "normal": "TODO: Active",
-            "active": "TODO: Active",
-            "expired": "TODO: Expired",
-            "yes": "TODO: Yes",
-            "no": "TODO: No",
+            "enabled": "Ingeschakeld",
+            "disabled": "Uitgeschakeld",
+            "banned": "Uitgeschakeld",
+            "normal": "Actief",
+            "active": "Actief",
+            "expired": "Verlopen",
+            "yes": "Ja",
+            "no": "Nee",
             "role": {
-                "admin": "TODO: Admin",
-                "user": "TODO: User"
+                "admin": "Beheerder",
+                "user": "Gebruiker"
             }
         }
     }
