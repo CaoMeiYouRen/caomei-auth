@@ -1,100 +1,100 @@
 {
     "email": {
         "chrome": {
-            "headerSubtitle": "TODO: Secure · Simple · Unified identity",
-            "greeting": "TODO: Hello!",
-            "helpText": "TODO: Need help? Contact our support team",
-            "contact": "TODO: Contact",
-            "privacy": "TODO: Privacy policy",
-            "terms": "TODO: Terms of service",
-            "allRightsReserved": "TODO: All rights reserved.",
-            "footerNote": "TODO: This is an automated message; please do not reply.",
-            "footerNoteCode": "TODO: This is an automated verification code message; please do not reply.",
-            "cannotClick": "TODO: Cannot click the button?",
-            "copyLinkHint": "TODO: Copy the following link into your browser:",
-            "importantReminder": "TODO: ⚠️ Important:",
-            "securityTipTitle": "TODO: 🛡️ Security tip",
-            "codeExpiresInWithAt": "TODO: Use this code within {minutes} minutes (expires at {time}, {timeZone})",
-            "codeExpiresIn": "TODO: Use this code within {minutes} minutes",
-            "fallbackMessage": "TODO: Message content",
-            "fallbackButton": "TODO: Continue",
-            "defaultSecurityTip": "TODO: • Use this code only for this action; never share it\n• If this was not you, ignore this email\n• Complete verification in time or request a new code",
-            "codeTitle": "TODO: Your verification code"
+            "headerSubtitle": "ปลอดภัย • เรียบง่าย • ข้อมูลระบุตัวตนแบบรวมศูนย์",
+            "greeting": "สวัสดี!",
+            "helpText": "ต้องการความช่วยเหลือ? ติดต่อทีมสนับสนุนของเรา",
+            "contact": "ติดต่อ",
+            "privacy": "นโยบายความเป็นส่วนตัว",
+            "terms": "ข้อกำหนดในการให้บริการ",
+            "allRightsReserved": "สงวนลิขสิทธิ์ทุกประการ",
+            "footerNote": "นี่คือข้อความอัตโนมัติ โปรดอย่าตอบกลับ",
+            "footerNoteCode": "นี่คือข้อความรหัสยืนยันอัตโนมัติ โปรดอย่าตอบกลับ",
+            "cannotClick": "คลิกปุ่มไม่ได้ใช่ไหม",
+            "copyLinkHint": "คัดลอกลิงก์ต่อไปนี้ไปยังเบราว์เซอร์ของคุณ:",
+            "importantReminder": "⚠️ สำคัญ:",
+            "securityTipTitle": "🛡️ เคล็ดลับความปลอดภัย",
+            "codeExpiresInWithAt": "ใช้รหัสนี้ภายใน {minutes} นาที (หมดอายุเมื่อ {time}, {timeZone})",
+            "codeExpiresIn": "ใช้รหัสนี้ภายใน {minutes} นาที",
+            "fallbackMessage": "เนื้อหาข้อความ",
+            "fallbackButton": "ดำเนินการต่อ",
+            "defaultSecurityTip": "• ใช้รหัสนี้เฉพาะสำหรับการดำเนินการนี้เท่านั้น ห้ามแบ่งปัน\n• หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้\n• โปรดยืนยันให้ทันเวลาหรือขอรหัสใหม่",
+            "codeTitle": "รหัสยืนยันของคุณ"
         },
         "verification": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Welcome to {appName}! Verify your email address to finish signing up.",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! To keep your account secure, verify your email address with the button below.",
-            "buttonText": "TODO: Verify email address",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• If you did not create a {appName} account, ignore this email<br/>• Never share this link with anyone to keep your account safe",
-            "securityTip": "TODO: {appName} will never ask for your password, verification code or other sensitive information by email."
+            "subject": "ยืนยันที่อยู่อีเมล {appName} ของคุณ",
+            "title": "ยืนยันที่อยู่อีเมล {appName} ของคุณ",
+            "preheader": "ยินดีต้อนรับสู่ {appName}! ยืนยันที่อยู่อีเมลของคุณเพื่อลงทะเบียนให้เสร็จสมบูรณ์",
+            "message": "ขอบคุณที่ลงทะเบียนกับ <strong>{appName}</strong>! เพื่อรักษาความปลอดภัยของบัญชี โปรดยืนยันที่อยู่อีเมลของคุณด้วยปุ่มด้านล่าง",
+            "buttonText": "ยืนยันที่อยู่อีเมล",
+            "reminder": "• ลิงก์นี้จะหมดอายุใน <strong>24 ชั่วโมง</strong><br/>• หากคุณไม่ได้สร้างบัญชี {appName} โปรดเพิกเฉยต่ออีเมลนี้<br/>• ห้ามแบ่งปันลิงก์นี้กับผู้อื่นเพื่อความปลอดภัยของบัญชีของคุณ",
+            "securityTip": "{appName} จะไม่ถามรหัสผ่าน รหัสยืนยัน หรือข้อมูลที่ละเอียดอ่อนอื่นๆ ผ่านทางอีเมล"
         },
         "loginOtp": {
-            "subject": "TODO: Your {appName} sign-in code",
-            "title": "TODO: Your {appName} sign-in code",
-            "preheader": "TODO: Your sign-in code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the code below to continue:",
-            "securityTip": "TODO: If this was not you, ignore this email and review your account security."
+            "subject": "รหัสเข้าสู่ระบบ {appName} ของคุณ",
+            "title": "รหัสเข้าสู่ระบบ {appName} ของคุณ",
+            "preheader": "รหัสเข้าสู่ระบบของคุณคือ {code}",
+            "message": "คุณกำลังเข้าสู่ระบบ <strong>{appName}</strong> ใช้รหัสด้านล่างเพื่อดำเนินการต่อ:",
+            "securityTip": "หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้และตรวจสอบความปลอดภัยของบัญชีของคุณ"
         },
         "emailVerificationOtp": {
-            "subject": "TODO: Verify your {appName} email address",
-            "title": "TODO: Verify your {appName} email address",
-            "preheader": "TODO: Your email verification code is {code}",
-            "message": "TODO: Thanks for signing up for <strong>{appName}</strong>! Use the code below to verify your email address:",
-            "securityTip": "TODO: If you did not create this account, ignore this email."
+            "subject": "ยืนยันที่อยู่อีเมล {appName} ของคุณ",
+            "title": "ยืนยันที่อยู่อีเมล {appName} ของคุณ",
+            "preheader": "รหัสยืนยันอีเมลของคุณคือ {code}",
+            "message": "ขอบคุณที่ลงทะเบียนกับ <strong>{appName}</strong>! ใช้รหัสด้านล่างเพื่อยืนยันที่อยู่อีเมลของคุณ:",
+            "securityTip": "หากคุณไม่ได้สร้างบัญชีนี้ โปรดเพิกเฉยต่ออีเมลนี้"
         },
         "passwordResetOtp": {
-            "subject": "TODO: Reset your {appName} password",
-            "title": "TODO: Reset your {appName} password",
-            "preheader": "TODO: Your password reset code is {code}",
-            "message": "TODO: Someone requested a password reset for your <strong>{appName}</strong> account. Use the code below to reset it:",
-            "securityTip": "TODO: If this was not you, ignore this email and check your account security right away."
+            "subject": "รีเซ็ตรหัสผ่าน {appName} ของคุณ",
+            "title": "รีเซ็ตรหัสผ่าน {appName} ของคุณ",
+            "preheader": "รหัสรีเซ็ตรหัสผ่านของคุณคือ {code}",
+            "message": "มีผู้ขอรีเซ็ตรหัสผ่านสำหรับบัญชี <strong>{appName}</strong> ของคุณ ใช้รหัสด้านล่างเพื่อรีเซ็ต:",
+            "securityTip": "หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้และตรวจสอบความปลอดภัยของบัญชีของคุณทันที"
         },
         "magicLink": {
-            "subject": "TODO: Your {appName} sign-in link",
-            "title": "TODO: Your {appName} sign-in link",
-            "preheader": "TODO: Click to sign in securely without a password.",
-            "message": "TODO: Use the button below to sign in to your <strong>{appName}</strong> account securely, without a password:",
-            "buttonText": "TODO: Sign in",
-            "reminder": "TODO: • This link expires in <strong>15 minutes</strong><br/>• The link can be used once<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, do not share this link with anyone."
+            "subject": "ลิงก์เข้าสู่ระบบ {appName} ของคุณ",
+            "title": "ลิงก์เข้าสู่ระบบ {appName} ของคุณ",
+            "preheader": "คลิกเพื่อเข้าสู่ระบบอย่างปลอดภัยโดยไม่ต้องใช้รหัสผ่าน",
+            "message": "ใช้ปุ่มด้านล่างเพื่อเข้าสู่ระบบบัญชี <strong>{appName}</strong> ของคุณอย่างปลอดภัยโดยไม่ต้องใช้รหัสผ่าน:",
+            "buttonText": "เข้าสู่ระบบ",
+            "reminder": "• ลิงก์นี้จะหมดอายุใน <strong>15 นาที</strong><br/>• ลิงก์สามารถใช้ได้ครั้งเดียว<br/>• หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้",
+            "securityTip": "เพื่อความปลอดภัยของคุณ ห้ามแบ่งปันลิงก์นี้กับผู้อื่น"
         },
         "emailChange": {
-            "subject": "TODO: Confirm your email change - {appName}",
-            "title": "TODO: Confirm your email change - {appName}",
-            "preheader": "TODO: Confirm changing your email address to {newEmail}",
-            "message": "TODO: You are about to change your email address to <strong>{newEmail}</strong>.<br/><br/>To confirm, use the button below:",
-            "buttonText": "TODO: Confirm email change",
-            "reminder": "TODO: • This link expires in <strong>24 hours</strong><br/>• After the change, sign in with the new email address<br/>• If this was not you, ignore this email",
-            "securityTip": "TODO: For your security, this confirmation link was sent to your current email address."
+            "subject": "ยืนยันการเปลี่ยนอีเมล - {appName}",
+            "title": "ยืนยันการเปลี่ยนอีเมล - {appName}",
+            "preheader": "ยืนยันการเปลี่ยนที่อยู่อีเมลของคุณเป็น {newEmail}",
+            "message": "คุณกำลังจะเปลี่ยนที่อยู่อีเมลของคุณเป็น <strong>{newEmail}</strong><br/><br/>เพื่อยืนยัน ใช้ปุ่มด้านล่าง:",
+            "buttonText": "ยืนยันการเปลี่ยนอีเมล",
+            "reminder": "• ลิงก์นี้จะหมดอายุใน <strong>24 ชั่วโมง</strong><br/>• หลังจากการเปลี่ยนแปลง ให้เข้าสู่ระบบด้วยที่อยู่อีเมลใหม่<br/>• หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้",
+            "securityTip": "เพื่อความปลอดภัยของคุณ ลิงก์ยืนยันนี้ถูกส่งไปยังที่อยู่อีเมลปัจจุบันของคุณ"
         },
         "securityNotification": {
-            "subject": "TODO: {appName} account security notice",
-            "title": "TODO: {appName} account security notice",
-            "preheader": "TODO: There was security activity on your account.",
-            "message": "TODO: We detected the following security activity on your <strong>{appName}</strong> account:<br/><br/><strong>{action}</strong>"
+            "subject": "การแจ้งเตือนความปลอดภัยบัญชี {appName}",
+            "title": "การแจ้งเตือนความปลอดภัยบัญชี {appName}",
+            "preheader": "มีกิจกรรมด้านความปลอดภัยในบัญชีของคุณ",
+            "message": "เราตรวจพบกิจกรรมด้านความปลอดภัยต่อไปนี้ในบัญชี <strong>{appName}</strong> ของคุณ:<br/><br/><strong>{action}</strong>"
         },
         "twoFactorOtp": {
-            "subject": "TODO: Your {appName} verification code",
-            "title": "TODO: Two-factor verification code",
-            "preheader": "TODO: Your two-factor verification code is {code}",
-            "message": "TODO: You are signing in to <strong>{appName}</strong>. Use the following code to complete two-factor verification:",
-            "securityTip": "TODO: The code is valid for 1 minute. If this was not you, ignore this email and change your password soon."
+            "subject": "รหัสยืนยัน {appName} ของคุณ",
+            "title": "รหัสยืนยันแบบสองปัจจัย",
+            "preheader": "รหัสยืนยันแบบสองปัจจัยของคุณคือ {code}",
+            "message": "คุณกำลังเข้าสู่ระบบ <strong>{appName}</strong> ใช้รหัสต่อไปนี้เพื่อยืนยันตัวตนแบบสองปัจจัย:",
+            "securityTip": "รหัสมีอายุ 1 นาที หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้และเปลี่ยนรหัสผ่านโดยเร็ว"
         },
         "channelChangeNotification": {
-            "subject": "TODO: {appName} contact change notification",
-            "title": "TODO: {appName} contact change notification",
-            "preheader": "TODO: Your account contact information was changed.",
-            "message": "TODO: The contact information of your <strong>{appName}</strong> account was changed:<br/><br/><strong>{detail}</strong>",
-            "securityTip": "TODO: If this was not you, contact the site administrator immediately."
+            "subject": "การแจ้งเตือนการเปลี่ยนข้อมูลติดต่อ {appName}",
+            "title": "การแจ้งเตือนการเปลี่ยนข้อมูลติดต่อ {appName}",
+            "preheader": "ข้อมูลติดต่อในบัญชีของคุณถูกเปลี่ยนแปลงแล้ว",
+            "message": "ข้อมูลติดต่อของบัญชี <strong>{appName}</strong> ของคุณถูกเปลี่ยนแปลง:<br/><br/><strong>{detail}</strong>",
+            "securityTip": "หากไม่ใช่คุณ โปรดติดต่อผู้ดูแลระบบของเว็บไซต์ทันที"
         },
         "channelChangeCode": {
-            "subject": "TODO: Confirm your {appName} contact change",
-            "title": "TODO: Confirm contact change",
-            "preheader": "TODO: Your contact change verification code is {code}",
-            "message": "TODO: You are changing the contact information of your <strong>{appName}</strong> account to <strong>{target}</strong>. Use the following code to confirm:",
-            "securityTip": "TODO: The code is valid for 10 minutes. If this was not you, ignore this email."
+            "subject": "ยืนยันการเปลี่ยนข้อมูลติดต่อ {appName} ของคุณ",
+            "title": "ยืนยันการเปลี่ยนข้อมูลติดต่อ",
+            "preheader": "รหัสยืนยันการเปลี่ยนข้อมูลติดต่อของคุณคือ {code}",
+            "message": "คุณกำลังเปลี่ยนข้อมูลติดต่อของบัญชี <strong>{appName}</strong> ของคุณเป็น <strong>{target}</strong> ใช้รหัสต่อไปนี้เพื่อยืนยัน:",
+            "securityTip": "รหัสมีอายุ 10 นาที หากไม่ใช่คุณ โปรดเพิกเฉยต่ออีเมลนี้"
         }
     }
 }
