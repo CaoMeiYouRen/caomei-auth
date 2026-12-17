@@ -1,8 +1,8 @@
 {
     "demo": {
-        "title": "TODO: Demo mode",
-        "message": "TODO: This is a demo. You can explore every feature, but changes are not saved. Deploy your own instance to try the full experience.",
-        "docHint": "TODO: Demo credentials are documented in {link}",
-        "docText": "TODO: the documentation"
+        "title": "Modalità demo",
+        "message": "Questa è una demo. Puoi esplorare tutte le funzionalità, ma le modifiche non vengono salvate. Distribuisci la tua istanza per provare l'esperienza completa.",
+        "docHint": "Le credenziali demo sono documentate in {link}",
+        "docText": "la documentazione"
     }
 }
