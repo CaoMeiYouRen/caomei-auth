@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { resolveOAuthEntryPath } from '@/server/utils/oauth-entry'
 
-/* 阶段 40 M1 启用 it-IT 后，nl-NL 为已登记但停用的语言，用于验证停用 / 未启用语言回退默认语言 */
-const unsupportedLocale = 'nl-NL'
+/* 阶段 40 M2 启用 nl-NL 后，pl-PL 为已登记但停用的语言，用于验证停用 / 未启用语言回退默认语言 */
+const unsupportedLocale = 'pl-PL'
 
 describe('resolveOAuthEntryPath', () => {
     it('默认语言不加前缀', () => {

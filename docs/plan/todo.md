@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前阶段：阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」进行中（M1 it-IT 已闭环，M2 nl-NL 2/3，5 大 / 15 小条目）。** 范围登记见 [2026-12-17-phase40-registration](../design/governance/2026-12-17-phase40-registration.md)。上一阶段 39「英文文档优化（文档国际化第 2 期）」已于 2026-12-17 收口，归档见 [todo-archive-phases-39](./archive/todo-archive-phases-39.md)、[里程碑](./archive/roadmap-phases-39.md)、[收口记录](../design/governance/2026-12-17-phase39-closure.md)。后续未授权方向：旧质量与安全候选 5 项见 backlog；英文文档长期边界可选后续。
+**当前阶段：阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」进行中（M1 it-IT 已闭环，M2 nl-NL 已闭环，M3 pl-PL 待开工，5 大 / 15 小条目）。** 范围登记见 [2026-12-17-phase40-registration](../design/governance/2026-12-17-phase40-registration.md)。上一阶段 39「英文文档优化（文档国际化第 2 期）」已于 2026-12-17 收口，归档见 [todo-archive-phases-39](./archive/todo-archive-phases-39.md)、[里程碑](./archive/roadmap-phases-39.md)、[收口记录](../design/governance/2026-12-17-phase39-closure.md)。后续未授权方向：旧质量与安全候选 5 项见 backlog；英文文档长期边界可选后续。
 
 未授权方向见 [roadmap.md](./roadmap.md)「后续方向」；候选与阶段顺序见 [backlog.md](./backlog.md)。
 
@@ -19,7 +19,7 @@ _目标：将 UI 语言面从 13 语启用扩到 17 语全部启用——把阶�
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | M1 it-IT 翻译与启用 | 3/3 | 已闭环 | — | R1 Pass | 3 → — |
-| M2 nl-NL 翻译与启用 | 2/3 | 进行中 | `f8051200` | R1 Pass | 3 → — |
+| M2 nl-NL 翻译与启用 | 3/3 | 已闭环 | — | R1 Pass | 3 → — |
 | M3 pl-PL 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
 | M4 th-TH 翻译与启用 | 0/3 | 未开始 | — | — | 3 → — |
 | M5 就绪度与收口 | 0/3 | 未开始 | — | — | 3 → — |

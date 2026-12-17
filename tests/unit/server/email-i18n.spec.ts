@@ -82,6 +82,12 @@ describe('server/utils/email/i18n', () => {
         expect(itTranslator('email.chrome.greeting')).toBe('Ciao!')
         expect(itTranslator('email.verification.buttonText')).toBe('Verifica indirizzo email')
         expect(itTranslator('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
+
+        /* nl-NL 已启用：邮件必须命中荷兰语 */
+        const nlTranslator = getEmailTranslator('nl-NL')
+        expect(nlTranslator('email.chrome.greeting')).toBe('Hallo!')
+        expect(nlTranslator('email.verification.buttonText')).toBe('E-mailadres verifiëren')
+        expect(nlTranslator('email.verification.subject', { appName: 'Demo' })).toContain('Demo')
     })
 
     it('interpolates named parameters and leaves unknown ones intact', () => {
@@ -93,7 +99,7 @@ describe('server/utils/email/i18n', () => {
     })
 
     it('falls back to zh-CN for unknown locales, then to the key', () => {
-        const t = getEmailTranslator('nl-NL')
+        const t = getEmailTranslator('pl-PL')
 
         expect(t('email.chrome.greeting')).toBe('您好！')
         expect(t('email.missing.key')).toBe('email.missing.key')

@@ -5,7 +5,7 @@
  * - `server` 侧 detector 与服务端翻译共享同一份定义。
  * - better-auth 的 `zh-Hans` / `zh-Hant` / `default` 只在认证边界映射，不进入本表。
  * - 目标语言面与 caomei-ui 1.7.0 的 17 语对齐；`enabled` 控制当前实际启用的语言
- *   （阶段 38 M1.1 登记 17 码，阶段 40 M1 起 14 语启用 / id-ID、vi-VN、tr-TR、it-IT 已启用，3 语登记停用占位）。
+ *   （阶段 38 M1.1 登记 17 码，阶段 40 M1–M2 起 15 语启用 / id-ID、vi-VN、tr-TR、it-IT、nl-NL 已启用，2 语登记停用占位）。
  */
 
 /* 治理脚本用 Node 类型擦除直接 import 本文件，相对 import 必须带 `.ts` 扩展名 */
@@ -212,7 +212,7 @@ export const LOCALE_REGISTRY: LocaleDefinition[] = [
         indexable: false,
         files: getLocaleMessageFilePaths('pt-BR'),
     },
-    /* 阶段 38 M1.1 登记 7 个新语为停用占位；id-ID / vi-VN / tr-TR 已随阶段 38 M2–M4 启用，it-IT 随阶段 40 M1 启用，剩 nl-NL / pl-PL / th-TH 停用占位 */
+    /* 阶段 38 M1.1 登记 7 个新语为停用占位；id-ID / vi-VN / tr-TR 已随阶段 38 M2–M4 启用，it-IT 随阶段 40 M1 启用，nl-NL 随阶段 40 M2 启用，剩 pl-PL / th-TH 停用占位 */
     {
         code: 'id-ID',
         name: 'Bahasa Indonesia',
@@ -249,11 +249,12 @@ export const LOCALE_REGISTRY: LocaleDefinition[] = [
         nativeName: 'Nederlands',
         dir: 'ltr',
         default: false,
-        enabled: false,
+        enabled: true,
         fallbackChain: ['nl-NL', 'en-US', 'zh-CN'],
         routePrefix: '/nl-NL',
-        readiness: 'draft',
-        switchable: false,
+        /* 机翻 + 术语表校订（阶段 40 M2），未做母语审校：ui-ready，不进入索引 */
+        readiness: 'ui-ready',
+        switchable: true,
         indexable: false,
         files: getLocaleMessageFilePaths('nl-NL'),
     },

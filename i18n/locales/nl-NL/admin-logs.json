@@ -2,149 +2,149 @@
     "admin": {
         "logs": {
             "page": {
-                "title": "TODO: Login statistics",
-                "subtitle": "TODO: Review login logs, active users and failed sign-in reports",
-                "refresh": "TODO: Refresh data"
+                "title": "Aanmeldstatistieken",
+                "subtitle": "Bekijk aanmeldlogs, actieve gebruikers en rapporten over mislukte aanmeldingen",
+                "refresh": "Gegevens vernieuwen"
             },
             "overview": {
-                "totalUsers": "TODO: Total users",
-                "totalSessions": "TODO: Total sign-ins",
-                "activeSessions": "TODO: Active sessions",
-                "activeUsers": "TODO: Active users (7 days)"
+                "totalUsers": "Totaal aantal gebruikers",
+                "totalSessions": "Totaal aantal aanmeldingen",
+                "activeSessions": "Actieve sessies",
+                "activeUsers": "Actieve gebruikers (7 dagen)"
             },
             "period": {
-                "title": "TODO: Sign-ins by period",
-                "today": "TODO: Today",
-                "yesterday": "TODO: Yesterday",
-                "week": "TODO: This week",
-                "month": "TODO: This month"
+                "title": "Aanmeldingen per periode",
+                "today": "Vandaag",
+                "yesterday": "Gisteren",
+                "week": "Deze week",
+                "month": "Deze maand"
             },
             "providers": {
-                "title": "TODO: Sign-ins by method",
-                "empty": "TODO: No sign-in method data yet",
+                "title": "Aanmeldingen per methode",
+                "empty": "Nog geen gegevens over aanmeldmethoden",
                 "columns": {
-                    "provider": "TODO: Method",
-                    "count": "TODO: Sign-ins",
-                    "share": "TODO: Share"
+                    "provider": "Methode",
+                    "count": "Aanmeldingen",
+                    "share": "Aandeel"
                 }
             },
             "trend": {
-                "title": "TODO: Sign-in trend (last 30 days)",
-                "series": "TODO: Sign-ins",
-                "tooltipDate": "TODO: Date: {date}",
-                "tooltipValue": "TODO: Sign-ins: {count}",
-                "axisDate": "TODO: Date",
-                "axisCount": "TODO: Sign-ins"
+                "title": "Aanmeldtrend (afgelopen 30 dagen)",
+                "series": "Aanmeldingen",
+                "tooltipDate": "Datum: {date}",
+                "tooltipValue": "Aanmeldingen: {count}",
+                "axisDate": "Datum",
+                "axisCount": "Aanmeldingen"
             },
             "table": {
-                "sectionTitle": "TODO: Login logs",
-                "title": "TODO: Login logs ({count})",
-                "searchPlaceholder": "TODO: Search by user or IP address",
-                "searchLabel": "TODO: Search by user or IP address",
-                "ipLabel": "TODO: Exact IP filter",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "statusPlaceholder": "TODO: Session status",
-                "statusLabel": "TODO: Session status",
-                "dateRangePlaceholder": "TODO: Select a date range",
-                "dateRangeLabel": "TODO: Select a date range",
-                "clearDateRange": "TODO: Clear date range",
-                "refresh": "TODO: Refresh",
-                "empty": "TODO: No login logs yet",
-                "revoke": "TODO: Revoke session",
+                "sectionTitle": "Aanmeldlogs",
+                "title": "Aanmeldlogs ({count})",
+                "searchPlaceholder": "Zoeken op gebruiker of IP-adres",
+                "searchLabel": "Zoeken op gebruiker of IP-adres",
+                "ipLabel": "Exact IP-filter",
+                "ipPlaceholder": "Volledig IP, bijv. 203.0.113.10",
+                "statusPlaceholder": "Sessiestatus",
+                "statusLabel": "Sessiestatus",
+                "dateRangePlaceholder": "Selecteer een datumbereik",
+                "dateRangeLabel": "Selecteer een datumbereik",
+                "clearDateRange": "Datumbereik wissen",
+                "refresh": "Vernieuwen",
+                "empty": "Nog geen aanmeldlogs",
+                "revoke": "Sessie intrekken",
                 "columns": {
-                    "user": "TODO: User",
-                    "loginTime": "TODO: Sign-in time",
-                    "ipAddress": "TODO: IP address",
-                    "device": "TODO: Device",
-                    "status": "TODO: Status",
-                    "actions": "TODO: Actions"
+                    "user": "Gebruiker",
+                    "loginTime": "Aanmeldtijd",
+                    "ipAddress": "IP-adres",
+                    "device": "Apparaat",
+                    "status": "Status",
+                    "actions": "Acties"
                 },
                 "statusOptions": {
-                    "all": "TODO: All statuses",
-                    "active": "TODO: Active",
-                    "expired": "TODO: Expired"
+                    "all": "Alle statussen",
+                    "active": "Actief",
+                    "expired": "Verlopen"
                 },
-                "unknownDevice": "TODO: Unknown device"
+                "unknownDevice": "Onbekend apparaat"
             },
             "flow": {
-                "revokeSuccessTitle": "TODO: Revoked",
-                "revokeSuccess": "TODO: The session was revoked",
-                "revokeFailed": "TODO: Revoke failed",
-                "revokeFailedDescription": "TODO: Could not revoke the session",
-                "statsFailed": "TODO: Load failed",
-                "statsFailedDescription": "TODO: Could not load statistics"
+                "revokeSuccessTitle": "Ingetrokken",
+                "revokeSuccess": "De sessie is ingetrokken",
+                "revokeFailed": "Intrekken mislukt",
+                "revokeFailedDescription": "Kan de sessie niet intrekken",
+                "statsFailed": "Laden mislukt",
+                "statsFailedDescription": "Kan statistieken niet laden"
             },
             "events": {
-                "sectionTitle": "TODO: Login events",
-                "description": "TODO: Successful / failed sign-ins, 2FA challenges and verifications, sign-outs and other security events",
-                "title": "TODO: {count} events",
-                "typeLabel": "TODO: Event type",
-                "typePlaceholder": "TODO: All event types",
-                "resultLabel": "TODO: Result",
-                "resultPlaceholder": "TODO: All results",
-                "channelLabel": "TODO: Channel",
-                "channelPlaceholder": "TODO: All channels",
-                "ipLabel": "TODO: Exact IP",
-                "ipPlaceholder": "TODO: Full IP, e.g. 203.0.113.10",
-                "dateRangeLabel": "TODO: Time range",
-                "dateRangePlaceholder": "TODO: Select time range",
-                "clearDateRange": "TODO: Clear time range",
-                "refresh": "TODO: Refresh events",
-                "retry": "TODO: Retry",
-                "empty": "TODO: No login events",
-                "unknownUser": "TODO: Anonymous / unknown user",
-                "unknownUserAgent": "TODO: Unknown UA",
-                "unknownIp": "TODO: Unknown IP",
+                "sectionTitle": "Aanmeldgebeurtenissen",
+                "description": "Geslaagde/mislukte aanmeldingen, 2FA-uitdagingen en -verificaties, afmeldingen en andere beveiligingsgebeurtenissen",
+                "title": "{count} gebeurtenissen",
+                "typeLabel": "Gebeurtenistype",
+                "typePlaceholder": "Alle gebeurtenistypen",
+                "resultLabel": "Resultaat",
+                "resultPlaceholder": "Alle resultaten",
+                "channelLabel": "Kanaal",
+                "channelPlaceholder": "Alle kanalen",
+                "ipLabel": "Exact IP-filter",
+                "ipPlaceholder": "Volledig IP, bijv. 203.0.113.10",
+                "dateRangeLabel": "Tijdsbereik",
+                "dateRangePlaceholder": "Selecteer een tijdsbereik",
+                "clearDateRange": "Tijdsbereik wissen",
+                "refresh": "Gebeurtenissen vernieuwen",
+                "retry": "Opnieuw proberen",
+                "empty": "Geen aanmeldgebeurtenissen",
+                "unknownUser": "Anonieme / onbekende gebruiker",
+                "unknownUserAgent": "Onbekende UA",
+                "unknownIp": "Onbekend IP",
                 "columns": {
-                    "time": "TODO: Time",
-                    "type": "TODO: Event type",
-                    "result": "TODO: Result",
-                    "channel": "TODO: Channel",
-                    "user": "TODO: User",
-                    "ip": "TODO: IP",
-                    "userAgent": "TODO: User agent"
+                    "time": "Tijd",
+                    "type": "Gebeurtenistype",
+                    "result": "Resultaat",
+                    "channel": "Kanaal",
+                    "user": "Gebruiker",
+                    "ip": "IP",
+                    "userAgent": "User agent"
                 },
                 "results": {
-                    "success": "TODO: Success",
-                    "failure": "TODO: Failure"
+                    "success": "Geslaagd",
+                    "failure": "Mislukt"
                 },
                 "types": {
-                    "signInSuccess": "TODO: Sign-in success",
-                    "signInFailure": "TODO: Sign-in failure",
-                    "twoFactorChallenge": "TODO: 2FA challenge",
-                    "twoFactorSuccess": "TODO: 2FA verified",
-                    "twoFactorFailure": "TODO: 2FA failed",
-                    "signOut": "TODO: Sign-out",
-                    "sessionRevoked": "TODO: Session revoked"
+                    "signInSuccess": "Aanmelden geslaagd",
+                    "signInFailure": "Aanmelden mislukt",
+                    "twoFactorChallenge": "2FA-uitdaging",
+                    "twoFactorSuccess": "2FA geverifieerd",
+                    "twoFactorFailure": "2FA mislukt",
+                    "signOut": "Afmelding",
+                    "sessionRevoked": "Sessie ingetrokken"
                 },
                 "channels": {
-                    "email": "TODO: Email",
-                    "username": "TODO: Username",
-                    "phone": "TODO: Phone",
-                    "emailOtp": "TODO: Email code",
-                    "phoneOtp": "TODO: Phone code",
-                    "magicLink": "TODO: Magic link",
-                    "emailVerification": "TODO: Email verification",
-                    "social": "TODO: Social",
-                    "sso": "TODO: SSO",
-                    "unknown": "TODO: Unknown"
+                    "email": "E-mailadres",
+                    "username": "Gebruikersnaam",
+                    "phone": "Telefoonnummer",
+                    "emailOtp": "E-mailcode",
+                    "phoneOtp": "Telefooncode",
+                    "magicLink": "Magische link",
+                    "emailVerification": "E-mailverificatie",
+                    "social": "Sociaal",
+                    "sso": "SSO",
+                    "unknown": "Onbekend"
                 },
-                "loadFailedDescription": "TODO: Failed to load login events"
+                "loadFailedDescription": "Kan aanmeldgebeurtenissen niet laden"
             },
             "heatmap": {
-                "title": "TODO: Event heatmap",
-                "description": "TODO: Security events by time and event type",
-                "days7": "TODO: Last 7 days (hourly)",
-                "days30": "TODO: Last 30 days (daily)",
-                "loading": "TODO: Loading heatmap…",
-                "empty": "TODO: No event data",
-                "loadFailedDescription": "TODO: Failed to load event heatmap",
-                "retry": "TODO: Retry",
-                "legendLow": "TODO: Less",
-                "legendHigh": "TODO: More",
-                "range": "TODO: {start} – {end} (UTC)",
-                "cellLabel": "TODO: {type} · {bucket}: {count}",
-                "groupLabel": "TODO: Login event heatmap (event type × time)"
+                "title": "Gebeurtenissenheatmap",
+                "description": "Beveiligingsgebeurtenissen per tijd en gebeurtenistype",
+                "days7": "Afgelopen 7 dagen (per uur)",
+                "days30": "Afgelopen 30 dagen (per dag)",
+                "loading": "Heatmap laden…",
+                "empty": "Geen gebeurtenisgegevens",
+                "loadFailedDescription": "Kan gebeurtenissenheatmap niet laden",
+                "retry": "Opnieuw proberen",
+                "legendLow": "Minder",
+                "legendHigh": "Meer",
+                "range": "{start} – {end} (UTC)",
+                "cellLabel": "{type} · {bucket}: {count}",
+                "groupLabel": "Heatmap van aanmeldgebeurtenissen (gebeurtenistype × tijd)"
             }
         }
     }
