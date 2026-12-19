@@ -208,6 +208,13 @@
     /* 字号档位：md 档在组件元素上就地声明 height 引用，故覆盖其引用源 */
     --caomei-font-size-md: 1rem;
     --caomei-form-item-gap: 0.5rem;
+
+    /* caomei-ui 1.8.0 起 FormItem 拆出 `--caomei-form-item-message-gap`：
+       标签 → 控件沿用 8px，控件 → 错误 / 帮助维持迁移前的 4px。
+       旧版靠 flex gap 8px + error 的 -4px `margin-top` 回拉，1.8.0 改由该变量表达；
+       继续写 `margin-top: -0.25rem` 会把拆出的 8px 覆盖为 -4px，比迁移前 4px 少 8px
+       （错误态字段矮 8px）。 */
+    --caomei-form-item-message-gap: 0.25rem;
     --caomei-form-item-label-font-size: #{$font-size-base};
     --caomei-form-item-message-font-size: #{$font-size-base};
     --caomei-checkbox-font-size: #{$font-size-base};
@@ -217,10 +224,9 @@
         line-height: normal;
     }
 
-    /* 旧错误提示与控件间距 4px、行高 normal；组件用同一 flex gap（8px）连接，需要回拉 4px */
+    /* 旧错误提示行高 normal（间距已由 `--caomei-form-item-message-gap` 控制） */
     .caomei-form-item .caomei-form-item__error,
     .caomei-form-item .caomei-form-item__hint {
-        margin-top: -0.25rem;
         line-height: normal;
     }
 
