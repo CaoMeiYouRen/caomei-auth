@@ -13,23 +13,23 @@
 | externalExposure | `public-web` |
 | securityCadence | `weekly` |
 | uiCadence | `weekly + release` |
-| lastAudit | `2026-12-12` |
-| lastSecurityAudit | `2026-12-12` |
+| lastAudit | `2026-12-20` |
+| lastSecurityAudit | `2026-12-20` |
 | lastSecurityAuditStatus | `verified` |
-| lastSecurityAuditEvidence | `docs/design/governance/2026-12-12-security-audit.md` |
-| lastSecurityAuditCommit | `18d25c4c` |
-| lastUiAudit | `2026-12-12` |
+| lastSecurityAuditEvidence | `docs/design/governance/2026-12-20-security-audit.md` |
+| lastSecurityAuditCommit | `5ffa62ed` |
+| lastUiAudit | `2026-12-20` |
 | lastUiAuditStatus | `verified` |
-| lastUiAuditEvidence | `docs/design/governance/2026-12-12-ui-audit.md` |
-| lastUiAuditCommit | `d18aa2d7` |
-| nextAudit | `2026-12-19` |
+| lastUiAuditEvidence | `docs/design/governance/2026-12-20-ui-audit.md` |
+| lastUiAuditCommit | `5ffa62ed` |
+| nextAudit | `2026-12-27` |
 | confirmedBy | `CaoMeiYouRen` |
-| confirmedAt | `2026-12-12` |
+| confirmedAt | `2026-12-20` |
 | evidencePath | `docs/design/governance/` |
 
 ## 当前状态
 
-- **安全**：2026-12-12 `standard` 周级审计通过；告警门禁通过，Code Scanning 0 open；21 high tar 与 4 moderate 继续按上游阻塞口径跟踪。最近一次认证面 `deep` 审计为 2026-12-07，下一次月度 `deep` 优先复核 SSO 凭据写回、认证面移交项与告警豁免。
-- **UI**：2026-12-12 `deep` 审计通过；修复 es-ES / fr-FR 桌面登录方式 Tab 横向溢出 blocker，受影响矩阵已复验。
-- **周回归**：2026-12-12 `Weekly Regression` #48989761610 通过（Release-equivalent Regression / Weekly Audit Reminder / Security Alert Gate）。
+- **安全**：2026-12-20 `standard` 周级审计通过（补做 #786）；告警门禁通过（critical 0 / high 22 全部豁免 / medium 5 非阻塞），Code Scanning 0 open；`css-what` override 8.1.0 清除本地 `pnpm audit` 告警，GitHub Dependabot #421–423 待重扫刷新或确认关闭；21 high + 1 moderate tar 与 glob 继续按上游阻塞口径跟踪。最近一次认证面 `deep` 审计为 2026-12-07，下一次月度 `deep` 优先复核 SSO 凭据与 2FA 面（2027-01 到期）。
+- **UI**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。登记 1 项 warning：UI-03 `CaomeiSelect` 必填字段实际 DOM `aria-required=false`（上游覆盖透传属性），待上游 / 封装修复后复验。
+- **周回归**：周审计提醒 #786（2026-12-18 生成）已由本次补审处理；完整周回归证据以最近一次 `Weekly Regression` workflow 与 [2026-12-20 审计摘要](./2026-12-20-security-audit.md) 为准。
 - **补审触发**：审计逾期、敏感面变更、安全告警变化或发版前门禁不满足时，按 `AGENTS.md` §7.6 尽快补审，不以“本周无变更”替代。
