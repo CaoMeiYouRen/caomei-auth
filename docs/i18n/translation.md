@@ -279,6 +279,6 @@ pnpm i18n:check               # full i18n gate
 pnpm test:i18n                # runtime loader, catalog and provenance tests
 ```
 
-`ui-ready` may be enabled with `nativeReview=false` after a `machine+glossary` pass; `seo-ready` still requires native review and a separate commit. The full policy is in [i18n §13](/docs/standards/i18n#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181).
+`ui-ready` may be enabled with `nativeReview=false` after a `machine+glossary` pass; `seo-ready` still requires native review and a separate commit. A single-locale `seo-ready` pilot process, evidence template and required user inputs are defined in [the 2026-12-20 seo-ready pilot spec](../design/governance/2026-12-20-seo-ready-pilot.md). Run `pnpm i18n:check-seo-ready-pilot --locale <code>` as a read-only preflight before native review; it does not change Registry, provenance or SEO state. The full policy is in [i18n §13](/docs/standards/i18n#13-占位骨架翻译批次与启用口径阶段-20-d76--阶段-34-d181).
 
 Further translation work is tracked in the project plan (`docs/plan/todo.md`) and roadmap (`docs/plan/roadmap.md`).
