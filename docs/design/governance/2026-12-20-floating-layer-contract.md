@@ -17,7 +17,7 @@ caomei-ui 1.7.0 起 `Dialog` / `ConfirmDialog` 支持实例级 `zIndex`，本项
 | Dialog 基础层（未传 `zIndex`） | 遮罩 1000 / 内容 1001 | caomei-ui 1.8.0 自动第 1 层；`BaseDialogV2` 默认不传 `zIndex` |
 | 二级弹窗（会话 / 禁用 / 渠道变更） | 遮罩 1002 / 内容 1003 | `DIALOG_Z_INDEX_SECONDARY` 显式覆盖；`user-sessions-dialog.vue` / `ban-user-dialog.vue` / `channel-change-dialog.vue` |
 | 确认框（`CaomeiConfirmDialog`） | 遮罩 1004 / 内容 1005 | `CONFIRM_DIALOG_Z_INDEX` 显式覆盖；`app.vue` |
-| 组件库锚定浮层（非模态） | 下拉 1050 / 提示 1060（tour 1069） | 组件库 token；模态上下文内从 `contentZ` +49 / +59 / +69 派生 |
+| 组件库锚定浮层（非模态） | 下拉 1050 / 提示 1060；tour 非模态回退 `--caomei-z-toast`=1100，模态内从 `contentZ` +69 派生（如基础层 1001+69=1070） | 组件库 token / `useOverlayStyle`；模态上下文内从 `contentZ` +49 / +59 / +69 派生 |
 | Toast / 图片预览 | 基础 1100；自动模态下 `max(1100, 1000 + 最高自动层 × 100)` | 组件库 `useTopOverlayZ`；显式 `zIndex` 不登记进自动层栈 |
 | `ThemeToggle`（默认布局右下） | 1100 | `components/theme-toggle.vue` |
 | 默认布局右上 actions（含 `LanguageSwitcher`） | 容器 1100；`LanguageSwitcher` 菜单自身 1200 位于该 1100 stacking context 内，跨上下文实际按 1100 参与 | `layouts/default.vue`、`components/base/language-switcher.vue` |
