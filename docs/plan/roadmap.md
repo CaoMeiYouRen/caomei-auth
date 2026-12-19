@@ -354,7 +354,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 
 ### 国际化与文档
 
-- **UI 语言面后续**：阶段 40 已于 2026-12-18 收口，17 个语言码全部以 `ui-ready`（不索引）启用；后续的母语审校 / `seo-ready` 升级、sitemap / hreflang 接入与新增语种 / RTL（阿拉伯语 / 印地语需 caomei-ui 先补语言与 RTL）待另行评估立项。
+- **UI 语言面后续**：阶段 40 已于 2026-12-18 收口，17 个语言码全部以 `ui-ready`（不索引）启用；阶段 41 M4 先做 1 语母语审校试点规范与只读预检，后续的母语审校 / `seo-ready` 升级、sitemap / hreflang 接入与新增语种 / RTL（阿拉伯语 / 印地语需 caomei-ui 先补语言与 RTL）待用户输入 / 另行评估立项。
 - **英文文档长期边界**：文档站维持 zh-CN + en-US 双语；英文文档优化已于 2026-12-17 随阶段 39 收口（37 页英文文档与 en-US 导航 / 台账）；`deployment/integrations/` 5 篇与 hreflang / sitemap 为可选后续；design / plan / standards / archive / development 保持中文单语。
 
 > 阶段 40 交付见 [roadmap-phases-40](./archive/roadmap-phases-40.md) 与 [收口记录](../design/governance/2026-12-18-phase40-closure.md)；阶段 39 交付见 [roadmap-phases-39](./archive/roadmap-phases-39.md)；候选详情见 [backlog §3.2](./backlog.md#32-质量与测试) 与 [backlog §4.1](./backlog.md#41-候选组合状态未授权)。
@@ -484,7 +484,7 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 阶段 41（进行中，2026-12-20 登记）：质量安全收口、浮层层级治理与 i18n 审校试点
         │  M1 质量与安全小额修复 → M2 FormItem 遗留 → M3 浮层层级治理 → M4 i18n 审校试点 → M5 质量门与收口
         ▼
-后续方向（未授权）：母语审校 / 英文长期边界 / 安全增强 / 开发者生态 / 企业级
+后续方向（未授权）：母语审校后续批次（阶段 41 先做试点） / 英文长期边界 / 安全增强 / 开发者生态 / 企业级
         │
         └─ 候选详情：backlog.md
 ```
