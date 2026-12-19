@@ -46,10 +46,14 @@
 | 编号 | 级别 | 结论 |
 | :--- | :--- | :--- |
 | SEC-01 | warning（既有） | tar 21 high + 1 moderate 仍依赖 `no-fix` 豁免（上游 `@mapbox/node-pre-gyp` 2.0.3 固定 tar ^7.4.0）；到期 2027-03-31 前复核，不新增豁免。 |
-| SEC-02 | warning | GitHub Dependabot `css-what` #421–423 仍为 medium open，但本地 lockfile 已通过 override 8.1.0 清除 `pnpm audit` 告警；等待 GitHub 重扫或维护者确认关闭，不阻塞。 |
+| SEC-02 | warning | `css-what` #421–423 medium 继续跟踪：阶段 41 override 8.1.0 因 ESM-only 导致生产 `ERR_REQUIRE_ESM`，已回滚（`8b7b1a46`），当前 `css-what` 6.2.2 / 7.0.0；不阻塞发布，待上游兼容升级后再评估。 |
 | SEC-03 | warning（既有） | `glob` medium 无安全升级路径（commitizen 4 固定 7.2.3），继续跟随上游。 |
 
 无新增 blocker，无需要立即修复的认证面缺陷。
+
+## 4.1 生产事故后记（2026-12-20 03:09，修复 `8b7b1a46`）
+
+本节审计时（约 02:30）`css-what` override 8.1.0 仅经本地 build / 邮件渲染验证；随后 03:01 部署 `168084dd` 到 Vercel Production，03:09 触发全站 `ERR_REQUIRE_ESM` 500（`cheerio-select@2.1.0` 为 CJS，`css-what@8.1.0` 为 ESM-only）。已回滚 override / lockfile（`css-what` 恢复 6.2.2 / 7.0.0）并推送 `8b7b1a46`，生产已恢复。SEC-02 结论更新为：`css-what` #421–423 medium 告警重新存在（不阻塞发布，继续跟踪），后续仅在依赖链支持 ESM / CJS 双入口或引入运行时冒烟门禁后再评估。事故记录见 [2026-12-20 生产事故](./2026-12-20-css-what-esm-production-incident.md)。
 
 ## 5. Gate
 

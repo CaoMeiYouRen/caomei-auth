@@ -6,7 +6,7 @@
 
 ## 1. 交付结论
 
-- **M1 质量与安全小额修复（4/4）**：`todo.yml` 忽略 locale-readiness TODO 误报并 override `css-what` 8.1.0；`docs:anchors` 增加站点可服务范围与中文 nav 校验；Admin 三页显式 `manual-sorting` 与空排序清空 `sortField`；上传随机段改用 `crypto.randomUUID()`。
+- **M1 质量与安全小额修复（4/4）**：`todo.yml` 忽略 locale-readiness TODO 误报；`css-what` override 8.1.0 曾随 M1.1 上线，因 2026-12-20 Vercel 生产 `ERR_REQUIRE_ESM` 事故由 `8b7b1a46` 回滚（见 [事故记录](./2026-12-20-css-what-esm-production-incident.md)）；`docs:anchors` 增加站点可服务范围与中文 nav 校验；Admin 三页显式 `manual-sorting` 与空排序清空 `sortField`；上传随机段改用 `crypto.randomUUID()`。
 - **M2 caomei-ui FormItem 遗留（1/1）**：删除冗余 label 聚焦插件 / 工具 / 单测，直接 `CaomeiFormItem` 必填字段接 `required` / `aria-required`；浏览器定向验证 label 点击聚焦通过。
 - **M3 1.8.0 浮层层级治理（2/2）**：落档浮层层级契约（盘点 + D237 保留显式 1003 / 1005 决策 + 未来退役条件）与契约守卫，修正 tour 说明；未改显式层级值。
 - **M4 i18n 审校 / seo-ready 试点（原 3 小条目交付 2，M4.3 延后迁入 backlog 候选，归档表按 2/2 计、容量 3 → 2）**：交付单语试点规范与只读预检脚本 `i18n:check-seo-ready-pilot`；不改变任何语言 `readiness` / `indexable` / sitemap / hreflang。M4.3 需用户提供试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权与回退确认人，按 2026-12-20 裁定迁入 backlog 候选。
@@ -70,7 +70,7 @@
 - M4.3 母语审校、术语确认、核心页抽检与 `seo-ready` 放量未执行；15 个语言仍为 `ui-ready` / `nativeReview=false` / `noindex`，仅 zh-CN / en-US 为 `seo-ready`。
 - UI-03 需 caomei-ui 上游修复或项目封装后做 DOM 复验；全量视觉未在固定容器重跑（复用阶段 40 550 passed 与定向浏览器验证），未做像素基线更新。
 - #786 周审计 issue 与 #783 提案 issue 已于 2026-12-20 按用户指示关闭并留说明；#114 讨论类保持不变（open）；#787（TODO-to-Issue 对 `check-seo-ready-pilot.spec.ts` 注释的误报）仍 open，待后续按流程处理。
-- tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 `commitizen` glob 7 medium 继续跟踪；`braces` 等上游 3.0.3；`css-what` GitHub #421–423 待重扫刷新。
+- tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 `commitizen` glob 7 medium 继续跟踪；`braces` 等上游 3.0.3；`css-what` #421–423 medium 因 override 回滚继续跟踪（见事故记录）。
 - ③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向、英文文档长期边界保留 backlog；阶段结束后无已授权下一阶段。
 
 ## 7. 后续动作
