@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluateSeoReadyPilot } from '../../../scripts/i18n/check-seo-ready-pilot.mjs'
+import { evaluateSeoReadyPilot, parseLocaleArg } from '../../../scripts/i18n/check-seo-ready-pilot.mjs'
 
 /**
  * seo-ready 单语试点预检（阶段 41 M4.2）。
@@ -86,12 +86,23 @@ describe('evaluateSeoReadyPilot', () => {
         expect(reviewed.issues.some((issue) => issue.includes('nativeReview 应为 false'))).toBe(true)
     })
 
-    it('拒绝模块缺失 / 重复键 / 键缺失或多出', () => {
+    it('拒绝台账 readiness 不一致与模块多出', () => {
+        const wrongReadiness = evaluateSeoReadyPilot(baseArgs({
+            provenance: { locales: { 'ja-JP': { readiness: 'draft', nativeReview: false } } },
+        }))
+        expect(wrongReadiness.ok).toBe(false)
+        expect(wrongReadiness.issues.some((issue) => issue.includes('台账 readiness 应为 ui-ready，实际为 draft'))).toBe(true)
+
+        const extraModule = evaluateSeoReadyPilot(baseArgs({ targetModuleNames: [...MODULES, 'extra'] }))
+        expect(extraModule.issues.some((issue) => issue.includes('多出 extra'))).toBe(true)
+    })
+
+    it('拒绝模块缺失 / 跨模块重复键 / 键缺失或多出', () => {
         const missingModule = evaluateSeoReadyPilot(baseArgs({ targetModuleNames: ['app'] }))
         expect(missingModule.issues.some((issue) => issue.includes('缺少 common'))).toBe(true)
 
         const duplicate = evaluateSeoReadyPilot(baseArgs({ duplicateKeys: ['app.title'] }))
-        expect(duplicate.issues).toContain('ja-JP 存在重复键：app.title')
+        expect(duplicate.issues).toContain('ja-JP 存在跨模块重复键：app.title')
 
         const missingKey = evaluateSeoReadyPilot(baseArgs({
             targetFlat: new Map([['app.title', 'Caomei Auth'], ['app.greeting', 'Hello, {name}']]),
@@ -127,5 +138,15 @@ describe('evaluateSeoReadyPilot', () => {
             ]),
         }))
         expect(todo.issues.some((issue) => issue.includes('仍有 1 个 TODO/FIXME/TBD 占位值'))).toBe(true)
+    })
+})
+
+describe('parseLocaleArg', () => {
+    it('支持 --locale <code> 与 --locale=<code> 两种写法', () => {
+        expect(parseLocaleArg(['--locale', 'ja-JP'])).toBe('ja-JP')
+        expect(parseLocaleArg(['--locale=zh-TW'])).toBe('zh-TW')
+        expect(parseLocaleArg(['--locale', 'ja-JP', '--locale=zh-TW'])).toBe('ja-JP')
+        expect(parseLocaleArg(['--help'])).toBeUndefined()
+        expect(parseLocaleArg([])).toBeUndefined()
     })
 })

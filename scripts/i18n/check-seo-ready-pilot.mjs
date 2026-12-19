@@ -88,7 +88,7 @@ export function evaluateSeoReadyPilot({
     }
 
     if (duplicateKeys.length > 0) {
-        issues.push(`${localeCode} 存在重复键：${duplicateKeys.join(', ')}`)
+        issues.push(`${localeCode} 存在跨模块重复键：${duplicateKeys.join(', ')}`)
     }
 
     const { missing, extra } = diffFlatKeys(baseFlat, targetFlat)
@@ -117,7 +117,7 @@ export function evaluateSeoReadyPilot({
     }
 }
 
-function parseLocaleArg(argv) {
+export function parseLocaleArg(argv) {
     for (let index = 0; index < argv.length; index += 1) {
         const arg = argv[index]
         if (arg === '--locale') {
@@ -130,13 +130,28 @@ function parseLocaleArg(argv) {
     return undefined
 }
 
+function printUsage(localeRegistry, stream = console.error) {
+    const candidates = localeRegistry.filter((locale) => locale.enabled && locale.readiness === 'ui-ready').map((locale) => locale.code)
+    stream('用法：pnpm i18n:check-seo-ready-pilot --locale <code>')
+    stream(`当前 ui-ready 候选：${candidates.join(', ')}`)
+}
+
 async function main() {
-    const localeCode = parseLocaleArg(process.argv.slice(2))
+    const argv = process.argv.slice(2)
     const { LOCALE_REGISTRY } = await loadLocaleRegistry()
-    if (!localeCode || localeCode === '--help') {
-        const candidates = LOCALE_REGISTRY.filter((locale) => locale.enabled && locale.readiness === 'ui-ready').map((locale) => locale.code)
-        console.error('用法：pnpm i18n:check-seo-ready-pilot --locale <code>')
-        console.error(`当前 ui-ready 候选：${candidates.join(', ')}`)
+    if (argv.includes('--help') || argv.includes('-h')) {
+        printUsage(LOCALE_REGISTRY, console.log)
+        return
+    }
+    const localeCode = parseLocaleArg(argv)
+    if (!localeCode) {
+        printUsage(LOCALE_REGISTRY)
+        process.exitCode = 1
+        return
+    }
+    /* 先确认语言码在 Registry 中登记，再读取语言包，避免未登记代码只报 ENOENT */
+    if (!LOCALE_REGISTRY.some((locale) => locale.code === localeCode)) {
+        console.error(`[i18n] ${localeCode} 未在 Locale Registry 中登记`)
         process.exitCode = 1
         return
     }

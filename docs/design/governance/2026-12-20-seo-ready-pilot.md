@@ -13,7 +13,7 @@
 
 `zh-TW`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`ru-RU`、`pt-BR`、`id-ID`、`vi-VN`、`tr-TR`、`it-IT`、`nl-NL`、`pl-PL`、`th-TH`。
 
-- 均完成 18 模块 / 1810 键机翻 + 术语表校订（`machine+glossary`，ja-JP / ko-KR 为历史 `machine` 档，`nativeReview=false`），并登记在 `i18n/translation-provenance.json`；
+- 均已完成 18 模块 / 1810 键交付（13 语 `machine+glossary`，ja-JP / ko-KR 为历史 `machine` 档；`nativeReview=false`）并登记在 `i18n/translation-provenance.json`；台账模块进度仍为 `pendingModules=18`（仅 `zh-TW` 为 `reviewedModules=18 / pendingModules=0` 的历史记录），待 M4.3 逐模块母语审校；
 - 均可切换 / 可访问，但 `indexable=false`，页面 robots 输出 `noindex, nofollow`，不进入 sitemap / hreflang / `og:locale`；
 - 任何试点语言都必须先通过自动化预检（M4.2）再进入母语审校，**不得仅凭机翻直接升级**。
 
@@ -23,7 +23,7 @@
 | :--- | :--- | :--- |
 | 结构完整 | 18 模块 / 1810 键，键集合 / 占位符 / 类型与 zh-CN 同构，无 `TODO:`；非 CJK 语无中文残留 | `pnpm i18n:check`、`pnpm i18n:check-seo-ready-pilot --locale <code>`、`test:i18n` |
 | 术语确认 | 按 `docs/i18n/translation.md` §8 术语表逐项确认；新增 / 争议术语有记录 | 审校证据文件 / 试点记录（§4 模板） |
-| 母语终审 | 母语审校人（注明语言 / 资质）完成 18 模块审校，`nativeReview=true`；审校问题已修复 | 审校记录（人、日期、范围、问题关闭），审校后的语言包 diff |
+| 母语终审 | 母语审校人（注明语言 / 资质）完成 18 模块审校，`nativeReview=true`（作为发布声明记入 §4.1 审校证据；`seo-ready` 语言按规则移出台账，该字段不写入 `i18n/translation-provenance.json`）；审校问题已修复 | 审校记录（人、日期、范围、问题关闭），审校后的语言包 diff |
 | 核心页视觉抽检 | 登录 / 注册 / SSO 登录 / 个人中心 / 管理端三表（users / applications / sso providers）在 390 / 1440 下无横向溢出、关键文案无截断；必要时记录截图或断言输出 | `localized-overflow`、`localized-core` / 定向视觉与几何断言 |
 | 服务端与组件库 | 运行时 loader、邮件消息表、caomei-ui 注册覆盖该语 | 相关单测 / `test:i18n` |
 | 注册与台账 | `i18n/config/locale-registry.ts` 该语 `readiness=seo-ready`、`indexable=true`；`i18n/translation-provenance.json` 移出该语（`seo-ready` 不登记台账） | `pnpm i18n:check-provenance`、`pnpm i18n:check-fallback`、readiness 测试 |
