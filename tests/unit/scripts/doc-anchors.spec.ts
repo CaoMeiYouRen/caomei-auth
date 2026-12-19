@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { extractHeadingSlugs, githubSlugify } from '../../../scripts/quality/doc-slug.mjs'
-import { checkAnchors, checkEnglishNavLinks, checkFileLinks, checkLinks, extractLinkTargets, resolveRouteSources, splitProseLines, LINK_CHECK_ROOTS } from '../../../scripts/quality/check-doc-anchors.mjs'
+import { checkAnchors, checkEnglishNavLinks, checkFileLinks, checkLinks, checkNavLinks, extractLinkTargets, isServiceScopeTarget, resolveRouteSources, splitProseLines, LINK_CHECK_ROOTS } from '../../../scripts/quality/check-doc-anchors.mjs'
 
 /**
  * 阶段 18 M3.2：文档锚点 slug 与引用校验。
@@ -392,5 +392,68 @@ describe('scripts/quality/check-doc-anchors 中文链接门禁', () => {
         const content = ['# 标题', '```js', 'const a = 1', '```', '正文'].join('\n')
 
         expect(splitProseLines(content)).toEqual([[0, '# 标题'], [4, '正文']])
+    })
+})
+
+
+describe('scripts/quality/check-doc-anchors 站点可服务范围与导航泛化（阶段 41 M1.2）', () => {
+    it('只把 docs/、public/ 与根级 md 页面视为可服务目标', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-service-scope-'))
+        expect(isServiceScopeTarget(root, join(root, 'docs', 'index.md'))).toBe(true)
+        expect(isServiceScopeTarget(root, join(root, 'public', 'logo.png'))).toBe(true)
+        expect(isServiceScopeTarget(root, join(root, 'README.md'))).toBe(true)
+        expect(isServiceScopeTarget(root, join(root, 'tests', 'foo.ts'))).toBe(false)
+        expect(isServiceScopeTarget(root, join(root, '.github', 'workflows', 'test.yml'))).toBe(false)
+        expect(isServiceScopeTarget(root, join(root, 'i18n', 'config', 'locale-registry.ts'))).toBe(false)
+        expect(isServiceScopeTarget(root, join(root, 'LICENSE'))).toBe(false)
+    })
+
+    it('拒绝仓库内存在但不在站点可服务范围的相对链接', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-service-links-'))
+        mkdirSync(join(root, 'docs'), { recursive: true })
+        mkdirSync(join(root, 'tests'), { recursive: true })
+        mkdirSync(join(root, '.github'), { recursive: true })
+        mkdirSync(join(root, 'public'), { recursive: true })
+        writeFileSync(join(root, 'tests', 'foo.ts'), 'export {}\n', 'utf8')
+        writeFileSync(join(root, '.github', 'x.json'), '{}\n', 'utf8')
+        writeFileSync(join(root, 'public', 'logo.png'), 'png', 'utf8')
+        writeFileSync(join(root, 'README.md'), '# Readme\n', 'utf8')
+        writeFileSync(
+            join(root, 'docs', 'a.md'),
+            [
+                '# A',
+                '',
+                '允许：[public](../public/logo.png)',
+                '允许：[readme](../README.md)',
+                '越界：[tests](../tests/foo.ts)',
+                '越界：[github](../.github/x.json)',
+            ].join('\n'),
+            'utf8',
+        )
+
+        const problems = checkFileLinks(root, join(root, 'docs', 'a.md'))
+        expect(problems).toHaveLength(2)
+        expect(problems.map((problem) => problem.target)).toEqual(['../tests/foo.ts', '../.github/x.json'])
+        expect(problems[0]?.reason).toContain('不在站点可服务范围')
+    })
+
+    it('报告中文 nav / sidebar 缺失或越界的站点链接', () => {
+        const root = mkdtempSync(join(tmpdir(), 'doc-nav-links-'))
+        mkdirSync(join(root, '.vitepress'), { recursive: true })
+        mkdirSync(join(root, 'docs', 'plan'), { recursive: true })
+        writeFileSync(join(root, 'docs', 'plan', 'todo.md'), '# Todo\n', 'utf8')
+        writeFileSync(join(root, '.vitepress', 'config.ts'), [
+            'export default {',
+            '    themeConfig: {',
+            '        nav: [{ text: \'待办\', link: \'/docs/plan/todo\' }, { text: \'缺失\', link: \'/docs/missing\' }],',
+            '        sidebar: { \'/docs/\': [{ text: \'源码\', link: \'/tests/foo.ts\' }] }',
+            '    }',
+            '}',
+            '',
+        ].join('\n'), 'utf8')
+
+        const problems = checkNavLinks(root)
+        expect(problems).toHaveLength(2)
+        expect(problems.map((problem) => problem.target)).toEqual(['/docs/missing', '/tests/foo.ts'])
     })
 })

@@ -21,7 +21,7 @@
 | 审计节奏 | lastAudit / lastSecurityAudit / lastUiAudit = 2026-12-12（verified）；`nextAudit = 2026-12-19`（今日到期）；周审计 #786 清单未勾选 | [audit-status.md:16-25](../../design/governance/audit-status.md)、GitHub #786 |
 | 未结 issue | open PR 0；open issue：#786（周审计提醒）、#783（文档前门提案，阶段 37 已交付仍 OPEN）、#114（反馈 / 交流群，讨论类） | `gh issue list` / `gh pr list`（2026-12-19） |
 | 告警现状 | Dependabot open：`css-what` 3（medium，候选 ① 处理）、`glob` 1（medium，commitizen 4.x，待 major）、`tar` 22（21 high 按 no-fix 豁免至 2027-03-31；1 medium #406 不登记豁免、非阻塞）；Code Scanning 0 open | GitHub API（2026-12-19）；[tar 豁免复核](../../design/governance/2026-12-07-tar-exemption-review.md) |
-| 国际化现状 | 17 个语言码全部启用；仅 zh-CN / en-US 为 `seo-ready`、`indexable=true`；其余 15 语为机翻 + 术语表 `ui-ready`（`nativeReview=false`、不索引）；无 sitemap / hreflang 放量 | [locale-registry.ts](../../../i18n/config/locale-registry.ts)、[backlog:135](../backlog.md)、阶段 40 收口 §6 |
+| 国际化现状 | 17 个语言码全部启用；仅 zh-CN / en-US 为 `seo-ready`、`indexable=true`；其余 15 语为机翻 + 术语表 `ui-ready`（`nativeReview=false`、不索引）；无 sitemap / hreflang 放量 | `i18n/config/locale-registry.ts`、[backlog:135](../backlog.md)、阶段 40 收口 §6 |
 | 1.8.0 遗留 | `dialog-layers.ts` 手动层级（二级 1003 / 确认框 1005）暂不退役；1.8.0 自动分层第 2/3 层为 1100–1200 档，会高于 ThemeToggle / 默认布局语言切换器（1100），Demo `GithubCorner` 9999 仍更高 | [1.8.0 升级记录 §4.2](../../design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md)、[backlog:139](../backlog.md) |
 | 旧候选组合 | 阶段 37 登记的旧质量与安全候选 5 项仍保留未授权（#784 忽略修复、css-what 8.1.0 override、站点可服务范围机检、caomei-ui `manualSorting` 采纳、SF-09 上传 key 随机段） | [backlog:230,234](../backlog.md)、阶段 40 收口 §6 |
 

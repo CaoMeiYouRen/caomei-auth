@@ -321,14 +321,17 @@ export function checkFileLinks(rootDir, file, rewrites = readRouteRewrites(rootD
             const candidates = pathPart.startsWith('/')
                 ? resolveRouteSources(rootDir, pathPart, rewrites).map((source) => resolve(rootDir, source))
                 : resolveLinkCandidates(dirname(file), pathPart)
-            if (candidates.some((candidate) => isFile(candidate))) {
+            const existing = candidates.find((candidate) => isFile(candidate))
+            if (existing && isServiceScopeTarget(rootDir, existing)) {
                 continue
             }
             problems.push({
                 file: relative(rootDir, file),
                 line: index + 1,
                 target,
-                reason: '链接目标文件不存在',
+                reason: existing
+                    ? '链接目标不在站点可服务范围（仅 docs/、public/ 或根级 md 页面）'
+                    : '链接目标文件不存在',
             })
         }
     })
@@ -350,6 +353,31 @@ export const LINK_CHECK_ROOTS = ['docs', 'AGENTS.md', 'CLAUDE.md', 'README.md', 
 
 /** Prefix of the English locale routes, see `.vitepress/config.ts` locales.en */
 export const EN_LOCALE_PREFIX = '/en-US/'
+
+/** 站点可服务范围顶层目录：文档源与 VitePress public 资源；根级 .md 页面另行放行 */
+export const SERVICE_ROOT_DIRS = ['docs', 'public']
+
+/**
+ * 目标文件是否落在站点可提供的范围内（阶段 41 M1.2）。
+ *
+ * VitePress 只会生成 / 提供 `docs/` 下页面、`public/` 静态资源与根级 `.md` 页面；
+ * 指向 `tests/`、`.github/`、`scripts/`、`i18n/` 等源码文件的相对链接在站点上不可访问，
+ * 即使文件在仓库里真实存在也必须判为不可服务。
+ *
+ * @param {string} rootDir
+ * @param {string} absoluteTarget
+ */
+export function isServiceScopeTarget(rootDir, absoluteTarget) {
+    const rel = relative(rootDir, absoluteTarget).replaceAll('\\', '/')
+    if (rel === '' || rel.startsWith('../') || rel === '..' || rel.startsWith('/')) {
+        return false
+    }
+    if (SERVICE_ROOT_DIRS.some((dir) => rel === dir || rel.startsWith(`${dir}/`))) {
+        return true
+    }
+    /* 根级页面只接受 .md（README / SECURITY / CHANGELOG 等经 rewrites 映射） */
+    return !rel.includes('/') && rel.endsWith('.md')
+}
 
 /**
  * 校验 `.vitepress/config.ts` 里英文 locale 的 nav / sidebar 条目都指向已存在的英文页面
@@ -388,7 +416,46 @@ export function checkEnglishNavLinks(rootDir, configPath = '.vitepress/config.ts
     return problems
 }
 
-/** 英文文档链接门禁：文件级死链 + 英文导航 / 侧栏条目（阶段 32 M1.2） */
+/**
+ * 导航 / 侧栏条目死链门禁（阶段 41 M1.2 泛化）。
+ *
+ * `checkEnglishNavLinks` 只覆盖 `/en-US/` 前缀；这里覆盖 `.vitepress/config.ts` 中
+ * 其余站点绝对链接（中文 nav / sidebar 的 `/docs/...`、根级路由 `/security` 等），
+ * 用与链接门禁相同的 rewrites 解析并校验文件存在且属于站点可服务范围。
+ */
+export function checkNavLinks(rootDir, configPath = '.vitepress/config.ts') {
+    const configFile = resolve(rootDir, configPath)
+    if (!existsSync(configFile)) {
+        return []
+    }
+    const problems = []
+    const lines = readFileSync(configFile, 'utf8').split(/\r?\n/u)
+    const linkPattern = /link:\s*['"]((?!\/\/)[^'"]*)['"]/gu
+    lines.forEach((line, index) => {
+        for (const match of line.matchAll(linkPattern)) {
+            const target = match[1]
+            if (!target?.startsWith('/') || target.startsWith(EN_LOCALE_PREFIX)) {
+                continue
+            }
+            const candidates = resolveRouteSources(rootDir, target).map((source) => resolve(rootDir, source))
+            const existing = candidates.find((candidate) => isFile(candidate))
+            if (existing && isServiceScopeTarget(rootDir, existing)) {
+                continue
+            }
+            problems.push({
+                file: relative(rootDir, configFile),
+                line: index + 1,
+                target,
+                reason: existing
+                    ? '导航 / 侧栏条目不在站点可服务范围'
+                    : '导航 / 侧栏条目没有对应的页面',
+            })
+        }
+    })
+    return problems
+}
+
+/** 文档链接门禁：文件级死链 + 导航 / 侧栏条目（阶段 32 M1.2；阶段 41 M1.2 泛化中文） */
 export function checkLinks(rootDir, entries = LINK_CHECK_ROOTS) {
     /* 缺失入口不能让链接门禁静默空转（例如 README.en-US.md 被误删后仍全绿） */
     for (const entry of entries) {
@@ -402,7 +469,7 @@ export function checkLinks(rootDir, entries = LINK_CHECK_ROOTS) {
     for (const file of files) {
         problems.push(...checkFileLinks(rootDir, file, rewrites))
     }
-    const navProblems = checkEnglishNavLinks(rootDir)
+    const navProblems = [...checkEnglishNavLinks(rootDir), ...checkNavLinks(rootDir)]
     const pageMapProblems = checkPageMapLinks(rootDir)
     return { files: files.length, problems: [...problems, ...navProblems, ...pageMapProblems] }
 }
