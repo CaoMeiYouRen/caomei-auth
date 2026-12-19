@@ -92,6 +92,7 @@
                     :loading="loading"
                     paginator
                     lazy
+                    manual-sorting
                     :rows="pageSize"
                     :rows-per-page-options="[10, 25, 50]"
                     :total-records="total"
@@ -255,7 +256,6 @@ import ApplicationSecretDialog from '@/components/admin/oauth/application-secret
 import ApiDocsDialog from '@/components/admin/oauth/api-docs-dialog.vue'
 import type { AdminOAuthApplicationRow } from '@/types/admin'
 import { toPageState, toSortState } from '@/utils/web/data-table-selection'
-import { controlledSortAccessor } from '@/utils/web/data-table-sort'
 import { dataTableCellText } from '@/utils/web/data-table-cell'
 import { useLocaleDate } from '@/composables/use-locale-date'
 
@@ -298,17 +298,15 @@ usePageMeta('admin.oauth.page.title', 'admin.oauth.page.subtitle')
 
 /* 操作列只通过 `#cell-actions` 插槽渲染；`createdAt` 用 accessor 统一格式化 */
 const columns: DataTableColumn<AdminOAuthApplicationRow>[] = [
-    { key: 'name', header: t('admin.oauth.page.columns.name'), sortable: true, accessor: controlledSortAccessor },
+    { key: 'name', header: t('admin.oauth.page.columns.name'), sortable: true },
     { key: 'clientId', header: 'Client ID', width: '220px' },
     { key: 'scope', header: t('admin.oauth.page.columns.scope'), width: '220px' },
-    { key: 'disabled', header: t('admin.oauth.page.columns.status'), sortable: true, width: '100px', accessor: controlledSortAccessor },
+    { key: 'disabled', header: t('admin.oauth.page.columns.status'), sortable: true, width: '100px' },
     {
         key: 'createdAt',
         header: t('admin.oauth.page.columns.createdAt'),
         sortable: true,
         width: '180px',
-        /* 受控排序下 accessor 只用于让客户端排序成为 no-op，展示仍走格式化值 */
-        accessor: controlledSortAccessor,
         cell: ({ row }) => dataTableCellText(formatDateTimeShort(row.createdAt), '180px'),
     },
     { key: 'actions', header: t('admin.oauth.page.columns.actions'), width: '160px', align: 'right', frozen: 'right' },
@@ -329,12 +327,10 @@ function onTablePage(event: DataTablePageEvent) {
     onPage(toPageState(event))
 }
 
-/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1 */
+/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1；空排序同步清空受控排序并重查 */
 function onTableSort(event: DataTableSortEvent) {
     const sort = toSortState(event)
-    if (sort) {
-        onSort(sort)
-    }
+    onSort(sort ?? { sortField: undefined, sortOrder: undefined })
 }
 </script>
 

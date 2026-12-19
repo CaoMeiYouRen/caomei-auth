@@ -95,6 +95,7 @@
                     :loading="loading"
                     paginator
                     lazy
+                    manual-sorting
                     :rows="pageSize"
                     :rows-per-page-options="[10, 25, 50]"
                     :total-records="total"
@@ -236,7 +237,6 @@ import { usePageMeta } from '@/composables/utils/use-page-meta'
 import { useSsoProviders } from '@/composables/admin/use-sso-providers'
 import type { AdminSsoProviderRow } from '@/types/admin'
 import { useLocaleDate } from '@/composables/use-locale-date'
-import { controlledSortAccessor } from '@/utils/web/data-table-sort'
 import { toSortState } from '@/utils/web/data-table-selection'
 
 const { formatDateTimeShort } = useLocaleDate()
@@ -299,8 +299,8 @@ const statusOptions = computed(() => [
 const columns = computed<DataTableColumn<AdminSsoProviderRow>[]>(() => [
     { key: 'name', header: t('admin.sso.page.columns.name') },
     { key: 'type', header: t('admin.sso.page.columns.type'), width: '120px' },
-    { key: 'enabled', header: t('admin.sso.page.columns.status'), sortable: true, width: '100px', accessor: controlledSortAccessor },
-    { key: 'createdAt', header: t('admin.sso.page.columns.createdAt'), sortable: true, width: '180px', accessor: controlledSortAccessor },
+    { key: 'enabled', header: t('admin.sso.page.columns.status'), sortable: true, width: '100px' },
+    { key: 'createdAt', header: t('admin.sso.page.columns.createdAt'), sortable: true, width: '180px' },
     { key: 'actions', header: t('admin.sso.page.columns.actions'), width: '200px', align: 'right', frozen: 'right' },
 ])
 
@@ -395,12 +395,10 @@ function onTablePage(event: DataTablePageEvent) {
     onPage({ page: event.first / event.rows, rows: event.rows })
 }
 
-/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1，空排序由 `toSortState` 忽略 */
+/** 排序：`asc` / `desc` 换算为页面状态的 1 / -1；空排序同步清空受控排序并重查 */
 function onTableSort(event: DataTableSortEvent) {
     const sort = toSortState(event)
-    if (sort) {
-        onSort(sort)
-    }
+    onSort(sort ?? { sortField: undefined, sortOrder: undefined })
 }
 </script>
 

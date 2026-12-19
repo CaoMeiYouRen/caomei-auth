@@ -3,10 +3,10 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /**
- * 阶段 27 M4.2：三个 Admin 列表页的受控排序静态契约。
+ * 阶段 27 M4.2 / 阶段 41 M1.3：三个 Admin 列表页的受控排序静态契约。
  *
- * 页面级排序行为已有 `toSortState` / 用户页 / OAuth 应用页交互测试覆盖；
- * 这里用源码守卫锁住三页共同的接线，避免新增页面或改列时漏掉中性 accessor。
+ * 服务端排序页显式开启 `manual-sorting`，不再依赖 `controlledSortAccessor` 中性化；
+ * 受控 `sortField` / `sortOrder` 由父级重取，空排序同步清空并重查。
  */
 const PAGES = [
     'pages/admin/users.vue',
@@ -56,25 +56,21 @@ function findUnguardedSortableColumns(source: string): string[] {
 }
 
 describe('Admin 列表页受控排序静态契约', () => {
-    it.each(PAGES)('%s 排序受控并提供中性 accessor', (file) => {
+    it.each(PAGES)('%s 排序受控并开启 manual-sorting，不再使用中性 accessor', (file) => {
         const source = readPage(file)
 
         expect(source).toMatch(/:sort-field="sortField"/u)
         expect(source).toMatch(/:sort-order="sortOrder"/u)
         expect(source).toMatch(/@sort="onTableSort"/u)
-        expect(source).toMatch(/import \{ controlledSortAccessor \} from '@\/utils\/web\/data-table-sort'/u)
-
-        const sortableCount = source.match(/sortable: true/gu)?.length ?? 0
-        /* 每个 sortable 列都必须配一个常量 accessor（导入语句额外出现一次） */
-        const accessorCount = source.match(/controlledSortAccessor/gu)?.length ?? 0
-        expect(sortableCount).toBeGreaterThan(0)
-        expect(accessorCount).toBe(sortableCount + 1)
+        expect(source).toMatch(/\bmanual-sorting\b/u)
+        expect(source).not.toContain('controlledSortAccessor')
+        expect(source).not.toContain('@/utils/web/data-table-sort')
     })
 
-    it.each(PAGES)('%s 空排序事件由 toSortState 忽略', (file) => {
+    it.each(PAGES)('%s 空排序事件同步清空受控排序', (file) => {
         const source = readPage(file)
         expect(source).toMatch(/import \{[^}]*\btoSortState\b[^}]*\} from '@\/utils\/web\/data-table-selection'/u)
-        expect(source).toMatch(/const sort = toSortState\(event\)\s*\n\s*if \(sort\)/u)
+        expect(source).toMatch(/const sort = toSortState\(event\)\s*\n\s*onSort\(sort \?\? \{ sortField: undefined, sortOrder: undefined \}\)/u)
     })
 
     it.each(PAGES)('%s 每个 sortable 列都有 cell 或同名 #cell-* 插槽', (file) => {
@@ -86,8 +82,8 @@ describe('Admin 列表页受控排序静态契约', () => {
 
     it('移除 cell 与同名插槽后契约会失败', () => {
         const source = `const columns = [
-    { key: 'name', sortable: true, accessor: controlledSortAccessor },
-    { key: 'createdAt', sortable: true, accessor: controlledSortAccessor, cell: ({ row }) => row.createdAt },
+    { key: 'name', sortable: true },
+    { key: 'createdAt', sortable: true, cell: ({ row }) => row.createdAt },
 ]`
 
         expect(findUnguardedSortableColumns(source)).toEqual(['name'])

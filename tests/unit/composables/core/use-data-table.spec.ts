@@ -98,10 +98,11 @@ describe('useDataTable', () => {
         }))
     })
 
-    it('handles sorting', async () => {
+    it('handles sorting and clears controlled sort on empty sort', async () => {
         const { onSort, sortField, sortOrder } = useDataTable({
             fetcher: mockFetcher,
             immediate: false,
+            defaultSortOrder: 'desc',
         })
 
         onSort({ sortField: 'name', sortOrder: 1 })
@@ -111,6 +112,15 @@ describe('useDataTable', () => {
         expect(mockFetcher).toHaveBeenCalledWith(expect.objectContaining({
             sortField: 'name',
             sortOrder: 'asc',
+        }))
+
+        onSort({ sortField: undefined, sortOrder: undefined })
+
+        expect(sortField.value).toBeUndefined()
+        expect(sortOrder.value).toBe('desc')
+        expect(mockFetcher).toHaveBeenLastCalledWith(expect.objectContaining({
+            sortField: undefined,
+            sortOrder: 'desc',
         }))
     })
 

@@ -80,9 +80,18 @@ export function useDataTable<T>(options: UseDataTableOptions<T>) {
         rowsIntent.value = rows
     }
 
-    const onSort = (event: { sortField: string, sortOrder: number }) => {
-        sortField.value = event.sortField
-        sortOrder.value = event.sortOrder === 1 ? 'asc' : 'desc'
+    /**
+     * 排序：空排序（第三次点击清除）同步清空受控 `sortField` 并重查，
+     * 避免表头已回到未排序而 props / 数据仍保持旧排序（阶段 41 M1.3）。
+     */
+    const onSort = (event: { sortField?: string | null, sortOrder?: number | null }) => {
+        if (!event.sortField || typeof event.sortOrder !== 'number') {
+            sortField.value = undefined
+            sortOrder.value = defaultSortOrder
+        } else {
+            sortField.value = event.sortField
+            sortOrder.value = event.sortOrder === 1 ? 'asc' : 'desc'
+        }
         load()
     }
 

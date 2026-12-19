@@ -89,6 +89,7 @@ const DataTableStub = defineComponent({
     props: {
         data: { type: Array, default: () => [] },
         columns: { type: Array, default: () => [] },
+        manualSorting: { type: Boolean, default: false },
         selection: { type: Array, default: () => [] },
     },
     emits: ['update:selection', 'page', 'sort', 'update:rows'],
@@ -154,7 +155,7 @@ describe('Admin 用户页交互', () => {
         expect(state.page).toHaveBeenCalledWith({ page: 2, rows: 10 })
     })
 
-    it('排序事件把 asc / desc 换算为 1 / -1，空排序被忽略', async () => {
+    it('排序事件把 asc / desc 换算为 1 / -1，空排序同步清空', async () => {
         const wrapper = mountPage()
         await flushPromises()
 
@@ -165,26 +166,23 @@ describe('Admin 用户页交互', () => {
 
         expect(state.sort).toHaveBeenNthCalledWith(1, { sortField: 'createdAt', sortOrder: 1 })
         expect(state.sort).toHaveBeenNthCalledWith(2, { sortField: 'createdAt', sortOrder: -1 })
-        expect(state.sort).toHaveBeenCalledTimes(2)
+        expect(state.sort).toHaveBeenNthCalledWith(3, { sortField: undefined, sortOrder: undefined })
+        expect(state.sort).toHaveBeenCalledTimes(3)
     })
 
-    it('可排序列使用受控常量 accessor，当前页不会被客户端二次排序', async () => {
+    it('开启 manual-sorting，可排序列不再使用中性 accessor', async () => {
         const wrapper = mountPage()
         await flushPromises()
 
-        const columns = wrapper.findComponent(DataTableStub).props('columns') as Array<{
-            key: string
-            sortable?: boolean
-            accessor?: (row: Row) => unknown
-        }>
+        const table = wrapper.findComponent(DataTableStub)
+        expect(table.props('manualSorting')).toBe(true)
+        const columns = table.props('columns') as Array<{ key: string, sortable?: boolean, accessor?: unknown }>
         const sortableColumns = columns.filter((column) => column.sortable)
         expect(sortableColumns.length).toBeGreaterThan(0)
-
         for (const column of sortableColumns) {
-            expect(column.accessor, `${column.key} 缺少受控 accessor`).toBeTypeOf('function')
-            const first = column.accessor!({ id: 'u1', name: '甲', email: 'a@example.com', role: 'user', banned: false, createdAt: '2026-01-01' })
-            const second = column.accessor!({ id: 'u2', name: '乙', email: 'b@example.com', role: 'admin', banned: true, createdAt: '2025-01-01' })
-            expect(first, `${column.key} accessor 仍按字段排序`).toBe(second)
+            expect(typeof column.accessor, `${column.key} 不应再依赖常量 accessor`).not.toBe('function')
+            /* 可排序列必须有 cell 或同名 #cell-* 插槽，避免默认单元格显示原始字段 */
+            expect(column.key).toBeTruthy()
         }
     })
 

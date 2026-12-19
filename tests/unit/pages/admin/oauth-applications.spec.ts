@@ -80,6 +80,7 @@ const DataTableStub = defineComponent({
     props: {
         data: { type: Array, default: () => [] },
         columns: { type: Array, default: () => [] },
+        manualSorting: { type: Boolean, default: false },
     },
     emits: ['page', 'sort', 'update:rows'],
     template: `
@@ -146,7 +147,7 @@ describe('Admin OAuth 应用页交互', () => {
         expect(spies.onPage).toHaveBeenCalledWith({ page: 1, rows: 10 })
     })
 
-    it('排序事件把 asc / desc 换算为 1 / -1，空排序被忽略', async () => {
+    it('排序事件把 asc / desc 换算为 1 / -1，空排序同步清空', async () => {
         const wrapper = mountPage()
         await flushPromises()
 
@@ -154,27 +155,22 @@ describe('Admin OAuth 应用页交互', () => {
         await table.vm.$emit('sort', { sortField: 'name', sortOrder: 'asc' })
         await table.vm.$emit('sort', { sortField: 'name', sortOrder: '' })
 
-        expect(spies.onSort).toHaveBeenCalledTimes(1)
-        expect(spies.onSort).toHaveBeenCalledWith({ sortField: 'name', sortOrder: 1 })
+        expect(spies.onSort).toHaveBeenCalledTimes(2)
+        expect(spies.onSort).toHaveBeenNthCalledWith(1, { sortField: 'name', sortOrder: 1 })
+        expect(spies.onSort).toHaveBeenNthCalledWith(2, { sortField: undefined, sortOrder: undefined })
     })
 
-    it('可排序列使用受控常量 accessor，当前页不会被客户端二次排序', async () => {
+    it('开启 manual-sorting，可排序列不再使用中性 accessor', async () => {
         const wrapper = mountPage()
         await flushPromises()
 
-        const columns = wrapper.findComponent(DataTableStub).props('columns') as Array<{
-            key: string
-            sortable?: boolean
-            accessor?: (row: Record<string, unknown>) => unknown
-        }>
+        const table = wrapper.findComponent(DataTableStub)
+        expect(table.props('manualSorting')).toBe(true)
+        const columns = table.props('columns') as Array<{ key: string, sortable?: boolean, accessor?: unknown }>
         const sortableColumns = columns.filter((column) => column.sortable)
         expect(sortableColumns.length).toBeGreaterThan(0)
-
         for (const column of sortableColumns) {
-            expect(column.accessor, `${column.key} 缺少受控 accessor`).toBeTypeOf('function')
-            const first = column.accessor!({ id: 'c1', name: '视觉测试应用', createdAt: '2026-01-01', disabled: false })
-            const second = column.accessor!({ id: 'c2', name: '第二应用', createdAt: '2025-01-01', disabled: true })
-            expect(first, `${column.key} accessor 仍按字段排序`).toBe(second)
+            expect(typeof column.accessor, `${column.key} 不应再依赖常量 accessor`).not.toBe('function')
         }
     })
 
