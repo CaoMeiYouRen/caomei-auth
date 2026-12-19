@@ -95,6 +95,7 @@
                         option-value="value"
                         :aria-labelledby="field['aria-labelledby']"
                         :aria-describedby="field['aria-describedby']"
+                        :aria-required="field['aria-required']"
                     />
                 </template>
             </CaomeiFormItem>
@@ -114,6 +115,8 @@
                         option-value="value"
                         :aria-labelledby="field['aria-labelledby']"
                         :aria-describedby="field['aria-describedby']"
+                        :required="field.required"
+                        :aria-required="field['aria-required']"
                     />
                 </template>
             </CaomeiFormItem>

@@ -27,6 +27,8 @@
                         placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"
                         :aria-labelledby="field['aria-labelledby']"
                         :aria-describedby="field['aria-describedby']"
+                        :required="field.required"
+                        :aria-required="field['aria-required']"
                     />
                 </template>
             </CaomeiFormItem>

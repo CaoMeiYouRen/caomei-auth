@@ -36,6 +36,7 @@
                                 :disabled="isEditing"
                                 :aria-labelledby="field['aria-labelledby']"
                                 :aria-describedby="field['aria-describedby']"
+                                :aria-required="field['aria-required']"
                             />
                         </template>
                     </CaomeiFormItem>
