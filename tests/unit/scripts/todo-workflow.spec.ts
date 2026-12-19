@@ -31,6 +31,8 @@ describe('TODO-to-Issue 忽略范围', () => {
         expect(isIgnored('tests/i18n/locale-readiness.spec.ts')).toBe(true)
         expect(isIgnored('tests/i18n/placeholder-locales.spec.ts')).toBe(true)
         expect(isIgnored('tests/unit/scripts/todo-workflow.spec.ts')).toBe(true)
+        /* seo-ready 预检测试的用例字符串含 `TODO: Cancel`，未忽略会误开 issue（issue #787） */
+        expect(isIgnored('tests/unit/scripts/check-seo-ready-pilot.spec.ts')).toBe(true)
         expect(isIgnored('scripts/i18n/scaffold-placeholder-locales.mjs')).toBe(true)
         /* 工作流自身的注释也在描述 `TODO:` 标记，未忽略会每次 push 重复开单（issue #752）。
            反过来，一旦注释里不再出现该标记，这条忽略就应随之清理，避免死配置长期滞留。 */
