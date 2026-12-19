@@ -19,6 +19,7 @@
     "i18n:check-sync": "node scripts/i18n/check-locale-parity.mjs",
     "i18n:check-provenance": "node scripts/i18n/check-translation-provenance.mjs",
     "i18n:check-fallback": "node scripts/i18n/check-locale-fallback.mjs",
+    "i18n:check-seo-ready-pilot": "node scripts/i18n/check-seo-ready-pilot.mjs",
     "i18n:check": "pnpm i18n:audit:missing && pnpm i18n:check-sync && pnpm i18n:check-provenance && pnpm i18n:check-fallback && pnpm i18n:audit:source && pnpm i18n:audit:hardcoded && pnpm lint:i18n && pnpm test:i18n",
     "i18n:verify": "pnpm lint:i18n && pnpm test:i18n",
     "security:alerts": "node scripts/security/check-alerts.mjs",
