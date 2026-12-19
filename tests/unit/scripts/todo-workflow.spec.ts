@@ -27,6 +27,8 @@ describe('TODO-to-Issue 忽略范围', () => {
     it('忽略 i18n 占位文件与文档性注释来源', () => {
         expect(isIgnored('i18n/locales/ja-JP/app.json')).toBe(true)
         expect(isIgnored('tests/i18n/locale-parity-disabled.spec.ts')).toBe(true)
+        /* 就绪度测试自身含 `TODO` 字样（issue #784），与其它 i18n 测试同口径整体忽略 */
+        expect(isIgnored('tests/i18n/locale-readiness.spec.ts')).toBe(true)
         expect(isIgnored('tests/i18n/placeholder-locales.spec.ts')).toBe(true)
         expect(isIgnored('tests/unit/scripts/todo-workflow.spec.ts')).toBe(true)
         expect(isIgnored('scripts/i18n/scaffold-placeholder-locales.mjs')).toBe(true)
