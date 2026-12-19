@@ -70,7 +70,7 @@
 - M4.3 母语审校、术语确认、核心页抽检与 `seo-ready` 放量未执行；15 个语言仍为 `ui-ready` / `nativeReview=false` / `noindex`，仅 zh-CN / en-US 为 `seo-ready`。
 - UI-03 需 caomei-ui 上游修复或项目封装后做 DOM 复验；全量视觉未在固定容器重跑（复用阶段 40 550 passed 与定向浏览器验证），未做像素基线更新。
 - #786 周审计 issue 与 #783 提案 issue 已于 2026-12-20 按用户指示关闭并留说明；#114 讨论类保持不变（open）；#787（TODO-to-Issue 对 `check-seo-ready-pilot.spec.ts` 注释的误报）仍 open，待后续按流程处理。
-- tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 `commitizen` glob 7 medium 继续跟踪；`braces` 等上游 3.0.3；`css-what` #421–423 medium 因 override 回滚继续跟踪（见事故记录）。
+- tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 `commitizen` glob 7 medium 继续跟踪；`braces` 等上游 3.0.3；`css-what` #421–423 medium 已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布，附复核条件）。
 - ③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向、英文文档长期边界保留 backlog；阶段结束后无已授权下一阶段。
 
 ## 7. 后续动作
