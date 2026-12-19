@@ -28,7 +28,7 @@
 | `GH_TOKEN=$(gh auth token) pnpm security:alerts` | ✅ 通过：critical 0 / high 22（全部已豁免）/ medium 5（不阻塞）/ low 0；Code Scanning open 0（`gh api .../code-scanning/alerts?state=open` = 0） |
 | `pnpm audit --prod --registry=https://registry.npmjs.org` | 22 条：21 high + 1 moderate（均为 `@vercel/nft → @mapbox/node-pre-gyp → tar ^7` 构建期链路）；css-what 已无告警 |
 | `css-what` 处置 | `pnpm-workspace.yaml` override 8.1.0 生效，lockfile 中无 6.x / 7.x 残留；GitHub Dependabot #421–423 仍显示 medium open，待平台刷新扫描或维护者确认关闭，不阻塞发布 |
-| high 豁免 | 22 条 tar high 继续按 [tar 豁免复核](./2026-12-07-tar-exemption-review.md) 的 `no-fix` 豁免，到期 2027-03-31；上游支持 tar 8 后必须重评 |
+| high 豁免 | 门禁 high 22 = 21 条 tar high（[tar 豁免复核](./2026-12-07-tar-exemption-review.md) `no-fix`，到期 2027-03-31）+ Code Scanning #20（dismissed false-positive，2027-05-31）；上游支持 tar 8 后必须重评 |
 | 其他 medium | `glob`（commitizen 4 固定 7.2.3）上游无安全升级路径，继续跟踪；`tar` 1 medium 不阻塞 |
 | 豁免台账 | `.github/security-alert-exemptions.json` 条目均在有效期内（2027-03-31 / 2027-05-31），未新增豁免 |
 
@@ -39,7 +39,7 @@
 - **依赖 override**：`css-what` 仅用于 cheerio-select 自控选择器解析，用户数据仅进入文本节点；`pnpm build`、邮件模板渲染回归与全量测试通过。
 - **SEO / i18n**：新增语言仍为 `ui-ready` / `noindex`，索引集合未扩大；`i18n:check`（含 readiness / parity / provenance / fallback）与 `test:i18n` 40 例通过。
 - **输入校验**：昵称正则边界经单测验证，仍拒绝控制字符与空白符号，未放宽到危险字符区。
-- **测试**：阶段 41 本轮全量 `pnpm test:coverage` 282 文件 / 2146 用例通过（详见 [阶段 41 门禁记录](./2026-12-20-phase41-gates.md)）。
+- **测试**：阶段 41 本轮全量 `pnpm test:coverage` 282 文件 / 2149 用例通过（详见 [阶段 41 门禁记录](./2026-12-20-phase41-gates.md)）。
 
 ## 4. Findings
 

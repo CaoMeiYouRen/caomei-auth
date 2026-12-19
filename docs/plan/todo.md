@@ -64,6 +64,7 @@ _目标：按用户 2026-12-19 裁定组合 ①+②+④，完成旧质量与安�
 - 验收标准：`plugins/form-label-focus.client.ts`、`utils/web/focus-form-label.ts` 与单测移除且无引用；上述必填控件输出 `aria-required="true"`（静态 / 组件测试覆盖）；label 聚焦由 caomei-ui 内建承担，无 double-focus 回归。
 - 交付物：`plugins/form-label-focus.client.ts`、`utils/web/focus-form-label.ts`、`tests/unit/utils/web/focus-form-label.spec.ts`、`components/admin/sso/create-provider-dialog.vue`、`components/admin/sso/saml-config-form.vue`、`components/admin/oauth/create-application-dialog.vue`、`tests/unit/components/admin/form-item-a11y.spec.ts`。
 - 依赖：M1；caomei-ui 1.8.0 已内建 label 聚焦并暴露插槽 `required` / `aria-required`。
+- 已知遗留（2026-12-20 周审计 UI-03，warning）：`CaomeiSelect` 必填字段（SSO 协议类型 / OAuth 认证方式）实际 DOM 为 `aria-required="false"`（caomei-ui 1.8.0 Select 未向 Reka SelectRoot 传 required，透传属性被覆盖）；静态接线已落、label 聚焦通过，DOM 级语义待上游 / 封装修复后复验，见 [2026-12-20 UI 审计](../design/governance/2026-12-20-ui-audit.md)。
 
 ### M3 1.8.0 浮层层级治理（P1）
 
