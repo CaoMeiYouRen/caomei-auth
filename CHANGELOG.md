@@ -1,5 +1,57 @@
 # caomei-auth
 
+# [1.22.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.21.0...v1.22.0) (2026-12-19)
+
+
+### ✨ 新功能
+
+* **ci:** 周审计追踪按需创建并自动关闭 ([18d25c4](https://github.com/CaoMeiYouRen/caomei-auth/commit/18d25c4))
+* **i18n:** 交付 de-DE business 六个模块翻译 ([9257a7f](https://github.com/CaoMeiYouRen/caomei-auth/commit/9257a7f))
+* **i18n:** 交付 de-DE core 六个模块翻译 ([e25ee49](https://github.com/CaoMeiYouRen/caomei-auth/commit/e25ee49))
+* **i18n:** 交付 fr-FR business 六个模块翻译 ([1b07d15](https://github.com/CaoMeiYouRen/caomei-auth/commit/1b07d15))
+* **i18n:** 交付 fr-FR core 六个模块翻译 ([d5c43dc](https://github.com/CaoMeiYouRen/caomei-auth/commit/d5c43dc))
+* **i18n:** 交付 id-ID business 六个模块翻译 ([fb61a33](https://github.com/CaoMeiYouRen/caomei-auth/commit/fb61a33))
+* **i18n:** 交付 id-ID core 六个模块翻译 ([e05ad34](https://github.com/CaoMeiYouRen/caomei-auth/commit/e05ad34))
+* **i18n:** 交付 it-IT business 六个模块翻译 ([34db7c9](https://github.com/CaoMeiYouRen/caomei-auth/commit/34db7c9))
+* **i18n:** 交付 it-IT core 六个模块翻译 ([22fbaf5](https://github.com/CaoMeiYouRen/caomei-auth/commit/22fbaf5))
+* **i18n:** 交付 nl-NL business 六个模块翻译 ([fee2609](https://github.com/CaoMeiYouRen/caomei-auth/commit/fee2609))
+* **i18n:** 交付 nl-NL core 六个模块翻译 ([f805120](https://github.com/CaoMeiYouRen/caomei-auth/commit/f805120))
+* **i18n:** 交付 pl-PL business 六个模块翻译 ([407bdbe](https://github.com/CaoMeiYouRen/caomei-auth/commit/407bdbe))
+* **i18n:** 交付 pl-PL core 六个模块翻译 ([8360b2c](https://github.com/CaoMeiYouRen/caomei-auth/commit/8360b2c))
+* **i18n:** 交付 pt-BR business 六个模块翻译 ([4e85f6a](https://github.com/CaoMeiYouRen/caomei-auth/commit/4e85f6a))
+* **i18n:** 交付 pt-BR core 六个模块翻译 ([23ae6a7](https://github.com/CaoMeiYouRen/caomei-auth/commit/23ae6a7))
+* **i18n:** 交付 ru-RU business 六个模块翻译 ([8880f27](https://github.com/CaoMeiYouRen/caomei-auth/commit/8880f27))
+* **i18n:** 交付 ru-RU core 六个模块翻译 ([0d03934](https://github.com/CaoMeiYouRen/caomei-auth/commit/0d03934))
+* **i18n:** 交付 th-TH business 六个模块翻译 ([a2ba3e1](https://github.com/CaoMeiYouRen/caomei-auth/commit/a2ba3e1))
+* **i18n:** 交付 th-TH core 六个模块翻译 ([482a9d2](https://github.com/CaoMeiYouRen/caomei-auth/commit/482a9d2))
+* **i18n:** 交付 tr-TR business 六个模块翻译 ([0e53068](https://github.com/CaoMeiYouRen/caomei-auth/commit/0e53068))
+* **i18n:** 交付 tr-TR core 六个模块翻译 ([eb6753a](https://github.com/CaoMeiYouRen/caomei-auth/commit/eb6753a))
+* **i18n:** 交付 vi-VN business 六个模块翻译 ([7af4b03](https://github.com/CaoMeiYouRen/caomei-auth/commit/7af4b03))
+* **i18n:** 交付 vi-VN core 六个模块翻译 ([bda46d3](https://github.com/CaoMeiYouRen/caomei-auth/commit/bda46d3))
+* **i18n:** 启用 de-DE 并交付 admin 六个模块翻译 ([1db0192](https://github.com/CaoMeiYouRen/caomei-auth/commit/1db0192))
+* **i18n:** 启用 fr-FR 并交付 admin 六个模块翻译 ([b48143e](https://github.com/CaoMeiYouRen/caomei-auth/commit/b48143e))
+* **i18n:** 启用 id-ID 并交付 admin 六个模块翻译 ([8f932ea](https://github.com/CaoMeiYouRen/caomei-auth/commit/8f932ea))
+* **i18n:** 启用 it-IT 并交付 admin 六个模块翻译 ([f560a4e](https://github.com/CaoMeiYouRen/caomei-auth/commit/f560a4e))
+* **i18n:** 启用 nl-NL 并交付 admin 六个模块翻译 ([e7182a1](https://github.com/CaoMeiYouRen/caomei-auth/commit/e7182a1))
+* **i18n:** 启用 pl-PL 并交付 admin 六个模块翻译 ([891b8d0](https://github.com/CaoMeiYouRen/caomei-auth/commit/891b8d0))
+* **i18n:** 启用 pt-BR 并交付 admin 六个模块翻译 ([4d9e7e3](https://github.com/CaoMeiYouRen/caomei-auth/commit/4d9e7e3))
+* **i18n:** 启用 ru-RU 并交付 admin 六个模块翻译 ([151038a](https://github.com/CaoMeiYouRen/caomei-auth/commit/151038a))
+* **i18n:** 启用 th-TH 并交付 admin 六个模块翻译 ([5933dee](https://github.com/CaoMeiYouRen/caomei-auth/commit/5933dee))
+* **i18n:** 启用 tr-TR 并交付 admin 六个模块翻译 ([3292e2c](https://github.com/CaoMeiYouRen/caomei-auth/commit/3292e2c))
+* **i18n:** 启用 vi-VN 并交付 admin 六个模块翻译 ([3c68509](https://github.com/CaoMeiYouRen/caomei-auth/commit/3c68509))
+* **i18n:** 登记 17 码语言面基座与 7 语占位骨架 ([45fb76e](https://github.com/CaoMeiYouRen/caomei-auth/commit/45fb76e))
+* **validation:** 昵称允许拉丁重音字母并统一四语提示 ([f0c9b80](https://github.com/CaoMeiYouRen/caomei-auth/commit/f0c9b80))
+
+
+### 🐛 Bug 修复
+
+* **docs:** 同步 en-US 前缀的映射、门禁与测试 ([96ce1c9](https://github.com/CaoMeiYouRen/caomei-auth/commit/96ce1c9))
+* **i18n:** 统一 2FA 备份码与独立恢复码术语 ([cc55417](https://github.com/CaoMeiYouRen/caomei-auth/commit/cc55417))
+* **quality:** 文件规模门禁忽略本地与生成目录 ([677da9a](https://github.com/CaoMeiYouRen/caomei-auth/commit/677da9a))
+* **ui:** 修复长语言登录方式 Tab 桌面横向溢出 ([2cfe3d8](https://github.com/CaoMeiYouRen/caomei-auth/commit/2cfe3d8))
+* **ui:** 登录方式 Tab 仅换行不改变短语言宽度 ([34bd9fc](https://github.com/CaoMeiYouRen/caomei-auth/commit/34bd9fc))
+* **ui:** 长语言登录 Tab 换行仅作用于 es/fr/de ([d18aa2d](https://github.com/CaoMeiYouRen/caomei-auth/commit/d18aa2d))
+
 # [1.21.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.20.0...v1.21.0) (2026-12-12)
 
 
