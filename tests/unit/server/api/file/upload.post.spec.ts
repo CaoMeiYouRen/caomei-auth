@@ -137,17 +137,24 @@ describe('server/api/file/upload.post', () => {
         vi.mocked(getFileExtension).mockReturnValue('.png')
         mockStorage.upload.mockResolvedValue({ url: 'https://example.com/uploads/test.png' })
         const randomSpy = vi.spyOn(Math, 'random')
+        try {
+            await handler(createEvent() as any)
+            await handler(createEvent() as any)
 
-        await handler(createEvent() as any)
-        await handler(createEvent() as any)
-
-        const keys = mockStorage.upload.mock.calls.map((call) => call[1] as string)
-        expect(keys).toHaveLength(2)
-        expect(keys[0]).not.toBe(keys[1])
-        expect(keys[0]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
-        expect(keys[1]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
-        expect(randomSpy).not.toHaveBeenCalled()
-        randomSpy.mockRestore()
+            const keys = mockStorage.upload.mock.calls.map((call) => call[1] as string)
+            expect(keys).toHaveLength(2)
+            expect(keys[0]).not.toBe(keys[1])
+            expect(keys[0]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
+            expect(keys[1]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
+            const segments = keys.map((key) => key.match(/^uploads\/\d{17}-([0-9a-f]{12})\.png$/u)?.[1])
+            expect(segments[0]).toBeTruthy()
+            expect(segments[1]).toBeTruthy()
+            /* 两次调用跨毫秒时仅时间戳不同也能让 key 不同，这里单独锁随机段不同 */
+            expect(segments[0]).not.toBe(segments[1])
+            expect(randomSpy).not.toHaveBeenCalled()
+        } finally {
+            randomSpy.mockRestore()
+        }
     })
 
     it('should return 401 if not logged in', async () => {

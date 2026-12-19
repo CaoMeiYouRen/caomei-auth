@@ -445,7 +445,7 @@ describe('scripts/quality/check-doc-anchors 站点可服务范围与导航泛化
         writeFileSync(join(root, '.vitepress', 'config.ts'), [
             'export default {',
             '    themeConfig: {',
-            '        nav: [{ text: \'待办\', link: \'/docs/plan/todo\' }, { text: \'缺失\', link: \'/docs/missing\' }],',
+            '        nav: [{ text: \'待办\', link: \'/docs/plan/todo\' }, { text: \'缺失\', link: \'/docs/missing\' }, { text: \'English\', link: \'/en-US/docs/missing\' }],',
             '        sidebar: { \'/docs/\': [{ text: \'源码\', link: \'/tests/foo.ts\' }] }',
             '    }',
             '}',
