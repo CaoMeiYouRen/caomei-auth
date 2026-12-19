@@ -42,6 +42,22 @@ describe('useApplicationManagement', () => {
         expect(fetchMock).toHaveBeenCalledWith('/api/admin/oauth/applications', expect.any(Object))
     })
 
+    it('空排序不发送孤立的 sortOrder 参数', async () => {
+        const { onSort } = useApplicationManagement()
+        onSort({ sortField: 'name', sortOrder: 1 })
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        expect(fetchMock).toHaveBeenLastCalledWith('/api/admin/oauth/applications', expect.objectContaining({
+            query: expect.objectContaining({ sortField: 'name', sortOrder: 'asc' }),
+        }))
+
+        fetchMock.mockClear()
+        onSort({ sortField: undefined, sortOrder: undefined })
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        const query = fetchMock.mock.calls.at(-1)?.[1]?.query as Record<string, unknown>
+        expect(query.sortField).toBeUndefined()
+        expect(query.sortOrder).toBeUndefined()
+    })
+
     it('handles search', async () => {
         const { searchQuery, refreshApplications } = useApplicationManagement()
 

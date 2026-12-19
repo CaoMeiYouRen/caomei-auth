@@ -25,9 +25,9 @@ export function useApplicationManagement() {
 
         if (params.sortField) {
             query.sortField = params.sortField
-        }
-        if (params.sortOrder) {
-            query.sortOrder = params.sortOrder
+            if (params.sortOrder) {
+                query.sortOrder = params.sortOrder
+            }
         }
         if (params.searchQuery) {
             query.search = params.searchQuery

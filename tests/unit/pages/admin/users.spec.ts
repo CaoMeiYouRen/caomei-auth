@@ -181,8 +181,6 @@ describe('Admin 用户页交互', () => {
         expect(sortableColumns.length).toBeGreaterThan(0)
         for (const column of sortableColumns) {
             expect(typeof column.accessor, `${column.key} 不应再依赖常量 accessor`).not.toBe('function')
-            /* 可排序列必须有 cell 或同名 #cell-* 插槽，避免默认单元格显示原始字段 */
-            expect(column.key).toBeTruthy()
         }
     })
 

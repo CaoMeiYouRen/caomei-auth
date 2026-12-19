@@ -47,7 +47,7 @@ function parseColumns(source: string): ParsedColumn[] {
     })
 }
 
-/** sortable 列既没有 `cell` 也没有同名 `#cell-*` 插槽时，受控 accessor 下会静默渲染 `0` */
+/** sortable 列既没有 `cell` 也没有同名 `#cell-*` 插槽时，默认单元格会直接渲染原始字段（如 `createdAt`） */
 function findUnguardedSortableColumns(source: string): string[] {
     return parseColumns(source)
         .filter((column) => column.sortable)
