@@ -8,7 +8,7 @@
 - **容量**：5 大条目 / 12 小条目（交付 10，M4.3 未开始迁入 backlog）；`git diff --shortstat 208e54a0..68a60b1d` = 49 files / +1352 / −256（不含收口提交文档）
 - **质量门**：见 [全量门禁证据](../../design/governance/2026-12-20-phase41-gates.md)（typecheck / lint 0 error / lint:css / test:coverage 282 文件 2149 用例 / coverage:check / build / docs:build / docs:anchors 353 文件 / planning:check / lint:md:check / locale-paths:check / i18n:check 40 例 / lint:duplicate / migration:check-imports / migration:check-budget CSS +7.21% / ai:check / audit:check）；2026-12-20 安全与 UI 周审计 Pass（[安全审计](../../design/governance/2026-12-20-security-audit.md)、[UI 审计](../../design/governance/2026-12-20-ui-audit.md)，UI-03 warning 跟踪）；定向 `dialog-layers` 3 passed 与临时定向 4 passed；全量视觉复用阶段 40 550 passed
 - **Review Gate**：登记 `30712a52` R1 Reject → R2 Pass；M1.1 R1 Pass；M1.2 R1 Pass；M1.3 R1 Pass；M1.4 R1 Pass；M2.1 R1 Pass；M3.1 R1 Pass → R2 Pass；M3.2 R1 Pass；M4.1 R1 Pass；M4.2 R1 Pass；M5.1 R1 Pass；历史 suggest 与周审计 R1 Pass（`b78028b4`..`71102af1`；`68a60b1d` 口径修正经收口复审确认）；M5.2 `4fddeddc` R1 Reject（预写完成态）→ 修正提交 R2 Pass
-- **未覆盖边界**：M4.3 母语审校 / `seo-ready` 放量与 sitemap / hreflang 放量未执行（迁入 backlog 候选，需用户提供语言 / 审校人 / 预算 / 术语确认 / SEO 授权）；UI-03 `CaomeiSelect` 必填 DOM `aria-required=false` 为 warning 跟踪；未重跑固定容器全量视觉（复用阶段 40 550 passed + 定向浏览器验证）；#786 周审计已完成并保留 issue open，#783 待维护者确认关闭；tar 21 high + 1 moderate 与 glob medium 既有跟踪
+- **未覆盖边界**：M4.3 母语审校 / `seo-ready` 放量与 sitemap / hreflang 放量未执行（迁入 backlog 候选，需用户提供语言 / 审校人 / 预算 / 术语确认 / SEO 授权）；UI-03 `CaomeiSelect` 必填 DOM `aria-required=false` 为 warning 跟踪；未重跑固定容器全量视觉（复用阶段 40 550 passed + 定向浏览器验证）；#786 周审计已完成，#786 与 #783 已于 2026-12-20 按用户指示关闭（#114 讨论帖保留 open）；tar 21 high + 1 moderate 与 glob medium 既有跟踪
 
 ---
 

@@ -18,6 +18,6 @@
 ## 未覆盖边界 / 后续方向
 
 - M4.3 单语母语审校 / `seo-ready` 放量：需试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、sitemap / hreflang / `og:locale` 放量授权、回退确认人。
-- UI-03 待 caomei-ui 上游修复或项目封装后复验 DOM；#786 周审计已完成（issue 保留 open），#783 待维护者确认关闭。
+- UI-03 待 caomei-ui 上游修复或项目封装后复验 DOM；#786 周审计已完成，#786 与 #783 已于 2026-12-20 按用户指示关闭（#114 讨论帖保留 open）。
 - tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 glob medium 继续跟踪；caomei-ui 1.8.0 升级评估见 1.8.0 升级记录。
 - ③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向保留 backlog；阶段结束后无已授权下一阶段。
