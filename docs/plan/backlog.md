@@ -14,12 +14,7 @@
 | [上游未修复依赖 `braces`](#31-安全与合规) | 3 | 2 | 延后 | 仅构建链、上游无补丁；最新仍为 3.0.3（2026-12-02 复核） |
 | [commitizen glob 7 阻断 medium 告警](#31-安全与合规) | 2 | 1 | 延后 | 仅 dev 工具链；修复需 commitizen 6 major（Node 版本与 `pnpm commit` 适配需重验） |
 | [Admin 数据表移动端卡片化](#34-ui-与主题) | 2 | 2 | 延后 | 阶段 15 只做基础可用（D49）；需行 / 列映射设计 |
-| [caomei-ui FormItem 必填 / label 语义](#32-质量与测试) | 2 | 1 | 文档已收口，上游候选待裁定 | 必填仅视觉标记、label 走 `aria-labelledby` 属上游有意取舍；消费方按字段绑定 `required` / `aria-required` |
 | [日志页 userId 过滤的可见性与统计口径](#34-ui-与主题) | 2 | 1 | 延后 | 仅误导解读、不阻断使用；需过滤 chip 与统计口径说明 |
-| [TODO-to-Issue 忽略漏就绪度测试](#32-质量与测试) | 1 | 1 | 延后 | 误报 #784（2026-12-13T06:52Z 自动开出）；`IGNORE` 未覆盖 `tests/i18n/locale-readiness.spec.ts`，仅 CI 通知噪声 |
-| [站点可服务范围机检](#32-质量与测试) | 2 | 1 | 延后 | `docs:build` 只校验页面型目标，`.json` / `.ts` / `.png` 等资源扩展名不在范围；相对链接目标需落在 `docs/`、根级页面或 `public/` |
-| [css-what 8.1.0 override](#31-安全与合规) | 2 | 1 | 延后 | medium 告警 #421–423（2026-12-12 新增，2026-12-14 复核无变化）；`cheerio-select → css-select@5` 仍锁 `^6`；隔离冒烟已过，需 `pnpm build` + 邮件渲染回归 |
-| [SF-09 上传 key 随机段非密码学](#31-安全与合规) | 2 | 1 | 延后 | `server/api/file/upload.post.ts:202` 用 `Math.random`；无外部触发路径，随上传 / 存储改动修复 |
 
 > 2026-12-06：`caomei-ui 1.6.0` 升级与阶段 29 的 7 条 UI suggest 已上收**阶段 30** 并收口，从候选池移出；记录见 [阶段 30 收口](../design/governance/2026-12-06-phase30-closure.md)。
 > 2026-12-07：SSO 凭据打码回写已上收**阶段 31** M2，从候选池移出；Jenkins / Cloudflare 经用户确认已解决，一并移除。
@@ -29,6 +24,8 @@
 > 2026-12-15：阶段 38「UI 语言扩充第一批（id-ID / vi-VN / tr-TR）与译前口径」立项（[范围登记](../design/governance/2026-12-15-phase38-registration.md)）；昵称字符集提示与校验、2FA 备份码 / 恢复码命名上收阶段 38 M1 并从视图移出；「caomei-ui 新增语言对齐」拆分为阶段 38 的 3 语与新的「UI 语言面第二轮」候选；「文档国际化第 2 期」收窄并复评为「英文文档优化」。
 > 2026-12-17：阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」立项（[范围登记](../design/governance/2026-12-17-phase40-registration.md)）；UI 语言面第二轮从优先级视图移出（§3.2 留上收说明），旧质量与安全候选 5 项保留未授权组合；本轮登记后由定时任务触发开工。
 > 2026-12-18：阶段 40 已收口（[收口记录](../design/governance/2026-12-18-phase40-closure.md)）；it-IT / nl-NL / pl-PL / th-TH 已交付并启用（17 码全部启用），UI 语言面第二轮从 §3.2 移除；旧质量与安全候选 5 项与英文文档长期边界保留为未授权后续。
+
+> 2026-12-20：阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已按用户 2026-12-19 裁定立项（[范围登记](../design/governance/2026-12-20-phase41-registration.md)）。旧质量与安全 5 项（#784 忽略修复、css-what 8.1.0 override、站点可服务范围机检、caomei-ui manualSorting、SF-09）、caomei-ui FormItem 遗留、1.8.0 浮层层级治理与 UI 语言母语审校 / seo-ready 试点从优先级视图移出；③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向保留候选；`braces`、`commitizen` glob 7、`tar` 豁免继续按阻塞 / 跟踪项保留。
 
 > 2026-11-28：原「验证码服务端校验与插件注册条件」（4/4 · 首排）与「登录事件 IP 写入契约」（4/3 · 排期）两条 4 分候选已按双轴优先级上收**阶段 17**（见 [阶段 17 范围登记](../design/governance/2026-11-28-phase17-registration.md)），不再作为候选保留；同分数下阶段 17 只取这两条，其余延后项维持原序。
 > 2026-11-28：剩余候选中最高分的「时序型测试抖动」（3/3）已按双轴优先级上收**阶段 18**，并同批取同属质量域的两条 2/2 候选「覆盖率模块下限自动化校验」「文档站锚点与 GitHub slug 不一致」（见 [阶段 18 范围登记](../design/governance/2026-11-28-phase18-registration.md)）；同分的 3/2 候选（`braces` 上游无补丁、PKCE、localePath 收敛）维持延后，不并入本阶段。
@@ -109,14 +106,14 @@
 - **commitizen 4.x 依赖 glob 7.2.3 阻断 medium 告警**（重要 2 / 紧急 1 · 延后，2026-12-05 发现）：`glob` alert #412（≤14.0.5）的修复版本为 14.0.6，主依赖树已全部是 14.0.6，仅 `commitizen@4.3.2` 固定 `glob@7.2.3`（glob 8+ 改为 `globSync`，commitizen 4 的 `glob.sync` 调用不兼容）。可消除路径是升级 `commitizen`（2026-12-07 复核最新为 `6.0.0`，已不再依赖 glob；引擎要求 `^22.23.5 || ^24.22.3 || >=26.13.1`，高于项目当前 engines，属 major 迁移，且需重验 `pnpm commit` 与 `cz-conventional-changelog-cmyr` 适配）。按「依赖大版本先跟踪不立即迁移」处理；Dependabot 的 glob 安全更新任务会持续报 `security_update_not_possible`，属预期噪声。
 - **SSO 凭据打码值回写**：2026-12-07 已上收**阶段 31** M2（D162：留空/打码值=保留，显式清除用独立动作），从候选池移出；记录见 [阶段 31 范围登记](../design/governance/2026-12-07-phase31-registration.md)。
 - **medium `tar #406`**（`GHSA-p96f-8xj2-g85p`）：与 19 条 high 同因（仅构建期、上游未支持 tar 8），按 medium 不阻塞发布、不登记豁免；tracking = [tar 豁免复核](../design/governance/2026-12-07-tar-exemption-review.md)，随 tar 8 升级修复。
-- **`css-what` medium #421–423 override**（重要 2 / 紧急 1 · 延后，2026-12-12 首次出现，2026-12-14 入池评分）：首个修复版本 8.1.0，但 `cheerio@1.2.0` 仍锁 `cheerio-select ^2.1.0` → `css-select@5` → `css-what@6`（运行期邮件渲染 `mjml → juice → cheerio`），无直接升级路径；`svgo → css-select@6 → css-what@7` 为构建期。两处消费者只解析项目自控选择器，用户数据只进文本节点，**无法由外部请求触发**；GitHub medium 不阻塞发布。可行修复为 `pnpm.overrides` 强制 8.1.0（隔离探针通过，证据见 [阶段 37 登记 §3 DOC-18](../design/governance/2026-12-14-phase37-registration.md#3-现状取证2026-12-14)），风险是 css-what 8 纯 ESM（依赖 Node ≥22.12 与打包器 CJS→ESM 互操作），落地需 `pnpm build` + 邮件渲染回归；待人工审查后实施（2026-12-14 本地安全研判与告警 #421–423）。
+- **`css-what` medium #421–423 override**（重要 2 / 紧急 1 · 延后，2026-12-12 首次出现，2026-12-14 入池评分；2026-12-20 已上收阶段 41 M1.1）：首个修复版本 8.1.0，但 `cheerio@1.2.0` 仍锁 `cheerio-select ^2.1.0` → `css-select@5` → `css-what@6`（运行期邮件渲染 `mjml → juice → cheerio`），无直接升级路径；`svgo → css-select@6 → css-what@7` 为构建期。两处消费者只解析项目自控选择器，用户数据只进文本节点，**无法由外部请求触发**；GitHub medium 不阻塞发布。可行修复为 `pnpm.overrides` 强制 8.1.0（隔离探针通过，证据见 [阶段 37 登记 §3 DOC-18](../design/governance/2026-12-14-phase37-registration.md#3-现状取证2026-12-14)），风险是 css-what 8 纯 ESM（依赖 Node ≥22.12 与打包器 CJS→ESM 互操作），落地需 `pnpm build` + 邮件渲染回归；待人工审查后实施（2026-12-14 本地安全研判与告警 #421–423）。
 - **认证面审计移交**（2026-12-07，未评估，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)）：
     - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。
     - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。
     - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。
     - **SSO 凭据明文入库（SF-07）**：`clientSecret` / `oidcConfig` / SAML 私钥建议静态加密或接 KMS。复核点：接入需要额外密钥的 IdP 或做合规审计时重评。
     - **OAuth 客户端密钥无轮换（SF-08）**：`client_secret_expires_at: 0`，需补轮换端点与过期策略。复核点：新增客户端管理能力或安全公告涉及凭据轮换时。
-    - **上传 key 随机段非密码学（SF-09）**（重要 2 / 紧急 1 · 延后，2026-12-14 补分）：`server/api/file/upload.post.ts` 用 `Math.random().toString(36)` 生成随机段；无外部触发路径，随上传 / 存储改动改为 `crypto.randomUUID()` 并补测试。复核点：下一次上传 / 存储相关改动时顺带修复。
+    - **上传 key 随机段非密码学（SF-09）**（重要 2 / 紧急 1 · 延后，2026-12-14 补分；2026-12-20 已上收阶段 41 M1.4）：`server/api/file/upload.post.ts` 用 `Math.random().toString(36)` 生成随机段；无外部触发路径，随上传 / 存储改动改为 `crypto.randomUUID()` 并补测试。复核点：下一次上传 / 存储相关改动时顺带修复。
     - **指纹信息（SF-10）**：`/api` 返回版本号、`includeDisabled` 匿名可枚举未启用社交渠道。复核点：对外暴露面审计或安全巡检时重评。
     - **CSP 覆盖不足（SF-11）**：仅 `frame-ancestors` / `base-uri`，script / style 待推进。复核点：引入构建期 nonce / hash 或新增内联脚本时。
     - **外部请求无显式超时（SF-13）**：邮件 / 短信 / 存储 SDK 依赖库默认值。复核点：出现请求挂起告警或供应商 SDK 升级时。
@@ -125,18 +122,18 @@
 
 > `caomei-ui 1.6.0` 升级与视觉基线重采已于**阶段 30** 完成（2026-12-06）；`caomei-ui 1.7.0` 升级与视觉回归已于 **2026-12-12** 完成，记录见 [1.6.0 升级记录](../design/governance/2026-12-06-caomei-ui-1.6.0-upgrade.md)、[阶段 30 收口记录](../design/governance/2026-12-06-phase30-closure.md) 与 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)；`caomei-ui 1.8.0` 升级与视觉回归已于 **2026-12-19** 完成，记录见 [1.8.0 升级记录](../design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md)。
 
-- **站点可服务范围机检（2026-12-10 新登记，重要 2 / 紧急 1）**：`docs:build` 只校验「页面型目标」，`.json` / `.ts` / `.png` 等资源扩展名不在校验范围，`docs:anchors` 又只校验「文件是否存在」，因此仓库内非站点文件（`.github/*.json`、`tests/**`）的相对链接会渲染成线上 404 而无人拦截（2026-12-10 已清 4 处）。阶段 34 已补页面映射目标 / 英文页覆盖守卫，但「相对链接目标必须落在站点可服务范围（`docs/`、根级页面或 `public/`）」与中文 nav / sidebar 泛化仍未做，保留为本条剩余范围。
+- **站点可服务范围机检（2026-12-10 新登记，重要 2 / 紧急 1；2026-12-20 已上收阶段 41 M1.2）**：`docs:build` 只校验「页面型目标」，`.json` / `.ts` / `.png` 等资源扩展名不在校验范围，`docs:anchors` 又只校验「文件是否存在」，因此仓库内非站点文件（`.github/*.json`、`tests/**`）的相对链接会渲染成线上 404 而无人拦截（2026-12-10 已清 4 处）。阶段 34 已补页面映射目标 / 英文页覆盖守卫，但「相对链接目标必须落在站点可服务范围（`docs/`、根级页面或 `public/`）」与中文 nav / sidebar 泛化仍未做，保留为本条剩余范围。
 - **Spug 短信通知能力**：Spug 渠道只支持模板变量，无法发送任意变更通知文本；手机改绑的旧通道通知在 Spug 下会记录 `sms-provider-does-not-support-notification`。如需覆盖自建 Spug 部署，需在模板平台新增通知模板或改用支持自由文本的渠道。
 
 - **测试覆盖率长期达标**：核心逻辑 Lines 覆盖率长期目标 ≥ 60%，2026-11-05 基线（75.95%）已达到；2026-11-06 阶段 2 复测 Statements 78.26% / Lines 78.49%，后续关注 `pages`（34.92%）与 `plugins`（25.00%）等未覆盖区域，不再以全局数字作为阶段门槛。
     - 阶段 2 按范围设下限并全部达标：`server/api` ≥95%（95.94%）、`composables` ≥80%（84.35%）、`components/base` ≥75%（90.11%），全局不跌破 75.74%。
     - 详见 [测试规范](../standards/testing.md)。
-- **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 上游已在 1.7.0 提供）：消费方已用 `controlledSortAccessor` 消除当前页二次排序。**阶段 28 M3.2 裁定（2026-12-04）**：维持现状——不 fork caomei-ui、不做页面内客户端绕过，排序结果以服务端为准，展示由 `cell` / `#cell-*` 承担；`sortable` 列必须有 `cell` 或同名插槽（守卫见 `tests/unit/pages/admin/admin-sort-contract.spec.ts`）。**2026-12-12 更新**：caomei-ui 1.7.0 已新增 `manualSorting`；后续评估服务端排序页显式传 `manual-sorting`、移除中性 accessor，并处理受控排序第三次点击的空排序（当前 handler 忽略空值，表头回到未排序而数据仍按旧排序）。
-- **新语言母语审校与 seo-ready 升级**：zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU / pt-BR / id-ID / vi-VN / tr-TR / it-IT / nl-NL / pl-PL / th-TH 为机器翻译 + 术语表校订的 `ui-ready`（`nativeReview=false`，不索引；阶段 34 D181 明确 `ui-ready` 允许机翻 + 术语表启用）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
-- **TODO-to-Issue 忽略范围漏掉就绪度测试（2026-12-13 新登记，重要 1 / 紧急 1 · 延后）**：阶段 36 新增的 `tests/i18n/locale-readiness.spec.ts` 含 4 处 `TODO` 字样（L12 头部注释「无 TODO / 无中文残留」、L64 测试名、L70 正则字面量、L71 断言消息），`alstr/todo-to-issue-action` 按其前缀忽略口径未覆盖该文件，收口推送后自动开出误报 issue [#784](https://github.com/CaoMeiYouRen/caomei-auth/issues/784)（2026-12-13T06:52Z，晚于 `52577ff2` 推送）。因注释不是唯一来源，修复按**文件整体忽略**：`.github/workflows/todo.yml` 的 `IGNORE` 增加 `tests/i18n/locale-readiness[.]spec[.]ts`，`tests/unit/scripts/todo-workflow.spec.ts` 的忽略断言补一条（与 issue #750 / #752 同口径，该测试同时锁「真实源码不被忽略」），并同步 `todo.yml` 注释里「两个 i18n 测试」的措辞；修复合入后关闭 #784。不阻塞交付，仅 CI 通知噪声。
+- **caomei-ui `manualSorting` 透传**（重要 2 / 紧急 1 · 上游已在 1.7.0 提供；2026-12-20 已上收阶段 41 M1.3）：消费方已用 `controlledSortAccessor` 消除当前页二次排序。**阶段 28 M3.2 裁定（2026-12-04）**：维持现状——不 fork caomei-ui、不做页面内客户端绕过，排序结果以服务端为准，展示由 `cell` / `#cell-*` 承担；`sortable` 列必须有 `cell` 或同名插槽（守卫见 `tests/unit/pages/admin/admin-sort-contract.spec.ts`）。**2026-12-12 更新**：caomei-ui 1.7.0 已新增 `manualSorting`；后续评估服务端排序页显式传 `manual-sorting`、移除中性 accessor，并处理受控排序第三次点击的空排序（当前 handler 忽略空值，表头回到未排序而数据仍按旧排序）。
+- **新语言母语审校与 seo-ready 升级**（2026-12-20 已上收阶段 41 M4 试点；母语审校 / 15 语放量待用户输入）：zh-TW / ja-JP / ko-KR / es-ES / fr-FR / de-DE / ru-RU / pt-BR / id-ID / vi-VN / tr-TR / it-IT / nl-NL / pl-PL / th-TH 为机器翻译 + 术语表校订的 `ui-ready`（`nativeReview=false`，不索引；阶段 34 D181 明确 `ui-ready` 允许机翻 + 术语表启用）；母语审校、术语确认与核心页视觉抽检后逐语言升级 `seo-ready` 并进入 sitemap / hreflang。
+- **TODO-to-Issue 忽略范围漏掉就绪度测试（2026-12-13 新登记，重要 1 / 紧急 1 · 延后；2026-12-20 已上收阶段 41 M1.1）**：阶段 36 新增的 `tests/i18n/locale-readiness.spec.ts` 含 4 处 `TODO` 字样（L12 头部注释「无 TODO / 无中文残留」、L64 测试名、L70 正则字面量、L71 断言消息），`alstr/todo-to-issue-action` 按其前缀忽略口径未覆盖该文件，收口推送后自动开出误报 issue [#784](https://github.com/CaoMeiYouRen/caomei-auth/issues/784)（2026-12-13T06:52Z，晚于 `52577ff2` 推送）。因注释不是唯一来源，修复按**文件整体忽略**：`.github/workflows/todo.yml` 的 `IGNORE` 增加 `tests/i18n/locale-readiness[.]spec[.]ts`，`tests/unit/scripts/todo-workflow.spec.ts` 的忽略断言补一条（与 issue #750 / #752 同口径，该测试同时锁「真实源码不被忽略」），并同步 `todo.yml` 注释里「两个 i18n 测试」的措辞；修复合入后关闭 #784。不阻塞交付，仅 CI 通知噪声。
 - **stylelint 18 规则补位**：`stylelint-config-cmyr@1.1.0` 为兼容 SCSS 变量关闭了 `value-no-invalid`（实测现有样式 21 条误报），取值拼写错误暂时不再被拦截；待上游支持 SCSS 变量值后恢复。同配置的 `stylelint-config-recommended-scss@17.0.1` peer 仍为 `stylelint ^17`，需上游升 `^18` 才与 stylelint 18 正式对齐。
-- **caomei-ui FormItem 必填 / label 语义**（2026-12-12 更新）：1.7.0 已实现 label 点击聚焦内部控件，并把 `required` / `aria-required` 暴露到插槽；项目旧的全局 `plugins/form-label-focus.client.ts` + `utils/web/focus-form-label.ts` 成为冗余（双击同控件，当前无可见副作用）。后续清理时删除插件、工具与单测；必填仍由字段族显式绑定 `required` / `aria-required`，表单校验归 `useForm` + Zod。直接 `CaomeiFormItem` + `CaomeiSelect` 的字段（如 SSO 协议类型）尚未消费 `field.required` / `field['aria-required']`，需补可访问性接线。
-- **浮动控件与模态层级**（2026-12-12 观察，未评估）：按实际有效层级区分——`ThemeToggle` 1100；`LanguageSwitcher` 组件自身 1200，位于默认布局 `.layout-default__actions`（1100）容器内，实际有效 1100；Admin 布局语言切换器位于 `.admin-sidebar`（100），实际低于遮罩；`GithubCorner` 9999（仅 Demo 模式）；`FeedbackButton` 1000（与基础遮罩同层，低于确认框）。ConfirmDialog 1005 只保证高于 Dialog 层，不高于下拉 1050 / 提示 1060 / Toast 1100 / 图片预览 1100，也不高于高于 1005 的全局浮层（ThemeToggle 1100 / 默认布局语言切换器 1100 / GithubCorner 9999）；是否统一收敛需单独 UI 审计，避免影响全局可达性与既有截图。 **2026-12-19 更新**：caomei-ui 1.8.0 起 Dialog / ConfirmDialog 默认按打开顺序自动分层（第 2/3 层为 1100–1200 档，高于上述部分全局浮层）；本次升级暂不退役 `utils/web/dialog-layers.ts` 的手动层级（1003 / 1005），退役需与全局浮层一起收敛并同步层级单测与视觉用例，评估见 [1.8.0 升级记录](../design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md) §4.2。
+- **caomei-ui FormItem 必填 / label 语义**（2026-12-12 更新；2026-12-20 已上收阶段 41 M2.1）：1.7.0 已实现 label 点击聚焦内部控件，并把 `required` / `aria-required` 暴露到插槽；项目旧的全局 `plugins/form-label-focus.client.ts` + `utils/web/focus-form-label.ts` 成为冗余（双击同控件，当前无可见副作用）。后续清理时删除插件、工具与单测；必填仍由字段族显式绑定 `required` / `aria-required`，表单校验归 `useForm` + Zod。直接 `CaomeiFormItem` + `CaomeiSelect` 的字段（如 SSO 协议类型）尚未消费 `field.required` / `field['aria-required']`，需补可访问性接线。
+- **浮动控件与模态层级**（2026-12-12 观察，未评估；2026-12-20 已上收阶段 41 M3）：按实际有效层级区分——`ThemeToggle` 1100；`LanguageSwitcher` 组件自身 1200，位于默认布局 `.layout-default__actions`（1100）容器内，实际有效 1100；Admin 布局语言切换器位于 `.admin-sidebar`（100），实际低于遮罩；`GithubCorner` 9999（仅 Demo 模式）；`FeedbackButton` 1000（与基础遮罩同层，低于确认框）。ConfirmDialog 1005 只保证高于 Dialog 层，不高于下拉 1050 / 提示 1060 / Toast 1100 / 图片预览 1100，也不高于高于 1005 的全局浮层（ThemeToggle 1100 / 默认布局语言切换器 1100 / GithubCorner 9999）；是否统一收敛需单独 UI 审计，避免影响全局可达性与既有截图。 **2026-12-19 更新**：caomei-ui 1.8.0 起 Dialog / ConfirmDialog 默认按打开顺序自动分层（第 2/3 层为 1100–1200 档，高于上述部分全局浮层）；本次升级暂不退役 `utils/web/dialog-layers.ts` 的手动层级（1003 / 1005），退役需与全局浮层一起收敛并同步层级单测与视觉用例，评估见 [1.8.0 升级记录](../design/governance/2026-12-19-caomei-ui-1.8.0-upgrade.md) §4.2。
 - **captcha 启用态与提交中 / 成功 Toast 视觉**（重要 2 / 紧急 1 · 延后）：2FA 绑定 / 备份码 / 验证码错误已由阶段 27 `two-factor-dialogs.visual.spec.ts` 覆盖；剩余 captcha 启用态、提交中 / 成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
@@ -243,7 +240,9 @@
 
 **2026-12-18 阶段 40 已收口**：it-IT / nl-NL / pl-PL / th-TH 四语各 18 模块 / 1810 键（共 7240 键）按 core / business / admin 三批交付并以 `ui-ready` 启用，17 码全部启用、无停用占位；17 语就绪度、4 新语 390 / 1440 溢出与 noindex 断言（108 例）、全量门禁与 CI 通过，记录见 [收口记录](../design/governance/2026-12-18-phase40-closure.md)。
 
-**2026-12-19 下一阶段候选规划草案（未授权）**：候选方向、排序与推荐见 [下一阶段候选规划草案](./drafts/2026-12-19-next-phase-candidates.md)；仅用于审查与取舍，不构成启动授权，未写入 `todo.md`、未分配阶段编号。后续未授权方向：母语审校 / `seo-ready` 升级、英文文档长期边界（`deployment/integrations/` 5 篇、hreflang / sitemap）、旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）。
+**2026-12-19 下一阶段候选规划草案（未授权）**：候选方向、排序与推荐见 [下一阶段候选规划草案](./drafts/2026-12-19-next-phase-candidates.md)；仅用于审查与取舍，不构成启动授权，未写入 `todo.md`、未分配阶段编号。
+
+**2026-12-20 立项（阶段 41）**：用户 2026-12-19 裁定组合 ①+②+④，按 [阶段 41 范围登记](../design/governance/2026-12-20-phase41-registration.md) 登记 5 大 / 12 小条目；上收旧质量与安全 5 项、caomei-ui FormItem 遗留、1.8.0 浮层层级治理与 UI 语言母语审校 / seo-ready 试点。③ Admin 数据表移动端卡片化与 ⑤ 开发者生态 / 企业级长期方向保留候选，未授权不启动。后续未授权方向：母语审校 / `seo-ready` 升级、英文文档长期边界（`deployment/integrations/` 5 篇、hreflang / sitemap）、旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）。
 
 ---
 
