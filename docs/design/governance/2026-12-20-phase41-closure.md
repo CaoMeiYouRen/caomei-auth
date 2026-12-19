@@ -9,7 +9,7 @@
 - **M1 质量与安全小额修复（4/4）**：`todo.yml` 忽略 locale-readiness TODO 误报并 override `css-what` 8.1.0；`docs:anchors` 增加站点可服务范围与中文 nav 校验；Admin 三页显式 `manual-sorting` 与空排序清空 `sortField`；上传随机段改用 `crypto.randomUUID()`。
 - **M2 caomei-ui FormItem 遗留（1/1）**：删除冗余 label 聚焦插件 / 工具 / 单测，直接 `CaomeiFormItem` 必填字段接 `required` / `aria-required`；浏览器定向验证 label 点击聚焦通过。
 - **M3 1.8.0 浮层层级治理（2/2）**：落档浮层层级契约（盘点 + D237 保留显式 1003 / 1005 决策 + 未来退役条件）与契约守卫，修正 tour 说明；未改显式层级值。
-- **M4 i18n 审校 / seo-ready 试点（2/3，M4.3 延后）**：交付单语试点规范与只读预检脚本 `i18n:check-seo-ready-pilot`；不改变任何语言 `readiness` / `indexable` / sitemap / hreflang。M4.3 需用户提供试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权与回退确认人，按 2026-12-20 裁定迁入 backlog 候选。
+- **M4 i18n 审校 / seo-ready 试点（原 3 小条目交付 2，M4.3 延后迁入 backlog 候选，归档表按 2/2 计、容量 3 → 2）**：交付单语试点规范与只读预检脚本 `i18n:check-seo-ready-pilot`；不改变任何语言 `readiness` / `indexable` / sitemap / hreflang。M4.3 需用户提供试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权与回退确认人，按 2026-12-20 裁定迁入 backlog 候选。
 - **M5 质量门与收口（2/2）**：全量非视觉门禁通过；2026-12-20 安全 / UI 周审计完成并回填 #786 与 `audit-status.md`（`nextAudit=2026-12-27`）；历史 review suggest 全部修复并复审 Pass；归档、索引、roadmap、backlog 与 `.session` 同步。
 
 ## 2. 提交清单
@@ -24,9 +24,9 @@
 | M5.1 | `491a05ef`（回填 `723478d9`） |
 | 历史 suggest 修复 | `b78028b4` / `ae8b793f` / `a4fb02ed` / `5ffa62ed` |
 | 周审计与证据校准 | `f2551c35` / `71102af1` / `68a60b1d` |
-| M5.2 | 收口提交 |
+| M5.2 | `4fddeddc`（R1 Reject：预写完成态）→ 修正提交 R2 Pass |
 
-`git diff --shortstat 208e54a0..68a60b1d` = **49 files / +1352 / −256**（含阶段 41 全部代码 / 文档 / 测试 / 审计；不含收口提交文档）。本地提交已按用户 2026-12-20 授权推送 `master`（`889973d7..68a60b1d`），收口提交随后同批推送。
+`git diff --shortstat 208e54a0..68a60b1d` = **49 files / +1352 / −256**（含阶段 41 全部代码 / 文档 / 测试 / 审计；不含收口提交文档）。本地提交已按用户 2026-12-20 授权推送 `master`（`889973d7..68a60b1d`），收口提交 `4fddeddc` 与 R2 修正提交随后同批推送。
 
 ## 3. 质量门
 
@@ -35,8 +35,8 @@
 | `typecheck` / `lint` / `lint:css` | 通过；lint 0 error / 23 既有 warning |
 | `test:coverage` | 282 文件 / 2149 用例通过；Statements 79.97% / Branches 68.71% / Functions 73.55% / Lines 80.11% |
 | `coverage:check` | 通过（pages 73.54% / plugins 97.89% / 关键页面 2/2） |
-| `build` / `docs:build` | 通过（2m33s / 48.04s） |
-| `docs:anchors` / `docs:front-door` / `lint:md:check` | 通过（350 文件；前门门禁 warning-only 无 error） |
+| `build` / `docs:build` | 通过（M5.1 gate 1m39s；suggest 后复跑 2m33s；docs:build 36.95s，M5.1 记录 48.04s） |
+| `docs:anchors` / `docs:front-door` / `lint:md:check` | 通过（收口落档后 353 文件；M5.1 gate 记录 350；前门门禁 warning-only 无 error） |
 | `planning:check` / `ai:check` / `audit:check` | 通过（`nextAudit=2026-12-27`） |
 | `i18n:check` / `test:i18n` | 通过（17 语状态未变；5 文件 40 用例） |
 | `locale-paths:check` / `lint:duplicate` / `migration:check-imports` / `migration:check-budget` | 通过（0/170；4.86% / 665 clones；CSS +7.21%） |
@@ -52,8 +52,8 @@
 | M1.1 / M1.2 / M1.3 / M1.4 / M2.1 | R1 Pass |
 | M3.1 / M3.2 / M4.1 / M4.2 | R1 Pass（M3.1 R2 Pass 关闭 tour warning） |
 | M5.1 | R1 Pass |
-| 历史 suggest 与周审计（`b78028b4`..`68a60b1d`） | R1 Pass（4 项 warning 已修复关闭） |
-| M5.2 收口提交 | R1 Pass |
+| 历史 suggest 与周审计 | R1 Pass（`b78028b4`..`71102af1`，4 项 warning 已修复关闭）；`68a60b1d` 口径修正经收口复审确认 |
+| M5.2 收口记录 | `4fddeddc` R1 Reject（预写完成态，见 `artifacts/review-gate/2026-12-20-phase41-closure.md`）→ 修正提交 R2 Pass（见同报告 Round 2） |
 
 审查记录位于 gitignored `artifacts/review-gate/2026-12-20-phase41-*.md`（m1-m2 / m3-m4 / delivery / followups-audit）。
 
@@ -63,7 +63,7 @@
 - **seo-ready 只做前置**：M4.1 / M4.2 只落规范与只读预检，不改 Registry / provenance / SEO / sitemap / hreflang；M4.3 延后并迁入 backlog。
 - **#786 周审计与 suggest**：用户裁定先处理周审计与历史 suggest；补做 2026-12-20 安全 / UI 周审计并回填 `audit-status.md`，#786 评论结论但保留 open；4 组历史 suggest 全部修复。
 - **UI-03 warning**：真实浏览器验证发现 `CaomeiSelect` 必填字段（SSO 协议类型 / OAuth 认证方式）DOM `aria-required=false`（caomei-ui 1.8.0 Select 未向 Reka SelectRoot 传 required，透传属性被覆盖）；不影响功能 / 视觉 / 安全，维持 warning 并同步 todo / backlog / gates。
-- **推送授权**：用户 2026-12-20 选择「先推送本地提交，M4.3 延后并进入阶段 41 收口」，已推送 `889973d7..68a60b1d`；#786 / #783 未关闭。
+- **推送授权**：用户 2026-12-20 选择「先推送本地提交，M4.3 延后并进入阶段 41 收口」，已推送 `889973d7..68a60b1d`；收口 `4fddeddc` 与 R2 修正提交随后推送；#786 / #783 未关闭。
 
 ## 6. 未覆盖边界
 

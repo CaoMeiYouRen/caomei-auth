@@ -4,10 +4,10 @@
 
 - **阶段**：阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」/ 2026-12-20 登记 → 2026-12-20 收口
 - **大条目**：M1 质量与安全小额修复（已闭环）/ M2 caomei-ui FormItem 遗留（已闭环）/ M3 1.8.0 浮层层级治理（已闭环）/ M4 UI 语言母语审校 / seo-ready 试点（已闭环 2/2；M4.3 未开始，按用户 2026-12-20 裁定延后并迁入 backlog 候选，无阶段编号）/ M5 质量门与收口（已闭环）
-- **提交清单**：登记 `30712a52`；M1 `2944b8bb`、`7cc60d19`、`c9a3e6ce`、`3e8bdb67`；M2 `c97263a7`；M3 `b32640b1`、`c3073360`、`d5f9769e`；M4 `5c3baf58`、`16b7983b`；M5 `491a05ef`、`723478d9`、收口提交；状态 / 建议 / 审计跟进 `d6b449f8`、`b78028b4`、`ae8b793f`、`a4fb02ed`、`5ffa62ed`、`f2551c35`、`71102af1`、`68a60b1d`、`208e54a0`（前置候选草案）
+- **提交清单**：登记 `30712a52`；M1 `2944b8bb`、`7cc60d19`、`c9a3e6ce`、`3e8bdb67`；M2 `c97263a7`；M3 `b32640b1`、`c3073360`、`d5f9769e`；M4 `5c3baf58`、`16b7983b`；M5 `491a05ef`、`723478d9`、`4fddeddc`、修正提交；状态 / 建议 / 审计跟进 `d6b449f8`、`b78028b4`、`ae8b793f`、`a4fb02ed`、`5ffa62ed`、`f2551c35`、`71102af1`、`68a60b1d`、`208e54a0`（前置候选草案）
 - **容量**：5 大条目 / 12 小条目（交付 10，M4.3 未开始迁入 backlog）；`git diff --shortstat 208e54a0..68a60b1d` = 49 files / +1352 / −256（不含收口提交文档）
-- **质量门**：见 [全量门禁证据](../../design/governance/2026-12-20-phase41-gates.md)（typecheck / lint 0 error / lint:css / test:coverage 282 文件 2149 用例 / coverage:check / build / docs:build / docs:anchors 350 文件 / planning:check / lint:md:check / locale-paths:check / i18n:check 40 例 / lint:duplicate / migration:check-imports / migration:check-budget CSS +7.21% / ai:check / audit:check）；2026-12-20 安全与 UI 周审计 Pass（[安全审计](../../design/governance/2026-12-20-security-audit.md)、[UI 审计](../../design/governance/2026-12-20-ui-audit.md)，UI-03 warning 跟踪）；定向 `dialog-layers` 3 passed 与临时定向 4 passed；全量视觉复用阶段 40 550 passed
-- **Review Gate**：登记 `30712a52` R1 Reject → R2 Pass；M1.1 R1 Pass；M1.2 R1 Pass；M1.3 R1 Pass；M1.4 R1 Pass；M2.1 R1 Pass；M3.1 R1 Pass → R2 Pass；M3.2 R1 Pass；M4.1 R1 Pass；M4.2 R1 Pass；M5.1 R1 Pass；历史 suggest 与周审计 R1 Pass（`b78028b4`..`68a60b1d`）；收口提交 R1 Pass
+- **质量门**：见 [全量门禁证据](../../design/governance/2026-12-20-phase41-gates.md)（typecheck / lint 0 error / lint:css / test:coverage 282 文件 2149 用例 / coverage:check / build / docs:build / docs:anchors 353 文件 / planning:check / lint:md:check / locale-paths:check / i18n:check 40 例 / lint:duplicate / migration:check-imports / migration:check-budget CSS +7.21% / ai:check / audit:check）；2026-12-20 安全与 UI 周审计 Pass（[安全审计](../../design/governance/2026-12-20-security-audit.md)、[UI 审计](../../design/governance/2026-12-20-ui-audit.md)，UI-03 warning 跟踪）；定向 `dialog-layers` 3 passed 与临时定向 4 passed；全量视觉复用阶段 40 550 passed
+- **Review Gate**：登记 `30712a52` R1 Reject → R2 Pass；M1.1 R1 Pass；M1.2 R1 Pass；M1.3 R1 Pass；M1.4 R1 Pass；M2.1 R1 Pass；M3.1 R1 Pass → R2 Pass；M3.2 R1 Pass；M4.1 R1 Pass；M4.2 R1 Pass；M5.1 R1 Pass；历史 suggest 与周审计 R1 Pass（`b78028b4`..`71102af1`；`68a60b1d` 口径修正经收口复审确认）；M5.2 `4fddeddc` R1 Reject（预写完成态）→ 修正提交 R2 Pass
 - **未覆盖边界**：M4.3 母语审校 / `seo-ready` 放量与 sitemap / hreflang 放量未执行（迁入 backlog 候选，需用户提供语言 / 审校人 / 预算 / 术语确认 / SEO 授权）；UI-03 `CaomeiSelect` 必填 DOM `aria-required=false` 为 warning 跟踪；未重跑固定容器全量视觉（复用阶段 40 550 passed + 定向浏览器验证）；#786 周审计已完成并保留 issue open，#783 待维护者确认关闭；tar 21 high + 1 moderate 与 glob medium 既有跟踪
 
 ---
@@ -24,7 +24,7 @@ _目标：按用户 2026-12-19 裁定组合 ①+②+④，完成旧质量与安�
 | M2 caomei-ui FormItem 遗留 | 1/1 | 已闭环 | `c97263a7` | R1 Pass | 1 → 1 |
 | M3 1.8.0 浮层层级治理 | 2/2 | 已闭环 | `b32640b1`（+`c3073360`）、`d5f9769e` | R1→R2 Pass | 2 → 2 |
 | M4 UI 语言母语审校 / seo-ready 试点 | 2/2 | 已闭环 | `5c3baf58`、`16b7983b` | R1 Pass（M4.1）；R1 Pass（M4.2） | 3 → 2 |
-| M5 质量门与收口 | 2/2 | 已闭环 | `491a05ef`、`723478d9`、收口提交 | R1 Pass（M5.1）；收口提交 R1 Pass | 2 → 2 |
+| M5 质量门与收口 | 2/2 | 已闭环 | `491a05ef`、`723478d9`、`4fddeddc`、修正提交 | R1 Pass（M5.1）；M5.2 `4fddeddc` R1 Reject（预写完成态）→ 修正提交 R2 Pass | 2 → 2 |
 
 - **执行顺序**：M1 → M2 → M3 → M4.1 / M4.2 → M5.1；每个小条目独立提交并经独立 Review Gate；本轮可完成量目标 10/12，停在完整可编译且测试全绿的交付点。
 - **容量说明**：5 大条目处于 3–8 区间，每大 ≤4 小，12 小条目处于 10–15 建议区间；M4.3 与 M5.2 待外部输入 / 阶段收口条件满足后继续。
