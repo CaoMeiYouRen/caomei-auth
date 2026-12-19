@@ -48,11 +48,11 @@
 1. **打包产物运行时冒烟**：涉及新增 / 修改依赖 override 或 serverless 外部依赖时，必须对实际构建产物（或 Vercel Preview）执行 CJS `require()` / 核心路由冒烟，不只看本地 `pnpm build` 与单测。
 2. **ESM/CJS 兼容性检查**：使用 `pnpm why` 与 `publint` / `attw` 或检查目标包 `type` / `exports`；`css-what` 8.x 这类 ESM-only 包不得通过全局 override 强推到 CJS 依赖链。
 3. **分阶段发布**：依赖 override 先走 Preview / 观察，确认无 `ERR_REQUIRE_ESM` 后再合并生产；保留一键回滚 commit 的能力。
-4. **`css-what` 候选重新评估条件**：仅当 `cheerio-select` / `css-select` 上游升级支持 ESM（或提供双格式入口）时再启用；或改用 CJS 兼容的已修复版本（当前无），否则保留 3 条 medium 告警。
+4. **`css-what` 候选重新评估条件**：仅当 `cheerio-select` / `css-select` 上游升级支持 ESM（或提供双格式入口）时再启用；或改用 CJS 兼容的已修复版本（当前无）；3 条 medium 告警已按 [告警研判](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（非阻塞），满足复核条件时重开。
 5. **事故 / 告警演练**：依赖类告警修复后验证生产路由五路径（`/`、`/login`、`/api/health`、`/api/auth/ok`、管理端登录后页面）。
 
 ## 5. 未覆盖边界
 
 - 未回滚 Vercel 上一可用部署作为兜底（修复部署已直接成功）；未保存部署平台完整原始日志文件（仅按用户提供的日志与 curl 复现取证）。
 - `/api/health` 仍返回 302 → `/login`（既有路由行为，不是 5xx 异常）；如需公开健康检查 200，另行评估。
-- 未修改 `cheerio-select` / `css-select` 上游依赖；`css-what` medium 告警继续按既有策略跟踪。
+- 未修改 `cheerio-select` / `css-select` 上游依赖；`css-what` medium 告警已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) dismiss 为 `tolerable_risk` 并保留复核条件。

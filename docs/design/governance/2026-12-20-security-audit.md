@@ -53,7 +53,7 @@
 
 ## 4.1 生产事故后记（2026-12-20 03:09，修复 `8b7b1a46`）
 
-本节审计时（约 02:30）`css-what` override 8.1.0 仅经本地 build / 邮件渲染验证；随后 03:01 部署 `168084dd` 到 Vercel Production，03:09 触发全站 `ERR_REQUIRE_ESM` 500（`cheerio-select@2.1.0` 为 CJS，`css-what@8.1.0` 为 ESM-only）。已回滚 override / lockfile（`css-what` 恢复 6.2.2 / 7.0.0）并推送 `8b7b1a46`，生产已恢复。SEC-02 结论更新为：`css-what` #421–423 medium 告警重新存在（不阻塞发布，继续跟踪），后续仅在依赖链支持 ESM / CJS 双入口或引入运行时冒烟门禁后再评估。事故记录见 [2026-12-20 生产事故](./2026-12-20-css-what-esm-production-incident.md)。
+本节审计时（约 02:30）`css-what` override 8.1.0 仅经本地 build / 邮件渲染验证；随后 03:01 部署 `168084dd` 到 Vercel Production，03:09 触发全站 `ERR_REQUIRE_ESM` 500（`cheerio-select@2.1.0` 为 CJS，`css-what@8.1.0` 为 ESM-only）。已回滚 override / lockfile（`css-what` 恢复 6.2.2 / 7.0.0）并推送 `8b7b1a46`，生产已恢复。SEC-02 结论更新为：`css-what` #421–423 medium 告警重新存在（不阻塞发布，继续跟踪），后续仅在依赖链支持 ESM / CJS 双入口或引入运行时冒烟门禁后再评估。事故记录见 [2026-12-20 生产事故](./2026-12-20-css-what-esm-production-incident.md)；后续告警研判与 dismiss 依据见 [css-what 告警研判](./2026-12-20-css-what-advisory-triage.md)。
 
 ## 5. Gate
 
