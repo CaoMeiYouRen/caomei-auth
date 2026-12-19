@@ -45,8 +45,6 @@ overrides:
   "@intlify/devtools-types@11.4.18": 11.4.24
   "@intlify/message-compiler@11.4.18": 11.4.24
   "@intlify/shared@11.4.18": 11.4.24
-  # 2026-12-20：css-what medium #421–423 首修 8.1.0；cheerio-select → css-select@5 仍锁 css-what 6，需 override 强制 8.1.0（仅自控选择器、用户数据只进文本节点；build + 邮件渲染回归见阶段 41 M1.1）
-  css-what: 8.1.0
   # 2026-12-02：GHSA-7cfw-w2rf-f3jc（CVE-2026-141469）首修 5.12.1，下限随之上移。（Dependabot 392）
   fast-xml-parser: ^5.12.1
   nanotar: ^0.3.0
