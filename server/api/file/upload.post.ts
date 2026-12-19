@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { defineEventHandler, isError, readMultipartFormData, type H3Event } from 'h3'
 import dayjs from 'dayjs'
 import { type FileStorageEnv, getFileStorage } from '@/server/storage/factory'
@@ -199,7 +200,8 @@ export default defineEventHandler(async (event): Promise<{
         }
 
         const timestamp = dayjs().format('YYYYMMDDHHmmssSSS') // 时间戳
-        const random = Math.random().toString(36).slice(2, 9) // 随机字符串，避免文件名冲突
+        /* 密码学随机段（SF-09 / 阶段 41 M1.4）：12 hex = 48 bit，避免 Math.random 可预测 */
+        const random = randomUUID().replaceAll('-', '').slice(0, 12) // 随机字符串，避免文件名冲突
         const key = `${BUCKET_PREFIX}${timestamp}-${random}${extension}` // 文件名
 
         const { url } = await storage.upload(fileBuffer, key, contentType)

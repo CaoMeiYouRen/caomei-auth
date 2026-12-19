@@ -118,7 +118,7 @@ describe('server/api/file/upload.post', () => {
         expect(getFileStorage).toHaveBeenCalledWith('local', expect.any(Object))
         expect(mockStorage.upload).toHaveBeenCalledWith(
             expect.anything(),
-            expect.stringMatching(/^uploads\/\d{17}-[a-z0-9]{7}\.png$/),
+            expect.stringMatching(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/),
             'image/png', // Content-Type from filePart.type
         )
         expect(result).toEqual({
@@ -126,6 +126,28 @@ describe('server/api/file/upload.post', () => {
             success: true,
             url: 'https://example.com/uploads/test.png',
         })
+    })
+
+    it('uses a cryptographic random segment for each upload key (SF-09)', async () => {
+        const fileData = Buffer.from('test content')
+        vi.mocked(readMultipartFormData).mockResolvedValue([
+            { name: 'file', filename: 'test.png', data: fileData, type: 'image/png' },
+        ])
+        vi.mocked(getFileType).mockResolvedValue('image/png')
+        vi.mocked(getFileExtension).mockReturnValue('.png')
+        mockStorage.upload.mockResolvedValue({ url: 'https://example.com/uploads/test.png' })
+        const randomSpy = vi.spyOn(Math, 'random')
+
+        await handler(createEvent() as any)
+        await handler(createEvent() as any)
+
+        const keys = mockStorage.upload.mock.calls.map((call) => call[1] as string)
+        expect(keys).toHaveLength(2)
+        expect(keys[0]).not.toBe(keys[1])
+        expect(keys[0]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
+        expect(keys[1]).toMatch(/^uploads\/\d{17}-[0-9a-f]{12}\.png$/u)
+        expect(randomSpy).not.toHaveBeenCalled()
+        randomSpy.mockRestore()
     })
 
     it('should return 401 if not logged in', async () => {
