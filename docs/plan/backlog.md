@@ -241,7 +241,9 @@
 
 **2026-12-17 立项（阶段 40）**：用户选择「UI 语言面第二轮 4 语（推荐）」与「登记后由定时任务触发开工」；登记阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」（5 大 / 15 小条目，[范围登记](../design/governance/2026-12-17-phase40-registration.md)），UI 语言面第二轮从候选池上收；旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）与英文文档长期边界（`deployment/integrations/` 5 篇、hreflang / sitemap）保留为未授权后续。
 
-**2026-12-18 阶段 40 已收口**：it-IT / nl-NL / pl-PL / th-TH 四语各 18 模块 / 1810 键（共 7240 键）按 core / business / admin 三批交付并以 `ui-ready` 启用，17 码全部启用、无停用占位；17 语就绪度、4 新语 390 / 1440 溢出与 noindex 断言（108 例）、全量门禁与 CI 通过，记录见 [收口记录](../design/governance/2026-12-18-phase40-closure.md)。后续未授权方向：母语审校 / `seo-ready` 升级、英文文档长期边界（`deployment/integrations/` 5 篇、hreflang / sitemap）、旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）。
+**2026-12-18 阶段 40 已收口**：it-IT / nl-NL / pl-PL / th-TH 四语各 18 模块 / 1810 键（共 7240 键）按 core / business / admin 三批交付并以 `ui-ready` 启用，17 码全部启用、无停用占位；17 语就绪度、4 新语 390 / 1440 溢出与 noindex 断言（108 例）、全量门禁与 CI 通过，记录见 [收口记录](../design/governance/2026-12-18-phase40-closure.md)。
+
+**2026-12-19 下一阶段候选规划草案（未授权）**：候选方向、排序与推荐见 [下一阶段候选规划草案](./drafts/2026-12-19-next-phase-candidates.md)；仅用于审查与取舍，不构成启动授权，未写入 `todo.md`、未分配阶段编号。后续未授权方向：母语审校 / `seo-ready` 升级、英文文档长期边界（`deployment/integrations/` 5 篇、hreflang / sitemap）、旧质量与安全候选 5 项（#784、css-what、站点可服务范围机检、manualSorting、SF-09）。
 
 ---
 
