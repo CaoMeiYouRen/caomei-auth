@@ -205,16 +205,23 @@ describe('hasPullRequestTrigger', () => {
 
 describe('仓库 .github/mergify.yml 的 dependfix 规则', () => {
     const content = readFileSync(join(import.meta.dirname, '..', '..', '..', '.github', 'mergify.yml'), 'utf8')
+    const rules = content.split(/^ {2}- name: /mu).slice(1)
+    const dependfixRule = rules.find((rule) => rule.startsWith('automatic merge for dependfix pull requests'))
+    const dependabotRule = rules.find((rule) => rule.startsWith('automatic merge for dependency bot pull requests'))
 
     it('保留原有 dependency bot 规则并包含独立的 dependfix 合并规则', () => {
-        expect(content).toContain('name: automatic merge for dependency bot pull requests')
-        expect(content).toContain('name: automatic merge for dependfix pull requests')
-        expect(content).toMatch(/author~=\^\(\.\+\?\\\+\)\?dependfix\\\[bot\\\]\$/u)
-        expect(content).toContain('- base=master')
-        expect(content).toContain('- -draft')
-        expect(content).toContain('- label!=duplicate')
-        expect(content).toContain('- check-success=Test')
-        expect(content).toContain('- check-success=Visual Regression')
-        expect(content).toContain('method: rebase')
+        expect(dependabotRule).toBeTruthy()
+        expect(dependfixRule).toBeTruthy()
+        expect(dependfixRule).toContain('- base=master')
+        expect(dependfixRule).toMatch(/- author~=\^\(\.\+\?\\\+\)\?dependfix\\\[bot\\\]\$/u)
+        expect(dependfixRule).toContain('- -draft')
+        expect(dependfixRule).toContain('- label!=duplicate')
+        expect(dependfixRule).toContain('- check-success=Test')
+        expect(dependfixRule).toContain('- check-success=Visual Regression')
+        expect(dependfixRule).toContain('method: rebase')
+        /* 原有规则不得因新增 dependfix 规则被改动 */
+        expect(dependabotRule).toContain('label=dependencies')
+        expect(dependabotRule).toContain('check-success=Test')
+        expect(dependabotRule).toContain('check-success=Visual Regression')
     })
 })
