@@ -62,13 +62,13 @@
 - **浮层层级保留**：caomei-ui 1.8.0 自动第 2/3 层 1100–1200 会高于 `ThemeToggle` / 默认布局 actions（1100）等全局浮层，阶段 41 按 D237 保留显式 1003 / 1005，不退役。
 - **seo-ready 只做前置**：M4.1 / M4.2 只落规范与只读预检，不改 Registry / provenance / SEO / sitemap / hreflang；M4.3 延后并迁入 backlog。
 - **#786 周审计与 suggest**：用户裁定先处理周审计与历史 suggest；补做 2026-12-20 安全 / UI 周审计并回填 `audit-status.md`，结论评论到 #786；4 组历史 suggest 全部修复；2026-12-20 用户指示关闭已确认完成的 open issue，#786 与 #783 已关闭并留说明（#114 讨论帖保留 open）。
-- **UI-03 warning**：真实浏览器验证发现 `CaomeiSelect` 必填字段（SSO 协议类型 / OAuth 认证方式）DOM `aria-required=false`（caomei-ui 1.8.0 Select 未向 Reka SelectRoot 传 required，透传属性被覆盖）；不影响功能 / 视觉 / 安全，维持 warning 并同步 todo / backlog / gates。
+- **UI-03 warning**：真实浏览器验证发现 `CaomeiSelect` 必填字段（SSO 协议类型 / OAuth 认证方式）DOM `aria-required=false`（caomei-ui 1.8.0 Select 未向 Reka SelectRoot 传 required，透传属性被覆盖）；不影响功能 / 视觉 / 安全，维持 warning 并同步 todo / backlog / gates；**2026-12-21 已随 caomei-ui 1.9.0 修复并复验关闭**（见 [1.9.0 升级与复测](./2026-12-21-caomei-ui-1.9.0-upgrade.md)）。
 - **推送授权**：用户 2026-12-20 选择「先推送本地提交，M4.3 延后并进入阶段 41 收口」，已推送 `889973d7..68a60b1d`；收口 `4fddeddc` 与 R2 修正提交 `168084dd` 已于 2026-12-20 推送 `master`（`origin/master=168084dd`）；#786 / #783 已在用户 2026-12-20 指示下关闭。
 
 ## 6. 未覆盖边界
 
 - M4.3 母语审校、术语确认、核心页抽检与 `seo-ready` 放量未执行；15 个语言仍为 `ui-ready` / `nativeReview=false` / `noindex`，仅 zh-CN / en-US 为 `seo-ready`。
-- UI-03 需 caomei-ui 上游修复或项目封装后做 DOM 复验；全量视觉未在固定容器重跑（复用阶段 40 550 passed 与定向浏览器验证），未做像素基线更新。
+- UI-03 已于 2026-12-21 随 caomei-ui 1.9.0 修复并完成真实浏览器 DOM 复验；1.9.0 视觉回归既有 550 条用例全部通过（分批复跑，无基线更新）。
 - #786 周审计 issue 与 #783 提案 issue 已于 2026-12-20 按用户指示关闭并留说明；#114 讨论类保持不变（open）；#787（TODO-to-Issue 对 `check-seo-ready-pilot.spec.ts` 注释的误报）仍 open，待后续按流程处理。
 - tar 21 high（+ Code Scanning #20 误报）豁免至 2027-03-31、tar 1 moderate 与 `commitizen` glob 7 medium 继续跟踪；`braces` 等上游 3.0.3；`css-what` #421–423 medium 已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布，附复核条件）。
 - ③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向、英文文档长期边界保留 backlog；阶段结束后无已授权下一阶段。
@@ -76,6 +76,6 @@
 ## 7. 后续动作
 
 1. M4.3 单语 `seo-ready` 试点：待用户提供试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权、回退确认人后另行推进；先运行 `pnpm i18n:check-seo-ready-pilot --locale <code>` 预检。
-2. UI-03：待 caomei-ui Select 上游修复或项目封装（BaseSelect）后复验 `aria-required` DOM。
+2. UI-03：已于 2026-12-21 随 caomei-ui 1.9.0 修复并复验关闭；后续关注 1.9.0 新能力（`--caomei-z-global` / Dialog maximizable 等）按需评估。
 3. 下一次周审计 `nextAudit=2026-12-27`；发布前按 `pnpm audit:release` 生成证据并处理 critical / high 告警。
 4. ③ / ⑤ / 英文文档长期边界与依赖跟踪项按 backlog 优先级另行评估立项；#114 讨论帖保持 open。

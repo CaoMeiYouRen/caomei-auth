@@ -30,6 +30,6 @@
 ## 当前状态
 
 - **安全**：2026-12-20 `standard` 周级审计通过（补做 #786）；告警门禁通过（critical 0 / high 22 全部豁免（21 tar + Code Scanning #20 误报）/ medium 5 非阻塞），Code Scanning 0 open；`css-what` override 8.1.0 因生产 `ERR_REQUIRE_ESM` 事故（见 [事故记录](./2026-12-20-css-what-esm-production-incident.md)）已回滚，`css-what` 恢复 6.2.2 / 7.0.0，#421–423 medium 告警已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布，附复核条件）；21 high + 1 moderate tar 与 glob 继续按上游阻塞口径跟踪。最近一次认证面 `deep` 审计为 2026-12-07，下一次月度 `deep` 优先复核 SSO 凭据与 2FA 面（2027-01 到期）。
-- **UI**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。登记 1 项 warning：UI-03 `CaomeiSelect` 必填字段实际 DOM `aria-required=false`（上游覆盖透传属性），待上游 / 封装修复后复验。
+- **UI**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。UI-03（`CaomeiSelect` 必填 `aria-required=false`）已于 2026-12-21 随 caomei-ui 1.9.0 修复并复验关闭（真实浏览器 `aria-required=true` + 隐藏原生 `<select required>` + validity/提交拦截通过），见 [1.9.0 升级与复测](./2026-12-21-caomei-ui-1.9.0-upgrade.md)。
 - **周回归**：周审计提醒 #786（2026-12-18 生成）已由本次补审处理并于 2026-12-20 关闭；完整周回归证据以最近一次 `Weekly Regression` workflow 与 [2026-12-20 审计摘要](./2026-12-20-security-audit.md) 为准。
 - **补审触发**：审计逾期、敏感面变更、安全告警变化或发版前门禁不满足时，按 `AGENTS.md` §7.6 尽快补审，不以“本周无变更”替代。

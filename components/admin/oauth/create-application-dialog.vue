@@ -82,6 +82,7 @@
 
             <CaomeiFormItem
                 id="token_endpoint_auth_method"
+                name="token_endpoint_auth_method"
                 :label="t('admin.oauth.create.authMethod')"
                 :hint="t('admin.oauth.create.authMethodHint')"
                 required
@@ -90,12 +91,14 @@
                     <CaomeiSelect
                         :id="field.id"
                         v-model="formData.token_endpoint_auth_method"
+                        :name="field.name"
                         :options="authMethodOptions"
                         option-label="label"
                         option-value="value"
+                        :invalid="field.invalid"
+                        :required="field.required"
                         :aria-labelledby="field['aria-labelledby']"
                         :aria-describedby="field['aria-describedby']"
-                        :aria-required="field['aria-required']"
                     />
                 </template>
             </CaomeiFormItem>

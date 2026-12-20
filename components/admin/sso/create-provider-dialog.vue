@@ -22,6 +22,7 @@
                 <div class="config-section__fields">
                     <CaomeiFormItem
                         id="providerType"
+                        name="providerType"
                         :label="t('admin.sso.create.type')"
                         required
                     >
@@ -29,14 +30,16 @@
                             <CaomeiSelect
                                 :id="field.id"
                                 v-model="formData.type"
+                                :name="field.name"
                                 :options="providerTypeOptions"
                                 option-label="label"
                                 option-value="value"
                                 :placeholder="t('admin.sso.create.typePlaceholder')"
                                 :disabled="isEditing"
+                                :invalid="field.invalid"
+                                :required="field.required"
                                 :aria-labelledby="field['aria-labelledby']"
                                 :aria-describedby="field['aria-describedby']"
-                                :aria-required="field['aria-required']"
                             />
                         </template>
                     </CaomeiFormItem>

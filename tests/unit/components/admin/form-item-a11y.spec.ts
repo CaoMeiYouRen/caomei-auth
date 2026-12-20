@@ -78,6 +78,13 @@ describe('直接 CaomeiFormItem 必填字段 a11y 接线', () => {
             }
             filesWithRequired.push(file)
             for (const block of blocks) {
+                if (/<CaomeiSelect\b/u.test(block)) {
+                    /* 1.9.0 起 Select 由 required prop 输出 aria-required 并驱动隐藏原生 select 校验 */
+                    expect(block, `${file} Select 必填字段缺少 required 接线`).toContain(':required="field.required"')
+                    expect(block, `${file} Select 必填字段缺少 name 接线`).toContain(':name="field.name"')
+                    expect(block, `${file} Select 不应再单独透传 aria-required`).not.toContain(':aria-required=')
+                    continue
+                }
                 expect(block, `${file} 必填字段缺少 aria-required 接线`).toContain(`:aria-required="field['aria-required']"`)
                 if (/<Caomei(?:Textarea|MultiSelect)/u.test(block)) {
                     expect(block, `${file} 原生控件缺少 required 接线`).toContain(':required="field.required"')
