@@ -146,7 +146,7 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 | --- | --- | --- |
 | 项目所有者（`CaoMeiYouRen`） | 可信 | 可评估、可合并 |
 | 项目贡献者（具备 write 权限的 collaborator） | 可信 | 可合并 |
-| `dependabot[bot]`、`dependfix[bot]` 等可信机器人 | 可信 | 命中 Mergify 规则且带 `dependencies` label 时自动合并（§7），否则按常规流程处理 |
+| `dependabot[bot]`、`dependfix[bot]` 等可信机器人 | 可信 | 命中 Mergify 对应规则时自动合并（§7）；dependabot 走 `dependencies` label 规则，dependfix 走独立规则（`base=master`、`-draft`、`label!=duplicate`、双门禁），否则按常规流程处理 |
 | 其他外部作者 | 不可信 | 只读审查与公开沟通，不修改、不合并 |
 
 - 不可信来源的 issue / PR：可以阅读、复现、评论反馈，但不得修改代码后合并。
@@ -164,7 +164,7 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 
 ## 7. PR 处理
 
-- **依赖类 PR**（`dependabot[bot]`、`dependfix[bot]`）：作者命中 `.github/mergify.yml` 规则且带 `dependencies` label 时走 Mergify 自动合并，依赖升级风险由 CI 门禁承担；未命中（如 dependfix 由 PAT 属主或 `github-actions[bot]` 创建、无 `dependencies` label）按常规流程处理。自动化巡检只修复其 CI 失败，不手动合并。
+- **依赖类 PR**（`dependabot[bot]`、`dependfix[bot]`）：作者命中 `.github/mergify.yml` 对应规则时走 Mergify 自动合并（dependabot 走 `dependencies` label 规则；dependfix 走独立规则：`base=master`、`-draft`、`label!=duplicate`、`Test` + `Visual Regression` 双绿），依赖升级风险由 CI 门禁承担；未命中（如 dependfix 由 PAT 属主或 `github-actions[bot]` 创建）按常规流程处理。自动化巡检只修复其 CI 失败，不手动合并。
 - **未通过 Mergify 自动合并的 PR**：按常规 PR 处理——审查、修复，再决定保留 / 关闭 / 合并。
 - **任何来源的 PR 都必须审查**（依赖类 PR 由 CI 门禁替代，见上）：合并前确认作者可信、CI 通过、Review Gate 放行；不可信来源的 PR 只能给出保留或关闭的结论，不得合并。
 - **可信提交者的 PR**：为合并而修正冲突或错误时，仅限简单修改（冲突解决、格式、明显的单点错误）；推送该修复必须符合 [§8](#8-推送策略) 的授权情形或经用户明确指示。涉及逻辑调整或范围变更的复杂修改必须走常规流程（独立分支 + Review Gate）。
@@ -183,6 +183,7 @@ BREAKING CHANGE: 移除 { code, message, data } 包装；客户端把 res.data �
 | 跨 major 升级 | nuxt、vite、typescript、better-auth、typeorm | 否（规则排除 `semver-major`） | 迁移结论由阶段条目或人工决定，机器人无权决定 |
 
 - 规则形态见 `.github/mergify.yml`：`check-success=Test`、`check-success=Visual Regression`、`-draft`、`-dependabot-update-type~=semver-major`；工具链包用 `dependabot-dependency-name` 与 `head` 双条件排除（分别对应 Dependabot 提交 footer 的依赖名与分支名两个载体，任一变格式仍有一条生效），Actions 用 `head` 前缀排除。
+- dependfix 规则独立新增（2026-12-20）：`author~=^(.+?\+)?dependfix\[bot\]$`、`base=master`、`-draft`、`label!=duplicate`、`check-success=Test`、`check-success=Visual Regression`，动作 `merge`（`method: rebase`）；dependfix 默认 `allowMajorUpgrade=false`，跨 major 不自动升级，无法仅凭标题区分 major / breaking 的风险由 `-draft` / 仓库配置与人工 gate 控制。
 - 具体 check 名与 workflow job 名的一致性由 `pnpm quality:mergify-checks` 在 `Test` 任务机检（阶段 24 M6.1）：Mergify 只把 `check-success=<name>` 当字符串比较，job 改名不会报错而是让规则静默失效，因此改名或删除 job 时必须同批改 `mergify.yml`，反过来也一样。
 - 不得把 `Visual Regression` 从条件里删掉或降为可选：它在 PR 阶段确实执行（`needs: [test]`），失败即代表基线或渲染环境被破坏。2026-11-30 的事故正是「跑了但不算数」——两个视觉红灯的依赖 PR 被合并（[复盘](../design/governance/2026-12-01-phase23-m2-dependabot-recap.md)）。
 - 「非 `package.json` 载体缺失」在 PR 阶段由 `pnpm quality:playwright-image` 发现；新增此类载体（镜像、运行时、基线文件）时同批补机检，不靠人工记忆。

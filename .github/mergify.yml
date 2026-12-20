@@ -20,3 +20,17 @@ pull_request_rules:
     actions:
       merge:
         method: rebase
+
+  - name: automatic merge for dependfix pull requests
+    conditions:
+      # dependfix 为 GitHub App；按 dependfix 合并规则单独放行（PR 不依赖 dependencies label）。
+      # 两道门禁必须同时绿：Test（lint / 类型 / 单测 / 覆盖率）与 Visual Regression（像素基线）。
+      - base=master
+      - author~=^(.+?\+)?dependfix\[bot\]$
+      - -draft
+      - label!=duplicate
+      - check-success=Test
+      - check-success=Visual Regression
+    actions:
+      merge:
+        method: rebase

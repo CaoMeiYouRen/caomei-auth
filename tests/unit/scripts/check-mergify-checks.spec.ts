@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
     CHECK_KEY_PATTERN,
@@ -198,5 +200,21 @@ describe('hasPullRequestTrigger', () => {
 
     it('注释掉的 pull_request 不算', () => {
         expect(hasPullRequestTrigger('on:\n  push:\n  # pull_request:\n')).toBe(false)
+    })
+})
+
+describe('仓库 .github/mergify.yml 的 dependfix 规则', () => {
+    const content = readFileSync(join(import.meta.dirname, '..', '..', '..', '.github', 'mergify.yml'), 'utf8')
+
+    it('保留原有 dependency bot 规则并包含独立的 dependfix 合并规则', () => {
+        expect(content).toContain('name: automatic merge for dependency bot pull requests')
+        expect(content).toContain('name: automatic merge for dependfix pull requests')
+        expect(content).toMatch(/author~=\^\(\.\+\?\\\+\)\?dependfix\\\[bot\\\]\$/u)
+        expect(content).toContain('- base=master')
+        expect(content).toContain('- -draft')
+        expect(content).toContain('- label!=duplicate')
+        expect(content).toContain('- check-success=Test')
+        expect(content).toContain('- check-success=Visual Regression')
+        expect(content).toContain('method: rebase')
     })
 })
