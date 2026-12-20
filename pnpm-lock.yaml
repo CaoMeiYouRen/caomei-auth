@@ -302,8 +302,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.1
       conventional-changelog-cmyr-config:
-        specifier: ^3.0.0
-        version: 3.1.2(supports-color@10.2.2)
+        specifier: ^3.1.3
+        version: 3.1.3(supports-color@10.2.2)
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -356,8 +356,8 @@ importers:
         specifier: ^26.0.1
         version: 26.0.1(supports-color@10.2.2)
       semantic-release-cmyr-config:
-        specifier: ^1.1.0
-        version: 1.1.0(semantic-release@26.0.1(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^1.1.2
+        version: 1.1.2(semantic-release@26.0.1(supports-color@10.2.2))(supports-color@10.2.2)
       stylelint:
         specifier: ^18.1.0
         version: 18.1.0
@@ -4734,8 +4734,8 @@ packages:
     resolution: {integrity: sha512-HdxRxuS8bBXVIuo4V82gvSwAXT0vYQUizrjs/izmPg5JdDstr8v8I5hduGL3iQbG+o310dUDxC4+LetuS5hu9w==}
     engines: {node: '>=22'}
 
-  conventional-changelog-cmyr-config@3.1.2:
-    resolution: {integrity: sha512-9roTUAub9cFrBEK5KsKXlGabEIAC2BrhxRx0lq1r/f/CElob1KHI+MoZ41xKsuxLQbZqTWaPb7BiVX9C/PAVvQ==}
+  conventional-changelog-cmyr-config@3.1.3:
+    resolution: {integrity: sha512-C3EQtCqf8X5PrJhJyBzmCmfIbhD6I+3rO8p5Wj7I+UJuiTN181SxIduB9uiwvpCDua6CLwAFHRzhiiVfAFM3ag==}
     engines: {node: '>=18'}
 
   conventional-changelog-conventionalcommits@10.4.1:
@@ -8617,8 +8617,8 @@ packages:
   search-insights@2.17.3:
     resolution: {integrity: sha512-RQPdCYTa8A68uM2jwxoY842xDhvx3E5LFL1LxvxCNMev4o5mLuokczhzjAgGwUZBAmOKZknArSxLKmXtIi2AxQ==}
 
-  semantic-release-cmyr-config@1.1.0:
-    resolution: {integrity: sha512-8mfdHnYgXxspqjURYfLidg2SjerAI/bfZLcxW7tsSTrvgMuKLeVVoeqc7QTzorjKnkHSakxNnzm/3xjyVWqXug==}
+  semantic-release-cmyr-config@1.1.2:
+    resolution: {integrity: sha512-7lVbd7G7H7ISk4TnUYELSk3C0kS20BaiEwPtA9USZ/djLDBdZsoq9drgG+BNbOLYRMIDSHkgbaXbdaHTi6hBmQ==}
     engines: {node: ^22.22.2 || >=24.15}
     peerDependencies:
       semantic-release: '>=24'
@@ -15249,7 +15249,7 @@ snapshots:
     dependencies:
       '@conventional-changelog/template': 1.4.1
 
-  conventional-changelog-cmyr-config@3.1.2(supports-color@10.2.2):
+  conventional-changelog-cmyr-config@3.1.3(supports-color@10.2.2):
     dependencies:
       compare-func: 2.0.0
       debug: 4.4.3(supports-color@10.2.2)
@@ -20002,11 +20002,11 @@ snapshots:
 
   search-insights@2.17.3: {}
 
-  semantic-release-cmyr-config@1.1.0(semantic-release@26.0.1(supports-color@10.2.2))(supports-color@10.2.2):
+  semantic-release-cmyr-config@1.1.2(semantic-release@26.0.1(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@semantic-release/changelog': 7.0.0(semantic-release@26.0.1(supports-color@10.2.2))
       '@semantic-release/git': 11.0.1(semantic-release@26.0.1(supports-color@10.2.2))(supports-color@10.2.2)
-      conventional-changelog-cmyr-config: 3.1.2(supports-color@10.2.2)
+      conventional-changelog-cmyr-config: 3.1.3(supports-color@10.2.2)
       semantic-release: 26.0.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
