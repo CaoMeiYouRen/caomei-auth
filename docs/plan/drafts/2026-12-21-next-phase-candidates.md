@@ -16,7 +16,7 @@
 | 项 | 事实 | 证据 |
 | :--- | :--- | :--- |
 | 规划状态 | 当前无进行中阶段；阶段 41 已于 2026-12-20 收口归档（5 大 / 12 小，交付 10，M4.3 迁入 backlog） | [todo.md](../todo.md)、[roadmap.md](../roadmap.md)、[todo-archive-phases-41](../archive/todo-archive-phases-41.md) |
-| 仓库 / CI | `origin/master = 05be2bcb`，本地 `master` 因落档本草案提交 `1fe11fa7` 领先 1 个未推送提交，工作区干净；`05be2bcb` 对应最近推送 5 个工作流（Test / Visual Regression、Publish Docker、Deploy VitePress、Run TODO to Issue、CodeQL）全部 success | `git status` / `git log`；GitHub Actions runs `50702707387` / `50702707383` / `50702707370` / `50702707450` / `50702706804` |
+| 仓库 / CI | `origin/master = 05be2bcb`，本地 `master` 因落档本草案及后续校准提交领先若干未推送草案提交（当前 2 个），工作区干净；`05be2bcb` 对应最近推送 5 个工作流（Test / Visual Regression、Publish Docker、Deploy VitePress、Run TODO to Issue、CodeQL）全部 success | `git status` / `git log`；GitHub Actions runs `50702707387` / `50702707383` / `50702707370` / `50702707450` / `50702706804` |
 | 最近变更 | `caomei-ui` 1.9.0（UI-03 关闭）；`semantic-release-cmyr-config` 1.1.2 + `conventional-changelog-cmyr-config` 3.1.3；Mergify dependfix 规则；生产 `css-what` ESM 事故回滚 `8b7b1a46` | [1.9.0 升级记录](../../design/governance/2026-12-21-caomei-ui-1.9.0-upgrade.md)、[生产事故记录](../../design/governance/2026-12-20-css-what-esm-production-incident.md)、[告警研判](../../design/governance/2026-12-20-css-what-advisory-triage.md) |
 | Issue / PR | open PR 0；open issue 仅 #114（问题反馈 / 交流群讨论帖，非行动项）；#786 / #783 / #787 已关闭 | `gh issue list` / `gh pr list` |
 | 审计状态 | `lastSecurityAudit` / `lastUiAudit` = 2026-12-20（`verified`）；`nextAudit = 2026-12-27`；本周无逾期；UI-03 已关闭 | [audit-status.md](../../design/governance/audit-status.md) |
