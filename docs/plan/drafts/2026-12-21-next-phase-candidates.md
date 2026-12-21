@@ -6,7 +6,7 @@
 
 ## 0. 结论摘要
 
-- **推荐组合：① 安全加固与运维韧性 + ② 工程质量与 CI 可靠性**（自动程度高、范围清晰、无外部产能依赖；合计约 7 大 / 11–15 小条目，可按容量拆成两个连续小阶段（安全 / 工程质量），或按用户选择合并为一个阶段）。
+- **推荐组合：先 ① 安全加固与运维韧性，再 ② 工程质量与 CI 可靠性（默认拆为两个连续阶段）**；两项自动程度高、范围清晰、无外部产能依赖，合计约 7 大 / 11–15 小条目（单阶段合并需说明为何不拆阶段）。
 - **备选方案：③ Admin / 移动端体验收口**（用户可见收益较高，但含 Admin 数据表卡片化设计取舍与较多视觉基线；建议先确认卡片化方向与基线成本）。
 - **有外部依赖的方案：④ 单语 `seo-ready` 试点（阶段 41 M4.3 延续）**；需用户先提供试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权与回退确认人，**不建议在输入缺失时自动立项**。
 - **不建议纳入下一阶段**：开发者生态 / 企业级长期方向（SDK、多租户、LDAP）、15 语批量母语审校、`braces` / `commitizen` glob 7 / `tar` 强制 override（上游阻塞或需 major 迁移）、`css-what` 强制 8.x override（已发生生产事故）、为已完成事项（#787 / #786 / #783 / UI-03 / caomei-ui 1.9.0）重复立项。
@@ -16,7 +16,7 @@
 | 项 | 事实 | 证据 |
 | :--- | :--- | :--- |
 | 规划状态 | 当前无进行中阶段；阶段 41 已于 2026-12-20 收口归档（5 大 / 12 小，交付 10，M4.3 迁入 backlog） | [todo.md](../todo.md)、[roadmap.md](../roadmap.md)、[todo-archive-phases-41](../archive/todo-archive-phases-41.md) |
-| 仓库 / CI | `master = origin/master = 05be2bcb`，工作区干净；最近推送 5 个工作流（Test / Visual Regression、Publish Docker、Deploy VitePress、Run TODO to Issue、CodeQL）全部 success | `git status` / `git log`；GitHub Actions runs `50702707387` / `50702707383` / `50702707370` / `50702707450` / `50702706804` |
+| 仓库 / CI | `origin/master = 05be2bcb`，本地 `master` 因落档本草案提交 `1fe11fa7` 领先 1 个未推送提交，工作区干净；`05be2bcb` 对应最近推送 5 个工作流（Test / Visual Regression、Publish Docker、Deploy VitePress、Run TODO to Issue、CodeQL）全部 success | `git status` / `git log`；GitHub Actions runs `50702707387` / `50702707383` / `50702707370` / `50702707450` / `50702706804` |
 | 最近变更 | `caomei-ui` 1.9.0（UI-03 关闭）；`semantic-release-cmyr-config` 1.1.2 + `conventional-changelog-cmyr-config` 3.1.3；Mergify dependfix 规则；生产 `css-what` ESM 事故回滚 `8b7b1a46` | [1.9.0 升级记录](../../design/governance/2026-12-21-caomei-ui-1.9.0-upgrade.md)、[生产事故记录](../../design/governance/2026-12-20-css-what-esm-production-incident.md)、[告警研判](../../design/governance/2026-12-20-css-what-advisory-triage.md) |
 | Issue / PR | open PR 0；open issue 仅 #114（问题反馈 / 交流群讨论帖，非行动项）；#786 / #783 / #787 已关闭 | `gh issue list` / `gh pr list` |
 | 审计状态 | `lastSecurityAudit` / `lastUiAudit` = 2026-12-20（`verified`）；`nextAudit = 2026-12-27`；本周无逾期；UI-03 已关闭 | [audit-status.md](../../design/governance/audit-status.md) |
@@ -49,12 +49,14 @@
 **范围条目（建议 4 大 / 6–8 小）**
 
 1. **SF-03 SSO 属性直授管理员**：将 `department` / `jobTitle` 直接映射 `admin` 改为可配置白名单或默认人工确认；提供兼容开关、迁移说明、单测与审计记录。**需用户确认默认策略**（推荐默认关闭直授，开启需显式配置映射规则）。
-2. **SF-04 `trustEmailVerified` 隐式前提守卫**：在配置解析 / 启动检查中校验「开启 `trustEmailVerified` 时必须关闭自助注册 / `disableImplicitSignUp`」，补测试与部署文档；不满足时按现有运行时配置门禁策略告警或阻断（策略与 SF-05 一致）。
+2. **SF-04 `trustEmailVerified` 隐式前提守卫**：`trustEmailVerified: true` 与 `disableImplicitSignUp: false` 仅在「上游 SSO 自助注册端点已关闭」前提下成立（当前由 `providersLimit: 0` + `disabledPaths` 维持）；在配置解析 / 启动检查中校验该前提，补测试与部署文档；不满足时按现有运行时配置门禁策略告警或阻断（策略与 SF-05 一致）。
 3. **SF-06 DB TLS 默认校验收紧**：`DATABASE_SSL` 启用且未提供 CA 时默认不放行不校验证书，提供显式 opt-out（如 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`）与兼容迁移说明、部署文档、配置测试；需用户确认是否允许改变默认行为。
 4. **SF-13 外部请求显式超时**：邮件 / 短信 / 存储 SDK 调用统一显式超时与取消 / 错误映射；补 provider mock 超时测试；不改变正常成功路径。
 5. **SF-10 指纹信息收敛**：评估 `/api` 版本号暴露与匿名 `includeDisabled` 枚举的兼容影响；默认最小化（隐藏版本号 / 限制枚举）或加配置开关 + 文档；不破坏既有集成。
 6. **SF-11 CSP 覆盖评估**：先输出非破坏性评估与增量方案（script/style nonce/hash 成本、Vercel/Nuxt 兼容性），本阶段默认只落评估与小范围低风险指令，不强行全站 nonce。
 7. **SF-07 / SF-08 凭据治理留待后续**：SSO 凭据静态加密（KMS/密钥管理）与 OAuth client secret 轮换属较大功能 / 外部密钥依赖，本候选只登记评估结论，不纳入默认实施范围。
+
+**大 / 小映射（草案）**：M1 身份与 SSO 加固（SF-03 / SF-04）；M2 部署与外部调用（SF-06 / SF-13）；M3 指纹与 CSP（SF-10 / SF-11）；M4 收口与文档 / 审计（1 小）→ 4 大 / 6–8 小。
 
 **验收标准**：
 
@@ -81,8 +83,10 @@
 
 1. **视觉回归运行器稳定性**：为 `scripts/testing/run-visual.mjs` / Playwright 配置增加按 spec 分片（或分批重启 webServer）与单次失败重试 / 失败归因记录；保留固定容器镜像与基线严格性，避免全量 550 条单进程 server 中断导致大面积 `ERR_CONNECTION_REFUSED`；为 `security-session-cards` 类似元素截图抖动加一次受控重试或稳定等待；接入 Test / Weekly Regression。
 2. **文档前门门禁切 `--strict`**：当前 `pnpm docs:front-door` 0 warning；按 [文档规范](../../standards/documentation.md) 补充连续两轮 CI 绿与无新增白名单证据，将脚本 / `test.yml` 切为 `--strict`，更新相关测试与文档。
-3. **Dependency Cruiser 分层守卫**：配置 `depcruise` 校验 `utils/shared` / `server/utils` / `utils/web` 分层边界，先以基线白名单接入 Test；避免新增违规依赖方向。
+3. **Dependency Cruiser 分层守卫**：新增 `dependency-cruiser` devDependency（版本钉定、审查供应链 / 最小发布年龄与安全告警，必要时同步 `minimumReleaseAgeExclude`），配置 `depcruise` 校验 `utils/shared` / `server/utils` / `utils/web` 分层边界，先以基线白名单接入 Test；避免新增违规依赖方向。
 4. **质量门禁证据与运行手册补齐**：记录全量视觉分片执行方式、失败重跑口径、CI 资源约束与本地 / 容器差异，便于后续升级阶段复用。
+
+**大 / 小映射（草案）**：M1 视觉回归运行器稳定性（2 小：分片 / 重启、受控重试与失败记录）；M2 文档前门 `--strict`（1 小 + 连续两轮 CI 证据）；M3 依赖图分层守卫与运行手册（2–4 小：依赖引入 / 配置 / 基线 / 文档）→ 3 大 / 5–7 小。
 
 **验收标准**：
 
@@ -91,7 +95,7 @@
 - `depcruise` 分层检查通过并有正反例单测 / 基线清单；当前代码无新增违规。
 - 全量门禁（lint / lint:css / typecheck / test / build / docs / planning / ai / audit）通过；每小条目独立 Review Gate Pass。
 
-**依赖与外部输入**：无外部审批或凭据；仅使用现有 GitHub Actions、固定 Playwright 镜像与本地测试资源。
+**依赖与外部输入**：无外部审批或凭据；新增 `dependency-cruiser` devDependency（需版本钉定与供应链 / 安全告警检查，可能需最小发布年龄豁免）；其余使用现有 GitHub Actions、固定 Playwright 镜像与本地测试资源。
 
 **工作量估计**：3 大 / 5–7 小；约 8–12 commits、10–18 文件（脚本 / 测试 / CI / 文档）；无运行时业务改动。
 
@@ -137,6 +141,8 @@
 3. 核心页视觉抽检与回归：登录 / 注册 / SSO 登录 / 个人中心 / Admin 三表在 390 / 1440 无溢出、无截断；
 4. 独立升级与放量回退：Registry `readiness=seo-ready` / `indexable=true`、provenance 移出、`utils/shared/seo.ts` 派生索引集合、sitemap / hreflang / `og:locale` 断言与回退手册；独立提交 + Review Gate。
 
+**大 / 小映射（草案）**：M1 输入与预检（1 小）；M2 母语审校 / 术语（2 小）；M3 核心页视觉抽检（1 小）；M4 独立升级 / 放量 / 回退（2–3 小）→ 4 大 / 6–7 小（不含外部审校人力）。
+
 **验收标准**：按试点规范 §3 全部门禁满足（结构完整、术语确认、母语终审、核心页抽检、服务端与组件库、注册与台账、SEO 放量、独立提交）；只有授权语言进入索引，其他 14 语保持 `ui-ready` / `noindex`；回退步骤可复现。
 
 **依赖与外部输入**：**必须由用户先提供**试点语言、母语审校人 / 资质、审校预算 / 时间、术语确认人、sitemap / hreflang / `og:locale` 放量授权与回退确认人；无这些输入不启动。
@@ -149,7 +155,7 @@
 
 ### 4.1 推荐组合
 
-**优先推荐：① 安全加固与运维韧性 + ② 工程质量与 CI 可靠性**。
+**优先推荐：拆为两个连续阶段：先 ① 安全加固与运维韧性，再 ② 工程质量与 CI 可靠性；若用户明确希望合并，按 7 大 / 11–15 小单阶段处理（需在登记时说明为何不拆阶段）。**
 
 理由：
 
