@@ -8,7 +8,7 @@
 
 | 来源 / 编号 | 级别 | 包 / 分组 | 修复版本 | 本轮结论 |
 | :--- | :--- | :--- | :--- | :--- |
-| Dependabot #388、#393–#405、#407–#411、#418–#420（21 条） | high | `tar`（构建期 `@vercel/nft → @mapbox/node-pre-gyp`） | 8.0.0 / 8.0.2（最新 8.1.12） | **延后（既有 no-fix 豁免至 2027-03-31，仍有效）**：上游 `@mapbox/node-pre-gyp@2.0.3` 最新版仍固定 `tar ^7.4.0`，tar 8 与 `dataStream.pipe(tar.extract(...))` 不兼容；仅构建期解包官方 registry 产物，无用户可控归档；不强制 override |
+| Dependabot #388、#393–#400、#402–#405、#407–#411、#418–#420（21 条） | high | `tar`（构建期 `@vercel/nft → @mapbox/node-pre-gyp`） | 8.0.0 / 8.0.2（最新 8.1.12） | **延后（既有 no-fix 豁免至 2027-03-31，仍有效）**：上游 `@mapbox/node-pre-gyp@2.0.3` 最新版仍固定 `tar ^7.4.0`，tar 8 与 `dataStream.pipe(tar.extract(...))` 不兼容；仅构建期解包官方 registry 产物，无用户可控归档；不强制 override |
 | Dependabot #406 | medium | `tar` | 8.0.0+ | **延后（与 high 同因，不登记豁免、不阻塞发布）**；随 tar 8 可用后一并修复 |
 | Dependabot #412 | medium | `glob`（仅 `commitizen@4.3.2` 固定 `glob@7.2.3`） | 14.0.6 | **延后（CJS/API 兼容阻塞，不阻塞发布）**：`glob@14.0.6` 的 CJS 导出 `__esModule=true` / `default=undefined`，commitizen 4 按 `_interopRequireDefault(require('glob')).default.sync` 调用会失败；`pnpm-workspace.yaml` 已有 `commitizen>glob: ^7.2.3` 钉版；升级 commitizen 为 major 且 engines 高于项目声明；见 §3 |
 | Dependabot #421–#423 | medium | `css-what` | 8.1.0（ESM-only） | **已按 `tolerable_risk` dismiss（2026-12-20）**：修复版本 ESM-only 会重演 Vercel `ERR_REQUIRE_ESM` 生产事故；本项目仅静态模板选择器，无不可信输入；复核条件见 [告警研判](./2026-12-20-css-what-advisory-triage.md) |
