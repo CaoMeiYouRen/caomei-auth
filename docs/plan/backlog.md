@@ -249,6 +249,8 @@
 
 **2026-12-20 阶段 41 已收口**：旧质量与安全 5 项、caomei-ui FormItem 遗留、1.8.0 浮层层级契约与守卫、`seo-ready` 单语试点规范与只读预检共 10/12 小条目交付；M4.3 母语审校 / 放量按用户 2026-12-20 裁定延后并迁回本候选（需试点语言、母语审校人 / 资质、预算 / 时间、术语确认人、SEO 放量授权与回退确认人）；2026-12-20 安全 / UI 周审计 Pass 并回填 #786 与 `audit-status.md`，历史 review suggest 全部修复；记录见 [收口记录](../design/governance/2026-12-20-phase41-closure.md)。2026-12-20 用户指示关闭已确认完成的 open issue：#786（周审计 Pass）与 #783（阶段 37 已交付）已关闭并留说明，#114 讨论帖保留 open；[#787](https://github.com/CaoMeiYouRen/caomei-auth/issues/787)（TODO-to-Issue 对 `check-seo-ready-pilot.spec.ts` 注释的误报）仍 open，待后续按流程处理。后续未授权方向：③ Admin 数据表移动端卡片化、⑤ 开发者生态 / 企业级长期方向、M4.3 母语审校 / `seo-ready` 放量、英文文档长期边界，以及 `braces` / `commitizen` glob 7 / `tar` 豁免跟踪。
 
+**2026-12-21 下一阶段候选规划草案（未授权）**：候选方向、评分、范围 / 验收 / 工作量 / 风险与推荐组合见 [下一阶段候选规划草案](./drafts/2026-12-21-next-phase-candidates.md)；仅用于审查与取舍，不构成启动授权，未写入 `todo.md`、未分配阶段编号。
+
 ---
 
 ## 5. 已否决 / 暂缓提案
