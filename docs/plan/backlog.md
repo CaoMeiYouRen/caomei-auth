@@ -99,6 +99,7 @@
 
 ### 3.1 安全与合规
 
+- **2026-12-21 依赖安全告警复核**：21 条 tar high（`no-fix` 豁免至 2027-03-31，上游 `@mapbox/node-pre-gyp@2.0.3` 仍固定 tar ^7.4.0、tar 8 不兼容）与 medium tar #406 延后结论维持；glob #412 因 `commitizen@4.3.2` 固定的 glob 7.2.3 与 glob 14.0.6 CJS/API 不兼容、commitizen 6 major engines 高于项目声明而延后（open medium 非阻塞，保留可见性）；详见 [2026-12-21 依赖告警复核](../design/governance/2026-12-21-dependency-alert-review.md)。
 - **上游未修复依赖告警跟进**（重要 3 / 紧急 2 · 延后）：`braces`（GHSA-vfj7-8cjw-p6xm，需 ≥3.0.4，lock 仍为 3.0.3）暂无已发布补丁版本，仅存在于构建 / 开发工具链；待上游发版后升级并复查 `pnpm audit`（2026-12-02 复核仍为 3.0.3）。
 - **迁入来源**：既有 backlog「上游未修复依赖告警跟进」与原 `todo.md`「低优先级 · 安全审计工具集成」（安全审计已由 `.github/workflows/security-auto-fix.yml` 每日巡检 + Dependabot 落地，不再作为候选）。
 - 2026-12-02：管理端会话令牌按会话 ID 撤销、微博 `emailVerified`、`tar` 豁免复核、terser / fast-xml-parser / node-forge 告警与阶段外安全整改留痕已上收阶段 25（见 [§4.1](#41-候选组合状态未授权)），不再作为候选保留。
