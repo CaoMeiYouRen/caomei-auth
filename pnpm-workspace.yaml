@@ -25,6 +25,9 @@ minimumReleaseAgeExclude:
 patchedDependencies:
   "@better-auth/utils@0.5.1": patches/@better-auth__utils@0.5.1.patch
   "@nuxt/test-utils@4.1.0": patches/@nuxt-test-utils@4.1.0.patch
+  # 2026-12-22：GHSA-wp8c-jm64-5g84（CVE-2026-133245）低代理 DoS；回移上游 8.1.1 修复到 7.3.0
+  # 以保持 cheerio/mjml CJS 链路兼容（8.x 纯 ESM 会重演 Vercel ERR_REQUIRE_ESM 事故）。
+  parse5@7.3.0: patches/parse5@7.3.0.patch
 overrides:
   axios: ^1.20.0
   follow-redirects: ^1.16.2
