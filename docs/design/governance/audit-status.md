@@ -33,4 +33,5 @@
 - **UI**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。UI-03（`CaomeiSelect` 必填 `aria-required=false`）已于 2026-12-21 随 caomei-ui 1.9.0 修复并复验关闭（真实浏览器 `aria-required=true` + 隐藏原生 `<select required>` + validity/提交拦截通过），见 [1.9.0 升级与复测](./2026-12-21-caomei-ui-1.9.0-upgrade.md)。
 - **周回归**：周审计提醒 #786（2026-12-18 生成）已由本次补审处理并于 2026-12-20 关闭；完整周回归证据以最近一次 `Weekly Regression` workflow 与 [2026-12-20 审计摘要](./2026-12-20-security-audit.md) 为准。
 - **依赖告警复核（2026-12-21）**：21 tar high `no-fix` 豁免维持至 2027-03-31；tar #406 与 glob #412 medium 因上游 / commitizen 4 兼容阻塞延后（不阻塞发布）；详见 [2026-12-21 依赖告警复核](./2026-12-21-dependency-alert-review.md)。
+- **依赖告警修复（2026-12-22）**：`mysql2` 升级至 3.27.0、`parse5` 7.3.0 回移上游 8.1.1 修复补丁并补回归测试；`check-alerts` 门禁通过（critical 0 / high 22 豁免不变 / medium 4：tar #406 + css-what #421–423，原 glob #412 已被 GitHub withdrawn；当前无 mysql2 / parse5 Dependabot open 告警）；`pnpm audit` 仍因版本号报告 parse5 high（已打补丁）；详见 [2026-12-22 依赖安全告警修复](./2026-12-22-dependency-security-fix.md)。
 - **补审触发**：审计逾期、敏感面变更、安全告警变化或发版前门禁不满足时，按 `AGENTS.md` §7.6 尽快补审，不以“本周无变更”替代。
