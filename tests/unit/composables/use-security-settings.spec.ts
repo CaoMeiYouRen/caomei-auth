@@ -67,13 +67,12 @@ vi.mock('vue', async (importOriginal) => {
 })
 
 // Mock global objects
-global.navigator = {
+vi.stubGlobal('navigator', {
     clipboard: {
         writeText: vi.fn(),
     },
-} as any
-
-global.Blob = class {} as any
+})
+vi.stubGlobal('Blob', class {})
 
 describe('useSecuritySettings', () => {
     beforeEach(() => {
