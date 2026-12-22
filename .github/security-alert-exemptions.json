@@ -263,6 +263,18 @@
             "ghsaId": "GHSA-5qxq-cgm8-6j7r",
             "reason": "CVE-2026-140119（GHSA-5qxq-cgm8-6j7r）：node-tar 异步解包时深层 symlink linkpath 在 getDirs 中触发二次复杂度，导致不可捕获的堆耗尽 DoS；修复版本为 tar 8.0.0（无 7.x 修复版），唯一入口与限制同 #419（@mapbox/node-pre-gyp 2.0.3 仍声明 tar ^7.4.0，tar 8 不可达），项目仅在构建期解包官方 registry 产物。",
             "note": "2026-12-08 新增告警并入同一 tar 批次；与 alert #388 同源（tar 8 不可达），到期或上游支持 tar 8 后必须重新评估并删除本豁免。2026-12-08 复核：@mapbox/node-pre-gyp 2.0.3 仍声明 tar ^7.4.0，tar 最新 8.1.5，无可用修复。"
+        },
+        {
+            "source": "dependabot",
+            "alertNumber": 425,
+            "ghsaId": "GHSA-wp8c-jm64-5g84",
+            "package": "parse5",
+            "path": "pnpm-lock.yaml",
+            "category": "hard-fix",
+            "reason": "CVE-2026-133245：parse5 7.0.0–8.1.0 低代理配对触发 RangeError DoS；已通过 pnpm patch 回移上游 8.1.1 修复到 7.3.0（ESM/CJS 两份 preprocessor，补丁哈希固定于 lockfile 并有回归测试），但 Dependabot 按版本号仍报告 high。修复版本 8.1.1 为纯 ESM，cheerio@1.0.0/1.2.0 的 CJS 链路 require('parse5') 直接升级会重演 Vercel ERR_REQUIRE_ESM，当前无 CJS 兼容升级路径，故按 hard-fix 登记，待上游兼容升级后删除豁免。",
+            "tracking": "docs/design/governance/2026-12-22-dependency-security-fix.md",
+            "expiresAt": "2027-03-31",
+            "note": "2026-12-22 push 后生成 #425；实际漏洞代码已由上游修复补丁覆盖，补丁失效/回归测试失败/上游回滚按 blocker 处理；到期或 cheerio/parse5 链路支持 CJS 兼容 8.1.1+ 后必须重新评估并删除本豁免。"
         }
     ]
 }

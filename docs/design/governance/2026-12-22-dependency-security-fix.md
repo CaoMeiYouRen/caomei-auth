@@ -38,13 +38,13 @@
 | `pnpm typecheck` / `pnpm lint:css` | 通过 |
 | `pnpm test` | 284 文件 / 2157 用例通过 |
 | `pnpm build` | 通过（2m47s；Nitro 72.18 MB） |
-| `GH_TOKEN=$(gh auth token) node scripts/security/check-alerts.mjs` | 通过（critical 0 / high 22 豁免不变 / medium 4 非阻塞：tar #406 + css-what #421–423，原 glob #412 已被 GitHub withdrawn；当前无 mysql2 / parse5 Dependabot open 告警） |
+| `GH_TOKEN=$(gh auth token) node scripts/security/check-alerts.mjs` | 首次 push 前通过（critical 0 / high 22 豁免不变 / medium 4 非阻塞：tar #406 + css-what #421–423，原 glob #412 已被 GitHub withdrawn）；push 后生成 Dependabot #425（parse5 open high）导致 Docker Security alert gate 阻塞；登记 #425 `hard-fix` 豁免（至 2027-03-31）后 `--scope=release` 复测通过（high 23 全部豁免：21 tar + parse5 #425 + Code Scanning #20） |
 | `pnpm audit --registry=https://registry.npmjs.org` | `mysql2` 告警消失；26 条 = 22 high（21 tar + parse5）+ 4 moderate；`parse5` 因版本仍为 `7.3.0` 仍按 semver 报告 high（见 §4） |
 | `pnpm planning:check` / `pnpm audit:check` / `pnpm docs:anchors` / `pnpm lint:md:check` / `pnpm ai:check` | 通过（含 359 个文档锚点 / 链接扫描） |
 
 ## 4. 残余风险与复核条件
 
-- **版本号型审计噪声**：pnpm audit / Dependabot 按 semver 范围识别 `parse5@7.3.0`，不会识别源码补丁，因此 `pnpm audit` 仍会列出 parse5 high；实际漏洞代码已由上游修复补丁覆盖并有回归测试。当前 GitHub open Dependabot 告警中尚未出现 mysql2 / parse5 条目（既有 22 条 high 为 21 tar + Code Scanning #20 误报）；若后续同步产生 parse5 / mysql2 告警，按实际修复证据复核处置。
+- **版本号型审计噪声**：pnpm audit / Dependabot 按 semver 范围识别 `parse5@7.3.0`，不会识别源码补丁，因此 `pnpm audit` 仍会列出 parse5 high；实际漏洞代码已由上游修复补丁覆盖并有回归测试。2026-12-22 01:18:30Z 首次 push 后 GitHub 生成 Dependabot #425（`parse5` open high，relationship direct/runtime），导致 `Publish Docker Image` 的 `Security alert gate` 阻塞；已在 `.github/security-alert-exemptions.json` 登记 #425 `hard-fix` 豁免至 2027-03-31（reason 说明 8.1.1 为纯 ESM 与 cheerio CJS 链路阻塞且源码已打补丁，tracking 指向本记录）。豁免到期前或上游提供 CJS 兼容 `parse5@8.1.1+` / 7.x 修复版本后，升级并删除补丁与 #425 豁免。
 - **补丁退役条件**：当 `cheerio` / `parse5-parser-stream` / `parse5-htmlparser2-tree-adapter` 等链路支持 CJS 兼容的 `parse5@8.1.1+`，或 `parse5` 发布包含该修复的 7.x 版本时，升级并移除 `patches/parse5@7.3.0.patch`、`patchedDependencies` 与 devDependency 固定；在此之前每次改动 parse5 / cheerio / mjml 版本需同步复核补丁 key 与回归测试。若补丁失效、回归测试失败或上游修复被回滚，按 blocker 重新研判并停止发布，不得静默移除补丁或回退到未修补版本。
 - **mysql2**：升级至 3.27.0 后无已知未修复告警；若部署端出现 `NO_BACKSLASH_ESCAPES` 会话配置，驱动已按服务端状态选择双写引号，仍建议在连接配置中按需显式设置 `noBackslashEscapes` 作为纵深防御（本次未改变部署默认配置）。
 
@@ -52,4 +52,4 @@
 
 - 未在真实 MySQL 服务器开启 `NO_BACKSLASH_ESCAPES` 做端到端注入复现；回归测试覆盖客户端 `format` / `escape` 行为与 3.27.0 的 `noBackslashEscapes` 选项。
 - 未将 `parse5` 升级到 8.x，未修改 `cheerio` / `mjml` 上游依赖；补丁仅覆盖 GHSA-wp8c-jm64-5g84 所述低代理配对缺陷。
-- 未 push、未发布、未触发任何 release workflow；本地提交等待用户确认推送。
+- 首次修复已按用户指示 push（`06858a6b..75fcd082`）并监控 CI；push 后生成 #425 告警触发门禁失败，已追加 #425 `hard-fix` 豁免并通过本地 release 门禁与相关测试，待提交推送后复测 CI。未手动触发 Release/npm 发布或 `workflow_dispatch`，未合并/关闭 PR/issue。
