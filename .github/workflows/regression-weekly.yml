@@ -39,7 +39,7 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
         with:
-          node-version: "lts/*"
+          node-version: "26.15.1"
 
       # 门禁口径见 docs/standards/security.md 的 5.1.3 节：扫描 open + dismissed；
       # critical 必须修复且不允许豁免（dismiss 不能替代修复）；high 默认阻塞，按类别登记豁免后放行；
@@ -179,10 +179,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6
 
-      - name: Setup Node.js@lts environment
+      - name: Setup Node.js 26.15.1 environment
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
         with:
-          node-version: "lts/*"
+          node-version: "26.15.1"
           cache: "pnpm"
 
       # postinstall 内执行 nuxt prepare，后续 lint / typecheck / build 依赖 .nuxt/ 生成物。

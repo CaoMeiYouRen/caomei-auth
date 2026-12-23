@@ -1,6 +1,7 @@
-FROM caomeiyouren/alpine-nodejs:latest AS nodejs
+# 固定 Node 26.15.1 + Alpine 3.23（musl 1.2.5）基线，避免 :latest 漂移；升级时同步更新 CI workflows 的 node-version。
+FROM caomeiyouren/alpine-nodejs:26.15.1-alpine3.23 AS nodejs
 
-FROM caomeiyouren/alpine-nodejs-minimize:latest AS runtime
+FROM caomeiyouren/alpine-nodejs-minimize:26.15.1-alpine3.23 AS runtime
 
 # 阶段一：构建阶段
 FROM nodejs AS builder

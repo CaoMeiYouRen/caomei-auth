@@ -227,7 +227,7 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
         with:
-          node-version: "lts/*"
+          node-version: "26.15.1"
 
       # 重建路径会重新推送生产镜像，必须与 docker.yml / release.yml 同口径通过安全告警门禁；
       # retag 复用已构建镜像，不重复扫描。Dependabot 用 GH_TOKEN，Code scanning 用 GITHUB_TOKEN。
