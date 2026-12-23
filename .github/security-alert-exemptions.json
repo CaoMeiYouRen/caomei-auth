@@ -275,6 +275,30 @@
             "tracking": "docs/design/governance/2026-12-22-dependency-security-fix.md",
             "expiresAt": "2027-03-31",
             "note": "2026-12-22 push 后生成 #425；实际漏洞代码已由上游修复补丁覆盖，补丁失效/回归测试失败/上游回滚按 blocker 处理；到期或 cheerio/parse5 链路支持 CJS 兼容 8.1.1+ 后必须重新评估并删除本豁免。"
+        },
+        {
+            "source": "dependabot",
+            "alertNumber": 431,
+            "ghsaId": "GHSA-42h4-gpjh-8xhf",
+            "package": "domutils",
+            "path": "pnpm-lock.yaml",
+            "category": "hard-fix",
+            "reason": "CVE-2026-145165：domutils 深层/宽文档使 removeSubsets() 触发二次复杂度 CPU DoS；sanitize-html→htmlparser2@12 的 domutils 4.x 链已升至 4.1.2 修复，但 mjml 邮件渲染 CJS 链仍解析 domutils@3.2.2/2.8.0；修复版本 4.1.2 为纯 ESM 且依赖 domhandler 6/dom-serializer 3，cheerio@1.2.0 仍依赖 domutils ^3.2.2，不做全局 override 以免重演 ERR_REQUIRE_ESM/API 不兼容，故按 hard-fix 登记。项目无 feed 解析或不可信 HTML 大文档入口，当前实际暴露低。",
+            "tracking": "docs/design/governance/2026-12-23-domutils-alert-fix.md",
+            "expiresAt": "2027-03-31",
+            "note": "2026-12-23 push 后生成 #431；库内残余仅 3.2.2/2.8.0，上游无 CJS 兼容修复，到期或 cheerio/htmlparser2/mjml 支持 domutils >=4.1.0 后重新评估并删除本豁免。"
+        },
+        {
+            "source": "dependabot",
+            "alertNumber": 432,
+            "ghsaId": "GHSA-67qx-9g9r-35qr",
+            "package": "domutils",
+            "path": "pnpm-lock.yaml",
+            "category": "hard-fix",
+            "reason": "CVE-2026-145164：domutils 嵌套 feed item 使 getFeed() 的 media 对象成倍膨胀导致 DoS；sanitize-html→htmlparser2@12 的 domutils 4.x 链已升至 4.1.2 修复，但 mjml 邮件渲染 CJS 链仍解析 domutils@3.2.2/2.8.0；修复版本 4.1.2 为纯 ESM 且依赖 domhandler 6/dom-serializer 3，cheerio@1.2.0 仍依赖 domutils ^3.2.2，不做全局 override 以免重演 ERR_REQUIRE_ESM/API 不兼容，故按 hard-fix 登记。项目无 RSS/Atom parseFeed/getFeed 入口，当前实际暴露低。",
+            "tracking": "docs/design/governance/2026-12-23-domutils-alert-fix.md",
+            "expiresAt": "2027-03-31",
+            "note": "2026-12-23 push 后生成 #432；库内残余仅 3.2.2/2.8.0，上游无 CJS 兼容修复，到期或 cheerio/htmlparser2/mjml 支持 domutils >=4.1.0 后重新评估并删除本豁免。"
         }
     ]
 }

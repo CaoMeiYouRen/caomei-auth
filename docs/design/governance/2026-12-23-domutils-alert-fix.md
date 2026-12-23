@@ -24,13 +24,15 @@
 - 该 override 仅作用于 `htmlparser2@12`（`sanitize-html` 生产路径及 `@types/sanitize-html` dev 路径），不触碰 `htmlparser2@7/9/10` 仍依赖的 `domutils@2.8.0` / `3.2.2`，也没有设置全局 `domutils` override。
 - 锁文件变化：`domutils@4.0.2 → 4.1.2`，并随 `domutils@4.1.2` 依赖更新 `dom-serializer@3.1.1 → 3.2.0`（`entities` 解析到既有 `9.0.0`）；其余 domutils 3.2.2/2.8.0 链保持不变。
 - 未修改运行时源码与测试；无可见 UI 变更（V 跳过：无 UI 影响）。
+- 首次 push 后 CI `Publish Docker Image` 的 `Security alert gate` 被新生成的 Dependabot 告警阻塞：domutils #431（GHSA-42h4）/ #432（GHSA-67qx）两条 high（均由残余 3.2.2/2.8.0 命中）以及 `es-toolkit` #426（GHSA-mc5p-3gj7-h877 / CVE-2026-144776，1.53.0，首修 1.53.1）。
+- 补充处理：在 `.github/security-alert-exemptions.json` 为 domutils #431/#432 登记 `hard-fix` 豁免（tracking 本记录，至 2027-03-31）；`es-toolkit` 为 commitlint dev 链传递依赖，新增 `es-toolkit: ^1.53.1` override 并更新锁文件 `1.53.0 → 1.54.0`（无大版本、无运行时影响），等待 GitHub 更新依赖图关闭 #426。
 
 ## 3. 验证记录
 
 | 检查 | 结果 |
 | :--- | :--- |
 | `pnpm install --frozen-lockfile --offline` | 通过 |
-| `pnpm audit --json`（npmjs registry） | domutils `4.0.2` findings 已消失（4.x 生产/dev 路径清零）；因 3.2.2/2.8.0 仍在，domutils 告警仍保留 2 high + 4 moderate，全局 metadata 维持 high 25 / moderate 8（含既有 tar/parse5/es-toolkit） |
+| `pnpm audit --json`（npmjs registry） | domutils `4.0.2` findings 已消失（4.x 生产/dev 路径清零）；因 3.2.2/2.8.0 仍在，domutils 保留 2 high + 4 moderate；`es-toolkit` 1.54.0 清零后全局 metadata 为 high 24 / moderate 8（其余为既有 tar/parse5/css-what） |
 | 定向邮件模板/渲染测试（4 文件 27 用例） | 通过；`sanitize-html` 运行时冒烟通过（`domutils@4.1.2`） |
 | `pnpm lint` / `pnpm lint:css` / `pnpm typecheck` | 通过（lint 0 error / 23 既有 warning） |
 | `pnpm test` | 284 文件 / 2157 用例通过（354s） |
@@ -42,6 +44,7 @@
 
 - `domutils@3.2.2`（`mjml-core → cheerio/juice → htmlparser2 9/10`）与 `domutils@2.8.0`（`mjml-core → htmlnano → posthtml-parser → htmlparser2 7`）仍命中 high GHSA-67qx / GHSA-42h4 及 4 条 moderate；两版本上游无修复，且 `domutils@4.1.2` 为 ESM-only 并依赖 `domhandler@6`/`dom-serializer@3`，`cheerio@1.2.0` 仍依赖 `domutils ^3.2.2` / `htmlparser2 ^10.1.0`，`mjml-core@5.4.1` 固定 `htmlnano@3.3.1`；全局 override 4.1.2 会导致 CJS 链路 `ERR_REQUIRE_ESM`/DOM API 不兼容，本轮不实施。
 - 彻底修复需等待 `cheerio` / `htmlparser2` / `mjml` 上游升级到 `domutils >=4.1.0`，或另行确认是否通过 `pnpm patch` 回移上游 4.1.0 修复到 3.2.2/2.8.0（需 CJS/ESM 与回归测试）。
+- `domutils` 残余 high 对应的 Dependabot #431/#432 已按 `hard-fix` 登记豁免至 2027-03-31；`es-toolkit` #426 经 1.54.0 升级已消除（等待 GitHub 依赖图同步关闭）。
 - 当前无 feed 解析入口、无不可信 HTML 大文档输入；后续若新增 RSS/Atom/外部 HTML/XML 处理，需避免 `parseFeed/getFeed/removeSubsets` 直接处理不可信大文档并在引入前复核兼容路径。
 
 ## 5. 提交与发布判断
