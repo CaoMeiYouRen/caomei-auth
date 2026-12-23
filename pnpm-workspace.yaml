@@ -96,6 +96,9 @@ overrides:
   # 会导致 `pnpm commit` 找不到配置；钉回其原始版本（7.x 命中 glob medium 告警 #412，修复版本 14.0.6
   # 与 commitizen 4 不兼容，升级 commitizen 5 需 major 迁移，见 backlog §3.1）。
   commitizen>glob: ^7.2.3
+  # 2026-12-23：domutils high（GHSA-67qx-9g9r-35qr / GHSA-42h4-gpjh-8xhf）4.1.0 修复；
+  # 仅升级 htmlparser2@12 链（sanitize-html）的 domutils 4.x 到 4.1.2，不触碰仍被 CJS 链路依赖的 3.x/2.x。
+  htmlparser2@12>domutils: 4.1.2
   # vue-recaptcha（Nuxt 3 模块，Nuxt 4 下被禁用）固定依赖 @nuxt/schema ^3，强制到 4.6.4 关闭告警（Dependabot 386）。
   "@nuxt/schema@^3": ^4.6.4
   jws: ^3.2.3
