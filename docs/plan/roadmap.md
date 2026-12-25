@@ -5,7 +5,7 @@
 > **归档模型（2026-11-20 起）**：阶段 1–9 详情保留在本文件；自阶段 10 起，已收口阶段详情按 [规划规范](../standards/planning.md) §8 迁入 `docs/plan/archive/roadmap-phases-*.md`，本文件只保留里程碑概览与当前阶段。
 
 
-> **当前状态**：**当前无进行中阶段**。阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已于 2026-12-20 收口（[里程碑](./archive/roadmap-phases-41.md)、[阶段正文](./archive/todo-archive-phases-41.md)、[收口记录](../design/governance/2026-12-20-phase41-closure.md)）；M4.3 母语审校 / `seo-ready` 放量按用户裁定延后并迁入 [backlog.md](./backlog.md) 候选。阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」已于 2026-12-18 收口（[里程碑](./archive/roadmap-phases-40.md)、[阶段正文](./archive/todo-archive-phases-40.md)、[收口记录](../design/governance/2026-12-18-phase40-closure.md)）。
+> **当前状态**：**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定候选 ① 立项，4 大 / 8 小，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)，进度见 [todo.md](./todo.md)；只本地提交，不 push、不发布）。阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已于 2026-12-20 收口（[里程碑](./archive/roadmap-phases-41.md)、[阶段正文](./archive/todo-archive-phases-41.md)、[收口记录](../design/governance/2026-12-20-phase41-closure.md)）；M4.3 母语审校 / `seo-ready` 放量按用户裁定延后并迁入 [backlog.md](./backlog.md) 候选。阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」已于 2026-12-18 收口（[里程碑](./archive/roadmap-phases-40.md)、[阶段正文](./archive/todo-archive-phases-40.md)、[收口记录](../design/governance/2026-12-18-phase40-closure.md)）。
 
 ---
 
@@ -484,7 +484,10 @@ _目标：完成认证面全量 deep 安全审计并关闭 `lastSecurityAuditSta
 阶段 41（2026-12-20 收口）：质量安全收口、浮层层级治理与 i18n 审校试点
         │  M1 质量与安全小额修复 → M2 FormItem 遗留 → M3 浮层层级治理 → M4 i18n 试点规范 / 预检 → M5 质量门、审计与收口
         ▼
-后续方向（未授权）：M4.3 母语审校 / seo-ready 放量（迁入 backlog 候选） / 英文长期边界 / 安全增强 / 开发者生态 / 企业级
+阶段 42（2026-12-25 登记，进行中）：安全加固与运维韧性（候选 ①）
+        │  M1 身份与 SSO 加固（SF-03 契约 / SF-04 守卫）→ M2 部署与外部调用（SF-06 契约 / SF-13 超时）→ M3 指纹与 CSP（SF-10 / SF-11）→ M4 凭据评估与阶段门（SF-07 / SF-08 / 质量门）
+        ▼
+后续方向（未授权）：M4.3 母语审校 / seo-ready 放量（迁入 backlog 候选） / ② 工程质量与 CI / ③ Admin 与移动端 / 英文长期边界 / 安全增强 / 开发者生态 / 企业级
         │
         └─ 候选详情：backlog.md
 ```
