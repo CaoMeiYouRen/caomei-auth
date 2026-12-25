@@ -148,8 +148,11 @@ describe('SSO 管理端点禁用契约', () => {
             'lib/auth.ts',
             'lib/auth/base-options.ts',
             'lib/auth/sso.ts',
+            'utils/shared/sso-trust-precondition.ts',
         ].map((file) => fs.readFileSync(path.join(repoRoot, file), 'utf8')).join('\n')
         expect(source).toMatch(/disabledPaths:\s*AUTH_DISABLED_PATHS/)
-        expect(source).toMatch(/providersLimit:\s*0\b/)
+        /* 阶段 42 M1.2：SSO 自助注册关闭与 trustEmailVerified 前提改由共享常量表达 */
+        expect(source).toMatch(/providersLimit:\s*(?:0|SSO_PROVIDERS_LIMIT)\b/)
+        expect(source).toMatch(/SSO_PROVIDERS_LIMIT\s*=\s*0\b/)
     })
 })

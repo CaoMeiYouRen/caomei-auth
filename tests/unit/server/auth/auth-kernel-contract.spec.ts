@@ -75,6 +75,7 @@ describe('认证内核拆分契约', () => {
         const base = readSource('lib/auth/base-options.ts')
         const oauth = readSource('lib/auth/oauth-provider.ts')
         const sso = readSource('lib/auth/sso.ts')
+        const ssoPrecondition = readSource('utils/shared/sso-trust-precondition.ts')
 
         /* 管理员写操作边界与注册 / 会话守卫 */
         expect(hooks).toMatch(/assertAdminWriteAllowed\(ctx\.path, ctx\.body, ctx\.request\)/u)
@@ -88,7 +89,10 @@ describe('认证内核拆分契约', () => {
 
         /* OAuth / SSO 安全边界 */
         expect(oauth).toMatch(/allowDynamicClientRegistration:\s*false/u)
-        expect(sso).toMatch(/providersLimit:\s*0\b/u)
-        expect(sso).toMatch(/trustEmailVerified:\s*true/u)
+        /* 阶段 42 M1.2：SSO 安全边界常量集中在 sso-trust-precondition 模块，由 lib/auth/sso.ts 引用 */
+        expect(sso).toMatch(/providersLimit:\s*(?:0|SSO_PROVIDERS_LIMIT)\b/u)
+        expect(sso).toMatch(/trustEmailVerified:\s*(?:true|SSO_TRUST_EMAIL_VERIFIED)\b/u)
+        expect(ssoPrecondition).toMatch(/SSO_PROVIDERS_LIMIT\s*=\s*0\b/u)
+        expect(ssoPrecondition).toMatch(/SSO_TRUST_EMAIL_VERIFIED\s*=\s*true\b/u)
     })
 })
