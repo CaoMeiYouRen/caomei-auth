@@ -1,6 +1,7 @@
 import type { SmsProvider, SmsResult } from './types'
 import { cnPhoneSchema } from '@/utils/shared/validators'
-import { PHONE_SENDER_NAME, SPUG_TEMPLATE_ID } from '@/utils/shared/env'
+import { PHONE_SENDER_NAME, SMS_TIMEOUT_MS, SPUG_TEMPLATE_ID } from '@/utils/shared/env'
+import { createExternalTimeoutError, isExternalTimeoutError } from '@/server/utils/external-timeout'
 
 export class SpugSmsProvider implements SmsProvider {
     validatePhoneNumber(phoneNumber: string): boolean {
@@ -25,16 +26,25 @@ export class SpugSmsProvider implements SmsProvider {
             targets: cleanPhoneNumber,
         })
 
-        const resp = await fetch(`https://push.spug.cc/send/${SPUG_TEMPLATE_ID}`, {
-            method: 'post',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body,
-        })
-
-        // {"code": 200, "msg": "请求成功"}
-        const result = await resp.json() as { code: number, msg: string, request_id: string }
+        let result: { code: number, msg: string, request_id: string }
+        try {
+            const resp = await fetch(`https://push.spug.cc/send/${SPUG_TEMPLATE_ID}`, {
+                method: 'post',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body,
+                signal: AbortSignal.timeout(SMS_TIMEOUT_MS),
+            })
+            // 响应体读取同样受 AbortSignal 约束，统一在此映射超时
+            // {"code": 200, "msg": "请求成功"}
+            result = await resp.json() as { code: number, msg: string, request_id: string }
+        } catch (error) {
+            if (isExternalTimeoutError(error)) {
+                throw createExternalTimeoutError('Spug SMS request', SMS_TIMEOUT_MS, error)
+            }
+            throw error
+        }
 
         if (result.code === 200) {
             return {

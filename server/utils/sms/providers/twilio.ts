@@ -1,7 +1,8 @@
 import twilio from 'twilio'
 import type { SmsProvider, SmsResult } from './types'
 import { phoneSchema } from '@/utils/shared/validators'
-import { PHONE_SENDER_NAME, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER } from '@/utils/shared/env'
+import { PHONE_SENDER_NAME, SMS_TIMEOUT_MS, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER } from '@/utils/shared/env'
+import { createExternalTimeoutError, isExternalTimeoutError } from '@/server/utils/external-timeout'
 
 export class TwilioSmsProvider implements SmsProvider {
     validatePhoneNumber(phoneNumber: string): boolean {
@@ -14,17 +15,25 @@ export class TwilioSmsProvider implements SmsProvider {
             throw new Error('Twilio is not configured: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER')
         }
 
-        const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
+        const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, { timeout: SMS_TIMEOUT_MS })
 
         // 构建短信内容
         const messageBody = `${PHONE_SENDER_NAME}欢迎您，您的验证码为${code}，${expiresInMinutes}分钟内有效，如非本人操作请忽略。`
 
         // 发送短信
-        const message = await client.messages.create({
-            body: messageBody,
-            from: TWILIO_PHONE_NUMBER,
-            to: phoneNumber,
-        })
+        let message: Awaited<ReturnType<typeof client.messages.create>>
+        try {
+            message = await client.messages.create({
+                body: messageBody,
+                from: TWILIO_PHONE_NUMBER,
+                to: phoneNumber,
+            })
+        } catch (error) {
+            if (isExternalTimeoutError(error)) {
+                throw createExternalTimeoutError('Twilio SMS request', SMS_TIMEOUT_MS, error)
+            }
+            throw error
+        }
 
         return {
             success: true,
@@ -45,12 +54,20 @@ export class TwilioSmsProvider implements SmsProvider {
         if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN || !TWILIO_PHONE_NUMBER) {
             throw new Error('Twilio is not configured: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER')
         }
-        const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
-        const sent = await client.messages.create({
-            body: message,
-            from: TWILIO_PHONE_NUMBER,
-            to: phoneNumber,
-        })
+        const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, { timeout: SMS_TIMEOUT_MS })
+        let sent: Awaited<ReturnType<typeof client.messages.create>>
+        try {
+            sent = await client.messages.create({
+                body: message,
+                from: TWILIO_PHONE_NUMBER,
+                to: phoneNumber,
+            })
+        } catch (error) {
+            if (isExternalTimeoutError(error)) {
+                throw createExternalTimeoutError('Twilio SMS request', SMS_TIMEOUT_MS, error)
+            }
+            throw error
+        }
         return {
             success: true,
             sid: sent.sid,

@@ -311,3 +311,27 @@ export const TWO_FACTOR_COVERAGE = {
     sso: parseBooleanFlag(process.env.TWO_FACTOR_COVERAGE_SSO, true, 'TWO_FACTOR_COVERAGE_SSO'),
 }
 
+
+/** 外部请求超时上限（32 位有符号定时器上限，超过后 Node 定时器会溢出） */
+export const MAX_TIMEOUT_MS = 2_147_483_647
+
+/**
+ * 解析外部请求显式超时（毫秒）。
+ *
+ * 取整后须落在 1..MAX_TIMEOUT_MS 之间；空串 / 非数字 / 小于 1 / 超过上限一律回落默认值，
+ * 避免未配置或误配时退化为无限等待、立即中止或 RangeError。
+ */
+export function parsePositiveTimeoutMs(value: string | undefined, fallback: number): number {
+    if (value === undefined || value.trim() === '') {
+        return fallback
+    }
+    const parsed = Math.floor(Number(value))
+    return Number.isFinite(parsed) && parsed >= 1 && parsed <= MAX_TIMEOUT_MS ? parsed : fallback
+}
+
+/** 邮件发送超时（连接 / 问候 / 空闲），默认 15s */
+export const EMAIL_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.EMAIL_TIMEOUT_MS, 15_000)
+/** 短信发送超时，默认 15s */
+export const SMS_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.SMS_TIMEOUT_MS, 15_000)
+/** 对象存储上传超时，默认 30s */
+export const STORAGE_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.STORAGE_TIMEOUT_MS, 30_000)

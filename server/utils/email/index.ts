@@ -1,5 +1,6 @@
 import type { Transporter } from 'nodemailer'
 import logger from '../logger'
+import { createExternalTimeoutError, isExternalTimeoutError } from '../external-timeout'
 import { createDefaultMailer, type MailerFactory } from './factory'
 import { limiterStorage } from '@/server/database/storage'
 import {
@@ -9,6 +10,7 @@ import {
     EMAIL_FROM,
     EMAIL_HOST,
     EMAIL_USER,
+    EMAIL_TIMEOUT_MS,
 } from '@/utils/shared/env'
 
 const EMAIL_LIMIT_KEY = 'email_global_limit'
@@ -146,11 +148,14 @@ export async function sendEmail(options: EmailOptions) {
 
         return result
     } catch (error) {
+        const mappedError = isExternalTimeoutError(error)
+            ? createExternalTimeoutError('Email send', EMAIL_TIMEOUT_MS, error)
+            : error
         emailLogger.email.failed({
             type: 'general',
             email: options.to,
-            error: error instanceof Error ? error.message : String(error),
+            error: mappedError instanceof Error ? mappedError.message : String(mappedError),
         })
-        throw error
+        throw mappedError
     }
 }

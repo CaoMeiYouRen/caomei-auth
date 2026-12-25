@@ -1,5 +1,7 @@
 import { S3Client, PutObjectCommand, type PutObjectCommandInput } from '@aws-sdk/client-s3'
 import type { Storage } from './type'
+import { STORAGE_TIMEOUT_MS } from '@/utils/shared/env'
+import { createExternalTimeoutError, isExternalTimeoutError } from '@/server/utils/external-timeout'
 
 export interface S3Env {
     // S3 基础 URL
@@ -48,7 +50,14 @@ export class S3Storage implements Storage {
         }
 
         const command = new PutObjectCommand(params)
-        await this.s3Client.send(command)
+        try {
+            await this.s3Client.send(command, { abortSignal: AbortSignal.timeout(STORAGE_TIMEOUT_MS) })
+        } catch (error) {
+            if (isExternalTimeoutError(error)) {
+                throw createExternalTimeoutError('S3 upload', STORAGE_TIMEOUT_MS, error)
+            }
+            throw error
+        }
         const url = new URL(filename, this.env.S3_BASE_URL)
         return { url: url.toString() }
     }
