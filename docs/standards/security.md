@@ -107,6 +107,7 @@
 -   **Secrets 管理**: 严禁将 API Keys、数据库密码等提交到 Git；一律使用 `.env` 环境变量并在 `nuxt.config.ts` / `server` 中读取，参考 `.env.example` 了解字段。
 -   **生产配置守卫**: `server/utils/runtime-config-guard.ts` 在启动时检查 `AUTH_SECRET`（缺失 / 短于 32 字符 / 等于示例值）与 `NUXT_PUBLIC_AUTH_BASE_URL`（缺失 / 非 http(s) 绝对地址），并经 `collectStartupConfigViolations` 合并 SSO `trustEmailVerified` 前提检查（`providersLimit === 0` 且 `/sso/register` 已关闭；该检查不区分 `NODE_ENV`）。默认仅记录 error 告警，避免历史部署升级后整站不可用；需要 fail-closed 的部署显式设置 `STRICT_RUNTIME_CONFIG=true` 拒绝启动。禁止把 `.env.example` 的占位值直接用于生产。
 -   **数据库 TLS**: `DATABASE_SSL=true` 时，提供 `DATABASE_SSL_CA`（支持 `\n` 字面量）默认启用 `rejectUnauthorized: true` 校验证书链；未提供 CA 的既有部署默认保持不校验以兼容自签数据库，但应尽快补齐 CA 并显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=true`。禁止长期以关闭校验作为常规方案。
+-   **外部请求显式超时**: 邮件 / 短信 / 对象存储等外部 SDK 调用必须显式设置超时（阶段 42 M2.2：`EMAIL_TIMEOUT_MS` / `SMS_TIMEOUT_MS` / `STORAGE_TIMEOUT_MS`，默认 15s / 15s / 30s）；超时与中断经 `server/utils/external-timeout.ts` 映射为带 `cause` 的明确错误，正常成功路径不变；不得吞异常或以无限等待调用外部服务。新增外部调用须沿用该口径。
 
 ## 3. Web 安全防护 (Web Protection)
 

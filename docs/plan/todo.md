@@ -56,7 +56,7 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：新增 `EMAIL_TIMEOUT_MS` / `SMS_TIMEOUT_MS` / `STORAGE_TIMEOUT_MS` 环境变量与默认值，为 nodemailer、Spug `fetch`、Twilio Client、S3 `send`、Vercel Blob `put` 设置显式超时；超时错误映射为明确消息并保留原始 cause，不吞异常、不改变成功路径。
 - 验收标准：默认值与自定义环境变量解析有单测；邮件 factory 透传 `connectionTimeout` / `greetingTimeout` / `socketTimeout`；Spug 请求带 `AbortSignal`、Twilio Client 带 `timeout` 配置；S3 `send` 与 Blob `put` 带 `abortSignal`；超时 / 中断错误有明确错误消息且保留 cause；既有 provider / 上传测试通过且不回归正常路径；`.env.example` 与安全规范补充配置说明。
-- 交付物：`utils/shared/env.ts`、`server/utils/email/factory.ts`、`server/utils/sms/providers/spug.ts`、`server/utils/sms/providers/twilio.ts`、`server/storage/s3.ts`、`server/storage/vercel-blob.ts`、`tests/unit/server/utils/email/factory.spec.ts`、`tests/unit/server/sms/providers.spec.ts`、`tests/unit/server/storage/adapters.spec.ts`、`.env.example`、`docs/design/governance/2026-12-25-external-request-timeouts.md`、`docs/standards/security.md`（超阈值说明：含部署配置样例、安全规范与治理记录文档，属同批文档与配置样例，代码面仍为 6 个源文件）。
+- 交付物：`utils/shared/env.ts`、`server/utils/external-timeout.ts`、`server/utils/email/factory.ts`、`server/utils/email/index.ts`、`server/utils/sms/providers/spug.ts`、`server/utils/sms/providers/twilio.ts`、`server/storage/s3.ts`、`server/storage/vercel-blob.ts`、`tests/unit/server/utils/external-timeouts.spec.ts`、`tests/unit/server/storage/vercel-blob-timeout.spec.ts`、`.env.example`、`docs/design/governance/2026-12-25-external-request-timeouts.md`、`docs/standards/security.md`（超阈值说明：含 `.env.example` 配置样例、治理记录与安全规范文档，代码面为 7 个源文件 + 1 个共享超时工具，属同批配置样例与文档，不扩大业务面）。
 - 依赖：M2.1；安全规范外部调用超时口径。
 
 ### M3 指纹与 CSP（P1）
