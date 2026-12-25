@@ -1,4 +1,9 @@
 import { sso } from '@better-auth/sso'
+import {
+    SSO_DISABLE_IMPLICIT_SIGN_UP,
+    SSO_PROVIDERS_LIMIT,
+    SSO_TRUST_EMAIL_VERIFIED,
+} from '@/utils/shared/sso-trust-precondition'
 
 /**
  * SSO 插件配置（阶段 27 M1.3）。
@@ -52,12 +57,12 @@ export const ssoOptions: Parameters<typeof sso>[0] = {
     // 默认覆盖用户信息：使用 SSO 提供商的信息更新本地用户信息
     defaultOverrideUserInfo: false,
     // 隐式注册：false 表示允许 SSO 首次登录时自动创建本地用户
-    disableImplicitSignUp: false,
+    disableImplicitSignUp: SSO_DISABLE_IMPLICIT_SIGN_UP,
     // 禁止用户自助注册 SSO 提供商（0 表示关闭，双保险：disabledPaths 已关闭该端点）
     // 提供商只能由管理员通过 /api/admin/sso/providers 维护
-    providersLimit: 0,
+    providersLimit: SSO_PROVIDERS_LIMIT,
     // 信任邮箱验证状态：信任 SSO 提供商返回的 email_verified。
     // 该选项仅在上游端点不可自助注册时成立（见 disabledPaths 与本文件注释）；
     // 若未来要重新开放 /sso/register，必须同时改为 false 或启用 domainVerification。
-    trustEmailVerified: true,
+    trustEmailVerified: SSO_TRUST_EMAIL_VERIFIED,
 }

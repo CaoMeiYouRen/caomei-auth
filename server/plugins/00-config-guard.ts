@@ -1,5 +1,11 @@
 import { AUTH_BASE_URL, AUTH_SECRET } from '@/utils/shared/env'
-import { findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard'
+import { AUTH_DISABLED_PATHS } from '@/utils/shared/auth-disabled-paths'
+import {
+    SSO_DISABLE_IMPLICIT_SIGN_UP,
+    SSO_PROVIDERS_LIMIT,
+    SSO_TRUST_EMAIL_VERIFIED,
+} from '@/utils/shared/sso-trust-precondition'
+import { collectStartupConfigViolations } from '@/server/utils/runtime-config-guard'
 import logger from '@/server/utils/logger'
 
 /**
@@ -11,10 +17,16 @@ import logger from '@/server/utils/logger'
  * 放在 Nitro 插件而不是模块顶层，避免 `nuxt build` 阶段因缺少运行时环境变量而失败。
  */
 export default defineNitroPlugin(() => {
-    const violations = findRuntimeConfigViolations({
+    const violations = collectStartupConfigViolations({
         nodeEnv: process.env.NODE_ENV,
         authSecret: AUTH_SECRET,
         authBaseUrl: AUTH_BASE_URL,
+        ssoTrust: {
+            trustEmailVerified: SSO_TRUST_EMAIL_VERIFIED,
+            disableImplicitSignUp: SSO_DISABLE_IMPLICIT_SIGN_UP,
+            providersLimit: SSO_PROVIDERS_LIMIT,
+            disabledPaths: AUTH_DISABLED_PATHS,
+        },
     })
     if (!violations.length) {
         return

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard'
+import { collectStartupConfigViolations, findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard'
 
 const VALID_SECRET = 'a'.repeat(32)
 
@@ -36,5 +36,47 @@ describe('server/utils/runtime-config-guard', () => {
             authSecret: VALID_SECRET,
             authBaseUrl: 'https://auth.example.com',
         })).toEqual([])
+    })
+})
+
+describe('collectStartupConfigViolations (SF-04 SSO trust precondition)', () => {
+    const validInput = {
+        nodeEnv: 'production',
+        authSecret: VALID_SECRET,
+        authBaseUrl: 'https://auth.example.com',
+        ssoTrust: {
+            trustEmailVerified: true,
+            disableImplicitSignUp: false,
+            providersLimit: 0,
+            disabledPaths: ['/sso/register'],
+        },
+    }
+
+    it('returns no violations when runtime config and SSO precondition both hold', () => {
+        expect(collectStartupConfigViolations(validInput)).toEqual([])
+    })
+
+    it('merges runtime config and SSO trust precondition violations', () => {
+        const violations = collectStartupConfigViolations({
+            ...validInput,
+            authSecret: 'short',
+            ssoTrust: { ...validInput.ssoTrust, providersLimit: 1, disabledPaths: [] },
+        })
+        expect(violations).toContain('AUTH_SECRET is shorter than 32 characters')
+        expect(violations.some((item) => item.includes('providersLimit=0'))).toBe(true)
+        expect(violations.some((item) => item.includes('/api/auth/sso/register'))).toBe(true)
+        expect(violations).toHaveLength(3)
+    })
+
+    it('still enforces the SSO precondition outside production', () => {
+        const violations = collectStartupConfigViolations({
+            ...validInput,
+            nodeEnv: 'development',
+            authSecret: '',
+            authBaseUrl: '',
+            ssoTrust: { ...validInput.ssoTrust, providersLimit: 1 },
+        })
+        expect(violations).toHaveLength(1)
+        expect(violations[0]).toContain('providersLimit=0')
     })
 })

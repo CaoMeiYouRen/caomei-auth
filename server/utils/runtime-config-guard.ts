@@ -1,3 +1,8 @@
+import {
+    findSsoTrustPreconditionViolations,
+    type SsoTrustPreconditionInput,
+} from '@/utils/shared/sso-trust-precondition'
+
 /**
  * 生产运行时配置守卫（阶段 23 安全加固）。
  *
@@ -22,6 +27,19 @@ export interface RuntimeConfigInput {
     nodeEnv?: string
     authSecret?: string
     authBaseUrl?: string
+}
+
+export interface StartupConfigInput extends RuntimeConfigInput {
+    /** SSO trustEmailVerified 前提输入（阶段 42 M1.2 / SF-04） */
+    ssoTrust: SsoTrustPreconditionInput
+}
+
+/** 汇总启动期全部配置违规项（运行时基础配置 + SSO trustEmailVerified 前提；SSO 检查不受 NODE_ENV 限制） */
+export function collectStartupConfigViolations(input: StartupConfigInput): string[] {
+    return [
+        ...findRuntimeConfigViolations(input),
+        ...findSsoTrustPreconditionViolations(input.ssoTrust),
+    ]
 }
 
 /** 返回生产环境下的配置违规项；非生产环境返回空数组 */

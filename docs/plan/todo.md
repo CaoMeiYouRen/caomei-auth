@@ -40,7 +40,7 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：把 `trustEmailVerified: true` 与 `disableImplicitSignUp: false` 成立的前提（SSO 自助注册管理端点在 `disabledPaths` 中关闭且 `providersLimit === 0`）抽成共享常量 + 纯函数守卫，并接入启动期配置守卫：不满足时告警模式记 error，`STRICT_RUNTIME_CONFIG=true` 时拒绝启动（与 SF-05 既有策略一致）。
 - 验收标准：`lib/auth/sso.ts` 与守卫读取同一组常量源；当前配置无违规；放开 `/sso/register`、`providersLimit !== 0` 或关闭 `trustEmailVerified` 时的判定分支均有单测覆盖；启动守卫在严格模式下对违规项抛错、告警模式下只记 error；`docs/standards/security.md` 补充口径；typecheck / lint / 相关 test 通过。
-- 交付物：`utils/shared/sso-trust-precondition.ts`、`lib/auth/sso.ts`、`server/plugins/00-config-guard.ts`、`tests/unit/utils/shared/sso-trust-precondition.spec.ts`、`tests/unit/server/runtime-config-guard.spec.ts`、`docs/standards/security.md`。
+- 交付物：`utils/shared/sso-trust-precondition.ts`、`lib/auth/sso.ts`、`server/utils/runtime-config-guard.ts`、`server/plugins/00-config-guard.ts`、`tests/unit/utils/shared/sso-trust-precondition.spec.ts`、`tests/unit/server/runtime-config-guard.spec.ts`、`docs/standards/security.md`。
 - 依赖：M1.1；安全规范 §1.1 `trustEmailVerified` 口径。
 
 ### M2 部署与外部调用（P1）
