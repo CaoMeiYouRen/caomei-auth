@@ -30,7 +30,8 @@ patchedDependencies:
   # 以保持 cheerio/mjml CJS 链路兼容（8.x 纯 ESM 会重演 Vercel ERR_REQUIRE_ESM 事故）。
   parse5@7.3.0: patches/parse5@7.3.0.patch
 overrides:
-  axios: ^1.20.0
+  # 2026-12-25：GHSA-26pv-57r2-4g6r（CVE-2026-144616）allowAbsoluteUrls 绕过，首修 1.22.0，下限随之上移。（Dependabot 433）
+  axios: ^1.22.0
   follow-redirects: ^1.16.2
   "@unhead/vue": ^3.5.4
   unhead: ^3.5.4
