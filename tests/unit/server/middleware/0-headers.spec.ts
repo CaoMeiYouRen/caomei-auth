@@ -25,8 +25,22 @@ describe('server/middleware/0-headers', () => {
 
         expect(setHeader).toHaveBeenCalledWith('X-Content-Type-Options', 'nosniff')
         expect(setHeader).toHaveBeenCalledWith('X-Frame-Options', 'DENY')
-        expect(setHeader).toHaveBeenCalledWith('Content-Security-Policy', 'frame-ancestors \'none\'; base-uri \'self\'')
+        expect(setHeader).toHaveBeenCalledWith(
+            'Content-Security-Policy',
+            'frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'; form-action \'self\'',
+        )
         expect(setHeader).toHaveBeenCalledWith('Referrer-Policy', 'strict-origin-when-cross-origin')
+    })
+
+    it('adds only low-risk CSP directives without script / style / default-src', () => {
+        const { event, setHeader } = createEvent()
+        handler(event)
+
+        const csp = setHeader.mock.calls.find(([name]) => name === 'Content-Security-Policy')?.[1] as string
+        expect(csp).toContain('object-src \'none\'')
+        expect(csp).toContain('form-action \'self\'')
+        /* 全站 script-src / style-src / default-src 需构建期 nonce / hash，本阶段不设置 */
+        expect(csp).not.toMatch(/script-src|style-src|default-src/u)
     })
 
     it('only emits HSTS for https requests', () => {

@@ -10,13 +10,15 @@ import { isTrustedProxyAddress } from '@/server/utils/client-ip'
  * - `nosniff` 阻止浏览器把上传内容嗅探成 HTML；
  * - `Referrer-Policy` 避免完整 URL（含 OAuth state / 令牌参数）经 Referer 外泄。
  *
- * 这里只设置不与现有内联脚本冲突的指令；完整 CSP（script-src / style-src）需要配合构建期
- * nonce 或 hash 单独推进，避免误伤 Nuxt payload 与统计脚本。
+ * CSP 只设置不与现有内联脚本 / 样式冲突的指令：`frame-ancestors` / `base-uri` 之外的
+ * `object-src 'none'` 与 `form-action 'self'` 属低风险增量。
+ * 完整 CSP（`default-src` / `script-src` / `style-src`）需要配合构建期 nonce 或 hash 单独推进，
+ * 避免误伤 Nuxt payload、内联样式与统计脚本；评估见 `docs/design/governance/2026-12-26-csp-coverage-assessment.md`。
  */
 const SECURITY_HEADERS = {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
-    'Content-Security-Policy': 'frame-ancestors \'none\'; base-uri \'self\'',
+    'Content-Security-Policy': 'frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'; form-action \'self\'',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 } as const

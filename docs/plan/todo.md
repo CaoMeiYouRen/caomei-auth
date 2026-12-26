@@ -72,7 +72,7 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：输出 CSP 覆盖评估（script / style nonce / hash 成本、Nuxt / Vercel 兼容性、第三方脚本影响），并只追加低风险指令 `object-src 'none'` 与 `form-action 'self'`；不设置 `default-src` / `script-src` / `style-src`，不做全站 nonce / hash。
 - 验收标准：安全响应头单测断言新 CSP 含 `object-src 'none'` 与 `form-action 'self'` 且不含 `script-src` / `style-src`；安全规范 §3 安全响应头同步新指令；评估文档落档（现状、增量理由、后续 nonce / hash 方案与成本、触发条件）；认证 / OAuth / SSO 相关定向单测与构建产物启动冒烟正常；文档门禁通过。
-- 交付物：`docs/design/governance/2026-12-25-csp-coverage-assessment.md`、`server/middleware/0-headers.ts`、`tests/unit/server/middleware/0-headers.spec.ts`、`docs/standards/security.md`。
+- 交付物：`docs/design/governance/2026-12-26-csp-coverage-assessment.md`、`server/middleware/0-headers.ts`、`tests/unit/server/middleware/0-headers.spec.ts`、`docs/standards/security.md`。
 - 依赖：M3.1。
 
 ### M4 凭据评估与阶段门（P1）
