@@ -1,5 +1,28 @@
 # caomei-auth
 
+# [1.23.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.22.0...v1.23.0) (2026-12-26)
+
+
+### ✨ 新功能
+
+* **deps:** 升级 caomei-ui 至 1.9.0 并修复 Select 必填语义 ([7271b20](https://github.com/CaoMeiYouRen/caomei-auth/commit/7271b20))
+* **i18n:** 增加 seo-ready 单语试点只读预检脚本 ([16b7983](https://github.com/CaoMeiYouRen/caomei-auth/commit/16b7983))
+* **ui:** 升级 caomei-ui 至 1.8.0 并修复表单错误提示间距 ([889973d](https://github.com/CaoMeiYouRen/caomei-auth/commit/889973d))
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 清理冗余 FormItem 聚焦插件并接线必填语义 ([c97263a](https://github.com/CaoMeiYouRen/caomei-auth/commit/c97263a))
+* **admin:** 服务端排序启用 manual-sorting 并处理空排序 ([c9a3e6c](https://github.com/CaoMeiYouRen/caomei-auth/commit/c9a3e6c))
+* **admin:** 空排序不再发送孤立 sortOrder ([b78028b](https://github.com/CaoMeiYouRen/caomei-auth/commit/b78028b))
+* **ci:** 忽略 seo-ready 预检测试的 TODO 误报 ([9594c9d](https://github.com/CaoMeiYouRen/caomei-auth/commit/9594c9d)), closes [#787](https://github.com/CaoMeiYouRen/caomei-auth/issues/787)
+* **deps:** 修复 TODO 误报忽略并强制 css-what 8.1.0 ([2944b8b](https://github.com/CaoMeiYouRen/caomei-auth/commit/2944b8b)), closes [#784](https://github.com/CaoMeiYouRen/caomei-auth/issues/784)
+* **deps:** 升级 mysql2 并修补 parse5 解析健壮性 ([87c6bef](https://github.com/CaoMeiYouRen/caomei-auth/commit/87c6bef))
+* **deps:** 回滚 css-what 8.1.0 override 修复生产 500 ([8b7b1a4](https://github.com/CaoMeiYouRen/caomei-auth/commit/8b7b1a4))
+* **docs:** 文档链接门禁校验站点可服务范围并泛化中文导航 ([7cc60d1](https://github.com/CaoMeiYouRen/caomei-auth/commit/7cc60d1))
+* **i18n:** seo-ready 预检脚本支持帮助并先校验语言登记 ([5ffa62e](https://github.com/CaoMeiYouRen/caomei-auth/commit/5ffa62e))
+* **upload:** 上传文件名随机段改用 crypto.randomUUID ([3e8bdb6](https://github.com/CaoMeiYouRen/caomei-auth/commit/3e8bdb6))
+
 # [1.22.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.21.0...v1.22.0) (2026-12-19)
 
 
