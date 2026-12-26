@@ -1,6 +1,6 @@
 # 2026-12-26 周回归执行记录
 
-> **触发**：用户 2026-12-26 要求执行周回归 / UI 审计 / 安全审计（阶段 42 8/8 本地交付后，HEAD `011051c7`，本地领先 `origin/master` `8671b098` 15 个提交，未 push）。
+> **触发**：用户 2026-12-26 要求执行周回归 / UI 审计 / 安全审计（阶段 42 8/8 本地交付后，HEAD `5976ee51`，本地领先 `origin/master` `8671b098` 15 个提交，未 push）。
 > **方式**：按 `.github/workflows/regression-weekly.yml` 的 regression 与安全告警 job 步骤在本机逐项复现（不触发 workflow_dispatch / 推送 / 发布）；另参考最近一次 GitHub 定时周回归。
 > **证据**：本机完整日志 `/tmp/opencode/p42-weekly-regression.log`（本机临时路径，非仓库内，不入库）；安全告警报告 `artifacts/security-audit/2026-12-26-alert-report.md` / `.json`（仓库 gitignored `artifacts/`）；审计提醒 `node scripts/quality/check-audit-cadence.mjs --weekly` 输出见 §3。
 
@@ -8,7 +8,7 @@
 
 | 项 | 值 |
 | :--- | :--- |
-| HEAD | `011051c7`（阶段 42 回填提交；工作区干净） |
+| HEAD | `5976ee51`（阶段 42 回填提交，授权 rebase 后等价提交；工作区干净） |
 | origin/master | `8671b098`（本地未 push；领先 15 个提交，含并行 `33688986` axios 升级） |
 | Node / pnpm | v26.13.1（本地）/ pnpm 11.17.0；CI workflow 固定 26.15.1 |
 | 工作流模板 | `.github/workflows/regression-weekly.yml`（Release-equivalent Regression + Security Alert Gate + Weekly Audit Reminder） |
@@ -49,7 +49,7 @@
 
 ## 4. 未执行 / 环境差异与边界
 
-- 未触发 `workflow_dispatch`、未 push、未发布（按用户 2026-12-26 规则）；因此 GitHub 端 Weekly Regression 最新证据仍是 `8671b098` 的定时运行，`011051c7` 及后续提交的 CI 待用户授权推送后生成。
+- 未触发 `workflow_dispatch`、未 push、未发布（按用户 2026-12-26 规则）；因此 GitHub 端 Weekly Regression 最新证据仍是 `8671b098` 的定时运行，`5976ee51` 及后续提交的 CI 待用户授权推送后生成。
 - 本地 `pnpm i --frozen-lockfile --offline` 与 workflow 的 `pnpm i --frozen-lockfile` 等价，且不访问 registry。
 - 未构建 / 推送 Docker 镜像、未执行 semantic-release（回归工作流本身不包含这些步骤）。
 - 未重跑固定容器全量 550 条像素视觉基线；本次 UI 审计使用真实浏览器定向验证（见 [2026-12-26 UI 审计](./2026-12-26-ui-audit.md)）。

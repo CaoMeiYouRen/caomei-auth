@@ -17,11 +17,11 @@
 | lastSecurityAudit | `2026-12-26` |
 | lastSecurityAuditStatus | `verified` |
 | lastSecurityAuditEvidence | `docs/design/governance/2026-12-26-security-audit.md` |
-| lastSecurityAuditCommit | `011051c7` |
+| lastSecurityAuditCommit | `5976ee51` |
 | lastUiAudit | `2026-12-26` |
 | lastUiAuditStatus | `verified` |
 | lastUiAuditEvidence | `docs/design/governance/2026-12-26-ui-audit.md` |
-| lastUiAuditCommit | `011051c7` |
+| lastUiAuditCommit | `5976ee51` |
 | nextAudit | `2027-01-02` |
 | confirmedBy | `CaoMeiYouRen` |
 | confirmedAt | `2026-12-26` |
@@ -29,7 +29,7 @@
 
 ## 当前状态
 
-- **2026-12-26 周级审计（standard，HEAD `011051c7`；本地未 push）**：安全审计 **Pass**、UI 审计 **Pass（1 项 warning open：UI-OBS-01）**，无新增 blocker。
+- **2026-12-26 周级审计（standard，HEAD `5976ee51`；本地未 push）**：安全审计 **Pass**、UI 审计 **Pass（1 项 warning open：UI-OBS-01）**，无新增 blocker。
   - **周回归**：按 `.github/workflows/regression-weekly.yml` 本机逐项复现 22 步全通过（lint 0 error / 23 既有 warning、lint:css、lint:md、ai:check、planning:check、file-size、migration imports、i18n:check（17 语 / 1810 键 + test:i18n 40 用例）、locale-paths、typecheck、build（Nitro 74.99 MB）、bundle budget（CSS +7.19%）、test:coverage 287 文件 / 2186 用例、coverage:check、lint:duplicate、docs:build、docs:anchors 369 文件、quality:*、audit:check），安全告警门禁（weekly）通过；最近 GitHub 定时 Weekly Regression [`51782913972`](https://github.com/CaoMeiYouRen/caomei-auth/actions/runs/51782913972)（`8671b098`）success。见 [2026-12-26 周回归记录](./2026-12-26-weekly-regression.md)。
   - **安全**：`security:alerts --scope=weekly` 通过（无新增告警条目 / 无新增未豁免 high；critical 0；high 25 全部既有豁免：Dependabot 24（21 tar no-fix + parse5 #425 + domutils #431/#432 hard-fix，至 2027-03-31）+ Code Scanning #20 false-positive 至 2027-05-31；medium 9 非阻塞：tar #406、domutils #427–430、css-what #421–423、axios #433）；复核自 2026-12-20 起 25 个安全敏感文件 diff，无新增越权 / 泄露 / 鉴权放宽；豁免台账本次未改动。观察：axios #433（medium）在本地 `33688986` 已升级 `axios ^1.22.0`（解析 1.23.0），GitHub 端待 push 后复扫；本地领先 15 提交，GitHub 扫描仍对应 `8671b098`。见 [2026-12-26 安全审计](./2026-12-26-security-audit.md)。
   - **UI**：真实浏览器（Playwright 1.65.1 本地 Chromium + 构建产物视觉夹具）17 项通过 + UI-OBS-01 DOM 取证 1 项：`dialog-layers` 3、`token-contract` 10、临时定向 4（Admin 三页 390 / 1440 无横向溢出；SSO / OAuth 创建对话框 `aria-required` / 原生 required / label 聚焦；SSO 390 暗色无溢出）。自上次 UI 审计仅 2 个 UI 影响文件（caomei-ui 1.9.0 `Select` 必填语义）。**UI-OBS-01（warning / open）**：`CaomeiFormItem` label 点击聚焦命中 1.9.0 新增的隐藏原生 `<select>`（`aria-hidden=true`、`tabindex=-1`、1×1）而非可见 combobox，已登记 [backlog §3.2](../../plan/backlog.md#32-质量与测试) 跟踪；可见 combobox 键盘可达、必填语义正常。未重跑全量 550 像素基线（2026-12-18 阶段 40 与 2026-12-21 1.9.0 复跑均 550 passed）。见 [2026-12-26 UI 审计](./2026-12-26-ui-audit.md)。

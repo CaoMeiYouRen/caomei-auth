@@ -1,11 +1,11 @@
 # 2026-12-26 安全审计：周级巡检（自 2026-12-20 基线）
 
 > **状态**：已完成，Gate `Pass`（无新增 blocker；无新增告警条目 / 无新增未豁免 high；既有 high 豁免台账有效，本次未改动豁免）。
-> **审计深度**：`standard`（周级计划审计；`nextAudit=2026-12-27` 提前一日执行）；定向复核自上次安全审计基线 `5ffa62ed`（2026-12-20）至 HEAD `011051c7` 的敏感变更。
+> **审计深度**：`standard`（周级计划审计；`nextAudit=2026-12-27` 提前一日执行）；定向复核自上次安全审计基线 `5ffa62ed`（2026-12-20）至 HEAD `5976ee51` 的敏感变更。
 > **触发**：用户 2026-12-26 指示执行周回归 / UI / 安全审计；`check-audit-cadence --weekly` 识别 25 个安全敏感文件变更（`needsSecurityAudit=true`）。
 > **事实源**：[安全开发规范](../../standards/security.md) §5.1.3 / §5.1.4、[AGENTS §7.4 / §7.6](../../../AGENTS.md)、[审计状态](./audit-status.md)；告警报告 `artifacts/security-audit/2026-12-26-alert-report.md`（gitignored）。
 
-## 1. 变更面判定（`5ffa62ed..011051c7`）
+## 1. 变更面判定（`5ffa62ed..5976ee51`）
 
 `node scripts/quality/check-audit-cadence.mjs --weekly` 报告自 2026-12-20 起 25 个安全敏感文件（`errors=[]`、`warnings=[]`、`changeCollectionFailed=false`）。分组复核：
 
@@ -48,7 +48,7 @@
 | :--- | :--- | :--- |
 | SEC-01 | warning（既有） | 25 条 high 沿用既有豁免：21 tar `no-fix`（至 2027-03-31，上游 `@mapbox/node-pre-gyp` 未支持 tar 8）、parse5 #425 与 domutils #431/#432 `hard-fix`（至 2027-03-31，CJS 兼容阻塞；parse5 已打补丁）、Code Scanning #20 `false-positive`（至 2027-05-31）。本次审计未新增豁免。 |
 | SEC-02 | observation | GitHub 上 axios #433（medium）仍为 open：本地 `33688986` 已升级 override 至 `^1.22.0`（解析 1.23.0），但未 push，GitHub 告警与复扫结果仍对应 `8671b098`；待用户授权推送后复扫关闭，不阻塞发布。 |
-| SEC-03 | observation | `origin/master` 落后本地 15 个提交（阶段 42 + axios）；本次审计对本地 HEAD `011051c7` 的完整变更面做了只读复核，但 GitHub 端告警扫描 / CodeQL / CI 的最新证据仍为 `8671b098`；推送后需重新核对一次（可并入下次周审计）。 |
+| SEC-03 | observation | `origin/master` 落后本地 15 个提交（阶段 42 + axios）；本次审计对本地 HEAD `5976ee51` 的完整变更面做了只读复核，但 GitHub 端告警扫描 / CodeQL / CI 的最新证据仍为 `8671b098`；推送后需重新核对一次（可并入下次周审计）。 |
 | SEC-04 | observation | SF-03 / SF-06 默认策略、SF-10 最小化、SF-07 / SF-08 实施、全站 CSP nonce 均为已登记待用户裁定 / 后续条目，本次未改变运行时行为；周审计提示 #789（GitHub issue）保持 open（workflow 管理），本次审计未修改 GitHub issue。 |
 
 无新增 blocker；无需要立即修复的认证面 / 权限 / 泄露缺陷。
