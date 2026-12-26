@@ -408,9 +408,10 @@ async function submitApplication() {
 <style lang="scss" scoped>
 .create-form {
     /* 表单控件铺满弹窗宽度：选择类控件默认封顶 20rem，会让选择框比同列输入框窄一半，
-     * 多选值片在窄框里换行后连箭头也会被挤到第二行。 */
+     * 多选值片在窄框里换行后连箭头也会被挤到第二行。
+     * caomei-ui 1.9.0 起 MultiSelect 直接回退 --caomei-select-max-width，不再单独覆盖
+     * --caomei-multi-select-max-width。 */
     --caomei-select-max-width: none;
-    --caomei-multi-select-max-width: none;
 
     display: flex;
     flex-direction: column;
