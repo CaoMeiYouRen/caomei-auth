@@ -13,25 +13,30 @@
 | externalExposure | `public-web` |
 | securityCadence | `weekly` |
 | uiCadence | `weekly + release` |
-| lastAudit | `2026-12-20` |
-| lastSecurityAudit | `2026-12-20` |
+| lastAudit | `2026-12-26` |
+| lastSecurityAudit | `2026-12-26` |
 | lastSecurityAuditStatus | `verified` |
-| lastSecurityAuditEvidence | `docs/design/governance/2026-12-20-security-audit.md` |
-| lastSecurityAuditCommit | `5ffa62ed` |
-| lastUiAudit | `2026-12-20` |
+| lastSecurityAuditEvidence | `docs/design/governance/2026-12-26-security-audit.md` |
+| lastSecurityAuditCommit | `011051c7` |
+| lastUiAudit | `2026-12-26` |
 | lastUiAuditStatus | `verified` |
-| lastUiAuditEvidence | `docs/design/governance/2026-12-20-ui-audit.md` |
-| lastUiAuditCommit | `5ffa62ed` |
-| nextAudit | `2026-12-27` |
+| lastUiAuditEvidence | `docs/design/governance/2026-12-26-ui-audit.md` |
+| lastUiAuditCommit | `011051c7` |
+| nextAudit | `2027-01-02` |
 | confirmedBy | `CaoMeiYouRen` |
-| confirmedAt | `2026-12-20` |
+| confirmedAt | `2026-12-26` |
 | evidencePath | `docs/design/governance/` |
 
 ## 当前状态
 
-- **安全（2026-12-20 审计快照；最新告警状态见下方 2026-12-22 条目）**：2026-12-20 `standard` 周级审计通过（补做 #786）；告警门禁通过（critical 0 / high 22 全部豁免（21 tar + Code Scanning #20 误报）/ medium 5 非阻塞），Code Scanning 0 open；`css-what` override 8.1.0 因生产 `ERR_REQUIRE_ESM` 事故（见 [事故记录](./2026-12-20-css-what-esm-production-incident.md)）已回滚，`css-what` 恢复 6.2.2 / 7.0.0，#421–423 medium 告警已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布，附复核条件）；21 high + 1 moderate tar 与 glob 继续按上游阻塞口径跟踪。最近一次认证面 `deep` 审计为 2026-12-07，下一次月度 `deep` 优先复核 SSO 凭据与 2FA 面（2027-01 到期）。
-- **UI**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。UI-03（`CaomeiSelect` 必填 `aria-required=false`）已于 2026-12-21 随 caomei-ui 1.9.0 修复并复验关闭（真实浏览器 `aria-required=true` + 隐藏原生 `<select required>` + validity/提交拦截通过），见 [1.9.0 升级与复测](./2026-12-21-caomei-ui-1.9.0-upgrade.md)。
-- **周回归**：周审计提醒 #786（2026-12-18 生成）已由本次补审处理并于 2026-12-20 关闭；完整周回归证据以最近一次 `Weekly Regression` workflow 与 [2026-12-20 审计摘要](./2026-12-20-security-audit.md) 为准。
+- **2026-12-26 周级审计（standard，HEAD `011051c7`；本地未 push）**：安全审计 **Pass**、UI 审计 **Pass（1 项 warning open：UI-OBS-01）**，无新增 blocker。
+  - **周回归**：按 `.github/workflows/regression-weekly.yml` 本机逐项复现 22 步全通过（lint 0 error / 23 既有 warning、lint:css、lint:md、ai:check、planning:check、file-size、migration imports、i18n:check（17 语 / 1810 键 + test:i18n 40 用例）、locale-paths、typecheck、build（Nitro 74.99 MB）、bundle budget（CSS +7.19%）、test:coverage 287 文件 / 2186 用例、coverage:check、lint:duplicate、docs:build、docs:anchors 369 文件、quality:*、audit:check），安全告警门禁（weekly）通过；最近 GitHub 定时 Weekly Regression [`51782913972`](https://github.com/CaoMeiYouRen/caomei-auth/actions/runs/51782913972)（`8671b098`）success。见 [2026-12-26 周回归记录](./2026-12-26-weekly-regression.md)。
+  - **安全**：`security:alerts --scope=weekly` 通过（无新增告警条目 / 无新增未豁免 high；critical 0；high 25 全部既有豁免：Dependabot 24（21 tar no-fix + parse5 #425 + domutils #431/#432 hard-fix，至 2027-03-31）+ Code Scanning #20 false-positive 至 2027-05-31；medium 9 非阻塞：tar #406、domutils #427–430、css-what #421–423、axios #433）；复核自 2026-12-20 起 25 个安全敏感文件 diff，无新增越权 / 泄露 / 鉴权放宽；豁免台账本次未改动。观察：axios #433（medium）在本地 `33688986` 已升级 `axios ^1.22.0`（解析 1.23.0），GitHub 端待 push 后复扫；本地领先 15 提交，GitHub 扫描仍对应 `8671b098`。见 [2026-12-26 安全审计](./2026-12-26-security-audit.md)。
+  - **UI**：真实浏览器（Playwright 1.65.1 本地 Chromium + 构建产物视觉夹具）17 项通过 + UI-OBS-01 DOM 取证 1 项：`dialog-layers` 3、`token-contract` 10、临时定向 4（Admin 三页 390 / 1440 无横向溢出；SSO / OAuth 创建对话框 `aria-required` / 原生 required / label 聚焦；SSO 390 暗色无溢出）。自上次 UI 审计仅 2 个 UI 影响文件（caomei-ui 1.9.0 `Select` 必填语义）。**UI-OBS-01（warning / open）**：`CaomeiFormItem` label 点击聚焦命中 1.9.0 新增的隐藏原生 `<select>`（`aria-hidden=true`、`tabindex=-1`、1×1）而非可见 combobox，已登记 [backlog §3.2](../../plan/backlog.md#32-质量与测试) 跟踪；可见 combobox 键盘可达、必填语义正常。未重跑全量 550 像素基线（2026-12-18 阶段 40 与 2026-12-21 1.9.0 复跑均 550 passed）。见 [2026-12-26 UI 审计](./2026-12-26-ui-audit.md)。
+  - **待关注**：GitHub issue #789（周审计提醒）由 workflow 自动维护保持 open，本次未修改 issue；SF-03 / SF-06 默认策略、SF-10 最小化、SF-07 / SF-08 与全站 CSP 专项仍待用户裁定后另立条目；下一次周审计 2027-01-02，月度 `deep` 安全审计 2027-01 到期（优先 SF-07 凭据与 2FA 面）。
+- **安全（2026-12-20 审计快照；历史）**：2026-12-20 `standard` 周级审计通过（补做 #786）；告警门禁通过（critical 0 / high 22 全部豁免（21 tar + Code Scanning #20 误报）/ medium 5 非阻塞），Code Scanning 0 open；`css-what` override 8.1.0 因生产 `ERR_REQUIRE_ESM` 事故（见 [事故记录](./2026-12-20-css-what-esm-production-incident.md)）已回滚，`css-what` 恢复 6.2.2 / 7.0.0，#421–423 medium 告警已按 [研判记录](./2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布，附复核条件）；21 high + 1 moderate tar 与 glob 继续按上游阻塞口径跟踪。最近一次认证面 `deep` 审计为 2026-12-07，下一次月度 `deep` 优先复核 SSO 凭据与 2FA 面（2027-01 到期）。
+- **UI（2026-12-20 历史快照）**：2026-12-20 `standard` 定向周审计通过；浮层 1003/1005 命中、label 点击聚焦、Admin 三页 + SSO 创建对话框 390 无横向溢出经定向浏览器验证；阶段 36–40 复用 2026-12-18 全量视觉 550 passed。UI-03（`CaomeiSelect` 必填 `aria-required=false`）已于 2026-12-21 随 caomei-ui 1.9.0 修复并复验关闭（真实浏览器 `aria-required=true` + 隐藏原生 `<select required>` + validity/提交拦截通过），见 [1.9.0 升级与复测](./2026-12-21-caomei-ui-1.9.0-upgrade.md)。
+- **周回归（历史）**：周审计提醒 #786（2026-12-18 生成）已由 2026-12-20 补审处理并关闭；2026-12-26 周回归见 [2026-12-26 周回归记录](./2026-12-26-weekly-regression.md) 与 GitHub `Weekly Regression` run `51782913972`。
 - **依赖告警复核（2026-12-21）**：21 tar high `no-fix` 豁免维持至 2027-03-31；tar #406 与 glob #412 medium 因上游 / commitizen 4 兼容阻塞延后（不阻塞发布）；详见 [2026-12-21 依赖告警复核](./2026-12-21-dependency-alert-review.md)。
 - **依赖告警修复（2026-12-22）**：`mysql2` 升级至 3.27.0、`parse5` 7.3.0 回移上游 8.1.1 修复补丁并补回归测试；首次 push 后生成 Dependabot #425（parse5 open high），已按 `hard-fix` 登记豁免至 2027-03-31；`check-alerts --scope=release` 复测通过（critical 0 / high 23 全部豁免：21 tar + parse5 #425 + Code Scanning #20 误报 / medium 4：tar #406 + css-what #421–423，原 glob #412 已被 GitHub withdrawn）；`pnpm audit` 仍因版本号报告 parse5 high（已打补丁）；详见 [2026-12-22 依赖安全告警修复](./2026-12-22-dependency-security-fix.md)。
 - **依赖告警部分修复（2026-12-23）**：`htmlparser2@12>domutils: 4.1.2` 修复 `sanitize-html` 生产/dev 链的 `domutils@4.0.2 → 4.1.2`；`mjml` CJS 链残留 `domutils@3.2.2`/`2.8.0` 仍在受影响范围（domutils 2 high + 4 moderate，因上游无 CJS 兼容修复未全局 override），对应 Dependabot #431/#432 已按 `hard-fix` 登记豁免至 2027-03-31；同轮 CI 阻塞的 dev `es-toolkit` #426 经 1.53.0 → 1.54.0 修复；better-auth 1.7.29 已高于修复 1.7.16，无告警；详见 [2026-12-23 domutils 告警修复](./2026-12-23-domutils-alert-fix.md)。

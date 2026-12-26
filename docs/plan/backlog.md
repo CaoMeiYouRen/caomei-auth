@@ -141,6 +141,8 @@
 - **captcha 启用态与提交中 / 成功 Toast 视觉**（重要 2 / 紧急 1 · 延后）：2FA 绑定 / 备份码 / 验证码错误已由阶段 27 `two-factor-dialogs.visual.spec.ts` 覆盖；剩余 captcha 启用态、提交中 / 成功 Toast 仍需可控 provider 或网络延迟，条件不满足时保持人工抽查，不造假 fixture。
 - **迁入来源**：原 `todo.md`「低优先级 · 文档同步」与既有 backlog 质量类条目。
 
+- **caomei-ui FormItem label 聚焦命中隐藏原生 select（UI-OBS-01，2026-12-26 周审计发现，重要 2 / 紧急 1 · 延后）**：caomei-ui 1.9.0 `CaomeiSelect` 补齐隐藏原生 `<select required>`（1×1、`aria-hidden="true"`、`tabindex="-1"`）后，`CaomeiFormItem` 的 `resolveControl()` 先命中该 `select` 而非可见 `button[role=combobox]`；鼠标点击 label 时焦点落到视觉隐藏且读屏不可见的控件（无可见焦点环），与 2026-12-20 基线（聚焦可见 button）不同。键盘 Tab / `focus()` 可见 combobox 仍可达，`aria-required` / 原生 required 与提交行为正常。修复方向：上游 `resolveControl()` 排除 `aria-hidden` / 优先可见控件，或项目侧确认后采用显式 `label-focus` 处理；复核点：caomei-ui 升级或 `FormItem` 修复后按 `artifacts/ui-audit/2026-12-26-uiobs01-probe.json` 取证复验。详见 [2026-12-26 UI 审计](../design/governance/2026-12-26-ui-audit.md)。
+
 ### 3.3 基础设施
 
 - Jenkins / Cloudflare 加固：2026-12-07 经用户确认已解决，从候选池移除（D164）。
