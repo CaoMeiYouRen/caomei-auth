@@ -81,7 +81,7 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：记录 SSO 凭据静态加密（KMS / 密钥管理）与 OAuth client secret 轮换的现状、风险、方案选项、成本、兼容性与触发条件的评估结论；不实施加密、不引入 KMS、不加轮换端点。
 - 验收标准：评估文档含现状取证、选项与成本、推荐路径与前置条件、复核触发条件，并明确本阶段不实施；不修改实体 / schema / API；文档门禁通过。
-- 交付物：`docs/design/governance/2026-12-25-credential-governance-assessment.md`。
+- 交付物：`docs/design/governance/2026-12-26-credential-governance-assessment.md`。
 - 依赖：M1、M2 评估口径；安全规范 §1.5。
 
 #### M4.2 本轮交付点全量质量门与证据记录
