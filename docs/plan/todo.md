@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；只本地提交、不 push、不发布。
+**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；M1–M4 小条目实现 / 评估与交付点门禁证据已于 2026-12-26 本地就绪（[门禁证据](../design/governance/2026-12-26-phase42-gates.md)），条目复核结论与进度表回填见独立复核与回填提交；只本地提交、不 push、不发布。
 
 阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已于 2026-12-20 收口，归档见 [todo-archive-phases-41](./archive/todo-archive-phases-41.md)、[里程碑](./archive/roadmap-phases-41.md)、[收口记录](../design/governance/2026-12-20-phase41-closure.md)；M4.3 单语母语审校 / `seo-ready` 放量按用户 2026-12-20 裁定延后并迁入 [backlog.md](./backlog.md) 候选。阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」已于 2026-12-18 收口，归档见 [todo-archive-phases-40](./archive/todo-archive-phases-40.md)、[里程碑](./archive/roadmap-phases-40.md)、[收口记录](../design/governance/2026-12-18-phase40-closure.md)。
 
@@ -88,5 +88,5 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：对本轮已完成小条目运行质量门（`security:alerts`、`typecheck`、`lint`、`lint:css`、`test`、`build`、`docs:anchors`、`lint:md:check`、`planning:check`、`ai:check`、`audit:check`、`quality:*`）并写入阶段门禁证据文档，确认停在完整可编译、测试全绿的本地交付点。
 - 验收标准：质量门全部通过并写入证据文档（含测试数字、告警基线与不新增 high 说明、无 UI 影响的 V 跳过说明、安全敏感改动作为下次周审计复核项记录，不改 `audit-status.md` 审计日期）；各小条目均有独立 Review Gate Pass 记录；本阶段未 push、未发布。进度表 SHA / 审计回填由独立回填提交完成（不归属小条目、不计入容量），阶段收口归档待阶段完结或用户裁定后另立提交。
-- 交付物：`docs/design/governance/2026-12-25-phase42-gates.md`。
+- 交付物：`docs/design/governance/2026-12-26-phase42-gates.md`。
 - 依赖：M1、M2、M3、M4.1。
