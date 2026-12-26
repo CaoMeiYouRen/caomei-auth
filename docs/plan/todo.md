@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；M1–M4 小条目实现 / 评估与交付点门禁证据已于 2026-12-26 本地就绪（[门禁证据](../design/governance/2026-12-26-phase42-gates.md)），条目复核结论与进度表回填见独立复核与回填提交；只本地提交、不 push、不发布。
+**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；8/8 小条目已于 2026-12-26 本地闭环（[门禁证据](../design/governance/2026-12-26-phase42-gates.md)），待阶段收口归档；只本地提交、不 push、不发布。
 
 阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已于 2026-12-20 收口，归档见 [todo-archive-phases-41](./archive/todo-archive-phases-41.md)、[里程碑](./archive/roadmap-phases-41.md)、[收口记录](../design/governance/2026-12-20-phase41-closure.md)；M4.3 单语母语审校 / `seo-ready` 放量按用户 2026-12-20 裁定延后并迁入 [backlog.md](./backlog.md) 候选。阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」已于 2026-12-18 收口，归档见 [todo-archive-phases-40](./archive/todo-archive-phases-40.md)、[里程碑](./archive/roadmap-phases-40.md)、[收口记录](../design/governance/2026-12-18-phase40-closure.md)。
 
@@ -20,8 +20,8 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | M1 身份与 SSO 加固 | 2/2 | 已闭环 | `832fb01c`、`e1bb0401`（+`57cd3899` 契约断言修正） | R1 Reject → R2 Pass（M1.1）；R1 Pass（M1.2） | 2 → 2 |
 | M2 部署与外部调用 | 2/2 | 已闭环 | `de1764af`、`12ece958`（+`923bb8b0`、`64b2f4d8`） | R1 Reject → R2 Pass（M2.1）；R1 Reject → R2 Pass（M2.2） | 2 → 2 |
-| M3 指纹与 CSP | 0/2 | 未开始 | — | — | 2 → — |
-| M4 凭据评估与阶段门 | 0/2 | 未开始 | — | — | 2 → — |
+| M3 指纹与 CSP | 2/2 | 已闭环 | `857fc86c`、`9ba7fea0` | R1 Pass（M3.1）；R1 Pass（M3.2） | 2 → 2 |
+| M4 凭据评估与阶段门 | 2/2 | 已闭环 | `f49b0ca2`、`d5ca6286` | R1 Pass（M4.1）；R1 Reject → R2 Pass（M4.2） | 2 → 2 |
 
 - **执行顺序**：M1.1 → M1.2 → M2.1 → M2.2 → M3.1 → M3.2 → M4.1 → M4.2；每个小条目独立提交并经独立 Review Gate；本阶段只本地提交，不 push、不发布。
 - **容量说明**：4 大条目 / 8 小条目；大条目处于 3–8 区间，小条目低于 10 条建议下限，按登记 D245 不再合并（4 个安全子域各自独立可验收 / 可回退，SF-03 / SF-06 裁定前只落默认策略选项与开关契约）。
