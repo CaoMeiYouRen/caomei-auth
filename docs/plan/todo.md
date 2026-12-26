@@ -65,7 +65,7 @@ _目标：按用户 2026-12-25 裁定方向 ① 立项，推进认证面审计�
 
 - 目标：只读评估 `/api` 返回版本号与 `/api/social/providers?includeDisabled=1` 匿名枚举未启用渠道的暴露面、兼容影响与最小化方案（隐藏版本号 / 限制枚举的开关契约与默认值选项），不改响应与默认行为。
 - 验收标准：评估文档含现状取证、调用方与兼容面（测试 / 文档 / 脚本）、最小化方案与开关命名、默认值选项与推荐、风险与触发条件；明确本阶段不改任何 API 响应；文档门禁通过。
-- 交付物：`docs/design/governance/2026-12-25-fingerprint-exposure-assessment.md`。
+- 交付物：`docs/design/governance/2026-12-26-fingerprint-exposure-assessment.md`。
 - 依赖：阶段 42 登记（D250）。
 
 #### M3.2 SF-11 CSP 覆盖评估与低风险指令增量
