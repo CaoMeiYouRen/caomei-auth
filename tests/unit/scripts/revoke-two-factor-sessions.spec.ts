@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import Database from 'better-sqlite3'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
+    buildMysqlOptions,
+    buildPostgresOptions,
     buildRevokeSql,
     parseArgs,
     resolvePrefix,
@@ -99,5 +101,22 @@ describe('revoke-two-factor-sessions script', () => {
         expect(postgres.countUsers).toContain('two_factor_enabled IS TRUE AND id = $1')
         expect(postgres.countUsers).not.toContain('= 1')
         expect(postgres.deleteSessions).toContain('DELETE FROM p_session')
+    })
+})
+
+describe('revoke-two-factor-sessions 数据库 TLS 选项', () => {
+    it('与主应用共用默认校验证书链 / 显式 opt-out / CA 归一化', () => {
+        expect(buildMysqlOptions({})).toEqual({ ssl: false })
+        expect(buildPostgresOptions({})).toEqual({ ssl: false })
+        expect(buildMysqlOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: true } })
+        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: true } })
+        expect(buildPostgresOptions({
+            DATABASE_SSL: 'true',
+            DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',
+        })).toEqual({ ssl: { rejectUnauthorized: false } })
+        expect(buildMysqlOptions({
+            DATABASE_SSL: 'true',
+            DATABASE_SSL_CA: 'a\\nb',
+        })).toEqual({ ssl: { rejectUnauthorized: true, ca: 'a\nb' } })
     })
 })

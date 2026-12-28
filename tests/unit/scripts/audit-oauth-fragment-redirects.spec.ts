@@ -5,6 +5,8 @@ import Database from 'better-sqlite3'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
     auditOauthFragmentRedirectsWithClient,
+    buildMysqlOptions,
+    buildPostgresOptions,
     buildSelectSql,
     classifyRedirectUri,
     collectFindings,
@@ -133,5 +135,21 @@ describe('OAuth fragment 重定向地址盘点脚本', () => {
 
         expect(textOutput).toContain('mode=dry-run clients=1 uris=1 invalid=0')
         expect(textOutput).toContain('fragment client=client-1 name=应用一 uri=https://a.example/cb#x')
+    })
+})
+
+describe('OAuth fragment 盘点脚本数据库 TLS 选项', () => {
+    it('与主应用共用默认校验证书链 / 显式 opt-out / CA 归一化', () => {
+        expect(buildMysqlOptions({})).toEqual({ timezone: 'local', ssl: false })
+        expect(buildMysqlOptions({ DATABASE_SSL: 'true' })).toEqual({ timezone: 'local', ssl: { rejectUnauthorized: true } })
+        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: true } })
+        expect(buildPostgresOptions({
+            DATABASE_SSL: 'true',
+            DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',
+        })).toEqual({ ssl: { rejectUnauthorized: false } })
+        expect(buildMysqlOptions({
+            DATABASE_SSL: 'true',
+            DATABASE_SSL_CA: 'a\\nb',
+        })).toEqual({ timezone: 'local', ssl: { rejectUnauthorized: true, ca: 'a\nb' } })
     })
 })
