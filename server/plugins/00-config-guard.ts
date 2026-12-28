@@ -1,11 +1,16 @@
-import { AUTH_BASE_URL, AUTH_SECRET } from '@/utils/shared/env'
+import {
+    AUTH_BASE_URL,
+    AUTH_SECRET,
+    SSO_ADMIN_ATTRIBUTE_GRANT,
+    SSO_ADMIN_ATTRIBUTE_GRANT_INVALID,
+} from '@/utils/shared/env'
 import { AUTH_DISABLED_PATHS } from '@/utils/shared/auth-disabled-paths'
 import {
     SSO_DISABLE_IMPLICIT_SIGN_UP,
     SSO_PROVIDERS_LIMIT,
     SSO_TRUST_EMAIL_VERIFIED,
 } from '@/utils/shared/sso-trust-precondition'
-import { collectStartupConfigViolations } from '@/server/utils/runtime-config-guard'
+import { collectStartupConfigViolations, collectStartupConfigWarnings } from '@/server/utils/runtime-config-guard'
 import logger from '@/server/utils/logger'
 
 /**
@@ -27,7 +32,19 @@ export default defineNitroPlugin(() => {
             providersLimit: SSO_PROVIDERS_LIMIT,
             disabledPaths: AUTH_DISABLED_PATHS,
         },
+        ssoAdminRole: {
+            invalidGrantMode: SSO_ADMIN_ATTRIBUTE_GRANT_INVALID,
+        },
     })
+    const warnings = collectStartupConfigWarnings({
+        ssoAdminRole: {
+            mode: SSO_ADMIN_ATTRIBUTE_GRANT,
+            invalidGrantMode: SSO_ADMIN_ATTRIBUTE_GRANT_INVALID,
+        },
+    })
+    for (const warning of warnings) {
+        logger.warn(`[security] ${warning}`)
+    }
     if (!violations.length) {
         return
     }

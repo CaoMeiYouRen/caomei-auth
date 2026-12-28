@@ -2,6 +2,10 @@ import {
     findSsoTrustPreconditionViolations,
     type SsoTrustPreconditionInput,
 } from '@/utils/shared/sso-trust-precondition'
+import {
+    findSsoAdminRoleWarnings,
+    type SsoAdminAttributeGrantMode,
+} from '@/utils/shared/sso-admin-role'
 
 /**
  * 生产运行时配置守卫（阶段 23 安全加固）。
@@ -29,17 +33,42 @@ export interface RuntimeConfigInput {
     authBaseUrl?: string
 }
 
+export interface SsoAdminRoleGuardInput {
+    /** SSO_ADMIN_ATTRIBUTE_GRANT 是否提供了非法取值（回落 disabled 并告警 / 严格模式拒绝启动） */
+    invalidGrantMode?: boolean
+}
+
+export interface StartupConfigWarningInput {
+    ssoAdminRole: {
+        mode: SsoAdminAttributeGrantMode
+        invalidGrantMode?: boolean
+    }
+}
+
 export interface StartupConfigInput extends RuntimeConfigInput {
     /** SSO trustEmailVerified 前提输入（阶段 42 M1.2 / SF-04） */
     ssoTrust: SsoTrustPreconditionInput
+    /** SSO 管理员属性直授配置输入（SF-03） */
+    ssoAdminRole?: SsoAdminRoleGuardInput
 }
 
-/** 汇总启动期全部配置违规项（运行时基础配置 + SSO trustEmailVerified 前提；SSO 检查不受 NODE_ENV 限制） */
+/** 汇总启动期全部配置违规项（运行时基础配置 + SSO trustEmailVerified 前提 + SF-03 非法取值；不受 NODE_ENV 限制） */
 export function collectStartupConfigViolations(input: StartupConfigInput): string[] {
-    return [
+    const violations = [
         ...findRuntimeConfigViolations(input),
         ...findSsoTrustPreconditionViolations(input.ssoTrust),
     ]
+    if (input.ssoAdminRole?.invalidGrantMode) {
+        violations.push(
+            'SSO_ADMIN_ATTRIBUTE_GRANT has an invalid value; use disabled, allowlist, or legacy (falling back to disabled)',
+        )
+    }
+    return violations
+}
+
+/** 汇总非阻断启动告警（legacy 过渡 / 非法取值提示等；日志中不包含任何凭据） */
+export function collectStartupConfigWarnings(input: StartupConfigWarningInput): string[] {
+    return findSsoAdminRoleWarnings(input.ssoAdminRole)
 }
 
 /** 返回生产环境下的配置违规项；非生产环境返回空数组 */

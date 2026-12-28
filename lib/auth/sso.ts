@@ -4,6 +4,12 @@ import {
     SSO_PROVIDERS_LIMIT,
     SSO_TRUST_EMAIL_VERIFIED,
 } from '@/utils/shared/sso-trust-precondition'
+import {
+    SSO_ADMIN_ATTRIBUTE_GRANT,
+    SSO_ADMIN_DEPARTMENT_ALLOWLIST,
+    SSO_ADMIN_JOB_TITLE_ALLOWLIST,
+} from '@/utils/shared/env'
+import { resolveSsoAdminRole } from '@/utils/shared/sso-admin-role'
 
 /**
  * SSO 插件配置（阶段 27 M1.3）。
@@ -30,29 +36,15 @@ export const ssoOptions: Parameters<typeof sso>[0] = {
     organizationProvisioning: {
         disabled: false, // 启用组织自动配置
         defaultRole: 'member', // 新成员的默认角色
-        // 根据 SSO 属性动态分配角色
-        getRole: async ({ userInfo }) => {
-            // 可以根据 SSO 提供商返回的用户信息分配不同角色
-            // 例如：根据部门、职位等信息分配管理员角色
-            const department = userInfo.attributes?.department
-            const jobTitle = userInfo.attributes?.jobTitle
-
-            // 管理员角色分配逻辑
-            if (jobTitle?.toLowerCase().includes('manager')
-                || jobTitle?.toLowerCase().includes('director')
-                || jobTitle?.toLowerCase().includes('admin')) {
-                return 'admin'
-            }
-
-            // IT 部门自动获得管理员权限
-            if (department?.toLowerCase() === 'it'
-                || department?.toLowerCase() === '信息技术部') {
-                return 'admin'
-            }
-
-            // 默认为普通成员
-            return 'member'
-        },
+        // 按 SF-03 默认策略 A 解析角色：默认不按 IdP 属性自动授 admin（详见 utils/shared/sso-admin-role.ts）
+        getRole: async ({ userInfo }) => resolveSsoAdminRole(
+            userInfo.attributes as Record<string, unknown> | undefined,
+            {
+                mode: SSO_ADMIN_ATTRIBUTE_GRANT,
+                departmentAllowlist: SSO_ADMIN_DEPARTMENT_ALLOWLIST,
+                jobTitleAllowlist: SSO_ADMIN_JOB_TITLE_ALLOWLIST,
+            },
+        ),
     },
     // 默认覆盖用户信息：使用 SSO 提供商的信息更新本地用户信息
     defaultOverrideUserInfo: false,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { collectStartupConfigViolations, findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard'
+import { collectStartupConfigViolations, collectStartupConfigWarnings, findRuntimeConfigViolations } from '@/server/utils/runtime-config-guard'
 
 const VALID_SECRET = 'a'.repeat(32)
 
@@ -78,5 +78,37 @@ describe('collectStartupConfigViolations (SF-04 SSO trust precondition)', () => 
         })
         expect(violations).toHaveLength(1)
         expect(violations[0]).toContain('providersLimit=0')
+    })
+})
+
+describe('collectStartupConfigWarnings / SF-03 invalid grant', () => {
+    const baseInput = {
+        nodeEnv: 'production',
+        authSecret: VALID_SECRET,
+        authBaseUrl: 'https://auth.example.com',
+        ssoTrust: {
+            trustEmailVerified: true,
+            disableImplicitSignUp: false,
+            providersLimit: 0,
+            disabledPaths: ['/sso/register'],
+        },
+    }
+
+    it('reports invalid SSO_ADMIN_ATTRIBUTE_GRANT as a strict-mode startup violation', () => {
+        const violations = collectStartupConfigViolations({
+            ...baseInput,
+            ssoAdminRole: { invalidGrantMode: true },
+        })
+        expect(violations).toHaveLength(1)
+        expect(violations[0]).toContain('SSO_ADMIN_ATTRIBUTE_GRANT')
+        expect(collectStartupConfigViolations({ ...baseInput, ssoAdminRole: { invalidGrantMode: false } })).toEqual([])
+    })
+
+    it('turns legacy / invalid SSO admin grant into non-blocking warnings', () => {
+        expect(collectStartupConfigWarnings({ ssoAdminRole: { mode: 'disabled' } })).toEqual([])
+        const legacyWarnings = collectStartupConfigWarnings({ ssoAdminRole: { mode: 'legacy' } })
+        expect(legacyWarnings).toHaveLength(1)
+        expect(legacyWarnings[0]).toContain('legacy')
+        expect(collectStartupConfigWarnings({ ssoAdminRole: { mode: 'disabled', invalidGrantMode: true } })[0]).toContain('invalid')
     })
 })

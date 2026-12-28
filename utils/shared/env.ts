@@ -1,6 +1,7 @@
 import { parse } from 'better-bytes'
 import { ms } from 'ms'
 import { resolveCoolingOffHours } from './cooling-off'
+import { parseSsoAdminAllowlist, parseSsoAdminAttributeGrant } from './sso-admin-role'
 /**
  * 基础配置
  * 包含服务器基本设置、备案信息等
@@ -335,3 +336,17 @@ export const EMAIL_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.EMAIL_TIMEOUT
 export const SMS_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.SMS_TIMEOUT_MS, 15_000)
 /** 对象存储上传超时，默认 30s */
 export const STORAGE_TIMEOUT_MS = parsePositiveTimeoutMs(process.env.STORAGE_TIMEOUT_MS, 30_000)
+
+/**
+ * SSO 属性直授管理员策略（SF-03，2026-12-28 用户确认默认策略 A）。
+ *
+ * 默认 disabled：不按 IdP 部门 / 职位属性自动授 admin；allowlist 需显式配置白名单；
+ * legacy 仅作迁移过渡（启动告警）。非法取值回落 disabled 并由启动守卫告警 / 严格模式拒绝启动。
+ */
+const ssoAdminAttributeGrant = parseSsoAdminAttributeGrant(process.env.SSO_ADMIN_ATTRIBUTE_GRANT)
+export const SSO_ADMIN_ATTRIBUTE_GRANT = ssoAdminAttributeGrant.mode
+export const SSO_ADMIN_ATTRIBUTE_GRANT_INVALID = ssoAdminAttributeGrant.invalid
+/** 部门白名单（仅 allowlist 模式生效，逗号分隔，精确匹配、大小写不敏感） */
+export const SSO_ADMIN_DEPARTMENT_ALLOWLIST = parseSsoAdminAllowlist(process.env.SSO_ADMIN_DEPARTMENT_ALLOWLIST)
+/** 职位白名单（仅 allowlist 模式生效，逗号分隔，精确匹配、大小写不敏感） */
+export const SSO_ADMIN_JOB_TITLE_ALLOWLIST = parseSsoAdminAllowlist(process.env.SSO_ADMIN_JOB_TITLE_ALLOWLIST)
