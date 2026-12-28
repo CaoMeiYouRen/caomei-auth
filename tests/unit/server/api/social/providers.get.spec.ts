@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineEventHandler, getRequestURL } from 'h3'
 
 // Polyfill auto-imports
@@ -27,32 +27,43 @@ vi.mock('@/utils/shared/env', async (importOriginal) => {
         WECHAT_CLIENT_ID: '',
         DOUYIN_CLIENT_ID: '',
         FACEBOOK_CLIENT_ID: '',
+        SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED: false,
     }
 })
 
+vi.mock('@/server/utils/get-user-session', () => ({
+    getOptionalUserSession: vi.fn(),
+}))
+
 // Import handler after mocks
 import handler from '@/server/api/social/providers.get'
+import { getOptionalUserSession } from '@/server/utils/get-user-session'
 
-describe('server/api/social/providers.get', () => {
-    it('should return enabled providers by default', async () => {
-        const event = {
-            path: '/api/social/providers',
-            node: {
-                req: {
-                    originalUrl: '/api/social/providers',
-                    headers: {
-                        host: 'localhost',
-                    },
+function createEvent(pathname: string) {
+    return {
+        path: pathname,
+        node: {
+            req: {
+                originalUrl: pathname,
+                headers: {
+                    host: 'localhost',
                 },
             },
-        }
+        },
+    }
+}
 
-        const result = await handler(event as any)
+describe('server/api/social/providers.get', () => {
+    beforeEach(() => {
+        vi.mocked(getOptionalUserSession).mockReset()
+    })
+
+    it('should return enabled providers by default', async () => {
+        const result = await handler(createEvent('/api/social/providers') as any)
 
         expect(result.success).toBe(true)
         expect(result.providers).toBeDefined()
 
-        // Check that enabled providers are present
         const github = result.providers.find((p: any) => p.provider === 'github')
         expect(github).toBeDefined()
         expect(github!.enabled).toBe(true)
@@ -61,29 +72,26 @@ describe('server/api/social/providers.get', () => {
         expect(anonymous).toBeDefined()
         expect(anonymous!.enabled).toBe(true)
 
-        // Check that disabled providers are NOT present
         const google = result.providers.find((p: any) => p.provider === 'google')
         expect(google).toBeUndefined()
+        expect(getOptionalUserSession).not.toHaveBeenCalled()
     })
 
-    it('should return all providers when includeDisabled is true', async () => {
-        const event = {
-            path: '/api/social/providers?includeDisabled=true',
-            node: {
-                req: {
-                    originalUrl: '/api/social/providers?includeDisabled=true',
-                    headers: {
-                        host: 'localhost',
-                    },
-                },
-            },
-        }
+    it('ignores includeDisabled=true for anonymous requests by default', async () => {
+        vi.mocked(getOptionalUserSession).mockResolvedValue(null)
+        const result = await handler(createEvent('/api/social/providers?includeDisabled=true') as any)
 
-        const result = await handler(event as any)
+        expect(getOptionalUserSession).toHaveBeenCalledTimes(1)
+        expect(result.providers.find((p: any) => p.provider === 'github')).toBeDefined()
+        expect(result.providers.find((p: any) => p.provider === 'google')).toBeUndefined()
+    })
+
+    it('should return all providers when includeDisabled is true and the session is authenticated', async () => {
+        vi.mocked(getOptionalUserSession).mockResolvedValue({ userId: 'user-1' } as never)
+        const result = await handler(createEvent('/api/social/providers?includeDisabled=true') as any)
 
         expect(result.success).toBe(true)
-
-        // Check that disabled providers ARE present
+        expect(getOptionalUserSession).toHaveBeenCalledTimes(1)
         const google = result.providers.find((p: any) => p.provider === 'google')
         expect(google).toBeDefined()
         expect(google!.enabled).toBe(false)

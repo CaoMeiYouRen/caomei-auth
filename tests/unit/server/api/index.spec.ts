@@ -24,33 +24,15 @@ describe('server/api/index', () => {
         vi.clearAllMocks()
     })
 
-    it('should return hello message with version', async () => {
-        vi.mocked(fs.readJSON).mockResolvedValue({ version: '1.0.0' })
-
+    it('hides the version by default and does not read package.json', async () => {
         const result = await handler({} as any)
 
         expect(result).toEqual({
             statusCode: 200,
             statusMessage: 'OK',
             message: 'Hello, Caomei Auth!',
-            data: {
-                version: '1.0.0',
-            },
+            data: {},
         })
-    })
-
-    it('should handle missing package.json', async () => {
-        vi.mocked(fs.readJSON).mockRejectedValue(new Error('File not found'))
-
-        const result = await handler({} as any)
-
-        expect(result).toEqual({
-            statusCode: 200,
-            statusMessage: 'OK',
-            message: 'Hello, Caomei Auth!',
-            data: {
-                version: 'unknown',
-            },
-        })
+        expect(fs.readJSON).not.toHaveBeenCalled()
     })
 })
