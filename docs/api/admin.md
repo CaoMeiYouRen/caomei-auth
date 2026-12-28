@@ -635,6 +635,8 @@ GET /api/admin/logs/sessions?page=1&limit=20&status=active&ip=203.0.113.10
 
 > 上游 `/api/auth/sso/register` 等自助端点已通过 `disabledPaths` 关闭，提供商只能由管理员通过本组接口维护。全部端点要求管理员会话，未登录返回 `401`，非管理员返回 `403`。
 
+> **SSO 登录角色映射（SF-03）**：默认 `SSO_ADMIN_ATTRIBUTE_GRANT=disabled`，不按 IdP `department` / `jobTitle` 属性自动授予 `admin`，SSO 新用户一律 `member`；`allowlist` 模式需显式配置 `SSO_ADMIN_DEPARTMENT_ALLOWLIST` / `SSO_ADMIN_JOB_TITLE_ALLOWLIST`（精确匹配），`legacy` 仅作迁移过渡并在启动时告警。升级前依赖属性直授的部署须盘点并人工复核既有管理员，详见 [安全规范](../standards/security.md) 与 [SF-03 默认策略与开关契约](../design/governance/2026-12-25-sso-admin-attribute-grant.md)。
+
 #### GET /api/admin/sso/providers
 
 获取 SSO 提供商分页列表。响应中的 `clientSecret`、`oidcConfig.clientSecret` 与 `samlConfig.signingKey` 已打码为 `***`；创建 / 详情 / 更新三个入口同样走这套打码（见 [SSO 凭据脱敏](#sso-凭据脱敏)）。`user` 关系为完整用户实体（含角色、手机号等管理端可见字段），示例只截取常用字段。

@@ -637,6 +637,8 @@ Set the specified user as an administrator, or remove the administrator role.
 
 > Upstream self-service endpoints such as `/api/auth/sso/register` are disabled through `disabledPaths`; providers can only be maintained by administrators through this group of endpoints. All endpoints require an administrator session; unauthenticated calls return `401`, and non-administrators receive `403`.
 
+> **SSO role mapping (SF-03)**: `SSO_ADMIN_ATTRIBUTE_GRANT` defaults to `disabled` — IdP `department` / `jobTitle` attributes do not grant `admin` automatically and new SSO users default to `member`. The `allowlist` mode requires explicit `SSO_ADMIN_DEPARTMENT_ALLOWLIST` / `SSO_ADMIN_JOB_TITLE_ALLOWLIST` entries (exact match); `legacy` is a migration-only fallback that warns at startup. Deployments relying on attribute grants must review existing administrators manually; see [Security standards](/docs/standards/security) and the [SF-03 contract](/docs/design/governance/2026-12-25-sso-admin-attribute-grant) (Chinese).
+
 #### GET /api/admin/sso/providers
 
 Get a paginated list of SSO providers. `clientSecret`, `oidcConfig.clientSecret` and `samlConfig.signingKey` in the response are masked as `***`; the create / detail / update endpoints use the same masking (see [SSO credential redaction](#sso-credential-redaction)). The `user` relation is the full user entity (including administrator-visible fields such as role and phone number); the example includes only common fields.

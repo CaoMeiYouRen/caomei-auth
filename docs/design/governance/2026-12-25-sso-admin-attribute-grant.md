@@ -1,6 +1,6 @@
 # SF-03 SSO 属性直授管理员：默认策略选项与开关契约（2026-12-25）
 
-> **状态**：阶段 42 M1.1 交付（设计 / 开关契约与测试草案）。**默认策略待用户书面裁定**；**当前运行时行为**为现状（未配置时按 IdP `department` / `jobTitle` 属性直接授予 `admin`），本文件不修改任何运行代码；方案 A 实施后的**目标默认**为 `disabled`（默认不按属性授 `admin`），两者不要混用。
+> **状态**：**2026-12-28 用户已确认采用方案 A（默认 `disabled`，开启需显式白名单）并已实施**；`lib/auth/sso.ts` 改用 `utils/shared/sso-admin-role.ts` + `SSO_ADMIN_ATTRIBUTE_GRANT` / allowlist 环境变量与启动告警。实现、迁移说明与验证见 [2026-12-28 SF-03/SF-06/SF-10 实施记录](./2026-12-28-sf03-sf06-sf10-implementation.md)。
 > **归属**：[阶段 42 范围登记](./2026-12-25-phase42-registration.md) M1.1；来源 [认证面安全审计](./2026-12-07-auth-surface-security-audit.md) SF-03、[backlog §3.1](../../plan/backlog.md#31-安全与合规)。
 > **复核触发**：用户裁定默认策略后按本文 §5 实施；修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。
 
