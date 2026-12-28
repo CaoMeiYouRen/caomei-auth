@@ -67,6 +67,11 @@ The response structure is determined by the specific endpoint:
 
 Refer to each endpoint's documentation and the actual response fields; do not assume every endpoint shares the same wrapper layer.
 
+### Minimal API exposure
+
+- `GET /api` does not return the build version by default (`data` is an empty object); it returns `data.version` only when `API_EXPOSE_VERSION=true` is explicitly set.
+- `GET /api/social/providers` returns only enabled providers by default; `includeDisabled=true` takes effect only for non-anonymous authenticated sessions (profile page scenario; anonymous plugin sessions count as unauthenticated), and anonymous requests ignore the parameter. Setting `SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED=true` restores the legacy anonymous enumeration behavior (not recommended).
+
 ### Status codes
 
 | Status code | Meaning               | Description                     |

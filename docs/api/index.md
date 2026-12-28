@@ -65,6 +65,11 @@ Authorization: Bearer <access-token>
 
 请以各端点文档与实际响应的字段为准，不要假设所有接口共享同一层包装。
 
+### 接口暴露面最小化
+
+- `GET /api` 默认不返回构建版本号（`data` 为空对象）；仅当显式设置 `API_EXPOSE_VERSION=true` 时返回 `data.version`。
+- `GET /api/social/providers` 默认只返回已启用渠道；`includeDisabled=true` 仅对非匿名有效登录会话生效（个人中心场景；匿名插件会话视为未登录），匿名请求会忽略该参数；显式设置 `SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED=true` 可恢复匿名枚举旧行为（不推荐）。
+
 ### 状态码
 
 | 状态码 | 含义                  | 说明                     |

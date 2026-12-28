@@ -107,7 +107,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | `docs/i18n/en-US/login-config/social/qq.md` | `docs/login-config/social/qq.md` | 2026-12-16 phase 39 M3.3 | in sync |
 | `docs/i18n/en-US/login-config/social/wechat.md` | `docs/login-config/social/wechat.md` | 2026-12-16 phase 39 M3.4 | in sync |
 | `docs/i18n/en-US/login-config/social/douyin.md` | `docs/login-config/social/douyin.md` | 2026-12-16 phase 39 M3.4 | in sync |
-| `docs/i18n/en-US/api/index.md` | `docs/api/index.md` | 2026-12-16 phase 39 M4.1 | in sync |
+| `docs/i18n/en-US/api/index.md` | `docs/api/index.md` | 2026-12-28 SF-10 实施 | in sync |
 | `docs/i18n/en-US/api/authentication.md` | `docs/api/authentication.md` | 2026-12-16 phase 39 M4.1 | in sync |
 | `docs/i18n/en-US/api/users.md` | `docs/api/users.md` | 2026-12-16 phase 39 M4.1 | in sync |
 | `docs/i18n/en-US/api/oauth.md` | `docs/api/oauth.md` | 2026-12-16 phase 39 M4.2 | in sync |
