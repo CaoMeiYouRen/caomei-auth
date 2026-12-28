@@ -29,7 +29,14 @@ DATABASE_ENTITY_PREFIX=caomei_auth_
 
 # 是否启用SSL连接
 DATABASE_SSL=false
+
+# 是否校验证书链（默认 true；仅显式 false 才关闭校验）
+DATABASE_SSL_REJECT_UNAUTHORIZED=true
+# 自签 / 私有 CA 证书（PEM 文本，支持 \n 字面量）
+# DATABASE_SSL_CA="-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
 ```
+
+> **TLS 证书校验默认策略（SF-06）**：启用 `DATABASE_SSL=true` 时默认校验证书链（未设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认为 `true`，无论是否提供 CA）。自签 / 内部 CA 部署请填写 `DATABASE_SSL_CA`；确需关闭校验时必须显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`（启动会记录非阻断告警）。启用 SSL 但未提供 CA 且未显式 opt-out 时，启动会记录 error 提示补 CA（**不阻断启动**）；若数据库使用公共可信 CA 且无需自定义 CA，该提示仅为配置建议，可忽略（当前无单独静默开关）。升级后若出现 `self signed certificate` / `unable to verify the first certificate`，请补充 CA 或显式设置 `false` 临时过渡并在补齐 CA 后恢复校验。
 
 ### SQLite 配置
 
@@ -559,7 +566,7 @@ node scripts/maintenance/prune-login-events.mjs --days=90 --confirm
 ```
 
 - **方言选择**：`DATABASE_TYPE=sqlite|mysql|postgres`；SQLite 用 `DATABASE_PATH`（或 `--database=<path>`，该参数只对 SQLite 生效），MySQL / PostgreSQL 用 `DATABASE_URL`。
-- **必须与 app 同环境执行**：MySQL 的 `created_at` 是 `DATETIME`，截止时间由 mysql2 按 `DATABASE_TIMEZONE` 序列化；脚本已继承该变量与 `DATABASE_SSL`，但若在宿主机而非容器内运行，仍需保证 `TZ` / `DATABASE_TIMEZONE` 与 app 一致，否则会以偏移的截止时间删除（可能删掉仍在保留期内的事件）。`DATABASE_TIMEZONE` 需使用 mysql2 支持的格式（`local` / `Z` / `±HH:MM`），IANA 名会被静默回落。
+- **必须与 app 同环境执行**：MySQL 的 `created_at` 是 `DATETIME`，截止时间由 mysql2 按 `DATABASE_TIMEZONE` 序列化；脚本已继承该变量与 `DATABASE_SSL`（并继承 `DATABASE_SSL_CA` / `DATABASE_SSL_REJECT_UNAUTHORIZED` 的同一 TLS 默认校验口径），但若在宿主机而非容器内运行，仍需保证 `TZ` / `DATABASE_TIMEZONE` 与 app 一致，否则会以偏移的截止时间删除（可能删掉仍在保留期内的事件）。`DATABASE_TIMEZONE` 需使用 mysql2 支持的格式（`local` / `Z` / `±HH:MM`），IANA 名会被静默回落。
 - **语义**：`created_at < cutoff`，截止时刻等值保留；`--days` 经 `LOGIN_EVENT_RETENTION_DAYS` 同口径夹取（1–3650，非法回落 90）。
 - **执行前**：先跑 dry-run 看 `candidates`；大量积压时单条 `DELETE` 可能长时间持锁（MySQL）或产生死元组（PostgreSQL），建议低峰执行，必要时先备份。
 - 服务端另有惰性清理（管理端统计查询触发，1 小时节流），脚本用于备份前清 PII 或下调保留期后立即生效。

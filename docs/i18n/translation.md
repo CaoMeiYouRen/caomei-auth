@@ -80,7 +80,7 @@ Rows are added when a Chinese source changes and the English page cannot be upda
 | :--- | :--- | :--- | :--- |
 | `README.en-US.md` | `README.md` | 2026-12-14 phase 37 M1.1 | in sync |
 | `docs/i18n/en-US/deployment/docker.md` | `docs/deployment/docker.md` | 2026-12-14 phase 37 M3.2 | in sync |
-| `docs/i18n/en-US/deployment/database.md` | `docs/deployment/database.md` | 2026-12-14 phase 37 M3.2 | in sync |
+| `docs/i18n/en-US/deployment/database.md` | `docs/deployment/database.md` | 2026-12-28 SF-06 默认策略实施 | in sync |
 | `docs/i18n/en-US/deployment/vercel.md` | `docs/deployment/vercel.md` | 2026-12-08 phase 32 M3.4 | in sync |
 | `docs/i18n/en-US/deployment/cloudflare.md` | `docs/deployment/cloudflare.md` | 2026-12-08 phase 32 M3.5 | in sync |
 | `docs/i18n/en-US/usage/getting-started.md` | `docs/usage/getting-started.md` | 2026-12-14 phase 37 M1.3 | in sync |

@@ -1,6 +1,6 @@
 # SF-06 数据库 TLS 默认校验收紧：默认策略选项与开关契约（2026-12-25）
 
-> **状态**：阶段 42 M2.1 交付（默认策略选项与开关契约 + 迁移 / 测试草案）。**默认策略待用户书面裁定**；本文件不修改任何运行代码，`utils/shared/env.ts` 的当前默认（未提供 CA 时 `rejectUnauthorized=false`）**未配置时行为不变**。
+> **状态**：**2026-12-28 用户已确认采用方案 A（启用 SSL 默认校验 + 显式 opt-out）并已实施**：`utils/shared/env.ts` 未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认 `true`；未提供 CA 且未显式 opt-out 时启动期记录 error 提示（不阻断），显式 `false` 记录非阻断 warn。实现、迁移说明与验证见 [2026-12-28 SF-03/SF-06/SF-10 实施记录](./2026-12-28-sf03-sf06-sf10-implementation.md)。
 > **归属**：[阶段 42 范围登记](./2026-12-25-phase42-registration.md) M2.1；来源 [认证面安全审计](./2026-12-07-auth-surface-security-audit.md) SF-06、[安全规范 §2](../../standards/security.md#2-数据安全-data-security)、[backlog §3.1](../../plan/backlog.md#31-安全与合规)。
 > **复核触发**：用户裁定默认策略后按本文 §5 实施；每次数据库 / 部署配置变更、数据库 TLS 相关告警或计划巡检时重评。
 
@@ -23,23 +23,23 @@
 
 | 选项 | 默认行为（`DATABASE_SSL=true`、无 CA、未显式设置开关） | 兼容性 | 安全效果 | 成本 |
 | :--- | :--- | :--- | :--- | :--- |
-| **A. 默认校验 + 显式 opt-out（推荐）** | `rejectUnauthorized=true`；不校验证书链需显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` | 未显式设置开关的自签部署需补 CA 或显式 opt-out；照抄 `.env.example`（已 `=true`）的部署行为不变 | 默认 fail-closed，符合安全规范 §2 | 低：仅改 env 默认 + 告警 + 测试 / 文档 |
+| **A. 默认校验 + 显式 opt-out（推荐，2026-12-28 已采纳）** | `rejectUnauthorized=true`；不校验证书链需显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` | 未显式设置开关的自签部署需补 CA 或显式 opt-out；照抄 `.env.example`（已 `=true`）的部署行为不变 | 默认 fail-closed，符合安全规范 §2 | 低：仅改 env 默认 + 告警 + 测试 / 文档 |
 | B. 仅生产默认校验 | `NODE_ENV=production` 时默认 `true`，其他环境维持现状 `false` | 开发 / 测试兼容；生产自签部署同上 | 生产 fail-closed，开发体验不变 | 低：默认值按 `NODE_ENV` 分支（仅服务端判定，客户端构建不引入行为差异） |
 | C. 维持现状默认 + 启动告警 / 文档强化 | 仍默认 `false`，启动告警提示未校验 | 完全兼容 | 不改变边界，仅提示 | 最低 |
 
-**推荐：方案 A**（启用 SSL 时默认校验证书链，提供既有 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 显式 opt-out 与迁移说明），与草案 §3 ①「`DATABASE_SSL` 启用且未提供 CA 时默认不放行不校验证书，提供显式 opt-out 与兼容迁移说明」一致；若担心自签部署升级成本，可选方案 B（仅生产默认校验）作为折中。**最终默认策略待用户确认。**
+**推荐：方案 A**（启用 SSL 时默认校验证书链，提供既有 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 显式 opt-out 与迁移说明），与草案 §3 ①「`DATABASE_SSL` 启用且未提供 CA 时默认不放行不校验证书，提供显式 opt-out 与兼容迁移说明」一致；若担心自签部署升级成本，可选方案 B（仅生产默认校验）作为折中。**2026-12-28 用户已确认采用方案 A。**
 
-## 4. 兼容开关契约（实施时按此落地）
+## 4. 兼容开关契约（2026-12-28 实施）
 
 ### 4.1 环境变量（沿用既有变量，不新增开关名）
 
 - `DATABASE_SSL=true`：启用 TLS；
-- `DATABASE_SSL_CA`：PEM 文本（支持 `\n` 字面量，载入前统一转真实换行）；提供后默认校验；
+- `DATABASE_SSL_CA`：PEM 文本（支持 `\n` 字面量，载入前统一转真实换行）；提供时作为自定义受信 CA 传给驱动；未提供 CA 时默认仍校验证书链并记录启动提示；
 - `DATABASE_SSL_REJECT_UNAUTHORIZED`：显式 `true` / `false`，优先级最高；语义保持现状（定义且非精确 `'false'` 即校验，fail-closed）。
 
 ### 4.2 默认值矩阵
 
-| `DATABASE_SSL` | `DATABASE_SSL_CA` | `DATABASE_SSL_REJECT_UNAUTHORIZED` | 方案 A（目标） | 方案 B（目标，仅生产） | 现状 |
+| `DATABASE_SSL` | `DATABASE_SSL_CA` | `DATABASE_SSL_REJECT_UNAUTHORIZED` | 方案 A（2026-12-28 实施） | 方案 B（未采纳） | 改动前 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `false` | 任意 | 任意 | 不启用 TLS | 不启用 TLS | 不启用 TLS |
 | `true` | 提供 | 未设置 | `true` | `true` | `true` |
@@ -55,25 +55,24 @@
 4. **升级后验证**：启动无 TLS 连接失败；若报 `self signed certificate` / `unable to verify the first certificate`，按第 2 / 3 步处理；确认启动日志中无「未校验证书链」告警。
 5. **回退**：将 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 即恢复不校验；或回退代码版本（无数据迁移、无表结构变更）。
 
-### 4.4 源码 / 配置同步点（实施时）
+### 4.4 实施落点（2026-12-28 已落地）
 
-- `utils/shared/env.ts`：未显式设置时的默认改为 `true`（方案 A；方案 B 按服务端 `NODE_ENV` 分支）；更新注释。
-- `server/utils/runtime-config-guard.ts`：新增 `findDatabaseTlsViolations(...)` 并在 `collectStartupConfigViolations` 合并；启动告警记录**全局范围**（与 SSO 前提检查一致，不受 `NODE_ENV` 限制）：未提供 CA 且未显式 opt-out 时记 error 提示补 CA；未提供 CA 但显式 `=false` 时记 warn 提示这是显式 opt-out（不再建议「补 CA」）；已提供 CA 但显式 `=false` 时记 warn 提示显式关闭校验。**告警不阻断启动**；是否纳入 `STRICT_RUNTIME_CONFIG=true` 阻断留待用户裁定（§6 Q2）。
+- `utils/shared/database-tls.ts`：`resolveDatabaseSslRejectUnauthorized`（未设置默认 `true`；已定义仅精确 `'false'` 关闭）、`findDatabaseTlsNotices`（未提供 CA 且校验开启 → error 提示补 CA；显式关闭校验 → warn；均不阻断）、`buildDatabaseSslOptions` / `buildDatabaseSslOptionsFromEnv`（CA `\n` 归一化与驱动 TLS 选项，主应用与维护脚本共用）。
+- `utils/shared/env.ts`：`DATABASE_SSL_REJECT_UNAUTHORIZED` 使用上述解析函数（默认 `true`），更新注释。
+- `server/plugins/00-config-guard.ts`：启动期调用 `findDatabaseTlsNotices`，`errors` 记 `logger.error`、`warnings` 记 `logger.warn`；**不阻断启动、不进入 `STRICT_RUNTIME_CONFIG` 抛错集合**。
+- `server/database/index.ts`、`scripts/maintenance/{prune-login-events,audit-oauth-fragment-redirects}.mjs` 与 `scripts/security/revoke-two-factor-sessions.mjs`：统一改用共享 helper，移除无条件 `rejectUnauthorized: false` / 补齐 SSL 透传；脚本连接与主应用同口径。
 - 日志与错误脱敏：不记录 `DATABASE_URL`、`DATABASE_SSL_CA` 内容与凭据，只记录布尔状态与提示。
-- 文档：`docs/standards/security.md` §2、`docs/deployment/database.md` 及英文镜像 `docs/i18n/en-US/deployment/database.md`（同步翻译台账/页面映射要求）、`.env.example` 注释。
+- 文档：`docs/standards/security.md` §2、`docs/deployment/database.md` / `docs/i18n/en-US/deployment/database.md`、`.env.example` 注释；翻译台账 `docs/i18n/translation.md` 已标注 in sync。
 
-## 5. 测试计划（待裁定后执行）
+## 5. 测试落点（2026-12-28 实施）
 
-- `tests/unit/server/utils/database-tls-guard.spec.ts`（新增）：
-    - 默认值解析：按最终成交方案（A 或 B）覆盖 §4.2 全部组合；未定义 / 空串 / `'false'` / `'False'` / `'0'` / `'true'` 的精确语义；`DATABASE_SSL_CA` 含 `\n` 字面量归一化。
-    - `findDatabaseTlsViolations`：无 CA 且未显式设置 → error 项；无 CA 且显式 `=false` → warn 项（不含「补 CA」提示）；有 CA 且显式 `=false` → warn 项；有 CA 且默认 → 零违规；`DATABASE_SSL=false` → 零违规。
-    - 启动接线：`collectStartupConfigViolations` 合并结果；`00-config-guard.ts` 告警模式只记日志、`STRICT_RUNTIME_CONFIG=true` 且按裁定阻断时抛错；断言日志不包含 CA 文本 / 数据库连接串。
-    - TLS 选项透传：`server/database/index.ts` 构造数据源时 `ssl.rejectUnauthorized` 与解析结果一致（mock 数据源工厂）。
-- 回归：现有数据库连接与 server 测试通过；`pnpm build` 通过。
-- 质量门：`pnpm typecheck`、`pnpm lint`、相关单测、`pnpm build`、`pnpm security:alerts`（不新增 high）、独立 Review Gate（安全改动叠加 `security-guardian`）。
+- `tests/unit/server/utils/database-tls-guard.spec.ts`：`resolveDatabaseSslRejectUnauthorized` 矩阵（未设置 / `'false'` / `'False'` / `'0'` / 空串 / `'true'` / 空白 `' false '`）；`findDatabaseTlsNotices` 全分支与日志脱敏（不泄露 CA 内容）；`buildDatabaseSslOptions` / `buildDatabaseSslOptionsFromEnv` CA `\n` 归一化与显式 opt-out；env 动态 import 默认 `true` / 显式 `false`；源码接线断言（`server/database/index.ts` 与三个维护 / 安全脚本均使用共享 helper、无 `rejectUnauthorized: false` 字面量）。
+- `tests/unit/server/config-guard-plugin.spec.ts`：`00-config-guard` 接线——无 CA 默认校验记录 error 且 `STRICT_RUNTIME_CONFIG=true` 不抛错；显式关闭校验记录 warn；SSO legacy warn / 非法取值严格模式抛错。
+- `tests/unit/scripts/prune-login-events.spec.ts` / `tests/unit/scripts/audit-oauth-fragment-redirects.spec.ts` / `tests/unit/scripts/revoke-two-factor-sessions.spec.ts`：维护与安全脚本 MySQL / PostgreSQL 连接选项与主应用同默认（默认 `rejectUnauthorized: true`、显式 `false`、CA 归一化）。
+- 回归：现有数据库连接 / server 测试通过；全量 `pnpm test`、`pnpm build`、`pnpm security:alerts` 与独立 Review Gate（安全改动叠加 `security-guardian`）。
 
-## 6. 待用户确认（阻塞实施）
+## 6. 用户裁定（2026-12-28 已确认）
 
-1. 默认策略选 **A（启用 SSL 默认校验 + 显式 opt-out，推荐）**、B（仅生产默认校验）还是 C（维持现状 + 告警）？
-2. 若选 A / B：未提供 CA 且未显式 opt-out 时，是否仅启动告警（推荐，避免升级即不可用），还是在 `STRICT_RUNTIME_CONFIG=true` 时拒绝启动？
-3. 是否接受沿用 `DATABASE_SSL_REJECT_UNAUTHORIZED` 作为唯一 opt-out 开关（不新增变量名），并保持「定义且非精确 `'false'` 即校验」的现状语义？
+1. 默认策略：采用 **方案 A**（启用 SSL 默认校验证书链 + 显式 opt-out）。
+2. 启动行为：未提供 CA 且未显式 opt-out 时仅记录启动 error 提示（不阻断，避免历史部署升级即不可用）；显式关闭校验记录非阻断 warn。
+3. 开关：沿用 `DATABASE_SSL_REJECT_UNAUTHORIZED` 作为唯一 opt-out（不新增变量名），保持「已定义且非精确 `'false'` 即校验」的 fail-closed 语义。

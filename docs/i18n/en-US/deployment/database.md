@@ -31,7 +31,14 @@ DATABASE_ENTITY_PREFIX=caomei_auth_
 
 # Whether to enable an SSL connection
 DATABASE_SSL=false
+
+# Whether to verify the certificate chain (default true; only explicit false disables verification)
+DATABASE_SSL_REJECT_UNAUTHORIZED=true
+# Self-signed / private CA certificate (PEM text; supports literal \n)
+# DATABASE_SSL_CA="-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
 ```
+
+> **TLS certificate verification default (SF-06)**: when `DATABASE_SSL=true`, certificate chain verification is enforced by default (`DATABASE_SSL_REJECT_UNAUTHORIZED` defaults to `true` when unset, regardless of whether a CA is provided). Self-signed / internal CA deployments should set `DATABASE_SSL_CA`; to skip verification you must explicitly set `DATABASE_SSL_REJECT_UNAUTHORIZED=false` (a non-blocking warning is logged at startup). When SSL is enabled without a CA and without an explicit opt-out, startup logs an error suggesting a CA (**without blocking startup**); deployments using a publicly trusted CA need no `DATABASE_SSL_CA` — the message is advisory only and can be ignored (there is currently no separate silent switch). If you see `self signed certificate` / `unable to verify the first certificate` after upgrading, provide the CA or temporarily opt out with explicit `false` and restore verification once the CA is configured.
 
 ### SQLite configuration
 
@@ -561,7 +568,7 @@ node scripts/maintenance/prune-login-events.mjs --days=90 --confirm
 ```
 
 - **Dialect selection**: `DATABASE_TYPE=sqlite|mysql|postgres`; SQLite uses `DATABASE_PATH` (or `--database=<path>`, which only applies to SQLite), while MySQL / PostgreSQL use `DATABASE_URL`.
-- **Run it in the same environment as the app**: MySQL's `created_at` is a `DATETIME`, and mysql2 serializes the cutoff according to `DATABASE_TIMEZONE`; the script inherits that variable and `DATABASE_SSL`, but if you run it on the host rather than inside the container, `TZ` / `DATABASE_TIMEZONE` must still match the app, otherwise the cutoff is shifted and events still inside the retention period may be deleted. `DATABASE_TIMEZONE` must use a format mysql2 supports (`local` / `Z` / `±HH:MM`); IANA names are silently ignored and fall back.
+- **Run it in the same environment as the app**: MySQL's `created_at` is a `DATETIME`, and mysql2 serializes the cutoff according to `DATABASE_TIMEZONE`; the script inherits that variable and `DATABASE_SSL` (plus the same TLS defaults for `DATABASE_SSL_CA` / `DATABASE_SSL_REJECT_UNAUTHORIZED`), but if you run it on the host rather than inside the container, `TZ` / `DATABASE_TIMEZONE` must still match the app, otherwise the cutoff is shifted and events still inside the retention period may be deleted. `DATABASE_TIMEZONE` must use a format mysql2 supports (`local` / `Z` / `±HH:MM`); IANA names are silently ignored and fall back.
 - **Semantics**: `created_at < cutoff`, so events exactly at the cutoff are kept; `--days` is clamped the same way as `LOGIN_EVENT_RETENTION_DAYS` (1–3650, invalid values fall back to 90).
 - **Before running**: do a dry-run first and review `candidates`; with a large backlog, a single `DELETE` may hold locks for a long time (MySQL) or produce dead tuples (PostgreSQL), so run it during off-peak hours and back up first if necessary.
 - The server also performs lazy cleanup (triggered by admin statistics queries, throttled to once an hour); the script is for clearing PII before a backup or making a reduced retention period take effect immediately.
