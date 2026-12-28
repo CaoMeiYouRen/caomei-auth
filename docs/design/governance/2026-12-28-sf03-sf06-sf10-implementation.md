@@ -9,7 +9,7 @@
 | 条目 | 用户裁定（原文定位） | 采纳方案 | 实现摘要 |
 | :--- | :--- | :--- | :--- |
 | SF-03 | 确认 SF-03 默认安全行为（契约 §3 / §6 推荐方案 A） | 默认 `SSO_ADMIN_ATTRIBUTE_GRANT=disabled`；`allowlist` 显式白名单；`legacy` 仅迁移过渡 | `utils/shared/sso-admin-role.ts` 纯函数解析角色；`lib/auth/sso.ts` `getRole` 接入常量注入；`env.ts` 读取三变量；启动守卫非法取值 strict 拒绝 / legacy 非阻断 warn；非字符串属性 fail-closed；既有管理员不自动降级（文档提示人工复核） |
-| SF-06 | 确认 SF-06 默认安全行为（契约 §3 / §6 推荐方案 A，未提供 CA 仅启动提示） | `DATABASE_SSL=true` 未显式设置时默认 `rejectUnauthorized=true`；显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 才 opt-out | `utils/shared/database-tls.ts` 解析 / 启动提示 / TLS 选项构造；`env.ts` 默认改为 `true`；启动守卫无 CA 记 error（不阻断）、显式关闭记 warn；主应用与 prune-login-events / audit-oauth-fragment-redirects / revoke-two-factor-sessions 统一使用 helper，移除无条件 `rejectUnauthorized:false` |
+| SF-06 | 确认 SF-06 默认安全行为（契约 §3 / §6 推荐方案 A，未提供 CA 仅启动提示） | `DATABASE_SSL=true` 且未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认 `rejectUnauthorized=true`；显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 才 opt-out | `utils/shared/database-tls.ts` 解析 / 启动提示 / TLS 选项构造；`env.ts` 默认改为 `true`；启动守卫无 CA 记 error（不阻断）、显式关闭记 warn；主应用与 prune-login-events / audit-oauth-fragment-redirects / revoke-two-factor-sessions 统一使用 helper，移除无条件 `rejectUnauthorized:false` |
 | SF-10 | 按 M3.1 最小化建议执行（评估 §3 推荐 A + A/B 组合） | `/api` 默认隐藏版本（`API_EXPOSE_VERSION=true` 恢复）；匿名 `includeDisabled` 默认忽略、仅非匿名有效登录会话生效（`SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED=true` 恢复旧行为） | `utils/shared/api-exposure.ts` 纯函数；`server/api/index.ts` 默认 `data: {}`；`server/api/social/providers.get.ts` 通过 `getOptionalUserSession`（排除 `isAnonymous=true` 匿名插件会话，异常 fail-closed）限制 `includeDisabled`；个人中心登录调用保持原能力 |
 
 **不夹带**：未启动 ② 工程质量 / CI、③ Admin / 移动端、④ `seo-ready` 试点；未实施 SF-07 静态加密 / SF-08 密钥轮换、全站 CSP nonce；未改 `AGENTS.md`、库表或其它安全默认值。
@@ -19,13 +19,13 @@
 | 条目 | 提交 | 说明 |
 | :--- | :--- | :--- |
 | SF-03 | `99ba2e78` | `feat(security)` 默认关闭 SSO 属性直授（代码 + 测试 8 文件） |
-| SF-03 | `e8ba07a0` | `docs(security)` 安全规范 / API 文档中英 / `.env.example` 同步（6 文件） |
+| SF-03 | `e8ba07a0` | `docs(security)` 安全规范 / API 文档中英 / 契约文档 / 实施记录骨架（6 文件） |
 | SF-06 | `5baa41f0` | `feat(security)` 默认校验证书链 + 主应用 / 维护 / 安全脚本统一 TLS helper（7 文件） |
 | SF-06 | `79cd925f` | `test(security)` 默认校验与脚本入口回归测试（5 文件） |
 | SF-06 | `1fb96f77` | `docs(security)` 安全规范 / 部署文档中英 / 翻译台账 / 契约（6 文件） |
 | SF-10 | `9a4b1adf` | `feat(security)` `/api` 默认隐藏版本 + `includeDisabled` 会话限制（5 文件） |
 | SF-10 | `6802b441` | `test(security)` 指纹最小化与匿名会话回归测试（6 文件） |
-| SF-10 | `b25605b8` | `docs(security)` 安全规范 / API 文档中英 / 评估文档（6 文件） |
+| SF-10 | `b25605b8` | `docs(security)` 安全规范 / API 文档中英 / `.env.example` / 翻译台账 / 评估文档（6 文件） |
 | 收尾 | 本记录所在提交 | 实施记录完成、backlog / todo / audit-status / 阶段门快照同步 |
 
 ## 3. 文件变更概览
@@ -33,7 +33,7 @@
 - **SF-03**：新增 `utils/shared/sso-admin-role.ts`；修改 `utils/shared/env.ts`、`lib/auth/sso.ts`、`server/utils/runtime-config-guard.ts`、`server/plugins/00-config-guard.ts`、`.env.example`、`docs/standards/security.md`、`docs/api/admin.md` + en-US、契约文档；测试 `tests/unit/utils/shared/sso-admin-role.spec.ts`、`sso-admin-env.spec.ts`、`tests/unit/server/runtime-config-guard.spec.ts`。
 - **SF-06**：新增 `utils/shared/database-tls.ts`、`tests/unit/server/utils/database-tls-guard.spec.ts`、`tests/unit/server/config-guard-plugin.spec.ts`；修改 `utils/shared/env.ts`、`server/plugins/00-config-guard.ts`、`server/database/index.ts`、`scripts/maintenance/prune-login-events.mjs`、`scripts/maintenance/audit-oauth-fragment-redirects.mjs`、`scripts/security/revoke-two-factor-sessions.mjs`、相关测试、`.env.example`、`docs/standards/security.md`、`docs/deployment/database.md` + en-US、`docs/i18n/translation.md`、契约文档。
 - **SF-10**：新增 `utils/shared/api-exposure.ts`、`tests/unit/utils/shared/api-exposure.spec.ts`、`tests/unit/server/api/index-exposed.spec.ts`、`tests/unit/server/api/social/providers.get.allow-anonymous.spec.ts`；修改 `utils/shared/env.ts`、`server/utils/get-user-session.ts`、`server/api/index.ts`、`server/api/social/providers.get.ts`、`tests/unit/server/api/index.spec.ts`、`social/providers.get.spec.ts`、`tests/unit/server/get-user-session.spec.ts`、`.env.example`、`docs/standards/security.md`、`docs/api/index.md` + en-US、`docs/i18n/translation.md`、评估文档。
-- **治理**：`docs/plan/backlog.md`、`docs/plan/todo.md`、`docs/design/governance/audit-status.md`、`docs/design/governance/2026-12-26-phase42-gates.md`、本记录。
+- **治理**：`docs/plan/backlog.md`、`docs/plan/todo.md`、`docs/design/governance/audit-status.md`、`docs/design/governance/2026-12-26-phase42-gates.md`、本记录；`docs/api/index.md` 与 `tests/unit/server/api/index.spec.ts` 统一为 LF（仅新增内容，`git diff --check` 通过）。
 
 ## 4. Review Gate（独立审查，含 `security-guardian` 视角）
 
@@ -54,7 +54,7 @@
 | `pnpm test`（全量） | **294 文件 / 2223 用例通过** |
 | `pnpm build` | 通过：1m23s；client 10.19 MB / server 8.82 MB / Nitro 75.00 MB |
 | `pnpm migration:check-budget` | 通过：入口 CSS 399733 → 428733 B（+7.25%，上限 +10%）；入口 JS 725600 B（记录） |
-| `pnpm security:alerts` | 通过：已豁免 high 25 / 非阻塞 8，无新增 high |
+| `pnpm security:alerts` | 通过：已豁免 high 25 / 非阻塞 8，无新增 high（2026-12-26 审计快照记 medium 9，现为非阻塞 8，差异来自 GitHub 告警状态随时间变化 / 分类口径，无新增 high） |
 | 构建产物冒烟（默认 env） | `GET /api` → `data: {}`（无 `version`）；`GET /api/social/providers?includeDisabled=true`（匿名）→ 仅返回 `github`（已启用），未泄漏禁用渠道 |
 | 构建产物冒烟（`API_EXPOSE_VERSION=true` + `SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED=true`） | `GET /api` → `data.version: "1.23.0"`；`GET /api/social/providers?includeDisabled=true` → 12 项含 `google enabled=false`（旧行为恢复） |
 | 定向测试 | SF-03（sso-admin-role / env / guard）17 用例；SF-06（database-tls / config-guard-plugin / scripts）含 prune / audit / revoke 共 44+ 用例；SF-10（api-exposure / index / providers / get-user-session / composables）通过 |
