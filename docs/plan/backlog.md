@@ -111,13 +111,13 @@
 - **medium `tar #406`**（`GHSA-p96f-8xj2-g85p`）：与 19 条 high 同因（仅构建期、上游未支持 tar 8），按 medium 不阻塞发布、不登记豁免；tracking = [tar 豁免复核](../design/governance/2026-12-07-tar-exemption-review.md)，随 tar 8 升级修复。
 - **`css-what` medium #421–423 override**（重要 2 / 紧急 1 · 延后，2026-12-12 首次出现，2026-12-14 入池评分；2026-12-20 阶段 41 M1.1 曾上收 override 8.1.0，但因 css-what 8 为纯 ESM 导致 Vercel 生产 ERR_REQUIRE_ESM（2026-12-20 事故），已由 `8b7b1a46` 回滚，3 条 medium 告警按 [研判记录](../design/governance/2026-12-20-css-what-advisory-triage.md) 以 `tolerable_risk` dismiss（不阻塞发布），候选保留并附复核条件）：首个修复版本 8.1.0，但 `cheerio@1.2.0` 仍锁 `cheerio-select ^2.1.0` → `css-select@5` → `css-what@6`（运行期邮件渲染 `mjml → juice → cheerio`），无直接升级路径；`svgo → css-select@6 → css-what@7` 为构建期。两处消费者只解析项目自控选择器，用户数据只进文本节点，**无法由外部请求触发**；GitHub medium 不阻塞发布。曾尝试 `pnpm.overrides` 强制 8.1.0（隔离探针见 [阶段 37 登记 §3 DOC-18](../design/governance/2026-12-14-phase37-registration.md#3-现状取证2026-12-14)）但导致 Vercel 生产 `ERR_REQUIRE_ESM` 事故，已回滚且不再以 override 实施；当前按研判记录 `tolerable_risk` dismiss，待上游提供 CJS 兼容 / ESM 双入口修复或复核条件满足后再评估（2026-12-14 / 2026-12-20 本地安全研判与告警 #421–423）。
 - **认证面审计移交**（2026-12-07 登记，2026-12-25 阶段 42 上收 SF-03 / SF-04 / SF-06 / SF-07 / SF-08 / SF-10 / SF-11 / SF-13，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)；2026-12-25 阶段 42 上收范围见各条标注）：
-    - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。**2026-12-25 已上收阶段 42 M1.1（只落默认策略选项与开关契约，默认行为变更待用户裁定）**。
+    - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。**2026-12-25 已上收阶段 42 M1.1（只落默认策略选项与开关契约）；2026-12-28 用户确认方案 A 并实施完成（默认 disabled；allowlist 精确匹配 / legacy 迁移过渡），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)**。
     - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。**2026-12-25 已上收阶段 42 M1.2（启动期前提机检守卫）**。
-    - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。**2026-12-25 已上收阶段 42 M2.1（只落默认策略选项与开关契约，默认行为变更待用户裁定）**。
+    - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。**2026-12-25 已上收阶段 42 M2.1（只落默认策略选项与开关契约）；2026-12-28 用户确认方案 A 并实施完成（启用 SSL 默认校验，未提供 CA 仅启动 error 提示不阻断，显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` opt-out 并记 warn），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)**。
     - **SSO 凭据明文入库（SF-07）**：`clientSecret` / `oidcConfig` / SAML 私钥建议静态加密或接 KMS。复核点：接入需要额外密钥的 IdP 或做合规审计时重评。**2026-12-25 已纳入阶段 42 M4.1（只留评估结论，不实施）**。
     - **OAuth 客户端密钥无轮换（SF-08）**：`client_secret_expires_at: 0`，需补轮换端点与过期策略。复核点：新增客户端管理能力或安全公告涉及凭据轮换时。**2026-12-25 已纳入阶段 42 M4.1（只留评估结论，不实施）**。
     - **上传 key 随机段非密码学（SF-09）**（重要 2 / 紧急 1 · 延后，2026-12-14 补分；2026-12-20 已上收阶段 41 M1.4）：`server/api/file/upload.post.ts` 用 `Math.random().toString(36)` 生成随机段；无外部触发路径，随上传 / 存储改动改为 `crypto.randomUUID()` 并补测试。复核点：下一次上传 / 存储相关改动时顺带修复。
-    - **指纹信息（SF-10）**：`/api` 返回版本号、`includeDisabled` 匿名可枚举未启用社交渠道。复核点：对外暴露面审计或安全巡检时重评。**2026-12-25 已上收阶段 42 M3.1（只读评估，不改响应）**。
+    - **指纹信息（SF-10）**：`/api` 返回版本号、`includeDisabled` 匿名可枚举未启用社交渠道。复核点：对外暴露面审计或安全巡检时重评。**2026-12-25 已上收阶段 42 M3.1（只读评估）；2026-12-28 用户确认按最小化建议实施（`/api` 默认隐藏版本、匿名 `includeDisabled` 默认忽略并保留非匿名登录会话 / 显式兼容开关），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)**。
     - **CSP 覆盖不足（SF-11）**：仅 `frame-ancestors` / `base-uri`，script / style 待推进。复核点：引入构建期 nonce / hash 或新增内联脚本时。**2026-12-25 已上收阶段 42 M3.2（评估 + 低风险指令增量，不做全站 nonce）**。
     - **外部请求无显式超时（SF-13）**：邮件 / 短信 / 存储 SDK 依赖库默认值。复核点：出现请求挂起告警或供应商 SDK 升级时。**2026-12-25 已上收阶段 42 M2.2（显式超时）**。
 
@@ -259,6 +259,8 @@
 **2026-12-25 立项（阶段 42）**：用户 2026-12-25 裁定候选 ①「安全加固与运维韧性」立项（登记时双轴评分留痕：重要 3 / 紧急 2），登记**阶段 42**（4 大 / 8 小，[范围登记](../design/governance/2026-12-25-phase42-registration.md)）；上收 SF-03 / SF-04 / SF-06 / SF-13 / SF-10 / SF-11 与 SF-07 / SF-08 评估（§3.1 各条已标注），从待选方向移出；② 工程质量与 CI 可靠性、③ Admin / 移动端体验收口、④ i18n 单语 `seo-ready` 试点保留未授权候选，未纳入；SF-03 / SF-06 默认行为变更待用户书面裁定。本阶段只本地提交、不 push、不发布。
 
 **2026-12-26 阶段 42 交付点（待阶段收口）**：M1–M4 小条目实现 / 评估与门禁证据已本地交付（质量门证据见 [2026-12-26 阶段 42 门禁证据](../design/governance/2026-12-26-phase42-gates.md)，条目复核轮次见该文档 §3）；SF-03 / SF-06 默认策略、SF-10 最小化、SF-07 / SF-08 实施仍待用户裁定后另立条目；② 工程质量与 CI 可靠性、③ Admin / 移动端体验收口、④ i18n 单语 `seo-ready` 试点仍为未授权候选；未 push、未发布。
+
+**2026-12-28 用户裁定实施（SF-03 / SF-06 / SF-10）**：用户确认 SF-03、SF-06 默认安全行为并按 M3.1 建议执行 SF-10 最小化；三项已在本地实施并独立 Review Gate Pass（见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)），相应 §3.1 条目标注完成；SF-07 / SF-08 实施与全站 CSP nonce 仍待另行裁定，② 工程质量与 CI、③ Admin / 移动端、④ i18n 单语 `seo-ready` 试点暂缓不启动；未 push、未发布。
 
 ---
 
