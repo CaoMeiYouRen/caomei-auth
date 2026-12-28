@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
 import { resolveLoginEventRetentionDays } from '../../utils/shared/login-event-retention.ts'
+import { buildDatabaseSslOptionsFromEnv } from '../../utils/shared/database-tls.ts'
 
 /**
  * 登录事件保留期清理脚本。
@@ -93,14 +94,14 @@ export function buildPrunePlan({ days, now = new Date() }) {
 export function buildMysqlOptions(env = process.env) {
     return {
         timezone: env.DATABASE_TIMEZONE || 'local',
-        ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+        ssl: buildDatabaseSslOptionsFromEnv(env),
     }
 }
 
 /** PostgreSQL 连接选项：与 app 保持 `DATABASE_SSL` 口径一致 */
 export function buildPostgresOptions(env = process.env) {
     return {
-        ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+        ssl: buildDatabaseSslOptionsFromEnv(env),
     }
 }
 

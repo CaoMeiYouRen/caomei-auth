@@ -1,10 +1,14 @@
 import {
     AUTH_BASE_URL,
     AUTH_SECRET,
+    DATABASE_SSL,
+    DATABASE_SSL_CA,
+    DATABASE_SSL_REJECT_UNAUTHORIZED,
     SSO_ADMIN_ATTRIBUTE_GRANT,
     SSO_ADMIN_ATTRIBUTE_GRANT_INVALID,
 } from '@/utils/shared/env'
 import { AUTH_DISABLED_PATHS } from '@/utils/shared/auth-disabled-paths'
+import { findDatabaseTlsNotices } from '@/utils/shared/database-tls'
 import {
     SSO_DISABLE_IMPLICIT_SIGN_UP,
     SSO_PROVIDERS_LIMIT,
@@ -44,6 +48,17 @@ export default defineNitroPlugin(() => {
     })
     for (const warning of warnings) {
         logger.warn(`[security] ${warning}`)
+    }
+    const databaseTlsNotices = findDatabaseTlsNotices({
+        databaseSsl: DATABASE_SSL,
+        databaseSslCa: DATABASE_SSL_CA,
+        rejectUnauthorized: DATABASE_SSL_REJECT_UNAUTHORIZED,
+    })
+    for (const warning of databaseTlsNotices.warnings) {
+        logger.warn(`[security] ${warning}`)
+    }
+    for (const error of databaseTlsNotices.errors) {
+        logger.error(`[security] ${error}`)
     }
     if (!violations.length) {
         return

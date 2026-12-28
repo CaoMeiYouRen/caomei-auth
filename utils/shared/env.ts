@@ -2,6 +2,7 @@ import { parse } from 'better-bytes'
 import { ms } from 'ms'
 import { resolveCoolingOffHours } from './cooling-off'
 import { parseSsoAdminAllowlist, parseSsoAdminAttributeGrant } from './sso-admin-role'
+import { resolveDatabaseSslRejectUnauthorized } from './database-tls'
 /**
  * 基础配置
  * 包含服务器基本设置、备案信息等
@@ -113,14 +114,13 @@ export const DATABASE_SSL = process.env.DATABASE_SSL === 'true'
 // 数据库服务端 CA 证书（PEM 文本，可换行）
 export const DATABASE_SSL_CA = process.env.DATABASE_SSL_CA
 /**
- * 是否校验证书链。
+ * 是否校验证书链（SF-06 默认策略 A，2026-12-28 用户裁定）。
  *
- * 未显式配置时：提供 `DATABASE_SSL_CA` 才校验（推荐）；未提供 CA 的既有部署保持
- * 历史行为（不校验）以避免升级后立即连不上自签数据库。显式设置时以此为准。
+ * 未显式设置时默认 `true`（启用 SSL 即校验证书链，无论是否提供 CA）；自签 / 内部 CA 部署
+ * 通过 `DATABASE_SSL_CA` 提供 CA，确需跳过校验时必须显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`
+ * （启动期记录非阻断告警）。已定义时语义保持 fail-closed：仅精确 `'false'` 关闭校验。
  */
-export const DATABASE_SSL_REJECT_UNAUTHORIZED = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== undefined
-    ? process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false'
-    : Boolean(DATABASE_SSL_CA)
+export const DATABASE_SSL_REJECT_UNAUTHORIZED = resolveDatabaseSslRejectUnauthorized(process.env.DATABASE_SSL_REJECT_UNAUTHORIZED)
 // 数据库字符集 (仅MySQL使用)
 export const DATABASE_CHARSET = process.env.DATABASE_CHARSET || 'utf8_general_ci'
 // 数据库时区 (仅MySQL使用)

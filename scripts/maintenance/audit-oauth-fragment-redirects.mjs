@@ -2,6 +2,7 @@ import process from 'node:process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
+import { buildDatabaseSslOptionsFromEnv } from '../../utils/shared/database-tls.ts'
 
 /**
  * OAuth 重定向地址 fragment 存量盘点（阶段 25 M2.1 / D114）。
@@ -119,6 +120,21 @@ async function withSqlite(databasePath, run) {
     }
 }
 
+/** MySQL 连接选项：与 app 共用数据库 TLS 默认策略 */
+export function buildMysqlOptions(env = process.env) {
+    return {
+        timezone: env.DATABASE_TIMEZONE || 'local',
+        ssl: buildDatabaseSslOptionsFromEnv(env),
+    }
+}
+
+/** PostgreSQL 连接选项：与 app 共用数据库 TLS 默认策略 */
+export function buildPostgresOptions(env = process.env) {
+    return {
+        ssl: buildDatabaseSslOptionsFromEnv(env),
+    }
+}
+
 async function withMysql(url, env, run) {
     if (!url) {
         throw new Error('DATABASE_URL is required for MySQL')
@@ -126,8 +142,7 @@ async function withMysql(url, env, run) {
     const mysql = await import('mysql2/promise')
     const connection = await mysql.createConnection({
         uri: url,
-        timezone: env.DATABASE_TIMEZONE || 'local',
-        ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+        ...buildMysqlOptions(env),
     })
     try {
         return await run({
@@ -148,7 +163,7 @@ async function withPostgres(url, env, run) {
     const { Client } = await import('pg')
     const client = new Client({
         connectionString: url,
-        ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+        ...buildPostgresOptions(env),
     })
     await client.connect()
     try {

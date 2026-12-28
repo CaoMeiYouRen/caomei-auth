@@ -2,6 +2,7 @@ import process from 'node:process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
+import { buildDatabaseSslOptionsFromEnv } from '../../utils/shared/database-tls.ts'
 
 /**
  * 批量撤销 2FA 用户会话（阶段 12 M4.3 / D24）。
@@ -80,9 +81,23 @@ async function withSqlite(databasePath, run) {
     }
 }
 
-async function withMysql(url, run) {
+/** MySQL 连接选项：与 app / 其他维护脚本共用数据库 TLS 默认策略 */
+export function buildMysqlOptions(env = process.env) {
+    return {
+        ssl: buildDatabaseSslOptionsFromEnv(env),
+    }
+}
+
+/** PostgreSQL 连接选项：与 app / 其他维护脚本共用数据库 TLS 默认策略 */
+export function buildPostgresOptions(env = process.env) {
+    return {
+        ssl: buildDatabaseSslOptionsFromEnv(env),
+    }
+}
+
+async function withMysql(url, env, run) {
     const mysql = await import('mysql2/promise')
-    const connection = await mysql.createConnection(url)
+    const connection = await mysql.createConnection({ uri: url, ...buildMysqlOptions(env) })
     try {
         return await run({
             all: async (sql, params) => {
@@ -99,9 +114,9 @@ async function withMysql(url, run) {
     }
 }
 
-async function withPostgres(url, run) {
+async function withPostgres(url, env, run) {
     const { Client } = await import('pg')
-    const client = new Client({ connectionString: url })
+    const client = new Client({ connectionString: url, ...buildPostgresOptions(env) })
     await client.connect()
     try {
         return await run({
@@ -119,10 +134,10 @@ async function withConnection(env, run) {
         return withSqlite(env.DATABASE_PATH || 'database/caomei-auth.sqlite', run)
     }
     if (type === 'mysql') {
-        return withMysql(env.DATABASE_URL, run)
+        return withMysql(env.DATABASE_URL, env, run)
     }
     if (type === 'postgres') {
-        return withPostgres(env.DATABASE_URL, run)
+        return withPostgres(env.DATABASE_URL, env, run)
     }
     throw new Error(`Unsupported DATABASE_TYPE: ${type}`)
 }
