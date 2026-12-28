@@ -172,11 +172,11 @@ describe('登录事件清理脚本', () => {
         }
     })
 
-    it('MySQL / PostgreSQL 连接选项继承 DATABASE_TIMEZONE 与 DATABASE_SSL（默认校验证书链）', () => {
+    it('MySQL / PostgreSQL 连接选项继承 DATABASE_TIMEZONE 与 DATABASE_SSL（兼容默认 / 提供 CA 默认校验）', () => {
         expect(buildMysqlOptions({})).toEqual({ timezone: 'local', ssl: false })
         // mysql2 只接受 local / Z / ±HH:MM；这里用偏移量形态，避免误以为 IANA 名受支持
         expect(buildMysqlOptions({ DATABASE_TIMEZONE: '+08:00', DATABASE_SSL: 'true' }))
-            .toEqual({ timezone: '+08:00', ssl: { rejectUnauthorized: true } })
+            .toEqual({ timezone: '+08:00', ssl: { rejectUnauthorized: false } })
         expect(buildMysqlOptions({
             DATABASE_SSL: 'true',
             DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',
@@ -186,7 +186,7 @@ describe('登录事件清理脚本', () => {
             ssl: { rejectUnauthorized: false, ca: 'ca-line1\nca-line2' },
         })
         expect(buildPostgresOptions({})).toEqual({ ssl: false })
-        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: true } })
+        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: false } })
         expect(buildPostgresOptions({
             DATABASE_SSL: 'true',
             DATABASE_SSL_CA: 'ca-pem',

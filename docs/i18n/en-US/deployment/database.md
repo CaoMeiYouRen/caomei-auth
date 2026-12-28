@@ -32,13 +32,13 @@ DATABASE_ENTITY_PREFIX=caomei_auth_
 # Whether to enable an SSL connection
 DATABASE_SSL=false
 
-# Whether to verify the certificate chain (default true; only explicit false disables verification)
-DATABASE_SSL_REJECT_UNAUTHORIZED=true
-# Self-signed / private CA certificate (PEM text; supports literal \n)
+# Whether to verify the certificate chain (when unset: verified only if DATABASE_SSL_CA is provided; no CA keeps compatibility and skips verification; when set, only explicit false disables verification)
+# DATABASE_SSL_REJECT_UNAUTHORIZED=true
+# Self-signed / private CA certificate (PEM text; supports literal \n). Providing it enables verification by default
 # DATABASE_SSL_CA="-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
 ```
 
-> **TLS certificate verification default (SF-06)**: when `DATABASE_SSL=true`, certificate chain verification is enforced by default (`DATABASE_SSL_REJECT_UNAUTHORIZED` defaults to `true` when unset, regardless of whether a CA is provided). Self-signed / internal CA deployments should set `DATABASE_SSL_CA`; to skip verification you must explicitly set `DATABASE_SSL_REJECT_UNAUTHORIZED=false` (a non-blocking warning is logged at startup). When SSL is enabled without a CA and without an explicit opt-out, startup logs an error suggesting a CA (**without blocking startup**); deployments using a publicly trusted CA need no `DATABASE_SSL_CA` — the message is advisory only and can be ignored (there is currently no separate silent switch). If you see `self signed certificate` / `unable to verify the first certificate` after upgrading, provide the CA or temporarily opt out with explicit `false` and restore verification once the CA is configured.
+> **TLS certificate verification default (SF-06, default tightening rolled back on 2026-12-29)**: when `DATABASE_SSL=true` and `DATABASE_SSL_REJECT_UNAUTHORIZED` is unset: a provided `DATABASE_SSL_CA` enables certificate chain verification (`rejectUnauthorized: true`); without a CA, verification remains disabled for compatibility with self-signed / internal CA deployments (option A defaulted to verification on 2026-12-28 and broke existing self-signed database connections, so it was rolled back on 2026-12-29 per user instruction). Self-signed / internal CA deployments should set `DATABASE_SSL_CA` (or explicitly set `DATABASE_SSL_REJECT_UNAUTHORIZED=true`) to enable verification; to skip verification or when no CA is configured, explicitly set `DATABASE_SSL_REJECT_UNAUTHORIZED=false` (a non-blocking warning is logged at startup). When SSL is enabled with verification on but no CA, startup logs a non-blocking error suggesting a CA. When `DATABASE_SSL_REJECT_UNAUTHORIZED` is defined, only the exact value `false` disables verification (empty string, case variants and `0` all mean verify). The app and maintenance / security scripts share the same TLS option helper.
 
 ### SQLite configuration
 

@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；8/8 小条目已于 2026-12-26 本地闭环（[门禁证据](../design/governance/2026-12-26-phase42-gates.md)），待阶段收口归档；2026-12-28 用户确认并另行实施 SF-03 / SF-06 默认策略与 SF-10 最小化（[实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)，不改变阶段 42 已闭环容量）；只本地提交、不 push、不发布。
+**当前进行中阶段：阶段 42「安全加固与运维韧性」**（2026-12-25 按用户裁定方向 ① 立项，范围登记见 [2026-12-25-phase42-registration](../design/governance/2026-12-25-phase42-registration.md)）；8/8 小条目已于 2026-12-26 本地闭环（[门禁证据](../design/governance/2026-12-26-phase42-gates.md)），待阶段收口归档；2026-12-28 用户确认并另行实施 SF-03 / SF-06 默认策略与 SF-10 最小化（[实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)，不改变阶段 42 已闭环容量）；2026-12-29 因生产自签数据库连接失败按用户指示回滚 SF-06 默认收紧（未设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时恢复 `Boolean(DATABASE_SSL_CA)`，提供 CA 才校验；见 [SF-06 契约 §7](../design/governance/2026-12-25-database-tls-default-policy.md#7-2026-12-29-回滚记录当前生效口径)）。
 
 阶段 41「质量安全收口、浮层层级治理与 i18n 审校试点」已于 2026-12-20 收口，归档见 [todo-archive-phases-41](./archive/todo-archive-phases-41.md)、[里程碑](./archive/roadmap-phases-41.md)、[收口记录](../design/governance/2026-12-20-phase41-closure.md)；M4.3 单语母语审校 / `seo-ready` 放量按用户 2026-12-20 裁定延后并迁入 [backlog.md](./backlog.md) 候选。阶段 40「UI 语言面第二轮（it-IT / nl-NL / pl-PL / th-TH）」已于 2026-12-18 收口，归档见 [todo-archive-phases-40](./archive/todo-archive-phases-40.md)、[里程碑](./archive/roadmap-phases-40.md)、[收口记录](../design/governance/2026-12-18-phase40-closure.md)。
 

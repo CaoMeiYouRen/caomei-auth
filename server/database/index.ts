@@ -38,11 +38,11 @@ import {
 } from '@/utils/shared/env'
 
 /**
- * 数据库 TLS 配置。
+ * 数据库 TLS 配置（SF-06 兼容默认；2026-12-29 回滚方案 A 默认收紧）。
  *
- * 默认口径（SF-06 默认策略 A）：启用 `DATABASE_SSL` 即默认校验证书链（`rejectUnauthorized: true`）；
- * 自签 / 内部 CA 部署通过 `DATABASE_SSL_CA` 提供 CA；确需跳过校验时必须显式设置
- * `DATABASE_SSL_REJECT_UNAUTHORIZED=false`（启动期记录非阻断告警），避免数据库链路被中间人窃听 / 篡改。
+ * 启用 `DATABASE_SSL` 时：提供 `DATABASE_SSL_CA` 默认校验证书链；未提供 CA 且未显式设置
+ * `DATABASE_SSL_REJECT_UNAUTHORIZED` 时保持不校验以兼容自签 / 内部 CA 部署；显式
+ * `DATABASE_SSL_REJECT_UNAUTHORIZED=true` 或 `false` 优先（启动期记录非阻断提示），避免默认变更导致现有部署不可用。
  */
 function resolveDatabaseSslOptions(): false | { rejectUnauthorized: boolean, ca?: string } {
     /* .env 中常用字面量 \n 表示换行，由 buildDatabaseSslOptions 归一化后再交给 TLS 栈 */

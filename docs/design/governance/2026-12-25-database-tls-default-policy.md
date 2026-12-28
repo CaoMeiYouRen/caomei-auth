@@ -1,6 +1,7 @@
 # SF-06 数据库 TLS 默认校验收紧：默认策略选项与开关契约（2026-12-25）
 
-> **状态**：**2026-12-28 用户已确认采用方案 A（启用 SSL 默认校验 + 显式 opt-out）并已实施**：`utils/shared/env.ts` 未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认 `true`；未提供 CA 且未显式 opt-out 时启动期记录 error 提示（不阻断），显式 `false` 记录非阻断 warn。实现、迁移说明与验证见 [2026-12-28 SF-03/SF-06/SF-10 实施记录](./2026-12-28-sf03-sf06-sf10-implementation.md)。
+> **状态**：**2026-12-29 用户指示回滚方案 A 的默认收紧（当前生效口径，见 §7）**：`DATABASE_SSL_REJECT_UNAUTHORIZED` 未显式设置时恢复为 `Boolean(DATABASE_SSL_CA)` —— 提供 `DATABASE_SSL_CA` 默认校验证书链，未提供 CA 默认不校验以兼容自签 / 内部 CA 部署；显式 `true` / `false` 仍优先（仅精确 `'false'` 关闭校验），共享 TLS helper 与启动非阻断提示保留。回滚原因：2026-12-28 方案 A 将未设置默认值改为 `true`，导致既有自签数据库部署连接报 `self-signed certificate in certificate chain` 而不可用（不可接受）。
+> **历史状态（2026-12-28）**：用户曾确认采用方案 A（启用 SSL 默认校验 + 显式 opt-out）；相关实现、迁移与验证记录保留于 [2026-12-28 SF-03/SF-06/SF-10 实施记录](./2026-12-28-sf03-sf06-sf10-implementation.md)，默认值以 §7 为准。
 > **归属**：[阶段 42 范围登记](./2026-12-25-phase42-registration.md) M2.1；来源 [认证面安全审计](./2026-12-07-auth-surface-security-audit.md) SF-06、[安全规范 §2](../../standards/security.md#2-数据安全-data-security)、[backlog §3.1](../../plan/backlog.md#31-安全与合规)。
 > **复核触发**：用户裁定默认策略后按本文 §5 实施；每次数据库 / 部署配置变更、数据库 TLS 相关告警或计划巡检时重评。
 
@@ -76,3 +77,13 @@
 1. 默认策略：采用 **方案 A**（启用 SSL 默认校验证书链 + 显式 opt-out）。
 2. 启动行为：未提供 CA 且未显式 opt-out 时仅记录启动 error 提示（不阻断，避免历史部署升级即不可用）；显式关闭校验记录非阻断 warn。
 3. 开关：沿用 `DATABASE_SSL_REJECT_UNAUTHORIZED` 作为唯一 opt-out（不新增变量名），保持「已定义且非精确 `'false'` 即校验」的 fail-closed 语义。
+
+## 7. 2026-12-29 回滚记录（当前生效口径）
+
+- **触发**：2026-12-29 用户反馈方案 A 默认收紧导致数据库无法连接（既有部署 `DATABASE_SSL=true`、未提供 CA、未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED`，升级后报 `self-signed certificate in certificate chain`），指示回滚该默认策略。
+- **当前默认值**：`resolveDatabaseSslRejectUnauthorized(explicitValue, databaseSslCa)`：
+    - `explicitValue === undefined` → `Boolean(databaseSslCa)`（提供 CA 默认校验；未提供 CA 默认不校验）；
+    - 已定义 → 仅精确 `'false'` 关闭校验，其余任意值（`'true'`、空串、大小写变体、`'0'` 等）按校验处理（保持 fail-closed 语义）。
+- **保留项**：`utils/shared/database-tls.ts` 的共享 TLS helper（主应用与维护 / 安全脚本统一口径，移除无条件 `rejectUnauthorized: false`）；`server/plugins/00-config-guard.ts` 启动期非阻断提示（未提供 CA 且不校验 → 兼容 warn；提供 CA 但显式关闭校验 → warn；校验开启但未提供 CA → error 提示补 CA，均不阻断、不进入严格模式）。
+- **影响**：恢复升级前行为，既有自签 / 内部 CA 部署无需改配置即可连接；提供 `DATABASE_SSL_CA` 或显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=true` 的部署仍校验证书链。
+- **测试 / 文档同步**：`tests/unit/server/utils/database-tls-guard.spec.ts`、`tests/unit/server/config-guard-plugin.spec.ts`、`tests/unit/scripts/{prune-login-events,audit-oauth-fragment-redirects,revoke-two-factor-sessions}.spec.ts`、`.env.example`、`docs/standards/security.md` §2、`docs/deployment/database.md`、`docs/i18n/en-US/deployment/database.md` 与翻译台账；实施记录与审计状态 / backlog 同步标注。

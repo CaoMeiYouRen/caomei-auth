@@ -1,6 +1,7 @@
 # 2026-12-28 SF-03 / SF-06 / SF-10 用户裁定实施记录
 
-> **状态**：**已完成（本地提交，未 push、未发布、未触发 release / tag / workflow_dispatch）**。
+> **状态**：**已完成并已推送（2026-12-28 push `c5601f6d`，CI / Docker / Pages / CodeQL 均 success；未触发 release / tag）**。
+> **2026-12-29 回滚更新**：SF-06 方案 A 默认收紧导致既有自签数据库部署连接失败（`self-signed certificate in certificate chain`，不可接受），用户指示回滚默认行为 —— `DATABASE_SSL_REJECT_UNAUTHORIZED` 未设置时恢复为 `Boolean(DATABASE_SSL_CA)`（提供 CA 才校验，未提供 CA 兼容不校验）；显式 `true` / `false`（仅精确 `'false'` 关闭）、共享 TLS helper 与启动非阻断提示保留。下文涉及 SF-06「默认 `true`」的描述为 2026-12-28 历史记录，当前口径见 [SF-06 契约 §7](./2026-12-25-database-tls-default-policy.md#7-2026-12-29-回滚记录当前生效口径)。
 > **触发**：用户 2026-12-28/29 裁定确认 SF-03、SF-06 默认安全行为，并按 M3.1 建议执行 SF-10 最小化；② 工程质量与 CI、③ Admin / 移动端、④ `seo-ready` 试点暂缓不启动。
 > **关联契约**：[SF-03 默认策略与开关契约](./2026-12-25-sso-admin-attribute-grant.md)、[SF-06 数据库 TLS 默认策略](./2026-12-25-database-tls-default-policy.md)、[SF-10 指纹暴露评估](./2026-12-26-fingerprint-exposure-assessment.md)、[阶段 42 交付点门禁](./2026-12-26-phase42-gates.md)。
 
@@ -9,7 +10,7 @@
 | 条目 | 用户裁定（原文定位） | 采纳方案 | 实现摘要 |
 | :--- | :--- | :--- | :--- |
 | SF-03 | 确认 SF-03 默认安全行为（契约 §3 / §6 推荐方案 A） | 默认 `SSO_ADMIN_ATTRIBUTE_GRANT=disabled`；`allowlist` 显式白名单；`legacy` 仅迁移过渡 | `utils/shared/sso-admin-role.ts` 纯函数解析角色；`lib/auth/sso.ts` `getRole` 接入常量注入；`env.ts` 读取三变量；启动守卫非法取值 strict 拒绝 / legacy 非阻断 warn；非字符串属性 fail-closed；既有管理员不自动降级（文档提示人工复核） |
-| SF-06 | 确认 SF-06 默认安全行为（契约 §3 / §6 推荐方案 A，未提供 CA 仅启动提示） | `DATABASE_SSL=true` 且未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认 `rejectUnauthorized=true`；显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 才 opt-out | `utils/shared/database-tls.ts` 解析 / 启动提示 / TLS 选项构造；`env.ts` 默认改为 `true`；启动守卫无 CA 记 error（不阻断）、显式关闭记 warn；主应用与 prune-login-events / audit-oauth-fragment-redirects / revoke-two-factor-sessions 统一使用 helper，移除无条件 `rejectUnauthorized:false` |
+| SF-06 | 确认 SF-06 默认安全行为（契约 §3 / §6 推荐方案 A，未提供 CA 仅启动提示）；**2026-12-29 用户指示回滚默认收紧** | 2026-12-28 曾默认 `rejectUnauthorized=true`；2026-12-29 回滚为：未显式设置时 `Boolean(DATABASE_SSL_CA)`（提供 CA 默认校验，未提供 CA 兼容不校验），显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` 仍可 opt-out | `utils/shared/database-tls.ts` 解析 / 启动提示 / TLS 选项构造；2026-12-28 曾将 `env.ts` 默认改为 `true`，2026-12-29 回滚为未设置时 `Boolean(DATABASE_SSL_CA)`；启动守卫无 CA 且校验开启记 error、兼容 / 显式关闭记 warn（均不阻断）；主应用与 prune-login-events / audit-oauth-fragment-redirects / revoke-two-factor-sessions 统一使用 helper，移除无条件 `rejectUnauthorized:false` |
 | SF-10 | 按 M3.1 最小化建议执行（评估 §3 推荐 A + A/B 组合） | `/api` 默认隐藏版本（`API_EXPOSE_VERSION=true` 恢复）；匿名 `includeDisabled` 默认忽略、仅非匿名有效登录会话生效（`SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED=true` 恢复旧行为） | `utils/shared/api-exposure.ts` 纯函数；`server/api/index.ts` 默认 `data: {}`；`server/api/social/providers.get.ts` 通过 `getOptionalUserSession`（排除 `isAnonymous=true` 匿名插件会话，异常 fail-closed）限制 `includeDisabled`；个人中心登录调用保持原能力 |
 
 **不夹带**：未启动 ② 工程质量 / CI、③ Admin / 移动端、④ `seo-ready` 试点；未实施 SF-07 静态加密 / SF-08 密钥轮换、全站 CSP nonce；未改 `AGENTS.md`、库表或其它安全默认值。
@@ -66,6 +67,6 @@
 - **无 blocker**；三批独立 Review Gate 均终态 Pass。
 - 既有告警跟踪不变：high 25 豁免（21 tar `no-fix` + parse5 #425 + domutils #431/#432 `hard-fix` 至 2027-03-31；Code Scanning #20 `false-positive` 至 2027-05-31）、medium 非阻塞。未新增 / 修改豁免。
 - 待后续 / 待用户另行裁定：SF-07 静态加密、SF-08 OAuth 密钥轮换、全站 CSP nonce；②③④ 暂缓不启动。
-- 行为变更发布说明：SF-03 默认不再按 IdP 属性授 admin、SF-06 启用 SSL 默认校验、SF-10 `/api` 默认不返回版本号与匿名 `includeDisabled` 忽略——升级需按各契约迁移说明处理；本地提交未含 `!` / `BREAKING CHANGE:` / `Breaking-Review:`（遵守用户 2026-12-26 规则，改动说明见本文与各契约）。
+- 行为变更发布说明：SF-03 默认不再按 IdP 属性授 admin、SF-10 `/api` 默认不返回版本号与匿名 `includeDisabled` 忽略；SF-06 默认收紧已于 2026-12-29 回滚（恢复提供 CA 才校验，未提供 CA 兼容不校验），仅保留共享 TLS helper 与启动提示——升级需按各契约迁移说明处理。
 - 残留优化（非阻塞）：`getOptionalUserSession` 静默 catch 为 fail-closed 未加观测；与中间件存在一次重复会话查询；未新增 `/api/social/providers` 缓存头（后续可评估 `Cache-Control: private, no-store`）。
-- 下次周审计（2027-01-02）将复核本次默认策略变更；本地提交未 push、未发布。
+- 下次周审计（2027-01-02）将复核本次默认策略变更（含 2026-12-29 SF-06 默认收紧回滚）；2026-12-28 提交已于 `c5601f6d` 推送，2026-12-29 回滚提交另行推送触发重新部署。

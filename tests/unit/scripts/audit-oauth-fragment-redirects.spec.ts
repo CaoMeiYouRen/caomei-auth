@@ -139,10 +139,10 @@ describe('OAuth fragment 重定向地址盘点脚本', () => {
 })
 
 describe('OAuth fragment 盘点脚本数据库 TLS 选项', () => {
-    it('与主应用共用默认校验证书链 / 显式 opt-out / CA 归一化', () => {
+    it('与主应用共用兼容默认 / 提供 CA 默认校验 / 显式 opt-out / CA 归一化', () => {
         expect(buildMysqlOptions({})).toEqual({ timezone: 'local', ssl: false })
-        expect(buildMysqlOptions({ DATABASE_SSL: 'true' })).toEqual({ timezone: 'local', ssl: { rejectUnauthorized: true } })
-        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: true } })
+        expect(buildMysqlOptions({ DATABASE_SSL: 'true' })).toEqual({ timezone: 'local', ssl: { rejectUnauthorized: false } })
+        expect(buildPostgresOptions({ DATABASE_SSL: 'true' })).toEqual({ ssl: { rejectUnauthorized: false } })
         expect(buildPostgresOptions({
             DATABASE_SSL: 'true',
             DATABASE_SSL_REJECT_UNAUTHORIZED: 'false',

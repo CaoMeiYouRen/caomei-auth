@@ -30,13 +30,13 @@ DATABASE_ENTITY_PREFIX=caomei_auth_
 # 是否启用SSL连接
 DATABASE_SSL=false
 
-# 是否校验证书链（默认 true；仅显式 false 才关闭校验）
-DATABASE_SSL_REJECT_UNAUTHORIZED=true
-# 自签 / 私有 CA 证书（PEM 文本，支持 \n 字面量）
+# 是否校验证书链（未设置时：提供 DATABASE_SSL_CA 才校验，未提供 CA 默认不校验；已定义时仅显式 false 才关闭校验）
+# DATABASE_SSL_REJECT_UNAUTHORIZED=true
+# 自签 / 私有 CA 证书（PEM 文本，支持 \n 字面量）。填写后默认校验证书链
 # DATABASE_SSL_CA="-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
 ```
 
-> **TLS 证书校验默认策略（SF-06）**：启用 `DATABASE_SSL=true` 时默认校验证书链（未设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时默认为 `true`，无论是否提供 CA）。自签 / 内部 CA 部署请填写 `DATABASE_SSL_CA`；确需关闭校验时必须显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`（启动会记录非阻断告警）。启用 SSL 但未提供 CA 且未显式 opt-out 时，启动会记录 error 提示补 CA（**不阻断启动**）；若数据库使用公共可信 CA 且无需自定义 CA，该提示仅为配置建议，可忽略（当前无单独静默开关）。升级后若出现 `self signed certificate` / `unable to verify the first certificate`，请补充 CA 或显式设置 `false` 临时过渡并在补齐 CA 后恢复校验。
+> **TLS 证书校验默认策略（SF-06，2026-12-29 回滚默认收紧）**：启用 `DATABASE_SSL=true` 时，未显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED` 的情况下：提供 `DATABASE_SSL_CA` 默认校验证书链（`rejectUnauthorized: true`）；未提供 CA 时默认保持不校验以兼容自签 / 内部 CA 部署（2026-12-28 方案 A 曾默认校验，导致既有自签数据库部署连接失败，2026-12-29 按用户指示回滚）。自签 / 内部 CA 部署建议填写 `DATABASE_SSL_CA`（或显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=true`）开启校验；确需跳过校验或未提供 CA 时可显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`（启动会记录非阻断告警）。启用 SSL 且校验开启但未提供 CA 时，启动会记录 error 提示补 CA（**不阻断启动**）；已定义 `DATABASE_SSL_REJECT_UNAUTHORIZED` 时仅精确 `false` 关闭校验（空串 / 大小写变体 / `0` 均按校验处理）。主应用与维护 / 安全脚本共用同一 TLS 选项口径。
 
 ### SQLite 配置
 

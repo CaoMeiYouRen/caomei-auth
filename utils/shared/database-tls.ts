@@ -1,17 +1,23 @@
 /**
- * 数据库 TLS 证书校验解析与启动告警（2026-12-28 用户确认 SF-06 默认策略 A）。
+ * 数据库 TLS 证书校验解析与启动告警（SF-06 默认策略，2026-12-29 按用户指示回滚默认收紧）。
  *
- * - `DATABASE_SSL_REJECT_UNAUTHORIZED` 未显式设置时默认 `true`（启用 SSL 即校验证书链，无论是否提供 CA）；
- * - 自签 / 内部 CA 部署应提供 `DATABASE_SSL_CA`；确需跳过校验时必须显式设置 `false`（启动记录非阻断告警）；
+ * - `DATABASE_SSL_REJECT_UNAUTHORIZED` 未显式设置时取 `Boolean(DATABASE_SSL_CA)`：
+ *   提供 CA 默认校验证书链；未提供 CA 默认不校验以兼容自签 / 内部 CA 部署；
+ * - 自签 / 内部 CA 部署应提供 `DATABASE_SSL_CA` 或显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=true`；
  * - 语义保持 fail-closed：已定义且非精确 `'false'` 的任意值（含空串、大小写变体、`'0'`）都按校验处理。
  *
+ * 背景：2026-12-28 方案 A 曾将未设置默认值改为 `true`，导致生产自签数据库连接报
+ * `self-signed certificate in certificate chain` 而不可用；2026-12-29 用户指示回滚该默认策略。
  * 设计 / 开关契约见 docs/design/governance/2026-12-25-database-tls-default-policy.md。
  */
 
-/** 解析 `rejectUnauthorized`（未设置默认 true；仅精确 `false` 才关闭校验） */
-export function resolveDatabaseSslRejectUnauthorized(explicitValue: string | undefined): boolean {
+/** 解析 `rejectUnauthorized`（未设置时按是否提供 CA 决定；仅精确 `false` 才关闭显式校验） */
+export function resolveDatabaseSslRejectUnauthorized(
+    explicitValue: string | undefined,
+    databaseSslCa?: string,
+): boolean {
     if (explicitValue === undefined) {
-        return true
+        return Boolean(databaseSslCa)
     }
     return explicitValue !== 'false'
 }
@@ -61,15 +67,19 @@ export function buildDatabaseSslOptionsFromEnv(env: DatabaseTlsEnvLike): false |
     return buildDatabaseSslOptions({
         databaseSsl: env.DATABASE_SSL === 'true',
         databaseSslCa: env.DATABASE_SSL_CA,
-        rejectUnauthorized: resolveDatabaseSslRejectUnauthorized(env.DATABASE_SSL_REJECT_UNAUTHORIZED),
+        rejectUnauthorized: resolveDatabaseSslRejectUnauthorized(
+            env.DATABASE_SSL_REJECT_UNAUTHORIZED,
+            env.DATABASE_SSL_CA,
+        ),
     })
 }
 
 /**
  * 生成数据库 TLS 启动提示（不含 CA 文本、连接串或任何凭据）。
  *
- * - 启用 SSL 且校验开启但未提供 CA → error 提示补 CA（不阻断）；
- * - 显式关闭校验（`rejectUnauthorized=false`）→ warn 提示尽快恢复校验（不阻断）。
+ * - 启用 SSL 但未提供 CA 且未校验 → 兼容默认提示（warn，不阻断）；
+ * - 提供 CA 但显式关闭校验 → warn 提示尽快恢复校验（不阻断）；
+ * - 启用 SSL 且校验开启但未提供 CA → error 提示补 CA（不阻断）。
  */
 export function findDatabaseTlsNotices(input: DatabaseTlsConfigInput): DatabaseTlsNotices {
     if (!input.databaseSsl) {
@@ -79,14 +89,16 @@ export function findDatabaseTlsNotices(input: DatabaseTlsConfigInput): DatabaseT
         return {
             errors: [],
             warnings: [
-                'DATABASE_SSL certificate verification is explicitly disabled (DATABASE_SSL_REJECT_UNAUTHORIZED=false); re-enable verification as soon as possible.',
+                input.databaseSslCa
+                    ? 'DATABASE_SSL certificate verification is explicitly disabled (DATABASE_SSL_REJECT_UNAUTHORIZED=false); re-enable verification as soon as possible.'
+                    : 'DATABASE_SSL is enabled without DATABASE_SSL_CA and certificate verification is disabled for compatibility; provide DATABASE_SSL_CA or set DATABASE_SSL_REJECT_UNAUTHORIZED=true to enable verification.',
             ],
         }
     }
     if (!input.databaseSslCa) {
         return {
             errors: [
-                'DATABASE_SSL is enabled without DATABASE_SSL_CA: certificate verification is enforced by default. Provide DATABASE_SSL_CA (or explicitly set DATABASE_SSL_REJECT_UNAUTHORIZED=false to opt out).',
+                'DATABASE_SSL is enabled without DATABASE_SSL_CA: certificate verification is enforced; provide DATABASE_SSL_CA (or explicitly set DATABASE_SSL_REJECT_UNAUTHORIZED=false to opt out).',
             ],
             warnings: [],
         }

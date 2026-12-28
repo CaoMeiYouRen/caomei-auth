@@ -114,13 +114,16 @@ export const DATABASE_SSL = process.env.DATABASE_SSL === 'true'
 // 数据库服务端 CA 证书（PEM 文本，可换行）
 export const DATABASE_SSL_CA = process.env.DATABASE_SSL_CA
 /**
- * 是否校验证书链（SF-06 默认策略 A，2026-12-28 用户裁定）。
+ * 是否校验证书链（SF-06 兼容默认；2026-12-29 按用户指示回滚方案 A 的默认收紧）。
  *
- * 未显式设置时默认 `true`（启用 SSL 即校验证书链，无论是否提供 CA）；自签 / 内部 CA 部署
- * 通过 `DATABASE_SSL_CA` 提供 CA，确需跳过校验时必须显式设置 `DATABASE_SSL_REJECT_UNAUTHORIZED=false`
- * （启动期记录非阻断告警）。已定义时语义保持 fail-closed：仅精确 `'false'` 关闭校验。
+ * 未显式设置时取 `Boolean(DATABASE_SSL_CA)`：提供 CA 默认校验；未提供 CA 默认不校验以兼容自签 / 内部 CA 部署
+ * （方案 A 曾默认 true，导致生产自签数据库连接失败）。显式设置时仅精确 `'false'` 关闭校验，
+ * 其余值（含空串、大小写变体、`'0'`）按校验处理。
  */
-export const DATABASE_SSL_REJECT_UNAUTHORIZED = resolveDatabaseSslRejectUnauthorized(process.env.DATABASE_SSL_REJECT_UNAUTHORIZED)
+export const DATABASE_SSL_REJECT_UNAUTHORIZED = resolveDatabaseSslRejectUnauthorized(
+    process.env.DATABASE_SSL_REJECT_UNAUTHORIZED,
+    process.env.DATABASE_SSL_CA,
+)
 // 数据库字符集 (仅MySQL使用)
 export const DATABASE_CHARSET = process.env.DATABASE_CHARSET || 'utf8_general_ci'
 // 数据库时区 (仅MySQL使用)

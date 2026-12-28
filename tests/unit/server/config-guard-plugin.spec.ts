@@ -55,9 +55,19 @@ describe('server/plugins/00-config-guard wiring (database TLS / SSO admin warnin
         expect(mocks.logger.error).toHaveBeenCalledWith(expect.stringContaining('DATABASE_SSL_CA'))
     })
 
-    it('logs a warning when certificate verification is explicitly disabled', async () => {
+    it('logs a non-blocking compatibility warning when SSL is enabled without CA and verification is off', async () => {
         mocks.env.DATABASE_SSL = true
         mocks.env.DATABASE_SSL_CA = undefined
+        mocks.env.DATABASE_SSL_REJECT_UNAUTHORIZED = false
+        const plugin = await loadPlugin()
+        plugin()
+        expect(mocks.logger.warn).toHaveBeenCalledWith(expect.stringContaining('DATABASE_SSL_CA'))
+        expect(mocks.logger.error).not.toHaveBeenCalled()
+    })
+
+    it('logs a warning when certificate verification is explicitly disabled even with CA', async () => {
+        mocks.env.DATABASE_SSL = true
+        mocks.env.DATABASE_SSL_CA = 'ca-pem'
         mocks.env.DATABASE_SSL_REJECT_UNAUTHORIZED = false
         const plugin = await loadPlugin()
         plugin()

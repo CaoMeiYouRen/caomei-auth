@@ -113,7 +113,7 @@
 - **认证面审计移交**（2026-12-07 登记，2026-12-25 阶段 42 上收 SF-03 / SF-04 / SF-06 / SF-07 / SF-08 / SF-10 / SF-11 / SF-13，来源 [认证面安全审计](../design/governance/2026-12-07-auth-surface-security-audit.md)；2026-12-25 阶段 42 上收范围见各条标注）：
     - **SSO 属性直授管理员（SF-03）**：`department` / `jobTitle` 命中即映射 `admin`，属性由 IdP 租户控制；需改为白名单或人工确认。复核点：修改 `organizationProvisioning.getRole` 或接入新 IdP 时重评。**2026-12-25 已上收阶段 42 M1.1（只落默认策略选项与开关契约）；2026-12-28 用户确认方案 A 并实施完成（默认 disabled；allowlist 精确匹配 / legacy 迁移过渡），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)**。
     - **`trustEmailVerified` 隐式前提（SF-04）**：仅在自助注册端点关闭时成立。复核点：任何放开 `/sso/register` 或 `disableImplicitSignUp` 的改动必须同步评审。**2026-12-25 已上收阶段 42 M1.2（启动期前提机检守卫）**。
-    - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。**2026-12-25 已上收阶段 42 M2.1（只落默认策略选项与开关契约）；2026-12-28 用户确认方案 A 并实施完成（启用 SSL 默认校验，未提供 CA 仅启动 error 提示不阻断，显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` opt-out 并记 warn），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)**。
+    - **DB TLS 未提供 CA 默认不校验（SF-06）**：既有部署可能静默明文传输；需部署文档与启动检查强化。复核点：每次数据库 / 部署配置变更与 M3 巡检。**2026-12-25 已上收阶段 42 M2.1（只落默认策略选项与开关契约）；2026-12-28 用户确认方案 A 并实施完成（启用 SSL 默认校验，未提供 CA 仅启动 error 提示不阻断，显式 `DATABASE_SSL_REJECT_UNAUTHORIZED=false` opt-out 并记 warn）；2026-12-29 因生产自签数据库连接失败按用户指示回滚默认收紧（未显式设置时恢复为 `Boolean(DATABASE_SSL_CA)`，提供 CA 才校验、未提供 CA 兼容不校验；显式开关 / 共享 helper / 启动提示保留），见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md) 与 [SF-06 契约 §7](../design/governance/2026-12-25-database-tls-default-policy.md#7-2026-12-29-回滚记录当前生效口径)**。
     - **SSO 凭据明文入库（SF-07）**：`clientSecret` / `oidcConfig` / SAML 私钥建议静态加密或接 KMS。复核点：接入需要额外密钥的 IdP 或做合规审计时重评。**2026-12-25 已纳入阶段 42 M4.1（只留评估结论，不实施）**。
     - **OAuth 客户端密钥无轮换（SF-08）**：`client_secret_expires_at: 0`，需补轮换端点与过期策略。复核点：新增客户端管理能力或安全公告涉及凭据轮换时。**2026-12-25 已纳入阶段 42 M4.1（只留评估结论，不实施）**。
     - **上传 key 随机段非密码学（SF-09）**（重要 2 / 紧急 1 · 延后，2026-12-14 补分；2026-12-20 已上收阶段 41 M1.4）：`server/api/file/upload.post.ts` 用 `Math.random().toString(36)` 生成随机段；无外部触发路径，随上传 / 存储改动改为 `crypto.randomUUID()` 并补测试。复核点：下一次上传 / 存储相关改动时顺带修复。
@@ -261,6 +261,8 @@
 **2026-12-26 阶段 42 交付点（待阶段收口）**：M1–M4 小条目实现 / 评估与门禁证据已本地交付（质量门证据见 [2026-12-26 阶段 42 门禁证据](../design/governance/2026-12-26-phase42-gates.md)，条目复核轮次见该文档 §3）；SF-03 / SF-06 默认策略、SF-10 最小化、SF-07 / SF-08 实施仍待用户裁定后另立条目；② 工程质量与 CI 可靠性、③ Admin / 移动端体验收口、④ i18n 单语 `seo-ready` 试点仍为未授权候选；未 push、未发布。
 
 **2026-12-28 用户裁定实施（SF-03 / SF-06 / SF-10）**：用户确认 SF-03、SF-06 默认安全行为并按 M3.1 建议执行 SF-10 最小化；三项已在本地实施并独立 Review Gate Pass（见 [实施记录](../design/governance/2026-12-28-sf03-sf06-sf10-implementation.md)），相应 §3.1 条目标注完成；SF-07 / SF-08 实施与全站 CSP nonce 仍待另行裁定，② 工程质量与 CI、③ Admin / 移动端、④ i18n 单语 `seo-ready` 试点暂缓不启动；未 push、未发布。
+
+**2026-12-29 回滚 SF-06 默认收紧**：2026-12-28 push `c5601f6d` 后生产自签数据库连接报 `self-signed certificate in certificate chain` 不可用，用户指示回滚默认行为：`DATABASE_SSL_REJECT_UNAUTHORIZED` 未设置时恢复为 `Boolean(DATABASE_SSL_CA)`（提供 CA 才校验，未提供 CA 兼容不校验）；显式 `true` / `false`（仅精确 `'false'` 关闭）、共享 TLS helper 与启动非阻断提示保留；测试 / 部署文档 / `.env.example` / 安全规范同步更新并推送触发重新部署。
 
 ---
 

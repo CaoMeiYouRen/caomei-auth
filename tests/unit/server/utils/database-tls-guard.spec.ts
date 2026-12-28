@@ -27,9 +27,11 @@ describe('database TLS defaults (SF-06)', () => {
         vi.resetModules()
     })
 
-    it('defaults to verification when unset (option A) and honors explicit values', () => {
-        expect(resolveDatabaseSslRejectUnauthorized(undefined)).toBe(true)
+    it('defaults to verification only when a CA is provided (2026-12-29 rollback) and honors explicit values', () => {
+        expect(resolveDatabaseSslRejectUnauthorized(undefined)).toBe(false)
+        expect(resolveDatabaseSslRejectUnauthorized(undefined, 'ca-pem')).toBe(true)
         expect(resolveDatabaseSslRejectUnauthorized('false')).toBe(false)
+        expect(resolveDatabaseSslRejectUnauthorized('false', 'ca-pem')).toBe(false)
         expect(resolveDatabaseSslRejectUnauthorized('true')).toBe(true)
         expect(resolveDatabaseSslRejectUnauthorized('False')).toBe(true)
         expect(resolveDatabaseSslRejectUnauthorized('0')).toBe(true)
@@ -52,15 +54,17 @@ describe('database TLS defaults (SF-06)', () => {
         const disabledNoCa = findDatabaseTlsNotices({ databaseSsl: true, rejectUnauthorized: false })
         expect(disabledNoCa.errors).toEqual([])
         expect(disabledNoCa.warnings).toHaveLength(1)
-        expect(disabledNoCa.warnings[0]).toContain('DATABASE_SSL_REJECT_UNAUTHORIZED=false')
-        expect(disabledNoCa.warnings[0]).not.toContain('DATABASE_SSL_CA')
+        expect(disabledNoCa.warnings[0]).toContain('DATABASE_SSL_CA')
+        expect(disabledNoCa.warnings[0]).toContain('DATABASE_SSL_REJECT_UNAUTHORIZED=true')
 
         const disabledWithCa = findDatabaseTlsNotices({
             databaseSsl: true,
             databaseSslCa: secretCa,
             rejectUnauthorized: false,
         })
+        expect(disabledWithCa.errors).toEqual([])
         expect(disabledWithCa.warnings).toHaveLength(1)
+        expect(disabledWithCa.warnings[0]).toContain('DATABASE_SSL_REJECT_UNAUTHORIZED=false')
         expect(disabledWithCa.warnings[0]).not.toContain('SECRET-CA-CONTENT')
     })
 
@@ -83,10 +87,16 @@ describe('database TLS defaults (SF-06)', () => {
         })).toEqual({ rejectUnauthorized: false, ca: 'ca' })
     })
 
-    it('derives script TLS options from env with new default and explicit opt-out', () => {
-        expect(buildDatabaseSslOptionsFromEnv({ DATABASE_SSL: 'true' })).toEqual({ rejectUnauthorized: true })
+    it('derives script TLS options from env with compatible default, CA verification and explicit opt-out', () => {
+        expect(buildDatabaseSslOptionsFromEnv({ DATABASE_SSL: 'true' })).toEqual({ rejectUnauthorized: false })
+        expect(buildDatabaseSslOptionsFromEnv({ DATABASE_SSL: 'true', DATABASE_SSL_REJECT_UNAUTHORIZED: 'true' }))
+            .toEqual({ rejectUnauthorized: true })
         expect(buildDatabaseSslOptionsFromEnv({ DATABASE_SSL: 'true', DATABASE_SSL_REJECT_UNAUTHORIZED: 'false' }))
             .toEqual({ rejectUnauthorized: false })
+        expect(buildDatabaseSslOptionsFromEnv({
+            DATABASE_SSL: 'true',
+            DATABASE_SSL_CA: 'line1\\nline2',
+        })).toEqual({ rejectUnauthorized: true, ca: 'line1\nline2' })
         expect(buildDatabaseSslOptionsFromEnv({
             DATABASE_SSL: 'true',
             DATABASE_SSL_CA: 'line1\\nline2',
@@ -103,14 +113,25 @@ describe('database TLS defaults (SF-06)', () => {
         })).toEqual({ errors: [], warnings: [] })
     })
 
-    it('env layer applies the new default when DATABASE_SSL_REJECT_UNAUTHORIZED is unset', async () => {
+    it('env layer restores compatible default when unset and verifies when CA is provided', async () => {
         process.env.DATABASE_SSL = 'true'
         delete process.env.DATABASE_SSL_CA
         delete process.env.DATABASE_SSL_REJECT_UNAUTHORIZED
         vi.resetModules()
         const env = await import('@/utils/shared/env')
         expect(env.DATABASE_SSL).toBe(true)
-        expect(env.DATABASE_SSL_REJECT_UNAUTHORIZED).toBe(true)
+        expect(env.DATABASE_SSL_REJECT_UNAUTHORIZED).toBe(false)
+
+        process.env.DATABASE_SSL_REJECT_UNAUTHORIZED = 'true'
+        vi.resetModules()
+        const explicitEnv = await import('@/utils/shared/env')
+        expect(explicitEnv.DATABASE_SSL_REJECT_UNAUTHORIZED).toBe(true)
+
+        delete process.env.DATABASE_SSL_REJECT_UNAUTHORIZED
+        process.env.DATABASE_SSL_CA = 'ca-pem'
+        vi.resetModules()
+        const caEnv = await import('@/utils/shared/env')
+        expect(caEnv.DATABASE_SSL_REJECT_UNAUTHORIZED).toBe(true)
 
         process.env.DATABASE_SSL_REJECT_UNAUTHORIZED = 'false'
         vi.resetModules()
