@@ -350,3 +350,12 @@ export const SSO_ADMIN_ATTRIBUTE_GRANT_INVALID = ssoAdminAttributeGrant.invalid
 export const SSO_ADMIN_DEPARTMENT_ALLOWLIST = parseSsoAdminAllowlist(process.env.SSO_ADMIN_DEPARTMENT_ALLOWLIST)
 /** 职位白名单（仅 allowlist 模式生效，逗号分隔，精确匹配、大小写不敏感） */
 export const SSO_ADMIN_JOB_TITLE_ALLOWLIST = parseSsoAdminAllowlist(process.env.SSO_ADMIN_JOB_TITLE_ALLOWLIST)
+
+/**
+ * 接口指纹最小化（SF-10，2026-12-28 用户确认按最小化建议执行）。
+ * - `API_EXPOSE_VERSION`：默认 false（`/api` 不返回版本号）；显式 `true` 恢复 `data.version`。
+ * - `SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED`：默认 false（匿名请求忽略 `includeDisabled`，
+ *   仅非匿名有效登录会话可枚举未启用渠道）；显式 `true` 恢复旧行为。
+ */
+export const API_EXPOSE_VERSION = process.env.API_EXPOSE_VERSION === 'true'
+export const SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED = process.env.SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED === 'true'

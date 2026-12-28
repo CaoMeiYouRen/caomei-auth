@@ -12,12 +12,14 @@ import {
     QQ_CLIENT_ID,
     WECHAT_CLIENT_ID,
     DOUYIN_CLIENT_ID,
-    FACEBOOK_CLIENT_ID,
+    FACEBOOK_CLIENT_ID, SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED,
 } from '@/utils/shared/env'
 import { getServerI18n } from '@/server/utils/i18n'
 import { validateQuery } from '@/server/utils/validation'
 import { socialProvidersQuerySchema, type SocialProvidersQuery } from '@/utils/shared/api-schemas'
 import { createZodErrorMap } from '@/utils/shared/zod-error-map'
+import { getOptionalUserSession } from '@/server/utils/get-user-session'
+import { resolveSocialIncludeDisabled } from '@/utils/shared/api-exposure'
 
 // 所有第三方登录的元数据
 const allProviders: SocialProvider[] = [
@@ -148,7 +150,16 @@ export default defineEventHandler(async (event) => {
         errorMap: createZodErrorMap(t),
         translate: t,
     })
-    const { includeDisabled } = query
+    const includeDisabledRequested = query.includeDisabled
+    let authenticated = false
+    if (includeDisabledRequested && !SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED) {
+        authenticated = Boolean(await getOptionalUserSession(event))
+    }
+    const includeDisabled = resolveSocialIncludeDisabled({
+        requested: includeDisabledRequested,
+        authenticated,
+        allowAnonymousDisabled: SOCIAL_PROVIDERS_ALLOW_ANONYMOUS_DISABLED,
+    })
 
     const providers = (includeDisabled ? allProviders : allProviders.filter((provider) => provider.enabled))
         .map((provider) => localizeProvider(provider, t))
