@@ -61,8 +61,8 @@ overrides:
   handlebars: ^4.7.10
   flatted: ^3.4.2
   kysely: ^0.28.17
-  # 2026-12-02：GHSA-w73w-hhm4-q25p（CVE-2026-140099）首修 1.4.4，下限随之上移。（Dependabot 391）
-  node-forge: ^1.4.4
+  # 2026-12-29：GHSA-9qhm-wq3j-j774（CVE-2026-159117，HIGH，首修 1.5.0，Dependabot 436）/ GHSA-q5xr-2c22-5qfr（CVE-2026-161164，HIGH，首修 1.4.6）；下限提升至 1.5.0，同时保留 2026-12-02 GHSA-w73w-hhm4-q25p（Dependabot 391）修复
+  node-forge: ^1.5.0
   # 2026-12-02：GHSA-6jpm-p5cq-9q44（CVE-2026-140012）首修 5.51.3；新增下限防止回退。（Dependabot 390）
   terser: ^5.51.4
   "@xmldom/xmldom": ^0.8.13
