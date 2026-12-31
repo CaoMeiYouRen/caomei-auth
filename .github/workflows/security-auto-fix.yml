@@ -172,7 +172,7 @@ jobs:
         #     该 input 缺省回退 github-token，会复现 run 34728973736 的 403 失败。
         # 仓库 Settings → Secrets 需配置 GH_TOKEN（fine-grained PAT：Contents: Write、
         #   Pull requests: Write、Dependabot alerts: Read）。
-        uses: dependfix/dependfix@6a28ad0fa07ce3fd4ac439775f33bf4970db0796  # v1.2.0
+        uses: dependfix/dependfix@989ca5e2a22686c35a890c2d4f85ec6b0bb5c1f0  # v2.1.0
         with:
           mode: ${{ inputs.mode || (github.event_name == 'schedule' && 'report-only' || 'fix-and-pr') }}
           severity-threshold: ${{ inputs.severity-threshold || 'high' }}
