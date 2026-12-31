@@ -112,7 +112,7 @@
     "p-queue": "^10.0.0",
     "pg": "^8.23.1",
     "pinia": "^4.1.0",
-    "sanitize-html": "^2.18.2",
+    "sanitize-html": "^2.19.0",
     "twilio": "^6.3.1",
     "typeorm": "^0.3.31",
     "ua-parser-js": "^2.0.11",
