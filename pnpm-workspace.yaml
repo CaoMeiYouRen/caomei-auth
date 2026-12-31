@@ -71,7 +71,8 @@ overrides:
   brace-expansion@^2: ^2.1.7
   brace-expansion@^5: ^5.0.12
   qs: ^6.16.1
-  ws: ^8.23.1
+  # 2026-12-31：GHSA-rx28-c24h-x234 / GHSA-w7p6-25gg-jppr / GHSA-25qv-j4h4-x525 / GHSA-8862-65x6-997w（HIGH）；ws 8.x 首修 8.23.4，下限随之上移
+  ws: ^8.23.4
   yaml: ^2.8.3
   "@tootallnate/once": ^3.0.1
   minimatch@^3: ^3.1.5
@@ -89,7 +90,8 @@ overrides:
   better-call: ^1.0.18
   tar-fs: ^2.1.4
   mdast-util-to-hast: ^13.2.1
-  js-yaml: ^4.3.2
+  # 2026-12-31：GHSA-2xrw-5p2q-h55j（HIGH，首修 4.3.3）；沿用既有全局下限写法（当前锁内无 5.x）
+  js-yaml: ^4.3.3
   # glob 9–14.0.1 有 medium 告警（Dependabot 383），只能升到 14.0.2+；14 已移除 `glob.sync`，
   # 当前消费方（typeorm 的 glob 实体加载路径、mjml-cli）在运行期都不触发该 API，升级后全量门禁通过。
   glob: ^14.0.6
