@@ -70,7 +70,7 @@ describe('admin users sessions list', () => {
 
     it('只返回会话展示字段，不下发会话令牌', async () => {
         const createdAt = new Date('2026-12-01T00:00:00Z')
-        const expiresAt = new Date('2027-01-01T00:00:00Z')
+        const expiresAt = new Date('2099-01-01T00:00:00Z')
         sessionRepo.findAndCount.mockResolvedValue([[
             {
                 id: 'session-1',
@@ -119,7 +119,7 @@ describe('admin users sessions list', () => {
 
     it('活跃会话超过上限时返回 total 与 truncated', async () => {
         const createdAt = new Date('2026-12-01T00:00:00Z')
-        const expiresAt = new Date('2027-01-01T00:00:00Z')
+        const expiresAt = new Date('2099-01-01T00:00:00Z')
         const rows = Array.from({ length: 50 }, (_, index) => ({
             id: `session-${index}`,
             userId: 'user-1',

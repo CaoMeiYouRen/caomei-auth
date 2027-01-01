@@ -10,7 +10,7 @@ import { toAdminSessionView } from '@/server/utils/admin-session-view'
 describe('toAdminSessionView', () => {
     it('统一产出弹窗与日志页共用字段', () => {
         const createdAt = new Date('2026-12-01T00:00:00Z')
-        const expiresAt = new Date('2027-01-01T00:00:00Z')
+        const expiresAt = new Date('2099-01-01T00:00:00Z')
         const view = toAdminSessionView({
             id: 'session-1',
             userId: 'user-1',
@@ -68,7 +68,7 @@ describe('toAdminSessionView', () => {
         const view = toAdminSessionView({
             id: 'session-1',
             token: 'secret-token',
-            expiresAt: new Date('2027-01-01T00:00:00Z'),
+            expiresAt: new Date('2099-01-01T00:00:00Z'),
         } as never)
 
         expect(JSON.stringify(view)).not.toContain('secret-token')
