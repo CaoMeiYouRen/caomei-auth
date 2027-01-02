@@ -1,5 +1,25 @@
 # caomei-auth
 
+# [1.24.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.23.0...v1.24.0) (2027-01-02)
+
+
+### ✨ 新功能
+
+* **security:** 为邮件 / 短信 / 存储外部调用增加显式超时 ([5fdbd6a](https://github.com/CaoMeiYouRen/caomei-auth/commit/5fdbd6a))
+* **security:** 增加 CSP 低风险指令并记录 SF-11 评估 ([648f761](https://github.com/CaoMeiYouRen/caomei-auth/commit/648f761))
+* **security:** 增加 SF-04 trustEmailVerified 前提守卫 ([1aa21f3](https://github.com/CaoMeiYouRen/caomei-auth/commit/1aa21f3))
+* **security:** 按 SF-03 契约默认关闭 SSO 属性直授管理员 ([99ba2e7](https://github.com/CaoMeiYouRen/caomei-auth/commit/99ba2e7))
+* **security:** 按 SF-06 契约默认校验证书链并统一脚本 TLS 口径 ([5baa41f](https://github.com/CaoMeiYouRen/caomei-auth/commit/5baa41f))
+* **security:** 按 SF-10 建议最小化 API 指纹暴露 ([9a4b1ad](https://github.com/CaoMeiYouRen/caomei-auth/commit/9a4b1ad))
+
+
+### 🐛 Bug 修复
+
+* **deps:** 修复 js-yaml 与 ws HIGH 告警 ([6cc5852](https://github.com/CaoMeiYouRen/caomei-auth/commit/6cc5852))
+* **deps:** 修复 node-forge HIGH 告警并升级至 1.5.0 ([200c598](https://github.com/CaoMeiYouRen/caomei-auth/commit/200c598))
+* **deps:** 修复 pnpm-lock.yaml 重复的 lru-cache 键 ([cf745b9](https://github.com/CaoMeiYouRen/caomei-auth/commit/cf745b9))
+* **security:** 回滚 SF-06 数据库 TLS 默认收紧 ([61433e2](https://github.com/CaoMeiYouRen/caomei-auth/commit/61433e2))
+
 # [1.23.0](https://github.com/CaoMeiYouRen/caomei-auth/compare/v1.22.0...v1.23.0) (2026-12-26)
 
 
