@@ -88,7 +88,7 @@
     "@vercel/blob": "^2.9.0",
     "@vueuse/core": "^15.1.0",
     "animate.css": "^4.1.1",
-    "better-auth": "~1.7.29",
+    "better-auth": "~1.7.32",
     "better-auth-localization": "^4.0.0",
     "better-bytes": "^1.2.6",
     "better-sqlite3": "^12.11.1",
