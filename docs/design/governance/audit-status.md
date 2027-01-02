@@ -13,22 +13,28 @@
 | externalExposure | `public-web` |
 | securityCadence | `weekly` |
 | uiCadence | `weekly + release` |
-| lastAudit | `2026-12-26` |
-| lastSecurityAudit | `2026-12-26` |
+| lastAudit | `2027-01-02` |
+| lastSecurityAudit | `2027-01-02` |
 | lastSecurityAuditStatus | `verified` |
-| lastSecurityAuditEvidence | `docs/design/governance/2026-12-26-security-audit.md` |
-| lastSecurityAuditCommit | `5976ee51` |
-| lastUiAudit | `2026-12-26` |
+| lastSecurityAuditEvidence | `docs/design/governance/2027-01-02-security-audit.md` |
+| lastSecurityAuditCommit | `d5ea0dfe` |
+| lastUiAudit | `2027-01-02` |
 | lastUiAuditStatus | `verified` |
-| lastUiAuditEvidence | `docs/design/governance/2026-12-26-ui-audit.md` |
-| lastUiAuditCommit | `5976ee51` |
-| nextAudit | `2027-01-02` |
+| lastUiAuditEvidence | `docs/design/governance/2027-01-02-ui-audit.md` |
+| lastUiAuditCommit | `d5ea0dfe` |
+| nextAudit | `2027-01-09` |
 | confirmedBy | `CaoMeiYouRen` |
-| confirmedAt | `2026-12-26` |
+| confirmedAt | `2027-01-02` |
 | evidencePath | `docs/design/governance/` |
 
 ## 当前状态
 
+- **2027-01-02 发布前周级审计（standard，HEAD `d5ea0dfe`；本地提交，未 push）**：周回归 **Pass**、安全审计 **Pass**、UI 审计 **Pass（UI-OBS-01 已关闭）**，无 blocker。
+  - **周回归**：按 `regression-weekly.yml` 口径本机全量通过（frozen-lockfile、lint 0 error / 23 既有 warning、lint:css、lint:md、ai:check、planning:check、file-size 0/0、migration imports、i18n:check 17 语 + 40 用例、locale-paths 0、typecheck、build Nitro 76.56 MB、bundle budget CSS +7.25%、test:coverage 294 文件 / 2224 用例、Statements 80.79% / Branches 69.74% / Functions 74.76% / Lines 80.96%、coverage:check、lint:duplicate 673 clones、docs:build、docs:anchors 381 文件、quality:*）；见 [2027-01-02 周回归记录](./2027-01-02-weekly-regression.md)。
+  - **安全**：`security:alerts --scope=weekly` 通过（critical 0；high 25 全部既有豁免，阻塞 0；medium 22 / low 7 非阻塞；staleExemptions 0）；Dependabot open 24 high 均在有效豁免内、Code Scanning open 0 / #20 dismissed false-positive、Secret Scanning open 0；复核 `5976ee51..d5ea0dfe` 14 个安全敏感文件（SF-03 / SF-06 回滚 / SF-10 / 依赖修复），无新增越权 / 泄露 / 鉴权放宽；豁免台账未改动。见 [2027-01-02 安全审计](./2027-01-02-security-audit.md)。
+  - **UI**：真实浏览器 `dialog-layers` 3 + `token-contract` 10 + UI-OBS-01 探针 2 通过（SSO / OAuth label 点击均聚焦可见 combobox，390 无横向溢出）；UI-OBS-01 随 caomei-ui 1.9.2 修复并验证关闭；CI Visual Regression 在 `d5ea0dfe` success（全量视觉基线）；本地 `sso-create-dialog` 快照差异属环境字体 / Chromium 差异，未改基线。见 [2027-01-02 UI 审计](./2027-01-02-ui-audit.md)。
+  - **发布预备（未发布）**：上次发布 `v1.23.0`（2026-12-26）；`v1.23.0..d5ea0dfe` 49 提交（feat 6 / fix 4 / docs 18 / test 5 / chore 16，无破坏性标记）预计 minor → `1.24.0`；发布前门禁通过，待用户授权后由 Release workflow（仅 workflow_dispatch / 周六 schedule）执行；本次未打 tag / 未触发 release / npm / Docker 发布。
+  - **待关注**：月度 `deep` 安全审计 2027-01 到期（优先 SF-07 凭据与 2FA 面）；SF-07 信封加密设计待用户确认实施；SF-08 / SF-11 全站 CSP 待裁定；下一次周审计 2027-01-09。
 - **2027-01-02 caomei-ui 1.9.2 升级**：`package.json` 精确依赖 `caomei-ui` 1.9.1 → 1.9.2（`minimumReleaseAgeExclude` 同步 1.9.2；lock 同步 `reka-ui` 2.13.1、`@tanstack/vue-table` 9.3.8 及传递，无其他依赖漂移）；1.9.2 修复 UI-OBS-01（FormItem 标签点击聚焦可见控件）及移动端 SelectButton / Slider 边界；无 BREAKING / 公共 API 变更；本地 lint / lint:css / typecheck / lint:md:check / test（294 文件 / 2224 用例）/ build / migration:check-budget 通过，全量像素视觉回归由推送后 CI 复核；见 [2027-01-02 caomei-ui 1.9.2 升级](./2027-01-02-caomei-ui-1.9.2-upgrade.md)。
 - **2027-01-02 SF-07 方案设计（待实施，新增复核项）**：用户 2027-01-02 选定方案 A（应用层 AES-256-GCM 信封加密 + 环境主密钥，偏好强加密），要求先给出对现有部署 / 已有数据影响与零停机迁移方案；[设计与迁移方案](./2027-01-02-sf07-envelope-encryption-design.md) 已落档（含字段 / 路径影响、compat / enforced 模式、双读与回填、回滚 / 密钥轮换与丢失边界、分阶段实施 / 测试 / Runbook / 待确认点），**尚未修改代码、库表或环境变量**，待用户确认后实施；实施完成前 SF-07 仍为 open。
 - **2026-12-31 依赖安全告警修复（js-yaml / ws）**：`pnpm-workspace.yaml` overrides 将 `js-yaml` 提升至 `^4.3.3`、`ws` 提升至 `^8.23.4`；lock 解析唯一版本 `js-yaml@4.3.3` / `ws@8.23.4`（原 4.3.2 / 8.23.1），覆盖 GHSA-2xrw-5p2q-h55j（js-yaml HIGH）与 GHSA-rx28-c24h-x234 / GHSA-w7p6-25gg-jppr / GHSA-25qv-j4h4-x525 / GHSA-8862-65x6-997w（ws HIGH）；本地 `pnpm audit` 两者告警 0、high 24 维持既有项；未改动既有高告警豁免台账；lint / lint:md / typecheck / test（294 文件 / 2224 用例）/ build 通过；未 push。见 [2026-12-31 js-yaml / ws 告警修复](./2026-12-31-js-yaml-ws-alert-fix.md)。
